@@ -19,7 +19,7 @@ The lab (built 2026-10-12 to 2026-10-17) is an always-on Hetzner server `lab` re
 | `datasets/khm/` | 16 kHz eval + demo clips (eval_v1, eval_v2) — **mandatory for every run** | A/B, 97 MB |
 | `datasets/attacker/libri100/` | semi-informed attacker training set | 284 MB |
 | `datasets/raw/{slr42_hf,iany}/` | source corpora | 1.6 GB |
-| `datasets/pools/<name>/` | target pools and features (`knnvc_pool_*`, `sslsas_pool`, …) | 10 GB, per system |
+| `datasets/pools/<name>/` | target pools, features and weights, one folder per `data/<agent>/<name>/` (`ddd_pool`, `knnvc_pool_ddd`, `knnvc_pool_testclean`, `SSL-SAS`, `sslsas`, `private_knnvc`, `private_knnvc_km`; the exact map is in `cloud/jobs/eval_system.py`) | 10 GB, per system |
 | `runs/<system_id>/eval_audio/` | the 832 anonymized evaluation outputs per system (the evidence behind `metrics.json`) | 1.6 GB total (the manifest's 3.9 GB includes caches) |
 | `runs/<system_id>/eval_cache/` | ECAPA / ASR / UTMOS feature caches | regenerable |
 | `checkpoints/<run>/` | fine-tune checkpoints (best + latest only, lab rule) | B6 vocoder, B3 predictors, E1 attacker |
@@ -32,7 +32,7 @@ Upload path: Mac → `rsync` over Tailscale into `~/projects/khmer-speaker-anony
 2. Modal job (T4 or A10G): pull `datasets/khm` + the system's pool from R2, run `shared.batch` then `shared.eval.run` and `attacker`, write `runs/<id>/eval_audio` back to R2, return `metrics.json`.
 3. Flow commits `results/<id>/metrics.json` on a `task/…` branch and pushes; `cloud/log_results_to_wandb.py` logs the run.
 4. Human reviews the PR, merges, pulls on the Mac.
-Until `cloud/jobs/` exists, step 2 runs on the Mac as before and the results are pushed by hand.
+Step 2 is `cloud/jobs/eval_system.py` (Modal function, one registry entry per Track B system and its R2 inputs) wrapped by `cloud/flows/eval_system.py` (Prefect flow `ksa-eval`, one deployment per system, R2 checks then `ask_approval`). Written 2026-10-18, **not run yet**; steps 3-4 (commit, W&B) are still manual. Track A systems and `shared.eval.attacker` still run on the Mac.
 
 ## 4. Access
 | Who | Gets |
