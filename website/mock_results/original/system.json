@@ -1,0 +1,21 @@
+{
+  "id": "original",
+  "name": "Original (no anonymization)",
+  "track": "REF",
+  "origin_language": "km",
+  "family": "none",
+  "how_it_works": "The unmodified Khmer recording. Every system is compared against it.",
+  "khmer_adaptation": "none",
+  "source": {
+    "data": "https://www.openslr.org/42/"
+  },
+  "license": "CC-BY-SA-4.0 (OpenSLR SLR42 audio)",
+  "params": {},
+  "device_tested": null,
+  "rtf": null,
+  "live_demo": false,
+  "entrypoint": null,
+  "status": "done",
+  "mock": true,
+  "notes": "MOCK built by website/make_mock.py from demo/outputs/ (4 SLR42 clips, 2 speakers). Not an evaluation."
+}

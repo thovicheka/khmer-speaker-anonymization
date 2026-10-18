@@ -1,0 +1,32 @@
+{
+ "a": "a_en_mcadams",
+ "b": "b_km_mcadams_tuned",
+ "split": "test",
+ "eval_set": "eval_v1",
+ "n_speakers": 43,
+ "n_boot": 2000,
+ "delta_eer_ignorant": {
+  "observed": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "share_le_0": 1.0
+ },
+ "delta_eer_lazy": {
+  "observed": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "share_le_0": 1.0
+ },
+ "delta_cer": {
+  "observed": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "share_le_0": 1.0
+ }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khmer Voice Anonymizer</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --fg:#1d1d1f; --muted:#5f6368; --accent:#1a5fb4; --err:#b3261e; --line:#dcdcdc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151517; --card:#1f1f22; --fg:#ececee; --muted:#a0a0a8; --accent:#78aeed; --err:#f2b8b5; --line:#38383c; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  p.lead { color:var(--muted); margin:0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  button { font:inherit; padding:10px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  audio { width:100%; margin-top:8px; }
+  label.consent { display:flex; gap:8px; align-items:flex-start; font-size:.95rem; }
+  #status { min-height:1.5em; color:var(--muted); }
+  #status.err { color:var(--err); }
+  small { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Khmer Voice Anonymizer</h1>
+  <p class="lead">Record or upload Khmer speech. The words stay; the voice becomes someone else's. Research prototype.</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="rec">● Record</button>
+      <button id="stop" class="secondary" disabled>■ Stop</button>
+      <span>or</span>
+      <input id="file" type="file" accept=".wav,.flac,.ogg,audio/wav,audio/flac,audio/ogg">
+    </div>
+    <small id="limits">Up to 30 s. WAV, FLAC or OGG.</small>
+    <audio id="orig" controls hidden></audio>
+  </div>
+
+  <div class="card">
+    <label class="consent"><input id="consent" type="checkbox">
+      <span>This is my own voice, or I have the speaker's permission. I will not use the output to impersonate anyone.</span></label>
+    <div class="row" style="margin-top:12px"><button id="go" disabled>Anonymize</button></div>
+    <p id="status" role="status"></p>
+    <audio id="anon" controls hidden></audio>
+    <div class="row"><a id="dl" hidden download="anonymized.wav">Download anonymized audio</a></div>
+  </div>
+
+  <p><small>Privacy: audio is processed and deleted immediately; nothing is stored. Target voices: Digital Divide Data Khmer speech dataset (CC-BY-SA-4.0); outputs are derivatives under the same licence.</small></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let blob = null, ctx = null, stream = null, proc = null, chunks = [], rate = 16000;
+
+function setStatus(msg, err) { $("status").textContent = msg; $("status").className = err ? "err" : ""; }
+function refresh() { $("go").disabled = !(blob && $("consent").checked); }
+function showOriginal(b) { blob = b; $("orig").src = URL.createObjectURL(b); $("orig").hidden = false; refresh(); }
+
+function encodeWav(samples, sr) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+  v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data");
+  v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) { const s = Math.max(-1, Math.min(1, samples[i])); v.setInt16(44 + i * 2, s * 0x7fff, true); }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+$("rec").onclick = async () => {
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch { setStatus("Microphone not available.", true); return; }
+  ctx = new AudioContext(); rate = ctx.sampleRate; chunks = [];
+  const src = ctx.createMediaStreamSource(stream);
+  proc = ctx.createScriptProcessor(4096, 1, 1);
+  proc.onaudioprocess = e => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  src.connect(proc); proc.connect(ctx.destination);
+  $("rec").disabled = true; $("stop").disabled = false; setStatus("Recording… (max 30 s)");
+  setTimeout(() => { if (!$("stop").disabled) $("stop").click(); }, 30000);
+};
+$("stop").onclick = () => {
+  proc.disconnect(); stream.getTracks().forEach(t => t.stop()); ctx.close();
+  const n = chunks.reduce((a, c) => a + c.length, 0), all = new Float32Array(n); let o = 0;
+  chunks.forEach(c => { all.set(c, o); o += c.length; });
+  showOriginal(encodeWav(all, rate));
+  $("rec").disabled = false; $("stop").disabled = true; setStatus("");
+};
+$("file").onchange = e => { if (e.target.files[0]) showOriginal(e.target.files[0]); };
+$("consent").onchange = refresh;
+
+$("go").onclick = async () => {
+  $("go").disabled = true; $("anon").hidden = true; $("dl").hidden = true;
+  setStatus("Anonymizing… the first request can take a minute while the model loads.");
+  const fd = new FormData(); fd.append("audio", blob, "input.wav"); fd.append("consent", "true");
+  try {
+    const r = await fetch("/v1/anonymize", { method: "POST", body: fd });
+    if (!r.ok) { const j = await r.json().catch(() => ({})); setStatus(j.error || `Error ${r.status}`, true); return; }
+    const out = await r.blob(), url = URL.createObjectURL(out);
+    $("anon").src = url; $("anon").hidden = false; $("dl").href = url; $("dl").hidden = false;
+    setStatus(`Done in ${r.headers.get("X-Processing-Seconds") || "?"} s.`);
+  } catch { setStatus("Network error.", true); }
+  finally { refresh(); }
+};
+
+fetch("/v1/info").then(r => r.json()).then(j => {
+  if (j.limits) $("limits").textContent = `Up to ${j.limits.max_seconds} s. WAV, FLAC or OGG.`;
+}).catch(() => {});
+</script>
+</body>
+</html>

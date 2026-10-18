@@ -1,0 +1,13 @@
+# Inference on the Mac = B1's venv: B6 runs B1's code (systems/b_km_knnvc_kmpool) with another vocoder file, so the
+# pins are B1's (tested 2026-10-02, macOS arm64, Python 3.12). The lab finds the venv as .venvs/b_km_knnvc_vocft:
+#   ln -s b_km_knnvc_kmpool .venvs/b_km_knnvc_vocft
+# kNN-VC code: data/b_agent/knn-vc @ c616845c4e309e24d5927f15adbdf277a3d65358 (B1's clone).
+# Training (Colab GPU) uses the platform's torch/torchaudio + librosa, pandas, scipy, soundfile (see the notebook;
+# versions are recorded in finetune_report.json). pack_bundle.py runs in .venvs/eval (pandas, pyarrow, huggingface_hub).
+# Tests: .venvs/eval (torch 2.8.0 CPU, librosa 1.0.0) on Linux, 2026-10-03.
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.5.1
+torchaudio==2.5.1

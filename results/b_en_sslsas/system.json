@@ -1,0 +1,46 @@
+{
+  "id": "b_en_sslsas",
+  "name": "SSL-SAS (English pseudo-speaker pool, LibriTTS vocoder) — control",
+  "track": "B",
+  "origin_language": "en",
+  "family": "ssl-disentanglement",
+  "how_it_works": "A self-supervised model keeps WHAT is said (soft speech units) and the pitch melody; the voice is replaced by an artificial 'pseudo-speaker' made by averaging several voices that sound most unlike the speaker, and a neural vocoder synthesizes the result.",
+  "khmer_adaptation": "none (control for B4: small English pool = A2's 40 LibriSpeech voices, same size class and rule as the Khmer pool)",
+  "baseline": "A3 a_en_sslsas (released 1,160-voice LibriTTS-500 pool, run by AGENT-A through this port)",
+  "source": {
+    "paper": "https://arxiv.org/abs/2202.13097",
+    "code": "https://github.com/nii-yamagishilab/SSL-SAS",
+    "weights": "https://zenodo.org/records/6529898"
+  },
+  "license": "CC-BY-NC-4.0 (code), CC-BY-4.0 (weights), CC-BY-4.0 (LibriSpeech pool)",
+  "params": {
+    "content": "HuBERT-base soft units (200)",
+    "f0": "YAAPT, original contour kept",
+    "speaker": "selection-based pseudo x-vector, speaker-level (systems/b_km_sslsas/build_pseudo.py)",
+    "selection_rule": "WORLD=ceil(n_same_gender/2) farthest, REGION=ceil(WORLD/2) averaged (released: 200/100 of ~1,160)",
+    "code_commit": "07e51d369f2b8e592fb9b02949d59592cf08222a",
+    "port": "fairseq-free inference port (torchaudio HuBERT-base + released Generator/YAAPT code)",
+    "pool": "40 LibriSpeech test-clean speakers (20 F / 20 M)",
+    "vocoder": "LibriTTS-100 HiFi-GAN",
+    "run_params": {
+      "pool": "en",
+      "vocoder": "libritts"
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.1163,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 0.6 s",
+  "entrypoint": "systems/b_km_sslsas/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-10-07"
+}

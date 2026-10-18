@@ -1,0 +1,4 @@
+# Tests + screenshots only, not needed on the Space
+-r requirements.txt
+pytest==9.1.1
+playwright   # then: python -m playwright install chromium

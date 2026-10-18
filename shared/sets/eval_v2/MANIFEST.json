@@ -1,0 +1,74 @@
+{
+ "set": "eval-labels",
+ "date": "2026-10-07T22:21:03",
+ "frozen": true,
+ "builder": "shared/data_prep/build_v2.py",
+ "stats": {
+  "utts.csv": 208,
+  "speakers.csv": 16,
+  "cer_dev.csv": 50,
+  "cer_test.csv": 110,
+  "trials_dev": {
+   "same_gender_v1": 2330,
+   "same_gender_v2": 2330,
+   "targets_same_gender_v2": 210
+  },
+  "trials_test": {
+   "same_gender_v1": 9650,
+   "same_gender_v2": 10090,
+   "targets_same_gender_v2": 430
+  },
+  "demo_v2.csv": 6,
+  "speakers_m_f": {
+   "dev": {
+    "female": 13,
+    "male": 8
+   },
+   "test": {
+    "female": 28,
+    "male": 15
+   }
+  },
+  "demo_m_f": {
+   "female": 8,
+   "male": 2
+  }
+ },
+ "relabelled": {
+  "slr42-0308": "female",
+  "slr42-0877": "female",
+  "slr42-0995": "female",
+  "slr42-1161": "female",
+  "slr42-1443": "female",
+  "slr42-1728": "female",
+  "slr42-2499": "female",
+  "slr42-3116": "female",
+  "slr42-3154": "female",
+  "slr42-3444": "female",
+  "slr42-4119": "female",
+  "slr42-6438": "female",
+  "slr42-6444": "female",
+  "slr42-6753": "female",
+  "slr42-7548": "female",
+  "slr42-8029": "female"
+ },
+ "inputs": {
+  "shared/sets/eval_v1/utts.csv": "faa126c701f1146e1f6957366ab4f42b13e8670f2f9f17562051fc198ba5d9e1",
+  "shared/sets/eval_v1/speakers.csv": "e1d16595b2bc9f9a7e0b2457d6f75a1cd78ab9a937df996bd5d7bace74760967",
+  "shared/sets/eval_v1/cer_dev.csv": "d9c8ad4358fb192c88f4e64a545cb0059c853fcf8b629986a6f79a31d3907410",
+  "shared/sets/eval_v1/cer_test.csv": "70c5c242fd2236751541173ca9f4c92cf83fc202cda88978a53f13d93a034c6c",
+  "shared/sets/eval_v1/trials_dev.csv": "b80fb957c5dbabd22f1a93c71eec824b3136488a964993139c361d11b4a62d81",
+  "shared/sets/eval_v1/trials_test.csv": "dc461ec07b40889c64bf294777f621ebff2ef5030d396f43a6d1457ea1ca17f5",
+  "shared/sets/demo_v1.csv": "cc9154c2a632cb9b5f5d5c3c53c2291f7a2047dfc4ec8daa90a11c45d56fceaf",
+  "shared/sets/slr42_gender_evidence.csv": "d28545a892ee28845b9706cebba94fb432d2446e4a5fb193aeba1a69187014a2"
+ },
+ "outputs": {
+  "shared/sets/eval_v2/cer_dev.csv": "2f5f56f399ec59e875722e7af325b33795eabbab5537ce5b9932ff9d37cd659a",
+  "shared/sets/eval_v2/cer_test.csv": "3ef00049ec0778295944b3e6d5eeda1e011fbc0237c31cd11cc478f48f8b9909",
+  "shared/sets/eval_v2/speakers.csv": "1566f6dc695de940e103bb51f68702af3d7a2e0437080637687e9c0d553a866d",
+  "shared/sets/eval_v2/trials_dev.csv": "e677b2c8f3af702ccc2399a63451abc007c53c6b1365f5979b62ad9d3f91ffc4",
+  "shared/sets/eval_v2/trials_test.csv": "0ed6a468ed3050c82fb79d2cc72b9e4d840a2e46ba800a429730331a7883111a",
+  "shared/sets/eval_v2/utts.csv": "215c6dd9551191df82ae2950c37533fb32601345d3890fef13576b433923a691",
+  "shared/sets/demo_v2.csv": "d197011f482358447a4e71a67fc6959ce555a82bbae01d1adb909529d96b6408"
+ }
+}

@@ -1,0 +1,4162 @@
+[
+  {
+    "utt_id": "libri_1272-128104-0000",
+    "speaker": "libri_1272",
+    "duration_s": 5.855,
+    "proc_s": 0.741,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1272-128104-0004",
+    "speaker": "libri_1272",
+    "duration_s": 29.4,
+    "proc_s": 5.016,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-128104-0008",
+    "speaker": "libri_1272",
+    "duration_s": 5.12,
+    "proc_s": 0.743,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1272-128104-0012",
+    "speaker": "libri_1272",
+    "duration_s": 5.38,
+    "proc_s": 0.719,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1272-135031-0002",
+    "speaker": "libri_1272",
+    "duration_s": 11.475,
+    "proc_s": 1.962,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1272-135031-0006",
+    "speaker": "libri_1272",
+    "duration_s": 4.09,
+    "proc_s": 0.53,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1272-135031-0011",
+    "speaker": "libri_1272",
+    "duration_s": 3.18,
+    "proc_s": 0.436,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-135031-0019",
+    "speaker": "libri_1272",
+    "duration_s": 3.525,
+    "proc_s": 0.489,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-141231-0000",
+    "speaker": "libri_1272",
+    "duration_s": 4.65,
+    "proc_s": 0.641,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-141231-0004",
+    "speaker": "libri_1272",
+    "duration_s": 5.09,
+    "proc_s": 0.648,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-141231-0008",
+    "speaker": "libri_1272",
+    "duration_s": 4.595,
+    "proc_s": 0.591,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-141231-0012",
+    "speaker": "libri_1272",
+    "duration_s": 7.74,
+    "proc_s": 1.022,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1272-141231-0018",
+    "speaker": "libri_1272",
+    "duration_s": 6.0,
+    "proc_s": 0.831,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1462-170138-0000",
+    "speaker": "libri_1462",
+    "duration_s": 14.55,
+    "proc_s": 2.179,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1462-170138-0007",
+    "speaker": "libri_1462",
+    "duration_s": 5.255,
+    "proc_s": 0.727,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170138-0013",
+    "speaker": "libri_1462",
+    "duration_s": 7.02,
+    "proc_s": 0.936,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170138-0018",
+    "speaker": "libri_1462",
+    "duration_s": 4.405,
+    "proc_s": 0.584,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170138-0024",
+    "speaker": "libri_1462",
+    "duration_s": 16.35,
+    "proc_s": 2.496,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170142-0002",
+    "speaker": "libri_1462",
+    "duration_s": 6.45,
+    "proc_s": 0.916,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1462-170142-0009",
+    "speaker": "libri_1462",
+    "duration_s": 6.335,
+    "proc_s": 0.976,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1462-170142-0015",
+    "speaker": "libri_1462",
+    "duration_s": 3.01,
+    "proc_s": 0.465,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1462-170142-0021",
+    "speaker": "libri_1462",
+    "duration_s": 8.17,
+    "proc_s": 1.099,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170142-0028",
+    "speaker": "libri_1462",
+    "duration_s": 3.005,
+    "proc_s": 0.402,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170142-0037",
+    "speaker": "libri_1462",
+    "duration_s": 4.325,
+    "proc_s": 0.59,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1462-170142-0042",
+    "speaker": "libri_1462",
+    "duration_s": 3.24,
+    "proc_s": 0.441,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1462-170145-0005",
+    "speaker": "libri_1462",
+    "duration_s": 3.72,
+    "proc_s": 0.568,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1673-143396-0000",
+    "speaker": "libri_1673",
+    "duration_s": 14.675,
+    "proc_s": 2.31,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143396-0003",
+    "speaker": "libri_1673",
+    "duration_s": 11.355,
+    "proc_s": 1.66,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143396-0006",
+    "speaker": "libri_1673",
+    "duration_s": 15.92,
+    "proc_s": 2.351,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1673-143396-0009",
+    "speaker": "libri_1673",
+    "duration_s": 16.46,
+    "proc_s": 2.327,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143396-0012",
+    "speaker": "libri_1673",
+    "duration_s": 14.47,
+    "proc_s": 2.136,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143396-0015",
+    "speaker": "libri_1673",
+    "duration_s": 6.305,
+    "proc_s": 1.099,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143396-0018",
+    "speaker": "libri_1673",
+    "duration_s": 12.655,
+    "proc_s": 1.871,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1673-143397-0000",
+    "speaker": "libri_1673",
+    "duration_s": 9.35,
+    "proc_s": 1.368,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1673-143397-0003",
+    "speaker": "libri_1673",
+    "duration_s": 11.18,
+    "proc_s": 1.68,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143397-0006",
+    "speaker": "libri_1673",
+    "duration_s": 8.535,
+    "proc_s": 1.269,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143397-0009",
+    "speaker": "libri_1673",
+    "duration_s": 3.6,
+    "proc_s": 0.547,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143397-0012",
+    "speaker": "libri_1673",
+    "duration_s": 9.33,
+    "proc_s": 1.357,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1673-143397-0015",
+    "speaker": "libri_1673",
+    "duration_s": 6.345,
+    "proc_s": 0.945,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_174-168635-0000",
+    "speaker": "libri_174",
+    "duration_s": 4.53,
+    "proc_s": 0.602,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_174-168635-0003",
+    "speaker": "libri_174",
+    "duration_s": 13.18,
+    "proc_s": 1.923,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-168635-0006",
+    "speaker": "libri_174",
+    "duration_s": 6.57,
+    "proc_s": 0.91,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_174-168635-0009",
+    "speaker": "libri_174",
+    "duration_s": 3.28,
+    "proc_s": 0.522,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_174-168635-0012",
+    "speaker": "libri_174",
+    "duration_s": 8.36,
+    "proc_s": 1.218,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-168635-0015",
+    "speaker": "libri_174",
+    "duration_s": 4.19,
+    "proc_s": 0.603,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_174-168635-0018",
+    "speaker": "libri_174",
+    "duration_s": 27.11,
+    "proc_s": 4.62,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-168635-0021",
+    "speaker": "libri_174",
+    "duration_s": 4.17,
+    "proc_s": 0.635,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-50561-0001",
+    "speaker": "libri_174",
+    "duration_s": 15.86,
+    "proc_s": 2.343,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-50561-0006",
+    "speaker": "libri_174",
+    "duration_s": 5.215,
+    "proc_s": 0.691,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_174-50561-0010",
+    "speaker": "libri_174",
+    "duration_s": 14.91,
+    "proc_s": 2.254,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-50561-0015",
+    "speaker": "libri_174",
+    "duration_s": 16.76,
+    "proc_s": 2.531,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_174-84280-0001",
+    "speaker": "libri_174",
+    "duration_s": 18.33,
+    "proc_s": 2.654,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0001",
+    "speaker": "libri_1919",
+    "duration_s": 11.05,
+    "proc_s": 1.618,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0004",
+    "speaker": "libri_1919",
+    "duration_s": 8.17,
+    "proc_s": 1.163,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0008",
+    "speaker": "libri_1919",
+    "duration_s": 20.285,
+    "proc_s": 3.039,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0011",
+    "speaker": "libri_1919",
+    "duration_s": 14.0,
+    "proc_s": 1.996,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0014",
+    "speaker": "libri_1919",
+    "duration_s": 8.13,
+    "proc_s": 1.131,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0018",
+    "speaker": "libri_1919",
+    "duration_s": 7.06,
+    "proc_s": 1.176,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1919-142785-0022",
+    "speaker": "libri_1919",
+    "duration_s": 6.77,
+    "proc_s": 0.968,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0026",
+    "speaker": "libri_1919",
+    "duration_s": 5.655,
+    "proc_s": 0.748,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1919-142785-0030",
+    "speaker": "libri_1919",
+    "duration_s": 9.37,
+    "proc_s": 1.332,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0033",
+    "speaker": "libri_1919",
+    "duration_s": 7.71,
+    "proc_s": 1.07,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0036",
+    "speaker": "libri_1919",
+    "duration_s": 13.875,
+    "proc_s": 2.038,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0041",
+    "speaker": "libri_1919",
+    "duration_s": 12.15,
+    "proc_s": 1.752,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1919-142785-0044",
+    "speaker": "libri_1919",
+    "duration_s": 5.77,
+    "proc_s": 0.81,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-147956-0000",
+    "speaker": "libri_1988",
+    "duration_s": 14.95,
+    "proc_s": 2.487,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1988-147956-0005",
+    "speaker": "libri_1988",
+    "duration_s": 3.47,
+    "proc_s": 0.478,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1988-147956-0009",
+    "speaker": "libri_1988",
+    "duration_s": 5.16,
+    "proc_s": 0.728,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-147956-0015",
+    "speaker": "libri_1988",
+    "duration_s": 4.175,
+    "proc_s": 0.594,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-147956-0019",
+    "speaker": "libri_1988",
+    "duration_s": 6.135,
+    "proc_s": 0.866,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-147956-0023",
+    "speaker": "libri_1988",
+    "duration_s": 4.14,
+    "proc_s": 0.554,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1988-147956-0028",
+    "speaker": "libri_1988",
+    "duration_s": 5.88,
+    "proc_s": 0.796,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1988-148538-0002",
+    "speaker": "libri_1988",
+    "duration_s": 4.45,
+    "proc_s": 0.591,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1988-148538-0006",
+    "speaker": "libri_1988",
+    "duration_s": 22.865,
+    "proc_s": 3.452,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-148538-0010",
+    "speaker": "libri_1988",
+    "duration_s": 8.685,
+    "proc_s": 1.319,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-148538-0014",
+    "speaker": "libri_1988",
+    "duration_s": 10.615,
+    "proc_s": 1.524,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-24833-0002",
+    "speaker": "libri_1988",
+    "duration_s": 4.555,
+    "proc_s": 0.603,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1988-24833-0007",
+    "speaker": "libri_1988",
+    "duration_s": 5.28,
+    "proc_s": 0.72,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147149-0000",
+    "speaker": "libri_1993",
+    "duration_s": 6.715,
+    "proc_s": 0.96,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1993-147149-0004",
+    "speaker": "libri_1993",
+    "duration_s": 7.4,
+    "proc_s": 1.201,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147149-0008",
+    "speaker": "libri_1993",
+    "duration_s": 3.39,
+    "proc_s": 0.474,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147149-0012",
+    "speaker": "libri_1993",
+    "duration_s": 5.28,
+    "proc_s": 0.717,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147149-0016",
+    "speaker": "libri_1993",
+    "duration_s": 5.845,
+    "proc_s": 0.78,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1993-147149-0020",
+    "speaker": "libri_1993",
+    "duration_s": 16.98,
+    "proc_s": 2.657,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1993-147149-0024",
+    "speaker": "libri_1993",
+    "duration_s": 11.69,
+    "proc_s": 1.703,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147149-0029",
+    "speaker": "libri_1993",
+    "duration_s": 11.665,
+    "proc_s": 1.666,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147964-0002",
+    "speaker": "libri_1993",
+    "duration_s": 6.33,
+    "proc_s": 0.852,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147964-0006",
+    "speaker": "libri_1993",
+    "duration_s": 3.47,
+    "proc_s": 0.466,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147964-0010",
+    "speaker": "libri_1993",
+    "duration_s": 20.565,
+    "proc_s": 2.941,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_1993-147965-0005",
+    "speaker": "libri_1993",
+    "duration_s": 8.66,
+    "proc_s": 1.228,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_1993-147966-0000",
+    "speaker": "libri_1993",
+    "duration_s": 11.135,
+    "proc_s": 1.782,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147960-0000",
+    "speaker": "libri_2035",
+    "duration_s": 9.02,
+    "proc_s": 1.26,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2035-147960-0004",
+    "speaker": "libri_2035",
+    "duration_s": 4.17,
+    "proc_s": 0.579,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147960-0008",
+    "speaker": "libri_2035",
+    "duration_s": 6.21,
+    "proc_s": 0.86,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147960-0012",
+    "speaker": "libri_2035",
+    "duration_s": 4.255,
+    "proc_s": 0.581,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147961-0001",
+    "speaker": "libri_2035",
+    "duration_s": 4.415,
+    "proc_s": 0.564,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2035-147961-0007",
+    "speaker": "libri_2035",
+    "duration_s": 3.1,
+    "proc_s": 0.453,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147961-0013",
+    "speaker": "libri_2035",
+    "duration_s": 4.98,
+    "proc_s": 0.706,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147961-0019",
+    "speaker": "libri_2035",
+    "duration_s": 4.77,
+    "proc_s": 0.666,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147961-0023",
+    "speaker": "libri_2035",
+    "duration_s": 4.31,
+    "proc_s": 0.66,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2035-147961-0030",
+    "speaker": "libri_2035",
+    "duration_s": 3.85,
+    "proc_s": 0.626,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2035-147961-0036",
+    "speaker": "libri_2035",
+    "duration_s": 4.48,
+    "proc_s": 0.654,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2035-147961-0040",
+    "speaker": "libri_2035",
+    "duration_s": 4.94,
+    "proc_s": 0.699,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2035-152373-0003",
+    "speaker": "libri_2035",
+    "duration_s": 6.415,
+    "proc_s": 1.14,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0004",
+    "speaker": "libri_2078",
+    "duration_s": 23.175,
+    "proc_s": 3.543,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2078-142845-0007",
+    "speaker": "libri_2078",
+    "duration_s": 20.74,
+    "proc_s": 3.125,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2078-142845-0010",
+    "speaker": "libri_2078",
+    "duration_s": 14.41,
+    "proc_s": 2.112,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0013",
+    "speaker": "libri_2078",
+    "duration_s": 9.855,
+    "proc_s": 1.527,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0016",
+    "speaker": "libri_2078",
+    "duration_s": 3.53,
+    "proc_s": 0.526,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0019",
+    "speaker": "libri_2078",
+    "duration_s": 9.405,
+    "proc_s": 1.354,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0025",
+    "speaker": "libri_2078",
+    "duration_s": 29.06,
+    "proc_s": 4.353,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0029",
+    "speaker": "libri_2078",
+    "duration_s": 4.87,
+    "proc_s": 0.637,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0032",
+    "speaker": "libri_2078",
+    "duration_s": 12.94,
+    "proc_s": 1.833,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0035",
+    "speaker": "libri_2078",
+    "duration_s": 4.22,
+    "proc_s": 0.582,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2078-142845-0038",
+    "speaker": "libri_2078",
+    "duration_s": 4.52,
+    "proc_s": 0.79,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2078-142845-0042",
+    "speaker": "libri_2078",
+    "duration_s": 4.23,
+    "proc_s": 0.601,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2078-142845-0046",
+    "speaker": "libri_2078",
+    "duration_s": 5.355,
+    "proc_s": 0.735,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149214-0000",
+    "speaker": "libri_2086",
+    "duration_s": 9.81,
+    "proc_s": 1.416,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149214-0003",
+    "speaker": "libri_2086",
+    "duration_s": 8.995,
+    "proc_s": 1.248,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0001",
+    "speaker": "libri_2086",
+    "duration_s": 19.78,
+    "proc_s": 2.851,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0004",
+    "speaker": "libri_2086",
+    "duration_s": 7.22,
+    "proc_s": 0.994,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2086-149220-0007",
+    "speaker": "libri_2086",
+    "duration_s": 5.24,
+    "proc_s": 0.731,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0010",
+    "speaker": "libri_2086",
+    "duration_s": 13.95,
+    "proc_s": 2.126,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0013",
+    "speaker": "libri_2086",
+    "duration_s": 17.57,
+    "proc_s": 2.496,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0016",
+    "speaker": "libri_2086",
+    "duration_s": 7.52,
+    "proc_s": 1.107,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0019",
+    "speaker": "libri_2086",
+    "duration_s": 13.18,
+    "proc_s": 1.981,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0023",
+    "speaker": "libri_2086",
+    "duration_s": 7.365,
+    "proc_s": 1.01,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2086-149220-0026",
+    "speaker": "libri_2086",
+    "duration_s": 4.81,
+    "proc_s": 0.651,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2086-149220-0030",
+    "speaker": "libri_2086",
+    "duration_s": 8.1,
+    "proc_s": 1.117,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2086-149220-0033",
+    "speaker": "libri_2086",
+    "duration_s": 7.435,
+    "proc_s": 1.11,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2277-149874-0000",
+    "speaker": "libri_2277",
+    "duration_s": 15.505,
+    "proc_s": 2.346,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2277-149874-0007",
+    "speaker": "libri_2277",
+    "duration_s": 4.4,
+    "proc_s": 0.597,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2277-149874-0014",
+    "speaker": "libri_2277",
+    "duration_s": 8.6,
+    "proc_s": 1.211,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149874-0020",
+    "speaker": "libri_2277",
+    "duration_s": 7.38,
+    "proc_s": 1.035,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2277-149896-0007",
+    "speaker": "libri_2277",
+    "duration_s": 5.375,
+    "proc_s": 0.706,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2277-149896-0014",
+    "speaker": "libri_2277",
+    "duration_s": 4.07,
+    "proc_s": 0.557,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149896-0021",
+    "speaker": "libri_2277",
+    "duration_s": 3.37,
+    "proc_s": 0.464,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149896-0027",
+    "speaker": "libri_2277",
+    "duration_s": 3.595,
+    "proc_s": 0.5,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149897-0002",
+    "speaker": "libri_2277",
+    "duration_s": 6.54,
+    "proc_s": 0.873,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149897-0009",
+    "speaker": "libri_2277",
+    "duration_s": 3.725,
+    "proc_s": 0.503,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149897-0015",
+    "speaker": "libri_2277",
+    "duration_s": 3.04,
+    "proc_s": 0.454,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2277-149897-0021",
+    "speaker": "libri_2277",
+    "duration_s": 4.685,
+    "proc_s": 0.714,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2277-149897-0028",
+    "speaker": "libri_2277",
+    "duration_s": 3.625,
+    "proc_s": 0.621,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153947-0001",
+    "speaker": "libri_2412",
+    "duration_s": 3.225,
+    "proc_s": 0.46,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153947-0005",
+    "speaker": "libri_2412",
+    "duration_s": 13.68,
+    "proc_s": 2.116,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2412-153947-0009",
+    "speaker": "libri_2412",
+    "duration_s": 8.72,
+    "proc_s": 1.25,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2412-153947-0014",
+    "speaker": "libri_2412",
+    "duration_s": 12.795,
+    "proc_s": 1.871,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153948-0001",
+    "speaker": "libri_2412",
+    "duration_s": 10.51,
+    "proc_s": 1.524,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153948-0005",
+    "speaker": "libri_2412",
+    "duration_s": 3.14,
+    "proc_s": 0.426,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153948-0009",
+    "speaker": "libri_2412",
+    "duration_s": 5.995,
+    "proc_s": 0.82,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153948-0014",
+    "speaker": "libri_2412",
+    "duration_s": 9.705,
+    "proc_s": 1.478,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2412-153954-0002",
+    "speaker": "libri_2412",
+    "duration_s": 4.055,
+    "proc_s": 0.595,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153954-0006",
+    "speaker": "libri_2412",
+    "duration_s": 10.22,
+    "proc_s": 1.52,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2412-153954-0011",
+    "speaker": "libri_2412",
+    "duration_s": 5.935,
+    "proc_s": 0.787,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2412-153954-0015",
+    "speaker": "libri_2412",
+    "duration_s": 11.39,
+    "proc_s": 1.837,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2412-153954-0019",
+    "speaker": "libri_2412",
+    "duration_s": 7.485,
+    "proc_s": 1.009,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83699-0000",
+    "speaker": "libri_2428",
+    "duration_s": 13.305,
+    "proc_s": 1.932,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83699-0007",
+    "speaker": "libri_2428",
+    "duration_s": 5.71,
+    "proc_s": 0.751,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83699-0016",
+    "speaker": "libri_2428",
+    "duration_s": 8.515,
+    "proc_s": 1.154,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2428-83699-0024",
+    "speaker": "libri_2428",
+    "duration_s": 4.25,
+    "proc_s": 0.611,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83699-0029",
+    "speaker": "libri_2428",
+    "duration_s": 6.295,
+    "proc_s": 0.944,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2428-83699-0034",
+    "speaker": "libri_2428",
+    "duration_s": 8.12,
+    "proc_s": 1.159,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83705-0000",
+    "speaker": "libri_2428",
+    "duration_s": 3.82,
+    "proc_s": 0.512,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83705-0006",
+    "speaker": "libri_2428",
+    "duration_s": 3.665,
+    "proc_s": 0.511,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2428-83705-0013",
+    "speaker": "libri_2428",
+    "duration_s": 4.84,
+    "proc_s": 0.648,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83705-0018",
+    "speaker": "libri_2428",
+    "duration_s": 5.885,
+    "proc_s": 0.776,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83705-0023",
+    "speaker": "libri_2428",
+    "duration_s": 3.845,
+    "proc_s": 0.567,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2428-83705-0029",
+    "speaker": "libri_2428",
+    "duration_s": 5.83,
+    "proc_s": 0.784,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2428-83705-0035",
+    "speaker": "libri_2428",
+    "duration_s": 5.865,
+    "proc_s": 0.801,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-118436-0000",
+    "speaker": "libri_251",
+    "duration_s": 6.26,
+    "proc_s": 0.865,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-118436-0004",
+    "speaker": "libri_251",
+    "duration_s": 3.325,
+    "proc_s": 0.444,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_251-118436-0008",
+    "speaker": "libri_251",
+    "duration_s": 6.23,
+    "proc_s": 0.913,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_251-118436-0012",
+    "speaker": "libri_251",
+    "duration_s": 11.105,
+    "proc_s": 1.774,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-118436-0016",
+    "speaker": "libri_251",
+    "duration_s": 8.97,
+    "proc_s": 1.467,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-118436-0022",
+    "speaker": "libri_251",
+    "duration_s": 4.54,
+    "proc_s": 0.585,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-136532-0003",
+    "speaker": "libri_251",
+    "duration_s": 16.36,
+    "proc_s": 2.374,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_251-136532-0008",
+    "speaker": "libri_251",
+    "duration_s": 9.79,
+    "proc_s": 1.383,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-136532-0012",
+    "speaker": "libri_251",
+    "duration_s": 8.79,
+    "proc_s": 1.219,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_251-136532-0017",
+    "speaker": "libri_251",
+    "duration_s": 15.365,
+    "proc_s": 2.327,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-136532-0023",
+    "speaker": "libri_251",
+    "duration_s": 8.395,
+    "proc_s": 1.135,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-137823-0003",
+    "speaker": "libri_251",
+    "duration_s": 4.4,
+    "proc_s": 0.691,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_251-137823-0007",
+    "speaker": "libri_251",
+    "duration_s": 3.54,
+    "proc_s": 0.472,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-154320-0000",
+    "speaker": "libri_2803",
+    "duration_s": 11.48,
+    "proc_s": 1.711,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2803-154320-0004",
+    "speaker": "libri_2803",
+    "duration_s": 12.005,
+    "proc_s": 1.946,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-154320-0010",
+    "speaker": "libri_2803",
+    "duration_s": 4.01,
+    "proc_s": 0.542,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-154320-0014",
+    "speaker": "libri_2803",
+    "duration_s": 5.29,
+    "proc_s": 0.703,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-154328-0004",
+    "speaker": "libri_2803",
+    "duration_s": 11.19,
+    "proc_s": 1.629,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2803-154328-0008",
+    "speaker": "libri_2803",
+    "duration_s": 7.37,
+    "proc_s": 1.037,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-154328-0012",
+    "speaker": "libri_2803",
+    "duration_s": 9.57,
+    "proc_s": 1.311,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2803-154328-0017",
+    "speaker": "libri_2803",
+    "duration_s": 7.435,
+    "proc_s": 1.017,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2803-154328-0021",
+    "speaker": "libri_2803",
+    "duration_s": 3.05,
+    "proc_s": 0.421,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2803-161169-0001",
+    "speaker": "libri_2803",
+    "duration_s": 9.495,
+    "proc_s": 1.301,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2803-161169-0005",
+    "speaker": "libri_2803",
+    "duration_s": 16.795,
+    "proc_s": 2.577,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-161169-0009",
+    "speaker": "libri_2803",
+    "duration_s": 24.695,
+    "proc_s": 3.76,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2803-161169-0013",
+    "speaker": "libri_2803",
+    "duration_s": 11.51,
+    "proc_s": 1.708,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0000",
+    "speaker": "libri_2902",
+    "duration_s": 4.8,
+    "proc_s": 0.652,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2902-9006-0002",
+    "speaker": "libri_2902",
+    "duration_s": 11.875,
+    "proc_s": 1.723,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0004",
+    "speaker": "libri_2902",
+    "duration_s": 3.8,
+    "proc_s": 0.519,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2902-9006-0006",
+    "speaker": "libri_2902",
+    "duration_s": 4.0,
+    "proc_s": 0.549,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0008",
+    "speaker": "libri_2902",
+    "duration_s": 11.08,
+    "proc_s": 1.682,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2902-9006-0010",
+    "speaker": "libri_2902",
+    "duration_s": 4.17,
+    "proc_s": 0.589,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0012",
+    "speaker": "libri_2902",
+    "duration_s": 6.42,
+    "proc_s": 0.959,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0014",
+    "speaker": "libri_2902",
+    "duration_s": 20.41,
+    "proc_s": 2.98,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0016",
+    "speaker": "libri_2902",
+    "duration_s": 12.02,
+    "proc_s": 1.712,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_2902-9006-0018",
+    "speaker": "libri_2902",
+    "duration_s": 32.05,
+    "proc_s": 4.97,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9006-0020",
+    "speaker": "libri_2902",
+    "duration_s": 5.425,
+    "proc_s": 0.747,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9008-0001",
+    "speaker": "libri_2902",
+    "duration_s": 16.915,
+    "proc_s": 2.429,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_2902-9008-0003",
+    "speaker": "libri_2902",
+    "duration_s": 14.475,
+    "proc_s": 2.114,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3000-15664-0000",
+    "speaker": "libri_3000",
+    "duration_s": 3.13,
+    "proc_s": 0.47,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0003",
+    "speaker": "libri_3000",
+    "duration_s": 4.67,
+    "proc_s": 0.673,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3000-15664-0008",
+    "speaker": "libri_3000",
+    "duration_s": 12.985,
+    "proc_s": 2.128,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0011",
+    "speaker": "libri_3000",
+    "duration_s": 10.73,
+    "proc_s": 1.673,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0014",
+    "speaker": "libri_3000",
+    "duration_s": 7.205,
+    "proc_s": 1.125,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0017",
+    "speaker": "libri_3000",
+    "duration_s": 14.085,
+    "proc_s": 2.255,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3000-15664-0020",
+    "speaker": "libri_3000",
+    "duration_s": 16.02,
+    "proc_s": 2.431,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0023",
+    "speaker": "libri_3000",
+    "duration_s": 5.155,
+    "proc_s": 0.704,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3000-15664-0027",
+    "speaker": "libri_3000",
+    "duration_s": 4.045,
+    "proc_s": 0.543,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0030",
+    "speaker": "libri_3000",
+    "duration_s": 3.07,
+    "proc_s": 0.437,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0033",
+    "speaker": "libri_3000",
+    "duration_s": 22.37,
+    "proc_s": 3.457,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3000-15664-0036",
+    "speaker": "libri_3000",
+    "duration_s": 12.225,
+    "proc_s": 1.815,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3000-15664-0039",
+    "speaker": "libri_3000",
+    "duration_s": 4.755,
+    "proc_s": 0.647,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0000",
+    "speaker": "libri_3081",
+    "duration_s": 10.5,
+    "proc_s": 1.541,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0007",
+    "speaker": "libri_3081",
+    "duration_s": 5.655,
+    "proc_s": 0.803,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0013",
+    "speaker": "libri_3081",
+    "duration_s": 5.22,
+    "proc_s": 0.765,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0020",
+    "speaker": "libri_3081",
+    "duration_s": 5.34,
+    "proc_s": 0.714,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3081-166546-0027",
+    "speaker": "libri_3081",
+    "duration_s": 3.975,
+    "proc_s": 0.551,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3081-166546-0032",
+    "speaker": "libri_3081",
+    "duration_s": 3.69,
+    "proc_s": 0.61,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0040",
+    "speaker": "libri_3081",
+    "duration_s": 4.895,
+    "proc_s": 0.642,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0046",
+    "speaker": "libri_3081",
+    "duration_s": 3.98,
+    "proc_s": 0.542,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3081-166546-0051",
+    "speaker": "libri_3081",
+    "duration_s": 11.23,
+    "proc_s": 1.698,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3081-166546-0058",
+    "speaker": "libri_3081",
+    "duration_s": 4.435,
+    "proc_s": 0.63,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3081-166546-0065",
+    "speaker": "libri_3081",
+    "duration_s": 3.28,
+    "proc_s": 0.46,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3081-166546-0071",
+    "speaker": "libri_3081",
+    "duration_s": 6.345,
+    "proc_s": 0.904,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3081-166546-0079",
+    "speaker": "libri_3081",
+    "duration_s": 8.255,
+    "proc_s": 1.161,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3170-137482-0000",
+    "speaker": "libri_3170",
+    "duration_s": 27.99,
+    "proc_s": 4.431,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0003",
+    "speaker": "libri_3170",
+    "duration_s": 19.35,
+    "proc_s": 2.922,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0006",
+    "speaker": "libri_3170",
+    "duration_s": 7.145,
+    "proc_s": 1.021,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3170-137482-0009",
+    "speaker": "libri_3170",
+    "duration_s": 7.62,
+    "proc_s": 1.017,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3170-137482-0014",
+    "speaker": "libri_3170",
+    "duration_s": 3.52,
+    "proc_s": 0.486,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0017",
+    "speaker": "libri_3170",
+    "duration_s": 13.985,
+    "proc_s": 1.987,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0020",
+    "speaker": "libri_3170",
+    "duration_s": 7.33,
+    "proc_s": 1.003,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3170-137482-0023",
+    "speaker": "libri_3170",
+    "duration_s": 12.29,
+    "proc_s": 1.878,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0026",
+    "speaker": "libri_3170",
+    "duration_s": 9.07,
+    "proc_s": 1.266,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0030",
+    "speaker": "libri_3170",
+    "duration_s": 6.375,
+    "proc_s": 0.882,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0034",
+    "speaker": "libri_3170",
+    "duration_s": 7.865,
+    "proc_s": 1.063,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3170-137482-0037",
+    "speaker": "libri_3170",
+    "duration_s": 5.735,
+    "proc_s": 0.761,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3170-137482-0040",
+    "speaker": "libri_3170",
+    "duration_s": 13.255,
+    "proc_s": 1.909,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-23268-0000",
+    "speaker": "libri_3536",
+    "duration_s": 19.89,
+    "proc_s": 3.016,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-23268-0004",
+    "speaker": "libri_3536",
+    "duration_s": 3.13,
+    "proc_s": 0.498,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3536-23268-0008",
+    "speaker": "libri_3536",
+    "duration_s": 9.29,
+    "proc_s": 1.409,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3536-23268-0012",
+    "speaker": "libri_3536",
+    "duration_s": 7.255,
+    "proc_s": 0.986,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-23268-0016",
+    "speaker": "libri_3536",
+    "duration_s": 11.32,
+    "proc_s": 1.623,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-23268-0020",
+    "speaker": "libri_3536",
+    "duration_s": 10.27,
+    "proc_s": 1.484,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3536-23268-0024",
+    "speaker": "libri_3536",
+    "duration_s": 6.35,
+    "proc_s": 0.876,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-23268-0028",
+    "speaker": "libri_3536",
+    "duration_s": 8.345,
+    "proc_s": 1.184,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3536-8226-0001",
+    "speaker": "libri_3536",
+    "duration_s": 8.915,
+    "proc_s": 1.256,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-8226-0005",
+    "speaker": "libri_3536",
+    "duration_s": 12.115,
+    "proc_s": 1.813,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3536-8226-0011",
+    "speaker": "libri_3536",
+    "duration_s": 8.735,
+    "proc_s": 1.208,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3536-8226-0017",
+    "speaker": "libri_3536",
+    "duration_s": 3.255,
+    "proc_s": 0.468,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3536-8226-0021",
+    "speaker": "libri_3536",
+    "duration_s": 4.985,
+    "proc_s": 0.731,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3576-138058-0000",
+    "speaker": "libri_3576",
+    "duration_s": 14.14,
+    "proc_s": 2.06,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0004",
+    "speaker": "libri_3576",
+    "duration_s": 16.56,
+    "proc_s": 2.418,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0007",
+    "speaker": "libri_3576",
+    "duration_s": 3.55,
+    "proc_s": 0.492,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0010",
+    "speaker": "libri_3576",
+    "duration_s": 15.735,
+    "proc_s": 2.247,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3576-138058-0013",
+    "speaker": "libri_3576",
+    "duration_s": 4.715,
+    "proc_s": 0.704,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0016",
+    "speaker": "libri_3576",
+    "duration_s": 11.94,
+    "proc_s": 1.731,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3576-138058-0019",
+    "speaker": "libri_3576",
+    "duration_s": 9.935,
+    "proc_s": 1.443,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0022",
+    "speaker": "libri_3576",
+    "duration_s": 26.9,
+    "proc_s": 4.448,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0025",
+    "speaker": "libri_3576",
+    "duration_s": 7.525,
+    "proc_s": 1.022,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0028",
+    "speaker": "libri_3576",
+    "duration_s": 10.46,
+    "proc_s": 1.593,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3576-138058-0032",
+    "speaker": "libri_3576",
+    "duration_s": 5.585,
+    "proc_s": 0.768,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3576-138058-0035",
+    "speaker": "libri_3576",
+    "duration_s": 20.725,
+    "proc_s": 3.064,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3576-138058-0038",
+    "speaker": "libri_3576",
+    "duration_s": 9.65,
+    "proc_s": 1.404,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4943-0000",
+    "speaker": "libri_3752",
+    "duration_s": 8.83,
+    "proc_s": 1.244,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4943-0005",
+    "speaker": "libri_3752",
+    "duration_s": 3.105,
+    "proc_s": 0.44,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3752-4943-0011",
+    "speaker": "libri_3752",
+    "duration_s": 6.97,
+    "proc_s": 0.988,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4943-0021",
+    "speaker": "libri_3752",
+    "duration_s": 4.515,
+    "proc_s": 0.64,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3752-4943-0026",
+    "speaker": "libri_3752",
+    "duration_s": 4.05,
+    "proc_s": 0.545,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3752-4944-0002",
+    "speaker": "libri_3752",
+    "duration_s": 3.225,
+    "proc_s": 0.527,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4944-0013",
+    "speaker": "libri_3752",
+    "duration_s": 5.945,
+    "proc_s": 0.857,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4944-0020",
+    "speaker": "libri_3752",
+    "duration_s": 13.485,
+    "proc_s": 2.092,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4944-0028",
+    "speaker": "libri_3752",
+    "duration_s": 3.21,
+    "proc_s": 0.485,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4944-0034",
+    "speaker": "libri_3752",
+    "duration_s": 4.42,
+    "proc_s": 0.605,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3752-4944-0043",
+    "speaker": "libri_3752",
+    "duration_s": 3.3,
+    "proc_s": 0.465,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3752-4944-0053",
+    "speaker": "libri_3752",
+    "duration_s": 8.795,
+    "proc_s": 1.245,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3752-4944-0062",
+    "speaker": "libri_3752",
+    "duration_s": 4.24,
+    "proc_s": 0.583,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0000",
+    "speaker": "libri_3853",
+    "duration_s": 9.48,
+    "proc_s": 1.412,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3853-163249-0004",
+    "speaker": "libri_3853",
+    "duration_s": 5.85,
+    "proc_s": 0.769,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0008",
+    "speaker": "libri_3853",
+    "duration_s": 5.85,
+    "proc_s": 0.756,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0013",
+    "speaker": "libri_3853",
+    "duration_s": 6.115,
+    "proc_s": 0.96,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3853-163249-0018",
+    "speaker": "libri_3853",
+    "duration_s": 10.305,
+    "proc_s": 1.537,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0022",
+    "speaker": "libri_3853",
+    "duration_s": 8.505,
+    "proc_s": 1.212,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0026",
+    "speaker": "libri_3853",
+    "duration_s": 5.835,
+    "proc_s": 0.773,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0030",
+    "speaker": "libri_3853",
+    "duration_s": 16.445,
+    "proc_s": 2.4,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3853-163249-0035",
+    "speaker": "libri_3853",
+    "duration_s": 4.755,
+    "proc_s": 0.697,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0039",
+    "speaker": "libri_3853",
+    "duration_s": 4.79,
+    "proc_s": 0.782,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3853-163249-0043",
+    "speaker": "libri_3853",
+    "duration_s": 5.66,
+    "proc_s": 0.765,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_3853-163249-0047",
+    "speaker": "libri_3853",
+    "duration_s": 11.935,
+    "proc_s": 1.863,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_3853-163249-0051",
+    "speaker": "libri_3853",
+    "duration_s": 5.76,
+    "proc_s": 0.859,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_422-122949-0000",
+    "speaker": "libri_422",
+    "duration_s": 20.22,
+    "proc_s": 2.968,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_422-122949-0002",
+    "speaker": "libri_422",
+    "duration_s": 4.475,
+    "proc_s": 0.622,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0004",
+    "speaker": "libri_422",
+    "duration_s": 6.985,
+    "proc_s": 0.953,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0006",
+    "speaker": "libri_422",
+    "duration_s": 14.295,
+    "proc_s": 1.985,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_422-122949-0008",
+    "speaker": "libri_422",
+    "duration_s": 9.3,
+    "proc_s": 1.316,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0010",
+    "speaker": "libri_422",
+    "duration_s": 32.44,
+    "proc_s": 4.981,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_422-122949-0012",
+    "speaker": "libri_422",
+    "duration_s": 15.7,
+    "proc_s": 2.23,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0014",
+    "speaker": "libri_422",
+    "duration_s": 28.795,
+    "proc_s": 4.395,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_422-122949-0016",
+    "speaker": "libri_422",
+    "duration_s": 5.015,
+    "proc_s": 0.732,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_422-122949-0019",
+    "speaker": "libri_422",
+    "duration_s": 19.115,
+    "proc_s": 2.682,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0021",
+    "speaker": "libri_422",
+    "duration_s": 12.69,
+    "proc_s": 1.736,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0023",
+    "speaker": "libri_422",
+    "duration_s": 14.94,
+    "proc_s": 1.974,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_422-122949-0025",
+    "speaker": "libri_422",
+    "duration_s": 17.85,
+    "proc_s": 2.444,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-24615-0000",
+    "speaker": "libri_5338",
+    "duration_s": 10.025,
+    "proc_s": 1.503,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-24615-0004",
+    "speaker": "libri_5338",
+    "duration_s": 23.51,
+    "proc_s": 3.508,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5338-24615-0008",
+    "speaker": "libri_5338",
+    "duration_s": 9.68,
+    "proc_s": 1.372,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-24615-0012",
+    "speaker": "libri_5338",
+    "duration_s": 4.3,
+    "proc_s": 0.563,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-24640-0001",
+    "speaker": "libri_5338",
+    "duration_s": 11.26,
+    "proc_s": 1.615,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-24640-0005",
+    "speaker": "libri_5338",
+    "duration_s": 15.21,
+    "proc_s": 2.36,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5338-24640-0009",
+    "speaker": "libri_5338",
+    "duration_s": 12.125,
+    "proc_s": 1.805,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-284437-0005",
+    "speaker": "libri_5338",
+    "duration_s": 5.21,
+    "proc_s": 0.705,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5338-284437-0009",
+    "speaker": "libri_5338",
+    "duration_s": 10.295,
+    "proc_s": 1.473,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-284437-0013",
+    "speaker": "libri_5338",
+    "duration_s": 11.25,
+    "proc_s": 1.572,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-284437-0018",
+    "speaker": "libri_5338",
+    "duration_s": 7.96,
+    "proc_s": 1.138,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5338-284437-0022",
+    "speaker": "libri_5338",
+    "duration_s": 10.08,
+    "proc_s": 1.395,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5338-284437-0028",
+    "speaker": "libri_5338",
+    "duration_s": 4.59,
+    "proc_s": 0.707,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5536-43358-0000",
+    "speaker": "libri_5536",
+    "duration_s": 3.175,
+    "proc_s": 0.459,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43358-0004",
+    "speaker": "libri_5536",
+    "duration_s": 5.825,
+    "proc_s": 0.814,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43358-0008",
+    "speaker": "libri_5536",
+    "duration_s": 20.39,
+    "proc_s": 3.276,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43358-0012",
+    "speaker": "libri_5536",
+    "duration_s": 3.385,
+    "proc_s": 0.472,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43358-0018",
+    "speaker": "libri_5536",
+    "duration_s": 12.065,
+    "proc_s": 2.031,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5536-43359-0002",
+    "speaker": "libri_5536",
+    "duration_s": 11.04,
+    "proc_s": 1.838,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5536-43359-0006",
+    "speaker": "libri_5536",
+    "duration_s": 4.34,
+    "proc_s": 0.577,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5536-43359-0011",
+    "speaker": "libri_5536",
+    "duration_s": 19.275,
+    "proc_s": 2.881,
+    "target": "1188",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43359-0015",
+    "speaker": "libri_5536",
+    "duration_s": 4.625,
+    "proc_s": 0.615,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43363-0001",
+    "speaker": "libri_5536",
+    "duration_s": 7.14,
+    "proc_s": 0.959,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43363-0005",
+    "speaker": "libri_5536",
+    "duration_s": 16.56,
+    "proc_s": 2.347,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43363-0009",
+    "speaker": "libri_5536",
+    "duration_s": 20.88,
+    "proc_s": 3.009,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5536-43363-0014",
+    "speaker": "libri_5536",
+    "duration_s": 11.345,
+    "proc_s": 1.699,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64025-0001",
+    "speaker": "libri_5694",
+    "duration_s": 4.35,
+    "proc_s": 0.668,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64025-0006",
+    "speaker": "libri_5694",
+    "duration_s": 3.22,
+    "proc_s": 0.452,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64025-0013",
+    "speaker": "libri_5694",
+    "duration_s": 3.44,
+    "proc_s": 0.463,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5694-64025-0019",
+    "speaker": "libri_5694",
+    "duration_s": 8.87,
+    "proc_s": 1.244,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64029-0000",
+    "speaker": "libri_5694",
+    "duration_s": 4.005,
+    "proc_s": 0.512,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5694-64029-0006",
+    "speaker": "libri_5694",
+    "duration_s": 7.27,
+    "proc_s": 0.967,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5694-64029-0011",
+    "speaker": "libri_5694",
+    "duration_s": 7.4,
+    "proc_s": 0.985,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5694-64029-0019",
+    "speaker": "libri_5694",
+    "duration_s": 3.415,
+    "proc_s": 0.428,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64029-0024",
+    "speaker": "libri_5694",
+    "duration_s": 10.765,
+    "proc_s": 1.429,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64029-0030",
+    "speaker": "libri_5694",
+    "duration_s": 3.385,
+    "proc_s": 0.449,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5694-64038-0003",
+    "speaker": "libri_5694",
+    "duration_s": 6.82,
+    "proc_s": 0.88,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5694-64038-0014",
+    "speaker": "libri_5694",
+    "duration_s": 4.29,
+    "proc_s": 0.578,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5694-64038-0020",
+    "speaker": "libri_5694",
+    "duration_s": 4.84,
+    "proc_s": 0.666,
+    "target": "7127",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34615-0000",
+    "speaker": "libri_5895",
+    "duration_s": 3.335,
+    "proc_s": 0.436,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5895-34615-0007",
+    "speaker": "libri_5895",
+    "duration_s": 5.705,
+    "proc_s": 0.751,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34615-0014",
+    "speaker": "libri_5895",
+    "duration_s": 5.16,
+    "proc_s": 0.679,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34615-0020",
+    "speaker": "libri_5895",
+    "duration_s": 9.53,
+    "proc_s": 1.297,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5895-34622-0004",
+    "speaker": "libri_5895",
+    "duration_s": 4.29,
+    "proc_s": 0.547,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5895-34622-0009",
+    "speaker": "libri_5895",
+    "duration_s": 10.89,
+    "proc_s": 1.679,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34622-0014",
+    "speaker": "libri_5895",
+    "duration_s": 5.875,
+    "proc_s": 0.899,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5895-34622-0020",
+    "speaker": "libri_5895",
+    "duration_s": 5.715,
+    "proc_s": 0.747,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5895-34629-0003",
+    "speaker": "libri_5895",
+    "duration_s": 3.145,
+    "proc_s": 0.428,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34629-0011",
+    "speaker": "libri_5895",
+    "duration_s": 6.93,
+    "proc_s": 0.962,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34629-0017",
+    "speaker": "libri_5895",
+    "duration_s": 4.69,
+    "proc_s": 0.582,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_5895-34629-0023",
+    "speaker": "libri_5895",
+    "duration_s": 7.895,
+    "proc_s": 1.213,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_5895-34629-0028",
+    "speaker": "libri_5895",
+    "duration_s": 5.4,
+    "proc_s": 0.701,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-61943-0000",
+    "speaker": "libri_6241",
+    "duration_s": 6.95,
+    "proc_s": 0.97,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-61943-0006",
+    "speaker": "libri_6241",
+    "duration_s": 3.83,
+    "proc_s": 0.493,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6241-61943-0012",
+    "speaker": "libri_6241",
+    "duration_s": 5.86,
+    "proc_s": 0.749,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6241-61943-0018",
+    "speaker": "libri_6241",
+    "duration_s": 7.19,
+    "proc_s": 0.992,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-61943-0025",
+    "speaker": "libri_6241",
+    "duration_s": 6.26,
+    "proc_s": 0.827,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-61946-0002",
+    "speaker": "libri_6241",
+    "duration_s": 5.485,
+    "proc_s": 0.726,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6241-61946-0008",
+    "speaker": "libri_6241",
+    "duration_s": 4.285,
+    "proc_s": 0.542,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6241-61946-0014",
+    "speaker": "libri_6241",
+    "duration_s": 5.345,
+    "proc_s": 0.692,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-61946-0020",
+    "speaker": "libri_6241",
+    "duration_s": 11.955,
+    "proc_s": 1.715,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-66616-0001",
+    "speaker": "libri_6241",
+    "duration_s": 8.105,
+    "proc_s": 1.167,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6241-66616-0006",
+    "speaker": "libri_6241",
+    "duration_s": 5.795,
+    "proc_s": 0.888,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6241-66616-0011",
+    "speaker": "libri_6241",
+    "duration_s": 10.725,
+    "proc_s": 1.617,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6241-66616-0016",
+    "speaker": "libri_6241",
+    "duration_s": 5.05,
+    "proc_s": 0.628,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6295-244435-0000",
+    "speaker": "libri_6295",
+    "duration_s": 3.105,
+    "proc_s": 0.419,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6295-244435-0005",
+    "speaker": "libri_6295",
+    "duration_s": 4.4,
+    "proc_s": 0.57,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6295-244435-0012",
+    "speaker": "libri_6295",
+    "duration_s": 4.58,
+    "proc_s": 0.569,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6295-244435-0019",
+    "speaker": "libri_6295",
+    "duration_s": 4.015,
+    "proc_s": 0.514,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-244435-0025",
+    "speaker": "libri_6295",
+    "duration_s": 5.99,
+    "proc_s": 0.812,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-244435-0032",
+    "speaker": "libri_6295",
+    "duration_s": 3.94,
+    "proc_s": 0.491,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-244435-0037",
+    "speaker": "libri_6295",
+    "duration_s": 5.18,
+    "proc_s": 0.667,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6295-64301-0001",
+    "speaker": "libri_6295",
+    "duration_s": 4.73,
+    "proc_s": 0.581,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-64301-0006",
+    "speaker": "libri_6295",
+    "duration_s": 6.54,
+    "proc_s": 0.849,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-64301-0012",
+    "speaker": "libri_6295",
+    "duration_s": 6.515,
+    "proc_s": 0.915,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6295-64301-0017",
+    "speaker": "libri_6295",
+    "duration_s": 5.485,
+    "proc_s": 0.779,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-64301-0022",
+    "speaker": "libri_6295",
+    "duration_s": 10.66,
+    "proc_s": 1.513,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6295-64301-0027",
+    "speaker": "libri_6295",
+    "duration_s": 6.4,
+    "proc_s": 0.857,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66125-0001",
+    "speaker": "libri_6313",
+    "duration_s": 4.5,
+    "proc_s": 0.606,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66125-0006",
+    "speaker": "libri_6313",
+    "duration_s": 3.005,
+    "proc_s": 0.392,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6313-66125-0014",
+    "speaker": "libri_6313",
+    "duration_s": 3.785,
+    "proc_s": 0.496,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66125-0021",
+    "speaker": "libri_6313",
+    "duration_s": 4.975,
+    "proc_s": 0.637,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66125-0027",
+    "speaker": "libri_6313",
+    "duration_s": 14.47,
+    "proc_s": 2.132,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66129-0005",
+    "speaker": "libri_6313",
+    "duration_s": 4.58,
+    "proc_s": 0.58,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6313-66129-0013",
+    "speaker": "libri_6313",
+    "duration_s": 3.605,
+    "proc_s": 0.468,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66129-0018",
+    "speaker": "libri_6313",
+    "duration_s": 5.705,
+    "proc_s": 0.734,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66129-0024",
+    "speaker": "libri_6313",
+    "duration_s": 7.925,
+    "proc_s": 1.071,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-66129-0030",
+    "speaker": "libri_6313",
+    "duration_s": 3.435,
+    "proc_s": 0.49,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-76958-0002",
+    "speaker": "libri_6313",
+    "duration_s": 3.005,
+    "proc_s": 0.439,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-76958-0010",
+    "speaker": "libri_6313",
+    "duration_s": 6.63,
+    "proc_s": 0.943,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6313-76958-0015",
+    "speaker": "libri_6313",
+    "duration_s": 3.38,
+    "proc_s": 0.427,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-275224-0000",
+    "speaker": "libri_6319",
+    "duration_s": 4.825,
+    "proc_s": 0.62,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6319-275224-0004",
+    "speaker": "libri_6319",
+    "duration_s": 6.295,
+    "proc_s": 0.859,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-275224-0009",
+    "speaker": "libri_6319",
+    "duration_s": 4.545,
+    "proc_s": 0.568,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-275224-0013",
+    "speaker": "libri_6319",
+    "duration_s": 4.87,
+    "proc_s": 0.626,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6319-275224-0017",
+    "speaker": "libri_6319",
+    "duration_s": 8.41,
+    "proc_s": 1.163,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-57405-0000",
+    "speaker": "libri_6319",
+    "duration_s": 7.295,
+    "proc_s": 1.014,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-57405-0004",
+    "speaker": "libri_6319",
+    "duration_s": 5.71,
+    "proc_s": 0.739,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6319-57405-0008",
+    "speaker": "libri_6319",
+    "duration_s": 12.46,
+    "proc_s": 1.74,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-57405-0012",
+    "speaker": "libri_6319",
+    "duration_s": 8.44,
+    "proc_s": 1.274,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6319-64726-0003",
+    "speaker": "libri_6319",
+    "duration_s": 4.53,
+    "proc_s": 0.738,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6319-64726-0007",
+    "speaker": "libri_6319",
+    "duration_s": 16.725,
+    "proc_s": 2.41,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-64726-0011",
+    "speaker": "libri_6319",
+    "duration_s": 6.655,
+    "proc_s": 0.886,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6319-64726-0016",
+    "speaker": "libri_6319",
+    "duration_s": 8.835,
+    "proc_s": 1.218,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6345-64257-0000",
+    "speaker": "libri_6345",
+    "duration_s": 11.055,
+    "proc_s": 1.548,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-64257-0004",
+    "speaker": "libri_6345",
+    "duration_s": 6.05,
+    "proc_s": 0.78,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-64257-0008",
+    "speaker": "libri_6345",
+    "duration_s": 3.205,
+    "proc_s": 0.445,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6345-64257-0013",
+    "speaker": "libri_6345",
+    "duration_s": 6.295,
+    "proc_s": 0.813,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-64257-0019",
+    "speaker": "libri_6345",
+    "duration_s": 7.72,
+    "proc_s": 1.091,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6345-93302-0003",
+    "speaker": "libri_6345",
+    "duration_s": 5.535,
+    "proc_s": 0.916,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-93302-0007",
+    "speaker": "libri_6345",
+    "duration_s": 4.37,
+    "proc_s": 0.654,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-93302-0012",
+    "speaker": "libri_6345",
+    "duration_s": 5.925,
+    "proc_s": 0.84,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6345-93302-0017",
+    "speaker": "libri_6345",
+    "duration_s": 6.585,
+    "proc_s": 0.978,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-93302-0023",
+    "speaker": "libri_6345",
+    "duration_s": 5.53,
+    "proc_s": 0.76,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_6345-93306-0000",
+    "speaker": "libri_6345",
+    "duration_s": 20.995,
+    "proc_s": 3.284,
+    "target": "908",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-93306-0005",
+    "speaker": "libri_6345",
+    "duration_s": 4.515,
+    "proc_s": 0.635,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_6345-93306-0011",
+    "speaker": "libri_6345",
+    "duration_s": 4.325,
+    "proc_s": 0.574,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_652-129742-0000",
+    "speaker": "libri_652",
+    "duration_s": 6.025,
+    "proc_s": 0.886,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-129742-0005",
+    "speaker": "libri_652",
+    "duration_s": 6.015,
+    "proc_s": 0.793,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-129742-0010",
+    "speaker": "libri_652",
+    "duration_s": 3.4,
+    "proc_s": 0.456,
+    "target": "2961",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-129742-0015",
+    "speaker": "libri_652",
+    "duration_s": 11.805,
+    "proc_s": 1.667,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_652-130726-0000",
+    "speaker": "libri_652",
+    "duration_s": 7.195,
+    "proc_s": 1.042,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_652-130726-0005",
+    "speaker": "libri_652",
+    "duration_s": 10.445,
+    "proc_s": 1.435,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-130726-0010",
+    "speaker": "libri_652",
+    "duration_s": 6.85,
+    "proc_s": 0.926,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-130726-0015",
+    "speaker": "libri_652",
+    "duration_s": 9.35,
+    "proc_s": 1.283,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-130726-0020",
+    "speaker": "libri_652",
+    "duration_s": 6.68,
+    "proc_s": 0.895,
+    "target": "8230",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_652-130726-0026",
+    "speaker": "libri_652",
+    "duration_s": 6.135,
+    "proc_s": 0.799,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-130726-0032",
+    "speaker": "libri_652",
+    "duration_s": 5.99,
+    "proc_s": 0.869,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-130737-0001",
+    "speaker": "libri_652",
+    "duration_s": 6.24,
+    "proc_s": 0.898,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_652-130737-0006",
+    "speaker": "libri_652",
+    "duration_s": 4.86,
+    "proc_s": 0.63,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_777-126732-0002",
+    "speaker": "libri_777",
+    "duration_s": 5.06,
+    "proc_s": 0.637,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_777-126732-0007",
+    "speaker": "libri_777",
+    "duration_s": 12.255,
+    "proc_s": 1.724,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0012",
+    "speaker": "libri_777",
+    "duration_s": 4.835,
+    "proc_s": 0.649,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0018",
+    "speaker": "libri_777",
+    "duration_s": 4.05,
+    "proc_s": 0.518,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0024",
+    "speaker": "libri_777",
+    "duration_s": 13.6,
+    "proc_s": 2.093,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0030",
+    "speaker": "libri_777",
+    "duration_s": 6.465,
+    "proc_s": 0.912,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_777-126732-0035",
+    "speaker": "libri_777",
+    "duration_s": 5.585,
+    "proc_s": 0.771,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_777-126732-0041",
+    "speaker": "libri_777",
+    "duration_s": 10.09,
+    "proc_s": 1.699,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_777-126732-0048",
+    "speaker": "libri_777",
+    "duration_s": 5.975,
+    "proc_s": 0.863,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0054",
+    "speaker": "libri_777",
+    "duration_s": 3.03,
+    "proc_s": 0.445,
+    "target": "8463",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_777-126732-0059",
+    "speaker": "libri_777",
+    "duration_s": 6.16,
+    "proc_s": 0.941,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0065",
+    "speaker": "libri_777",
+    "duration_s": 5.225,
+    "proc_s": 0.704,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_777-126732-0073",
+    "speaker": "libri_777",
+    "duration_s": 3.8,
+    "proc_s": 0.515,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-111771-0000",
+    "speaker": "libri_7850",
+    "duration_s": 7.56,
+    "proc_s": 1.057,
+    "target": "3729",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7850-111771-0004",
+    "speaker": "libri_7850",
+    "duration_s": 11.005,
+    "proc_s": 1.733,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-111771-0008",
+    "speaker": "libri_7850",
+    "duration_s": 6.915,
+    "proc_s": 0.97,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-281318-0002",
+    "speaker": "libri_7850",
+    "duration_s": 4.29,
+    "proc_s": 0.576,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-281318-0007",
+    "speaker": "libri_7850",
+    "duration_s": 4.31,
+    "proc_s": 0.586,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-281318-0011",
+    "speaker": "libri_7850",
+    "duration_s": 7.535,
+    "proc_s": 1.077,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-281318-0016",
+    "speaker": "libri_7850",
+    "duration_s": 3.305,
+    "proc_s": 0.466,
+    "target": "5683",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7850-281318-0021",
+    "speaker": "libri_7850",
+    "duration_s": 7.865,
+    "proc_s": 1.115,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7850-286674-0002",
+    "speaker": "libri_7850",
+    "duration_s": 5.71,
+    "proc_s": 0.79,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7850-286674-0006",
+    "speaker": "libri_7850",
+    "duration_s": 3.3,
+    "proc_s": 0.438,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7850-286674-0011",
+    "speaker": "libri_7850",
+    "duration_s": 9.15,
+    "proc_s": 1.325,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7850-286674-0016",
+    "speaker": "libri_7850",
+    "duration_s": 11.145,
+    "proc_s": 1.723,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7850-73752-0003",
+    "speaker": "libri_7850",
+    "duration_s": 28.945,
+    "proc_s": 4.59,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-105575-0000",
+    "speaker": "libri_7976",
+    "duration_s": 9.16,
+    "proc_s": 1.309,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7976-105575-0006",
+    "speaker": "libri_7976",
+    "duration_s": 9.4,
+    "proc_s": 1.393,
+    "target": "5105",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-105575-0011",
+    "speaker": "libri_7976",
+    "duration_s": 6.425,
+    "proc_s": 0.937,
+    "target": "2300",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-105575-0016",
+    "speaker": "libri_7976",
+    "duration_s": 10.205,
+    "proc_s": 1.479,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-105575-0023",
+    "speaker": "libri_7976",
+    "duration_s": 4.78,
+    "proc_s": 0.742,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7976-105575-0028",
+    "speaker": "libri_7976",
+    "duration_s": 3.87,
+    "proc_s": 0.544,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7976-110124-0003",
+    "speaker": "libri_7976",
+    "duration_s": 9.23,
+    "proc_s": 1.351,
+    "target": "1089",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-110124-0009",
+    "speaker": "libri_7976",
+    "duration_s": 4.81,
+    "proc_s": 0.673,
+    "target": "8555",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7976-110124-0014",
+    "speaker": "libri_7976",
+    "duration_s": 5.21,
+    "proc_s": 0.727,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-110124-0022",
+    "speaker": "libri_7976",
+    "duration_s": 4.02,
+    "proc_s": 0.55,
+    "target": "4970",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_7976-110523-0002",
+    "speaker": "libri_7976",
+    "duration_s": 7.12,
+    "proc_s": 1.11,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-110523-0007",
+    "speaker": "libri_7976",
+    "duration_s": 6.705,
+    "proc_s": 0.96,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_7976-110523-0012",
+    "speaker": "libri_7976",
+    "duration_s": 16.28,
+    "proc_s": 2.429,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275154-0000",
+    "speaker": "libri_8297",
+    "duration_s": 10.22,
+    "proc_s": 1.527,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275154-0006",
+    "speaker": "libri_8297",
+    "duration_s": 14.0,
+    "proc_s": 2.068,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275154-0012",
+    "speaker": "libri_8297",
+    "duration_s": 4.97,
+    "proc_s": 0.66,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8297-275154-0019",
+    "speaker": "libri_8297",
+    "duration_s": 7.88,
+    "proc_s": 1.108,
+    "target": "1221",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275154-0026",
+    "speaker": "libri_8297",
+    "duration_s": 4.89,
+    "proc_s": 0.652,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8297-275155-0003",
+    "speaker": "libri_8297",
+    "duration_s": 3.55,
+    "proc_s": 0.499,
+    "target": "3575",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275155-0008",
+    "speaker": "libri_8297",
+    "duration_s": 3.22,
+    "proc_s": 0.477,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8297-275155-0014",
+    "speaker": "libri_8297",
+    "duration_s": 8.44,
+    "proc_s": 1.177,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275155-0019",
+    "speaker": "libri_8297",
+    "duration_s": 6.2,
+    "proc_s": 0.838,
+    "target": "237",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275155-0025",
+    "speaker": "libri_8297",
+    "duration_s": 3.18,
+    "proc_s": 0.433,
+    "target": "4992",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8297-275155-0031",
+    "speaker": "libri_8297",
+    "duration_s": 4.835,
+    "proc_s": 0.665,
+    "target": "6930",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8297-275156-0003",
+    "speaker": "libri_8297",
+    "duration_s": 11.245,
+    "proc_s": 1.952,
+    "target": "61",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8297-275156-0008",
+    "speaker": "libri_8297",
+    "duration_s": 7.84,
+    "proc_s": 1.148,
+    "target": "672",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121123-0001",
+    "speaker": "libri_84",
+    "duration_s": 3.99,
+    "proc_s": 0.539,
+    "target": "1284",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_84-121123-0005",
+    "speaker": "libri_84",
+    "duration_s": 15.96,
+    "proc_s": 2.343,
+    "target": "1580",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_84-121123-0011",
+    "speaker": "libri_84",
+    "duration_s": 3.25,
+    "proc_s": 0.505,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121123-0018",
+    "speaker": "libri_84",
+    "duration_s": 3.55,
+    "proc_s": 0.478,
+    "target": "2830",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121123-0024",
+    "speaker": "libri_84",
+    "duration_s": 10.38,
+    "proc_s": 1.578,
+    "target": "8224",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121123-0028",
+    "speaker": "libri_84",
+    "duration_s": 4.76,
+    "proc_s": 0.674,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_84-121550-0003",
+    "speaker": "libri_84",
+    "duration_s": 8.16,
+    "proc_s": 1.129,
+    "target": "7176",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121550-0007",
+    "speaker": "libri_84",
+    "duration_s": 9.525,
+    "proc_s": 1.543,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121550-0011",
+    "speaker": "libri_84",
+    "duration_s": 9.355,
+    "proc_s": 1.462,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_84-121550-0015",
+    "speaker": "libri_84",
+    "duration_s": 8.155,
+    "proc_s": 1.126,
+    "target": "3570",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_84-121550-0019",
+    "speaker": "libri_84",
+    "duration_s": 9.28,
+    "proc_s": 1.268,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_84-121550-0023",
+    "speaker": "libri_84",
+    "duration_s": 7.215,
+    "proc_s": 0.954,
+    "target": "121",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_84-121550-0027",
+    "speaker": "libri_84",
+    "duration_s": 3.995,
+    "proc_s": 0.534,
+    "target": "260",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302196-0000",
+    "speaker": "libri_8842",
+    "duration_s": 14.65,
+    "proc_s": 2.11,
+    "target": "1320",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302196-0003",
+    "speaker": "libri_8842",
+    "duration_s": 8.86,
+    "proc_s": 1.234,
+    "target": "5639",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302196-0006",
+    "speaker": "libri_8842",
+    "duration_s": 5.365,
+    "proc_s": 0.724,
+    "target": "5142",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8842-302196-0009",
+    "speaker": "libri_8842",
+    "duration_s": 7.055,
+    "proc_s": 1.029,
+    "target": "7021",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302196-0012",
+    "speaker": "libri_8842",
+    "duration_s": 5.63,
+    "proc_s": 0.773,
+    "target": "4446",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8842-302201-0002",
+    "speaker": "libri_8842",
+    "duration_s": 10.335,
+    "proc_s": 1.433,
+    "target": "6829",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8842-302201-0005",
+    "speaker": "libri_8842",
+    "duration_s": 10.095,
+    "proc_s": 1.475,
+    "target": "1995",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8842-302201-0008",
+    "speaker": "libri_8842",
+    "duration_s": 5.97,
+    "proc_s": 0.893,
+    "target": "2094",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8842-302201-0012",
+    "speaker": "libri_8842",
+    "duration_s": 4.805,
+    "proc_s": 0.659,
+    "target": "4507",
+    "target_gender": "F"
+  },
+  {
+    "utt_id": "libri_8842-302201-0015",
+    "speaker": "libri_8842",
+    "duration_s": 8.985,
+    "proc_s": 1.351,
+    "target": "7729",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302203-0002",
+    "speaker": "libri_8842",
+    "duration_s": 15.77,
+    "proc_s": 2.633,
+    "target": "4077",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302203-0005",
+    "speaker": "libri_8842",
+    "duration_s": 8.27,
+    "proc_s": 1.286,
+    "target": "8455",
+    "target_gender": "M"
+  },
+  {
+    "utt_id": "libri_8842-302203-0008",
+    "speaker": "libri_8842",
+    "duration_s": 4.415,
+    "proc_s": 0.665,
+    "target": "4446",
+    "target_gender": "F"
+  }
+]

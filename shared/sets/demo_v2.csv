@@ -1,0 +1,21 @@
+utt_id,speaker,gender,dataset,text,path,duration
+slr42_7548_3412151647,slr42-7548,female,slr42,លោក អភិបាល ខេត្ត កណ្ដាល បញ្ជូន មន្ត្រី ជំនាញ ចុះ វាស់វែង ដី ឱ្យ អ្នក កាសែត ខេមបូឌា ដេលី,data/khm/clips/slr42_7548_3412151647.wav,6.265
+slr42_7548_0402083719,slr42-7548,female,slr42,ហ្វូតូក្រាហ្វី  បោះពុម្ព សៀវភៅ និង ឯកសារ ផ្សេង ផ្សេង,data/khm/clips/slr42_7548_0402083719.wav,3.345
+slr42_3154_4104924772,slr42-3154,female,slr42,ខ្ញុំ មាន ចិត្ត សប្បាយ ណាស់ ដែល បាន ជួប លោក រ៉ែ ប្រាដឺ,data/khm/clips/slr42_3154_4104924772.wav,3.155
+slr42_3154_0657701350,slr42-3154,female,slr42,ប្រព័ន្ធ ស្រោចស្រព នៅ បន្ទាយមានជ័យ,data/khm/clips/slr42_3154_0657701350.wav,3.415
+slr42_6438_0808051780,slr42-6438,female,slr42,បាញ់ ប្រហារ យ៉ាង ព្រៃផ្សៃ ក្នុង សង្កាត់ ចាក់អង្រែ លើ ស្លាប់ ម្នាក់,data/khm/clips/slr42_6438_0808051780.wav,3.355
+slr42_6438_4294471887,slr42-6438,female,slr42,សិស្ស ស្រី វិទ្យាល័យ ច្បារអំពៅ ជិះ ម៉ូតូ ទៅ រៀន គួរ នៅ សាលា,data/khm/clips/slr42_6438_4294471887.wav,3.855
+iany_ab586c1d_52008df7,iany-s-ab586c1d,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_ab586c1d_52008df7.wav,4.155
+iany_ab586c1d_c1396ba8,iany-s-ab586c1d,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_ab586c1d_c1396ba8.wav,3.895
+iany_b643351e_2d6423e4,iany-s-b643351e,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_b643351e_2d6423e4.wav,3.173
+iany_b643351e_3f003edd,iany-s-b643351e,female,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_b643351e_3f003edd.wav,3.791
+iany_32bb69d3_2c02ab33,iany-s-32bb69d3,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_32bb69d3_2c02ab33.wav,3.059
+iany_32bb69d3_df7ee2c9,iany-s-32bb69d3,female,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_32bb69d3_df7ee2c9.wav,3.554
+iany_7c7ad67c_31719ef4,iany-s-7c7ad67c,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_7c7ad67c_31719ef4.wav,3.315
+iany_7c7ad67c_d933c231,iany-s-7c7ad67c,female,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_7c7ad67c_d933c231.wav,3.386
+iany_f925f041_569e84d2,iany-s-f925f041,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_f925f041_569e84d2.wav,3.198
+iany_f925f041_a7527a1d,iany-s-f925f041,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_f925f041_a7527a1d.wav,3.735
+iany_ad89c739_3dee3a99,iany-s-ad89c739,male,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_ad89c739_3dee3a99.wav,3.745
+iany_ad89c739_5e3f67dd,iany-s-ad89c739,male,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_ad89c739_5e3f67dd.wav,3.225
+iany_ea2f2c04_8406c570,iany-s-ea2f2c04,male,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_ea2f2c04_8406c570.wav,3.97
+iany_ea2f2c04_8ff0fe03,iany-s-ea2f2c04,male,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_ea2f2c04_8ff0fe03.wav,3.602

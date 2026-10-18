@@ -1,0 +1,46 @@
+{
+  "id": "b_km_mcadams_tuned",
+  "name": "McAdams coefficient, range tuned for Khmer on dev",
+  "track": "B",
+  "origin_language": "km",
+  "family": "signal-processing",
+  "how_it_works": "The same signal processing as the McAdams baseline (each 20 ms frame's formants are moved by raising the LPC pole angles to a power alpha), but alpha is drawn from a range chosen on Khmer development speakers instead of the English-tuned 0.5–0.9.",
+  "khmer_adaptation": "McAdams coefficient range selected on the Khmer eval_v1 DEV split with a pre-registered rule (lowest dev CER among ranges whose privacy is not below A1's on dev); A1's code is run unchanged. Selection record: results/b_km_mcadams_tuned/sweep/selection.json.",
+  "baseline": "a_en_mcadams (A1, VPC 2024 B2: alpha ~ U(0.5, 0.9))",
+  "source": {
+    "paper": "https://arxiv.org/abs/2011.01130",
+    "code": "https://github.com/Voice-Privacy-Challenge/Voice-Privacy-Challenge-2024",
+    "weights": null
+  },
+  "license": "GPL-3.0 (VPC 2024 code, run unchanged from systems/a_en_mcadams)",
+  "params": {
+    "lp_order": 20,
+    "win_ms": 20,
+    "shift_ms": 10,
+    "mcadams_coefficient": "U(0.5, 0.9) per utterance, seeded with sha256(utt_id) as in A1",
+    "selected_point": "c070_h20",
+    "selection_rule": "P = min(EER_ignorant, EER_lazy) on dev same-gender trials; feasible if P >= P(A1 reference c070_h20 = U(0.50, 0.90)); choose the feasible point with the lowest dev CER; ties at the stored 2 decimals: higher P, then smaller h, then larger c.",
+    "run_params": {
+      "alpha_low": 0.5,
+      "alpha_high": 0.9
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.0134,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 0.1 s",
+  "entrypoint": "systems/b_km_mcadams_tuned/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v2.csv",
+    "shared/sets/eval_v2/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v2": 20,
+    "eval_v2": 832
+  },
+  "date_run": "2026-10-08",
+  "selection": "results/b_km_mcadams_tuned/sweep/selection.json",
+  "sweep_reproduced": "273/273 dev outputs byte-identical to sweep point c070_h20"
+}

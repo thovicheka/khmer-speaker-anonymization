@@ -1,0 +1,187 @@
+{
+  "system_id": "b_en_sslsas",
+  "eval_set": "khm_eval_v2",
+  "split": "test",
+  "date": "2026-10-07",
+  "n_speakers": 43,
+  "n_trials": 10090,
+  "eer_ignorant": 45.28,
+  "eer_lazy": 4.73,
+  "eer_semi": 3.95,
+  "eer_ci95": {
+    "eer_ignorant": [
+      38.84,
+      50.23
+    ],
+    "eer_lazy": [
+      3.66,
+      6.05
+    ],
+    "eer_semi": [
+      2.85,
+      5.07
+    ]
+  },
+  "cer": 28.5,
+  "cer_original": 7.58,
+  "utmos": 2.73,
+  "utmos_original": 2.4,
+  "rho_f0": 0.713,
+  "demo_similarity": {
+    "slr42_7548_3412151647": 0.169,
+    "slr42_7548_0402083719": 0.134,
+    "slr42_3154_4104924772": 0.028,
+    "slr42_3154_0657701350": 0.02,
+    "slr42_6438_0808051780": 0.146,
+    "slr42_6438_4294471887": 0.148,
+    "iany_ab586c1d_52008df7": 0.379,
+    "iany_ab586c1d_c1396ba8": 0.299,
+    "iany_b643351e_2d6423e4": 0.221,
+    "iany_b643351e_3f003edd": 0.128,
+    "iany_32bb69d3_2c02ab33": 0.169,
+    "iany_32bb69d3_df7ee2c9": 0.062,
+    "iany_7c7ad67c_31719ef4": 0.264,
+    "iany_7c7ad67c_d933c231": 0.152,
+    "iany_f925f041_569e84d2": 0.104,
+    "iany_f925f041_a7527a1d": 0.078,
+    "iany_ad89c739_3dee3a99": 0.328,
+    "iany_ad89c739_5e3f67dd": 0.262,
+    "iany_ea2f2c04_8406c570": 0.233,
+    "iany_ea2f2c04_8ff0fe03": 0.148
+  },
+  "demo_similarity_against": "enrollment",
+  "provisional": "143 eval outputs of relabelled speakers predate the eval_v2 freeze: targets were chosen with the eval_v1 gender labels (SLR42 = male); re-run on eval_v2 pending (LEAD slot ⑪)",
+  "notes": "Units: EER/CER in %. Headline = test split, same-gender trials, pretrained ECAPA. eer_semi = ECAPA fine-tuned on this system's anonymized LibriSpeech-100 subset (shared/eval/attacker.py).",
+  "details": {
+    "test": {
+      "n_speakers": 43,
+      "n_trials": 10090,
+      "n_target_trials": 430,
+      "coverage": "559/559",
+      "provisional": "143 eval outputs of relabelled speakers predate the eval_v2 freeze: targets were chosen with the eval_v1 gender labels (SLR42 = male); re-run on eval_v2 pending (LEAD slot ⑪)",
+      "asv": {
+        "ignorant": {
+          "eer": 45.28,
+          "ci95": [
+            38.84,
+            50.23
+          ],
+          "eer_male": 42.29,
+          "eer_female": 47.86,
+          "eer_all_trials": 38.57
+        },
+        "lazy": {
+          "eer": 4.73,
+          "ci95": [
+            3.66,
+            6.05
+          ],
+          "eer_male": 4.0,
+          "eer_female": 4.52,
+          "eer_all_trials": 3.42
+        },
+        "semi": {
+          "eer": 3.95,
+          "ci95": [
+            2.85,
+            5.07
+          ],
+          "eer_male": 3.05,
+          "eer_female": 4.51,
+          "eer_all_trials": 2.79,
+          "attacker": {
+            "train_set": "attacker_train_v2",
+            "n_train_speakers": 231,
+            "n_train_clips": 1405,
+            "init": "speechbrain/spkrec-ecapa-voxceleb",
+            "epochs": 10,
+            "train_log": [
+              {
+                "epoch": 0,
+                "loss": 12.18,
+                "train_acc": 0.024
+              },
+              {
+                "epoch": 1,
+                "loss": 9.07,
+                "train_acc": 0.265
+              },
+              {
+                "epoch": 2,
+                "loss": 6.78,
+                "train_acc": 0.644
+              },
+              {
+                "epoch": 3,
+                "loss": 4.82,
+                "train_acc": 0.893
+              },
+              {
+                "epoch": 4,
+                "loss": 3.11,
+                "train_acc": 0.971
+              },
+              {
+                "epoch": 5,
+                "loss": 2.0,
+                "train_acc": 0.99
+              },
+              {
+                "epoch": 6,
+                "loss": 1.252,
+                "train_acc": 0.995
+              },
+              {
+                "epoch": 7,
+                "loss": 0.837,
+                "train_acc": 0.999
+              },
+              {
+                "epoch": 8,
+                "loss": 0.528,
+                "train_acc": 0.999
+              },
+              {
+                "epoch": 9,
+                "loss": 0.409,
+                "train_acc": 0.999
+              }
+            ],
+            "train_seconds": 310.8,
+            "train_device": "mps"
+          }
+        }
+      },
+      "cer": 28.5,
+      "cer_original": 7.58,
+      "cer_by_dataset": {
+        "iany": 33.41,
+        "slr42": 17.99
+      },
+      "utmos": 2.73,
+      "utmos_original": 2.4,
+      "utmos_n": 215,
+      "utmos_device": "mps",
+      "rho_f0": 0.7131,
+      "rho_f0_dtw_fraction": 0.0
+    }
+  },
+  "harness": {
+    "version": "1.1",
+    "asv": "speechbrain/spkrec-ecapa-voxceleb",
+    "asr": "seanghay/Qwen3-ASR-0.6B-Khmer",
+    "asr_alt": "seanghay/whisper-small-khmer-v2",
+    "mos": "UTMOSv2 fusion_stage3 fold0",
+    "f0": "pyworld dio+stonemask",
+    "python": "3.12.2",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.8.0",
+      "speechbrain": "1.1.1",
+      "qwen-asr": "0.0.6",
+      "transformers": "4.57.6",
+      "utmosv2": "1.3.1.dev0",
+      "pyworld": "0.3.5"
+    }
+  }
+}

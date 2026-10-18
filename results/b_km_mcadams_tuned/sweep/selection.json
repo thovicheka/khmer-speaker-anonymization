@@ -1,0 +1,597 @@
+{
+  "rule": "P = min(EER_ignorant, EER_lazy) on dev same-gender trials; feasible if P >= P(A1 reference c070_h20 = U(0.50, 0.90)); choose the feasible point with the lowest dev CER; ties at the stored 2 decimals: higher P, then smaller h, then larger c.",
+  "rule_sha256": "7332f7387d05a3a8",
+  "grid": {
+    "c070_h00": {
+      "c": 0.7,
+      "h": 0.0,
+      "alpha_low": 0.7,
+      "alpha_high": 0.7
+    },
+    "c070_h05": {
+      "c": 0.7,
+      "h": 0.05,
+      "alpha_low": 0.65,
+      "alpha_high": 0.75
+    },
+    "c070_h10": {
+      "c": 0.7,
+      "h": 0.1,
+      "alpha_low": 0.6,
+      "alpha_high": 0.8
+    },
+    "c075_h00": {
+      "c": 0.75,
+      "h": 0.0,
+      "alpha_low": 0.75,
+      "alpha_high": 0.75
+    },
+    "c075_h05": {
+      "c": 0.75,
+      "h": 0.05,
+      "alpha_low": 0.7,
+      "alpha_high": 0.8
+    },
+    "c075_h10": {
+      "c": 0.75,
+      "h": 0.1,
+      "alpha_low": 0.65,
+      "alpha_high": 0.85
+    },
+    "c080_h00": {
+      "c": 0.8,
+      "h": 0.0,
+      "alpha_low": 0.8,
+      "alpha_high": 0.8
+    },
+    "c080_h05": {
+      "c": 0.8,
+      "h": 0.05,
+      "alpha_low": 0.75,
+      "alpha_high": 0.85
+    },
+    "c080_h10": {
+      "c": 0.8,
+      "h": 0.1,
+      "alpha_low": 0.7,
+      "alpha_high": 0.9
+    },
+    "c085_h00": {
+      "c": 0.85,
+      "h": 0.0,
+      "alpha_low": 0.85,
+      "alpha_high": 0.85
+    },
+    "c085_h05": {
+      "c": 0.85,
+      "h": 0.05,
+      "alpha_low": 0.8,
+      "alpha_high": 0.9
+    },
+    "c085_h10": {
+      "c": 0.85,
+      "h": 0.1,
+      "alpha_low": 0.75,
+      "alpha_high": 0.95
+    },
+    "c090_h00": {
+      "c": 0.9,
+      "h": 0.0,
+      "alpha_low": 0.9,
+      "alpha_high": 0.9
+    },
+    "c090_h05": {
+      "c": 0.9,
+      "h": 0.05,
+      "alpha_low": 0.85,
+      "alpha_high": 0.95
+    },
+    "c090_h10": {
+      "c": 0.9,
+      "h": 0.1,
+      "alpha_low": 0.8,
+      "alpha_high": 1.0
+    },
+    "c070_h20": {
+      "c": 0.7,
+      "h": 0.2,
+      "alpha_low": 0.5,
+      "alpha_high": 0.9
+    }
+  },
+  "split": "dev",
+  "eval_set": "eval_v2",
+  "role": "selection",
+  "missing_points": [],
+  "chosen": "c070_h20",
+  "feasible": [
+    "c070_h20"
+  ],
+  "ref_P": 27.55,
+  "chosen_params": {
+    "alpha_low": 0.5,
+    "alpha_high": 0.9
+  },
+  "rows": {
+    "c070_h00": {
+      "eer_ignorant": 28.68,
+      "eer_lazy": 13.81,
+      "P": 13.81,
+      "eer_ignorant_ci95": [
+        21.94,
+        33.81
+      ],
+      "eer_lazy_ci95": [
+        9.52,
+        17.55
+      ],
+      "eer_ignorant_by_gender": [
+        22.86,
+        30.0
+      ],
+      "eer_lazy_by_gender": [
+        13.21,
+        10.77
+      ],
+      "cer": 32.22,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 36.03,
+        "slr42": 22.34
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c070_h05": {
+      "eer_ignorant": 28.57,
+      "eer_lazy": 15.71,
+      "P": 15.71,
+      "eer_ignorant_ci95": [
+        22.86,
+        34.06
+      ],
+      "eer_lazy_ci95": [
+        10.48,
+        19.56
+      ],
+      "eer_ignorant_by_gender": [
+        23.39,
+        31.03
+      ],
+      "eer_lazy_by_gender": [
+        13.75,
+        12.31
+      ],
+      "cer": 34.15,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 38.9,
+        "slr42": 21.85
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c070_h10": {
+      "eer_ignorant": 27.31,
+      "eer_lazy": 18.4,
+      "P": 18.4,
+      "eer_ignorant_ci95": [
+        23.09,
+        32.38
+      ],
+      "eer_lazy_ci95": [
+        14.29,
+        21.55
+      ],
+      "eer_ignorant_by_gender": [
+        21.43,
+        30.77
+      ],
+      "eer_lazy_by_gender": [
+        16.25,
+        16.15
+      ],
+      "cer": 30.51,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 33.16,
+        "slr42": 23.64
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c075_h00": {
+      "eer_ignorant": 23.81,
+      "eer_lazy": 12.38,
+      "P": 12.38,
+      "eer_ignorant_ci95": [
+        18.71,
+        28.59
+      ],
+      "eer_lazy_ci95": [
+        8.1,
+        18.12
+      ],
+      "eer_ignorant_by_gender": [
+        22.32,
+        24.62
+      ],
+      "eer_lazy_by_gender": [
+        11.25,
+        9.23
+      ],
+      "cer": 23.9,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 25.74,
+        "slr42": 19.15
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c075_h05": {
+      "eer_ignorant": 24.29,
+      "eer_lazy": 14.29,
+      "P": 14.29,
+      "eer_ignorant_ci95": [
+        18.59,
+        28.25
+      ],
+      "eer_lazy_ci95": [
+        10.29,
+        20.48
+      ],
+      "eer_ignorant_by_gender": [
+        21.25,
+        25.38
+      ],
+      "eer_lazy_by_gender": [
+        13.04,
+        11.54
+      ],
+      "cer": 23.29,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 24.72,
+        "slr42": 19.6
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c075_h10": {
+      "eer_ignorant": 22.38,
+      "eer_lazy": 17.83,
+      "P": 17.83,
+      "eer_ignorant_ci95": [
+        19.11,
+        27.62
+      ],
+      "eer_lazy_ci95": [
+        13.28,
+        21.37
+      ],
+      "eer_ignorant_by_gender": [
+        20.36,
+        23.33
+      ],
+      "eer_lazy_by_gender": [
+        13.75,
+        14.62
+      ],
+      "cer": 26.96,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 29.98,
+        "slr42": 19.15
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c080_h00": {
+      "eer_ignorant": 17.78,
+      "eer_lazy": 9.72,
+      "P": 9.72,
+      "eer_ignorant_ci95": [
+        12.38,
+        25.14
+      ],
+      "eer_lazy_ci95": [
+        5.8,
+        14.76
+      ],
+      "eer_ignorant_by_gender": [
+        16.07,
+        20.58
+      ],
+      "eer_lazy_by_gender": [
+        7.5,
+        6.28
+      ],
+      "cer": 20.48,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 21.67,
+        "slr42": 17.41
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c080_h05": {
+      "eer_ignorant": 19.52,
+      "eer_lazy": 12.86,
+      "P": 12.86,
+      "eer_ignorant_ci95": [
+        14.29,
+        23.08
+      ],
+      "eer_lazy_ci95": [
+        8.02,
+        18.07
+      ],
+      "eer_ignorant_by_gender": [
+        19.11,
+        20.0
+      ],
+      "eer_lazy_by_gender": [
+        9.46,
+        9.23
+      ],
+      "cer": 18.97,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 20.11,
+        "slr42": 16.01
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c080_h10": {
+      "eer_ignorant": 20.48,
+      "eer_lazy": 15.09,
+      "P": 15.09,
+      "eer_ignorant_ci95": [
+        15.24,
+        23.97
+      ],
+      "eer_lazy_ci95": [
+        10.95,
+        19.56
+      ],
+      "eer_ignorant_by_gender": [
+        21.25,
+        19.23
+      ],
+      "eer_lazy_by_gender": [
+        13.75,
+        13.14
+      ],
+      "cer": 18.03,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 18.85,
+        "slr42": 15.91
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c085_h00": {
+      "eer_ignorant": 12.38,
+      "eer_lazy": 7.62,
+      "P": 7.62,
+      "eer_ignorant_ci95": [
+        7.14,
+        17.14
+      ],
+      "eer_lazy_ci95": [
+        2.86,
+        12.86
+      ],
+      "eer_ignorant_by_gender": [
+        11.25,
+        12.88
+      ],
+      "eer_lazy_by_gender": [
+        7.5,
+        3.85
+      ],
+      "cer": 13.4,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 13.59,
+        "slr42": 12.92
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c085_h05": {
+      "eer_ignorant": 12.38,
+      "eer_lazy": 8.1,
+      "P": 8.1,
+      "eer_ignorant_ci95": [
+        8.69,
+        17.15
+      ],
+      "eer_lazy_ci95": [
+        3.87,
+        12.38
+      ],
+      "eer_ignorant_by_gender": [
+        10.0,
+        13.85
+      ],
+      "eer_lazy_by_gender": [
+        8.21,
+        4.94
+      ],
+      "cer": 16.42,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 18.03,
+        "slr42": 12.27
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c085_h10": {
+      "eer_ignorant": 15.66,
+      "eer_lazy": 10.95,
+      "P": 10.95,
+      "eer_ignorant_ci95": [
+        11.9,
+        19.52
+      ],
+      "eer_lazy_ci95": [
+        7.62,
+        14.15
+      ],
+      "eer_ignorant_by_gender": [
+        13.75,
+        16.73
+      ],
+      "eer_lazy_by_gender": [
+        8.75,
+        10.32
+      ],
+      "cer": 14.07,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 14.46,
+        "slr42": 13.07
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c090_h00": {
+      "eer_ignorant": 6.19,
+      "eer_lazy": 5.71,
+      "P": 5.71,
+      "eer_ignorant_ci95": [
+        3.33,
+        8.57
+      ],
+      "eer_lazy_ci95": [
+        1.9,
+        10.95
+      ],
+      "eer_ignorant_by_gender": [
+        5.0,
+        6.92
+      ],
+      "eer_lazy_by_gender": [
+        5.71,
+        3.85
+      ],
+      "cer": 10.23,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 10.12,
+        "slr42": 10.52
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c090_h05": {
+      "eer_ignorant": 8.1,
+      "eer_lazy": 5.24,
+      "P": 5.24,
+      "eer_ignorant_ci95": [
+        4.76,
+        10.95
+      ],
+      "eer_lazy_ci95": [
+        1.9,
+        9.76
+      ],
+      "eer_ignorant_by_gender": [
+        7.5,
+        7.69
+      ],
+      "eer_lazy_by_gender": [
+        7.14,
+        3.85
+      ],
+      "cer": 10.47,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 10.2,
+        "slr42": 11.17
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c090_h10": {
+      "eer_ignorant": 11.9,
+      "eer_lazy": 8.96,
+      "P": 8.96,
+      "eer_ignorant_ci95": [
+        9.05,
+        14.51
+      ],
+      "eer_lazy_ci95": [
+        5.0,
+        13.33
+      ],
+      "eer_ignorant_by_gender": [
+        8.93,
+        13.01
+      ],
+      "eer_lazy_by_gender": [
+        11.25,
+        9.04
+      ],
+      "cer": 11.62,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 11.66,
+        "slr42": 11.52
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    },
+    "c070_h20": {
+      "eer_ignorant": 29.52,
+      "eer_lazy": 27.55,
+      "P": 27.55,
+      "eer_ignorant_ci95": [
+        24.76,
+        33.81
+      ],
+      "eer_lazy_ci95": [
+        21.8,
+        31.45
+      ],
+      "eer_ignorant_by_gender": [
+        23.75,
+        31.99
+      ],
+      "eer_lazy_by_gender": [
+        18.75,
+        27.88
+      ],
+      "cer": 34.54,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 37.69,
+        "slr42": 26.38
+      },
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "coverage": "273/273"
+    }
+  }
+}

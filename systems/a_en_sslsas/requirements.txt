@@ -1,0 +1,13 @@
+# Tested 2026-10-03, macOS arm64 (Apple M3 Pro), Python 3.12. Venv: .venvs/a_en_sslsas
+# = systems/b_km_sslsas/requirements.txt (AGENT-B's port) + kaldiio (reads the released pool x-vectors)
+AMFM_decompy==1.0.12.2
+librosa==1.0.0
+matplotlib==3.11.2
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+soundfile==0.14.0
+speechbrain==1.1.1
+torch==2.8.0
+torchaudio==2.8.0
+kaldiio==2.18.1

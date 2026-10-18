@@ -1,0 +1,833 @@
+utt_id,speaker,gender,dataset,text,path,split,role,sentence_id,duration
+iany_046e9e11_40ca030e,iany-s-046e9e11,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_046e9e11_40ca030e.wav,test,enroll,numbers-01,2.33
+iany_046e9e11_23873e18,iany-s-046e9e11,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_046e9e11_23873e18.wav,test,enroll,news-05,3.154
+iany_046e9e11_37064b29,iany-s-046e9e11,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_046e9e11_37064b29.wav,test,enroll,news-03,3.208
+iany_046e9e11_07b87ad4,iany-s-046e9e11,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_046e9e11_07b87ad4.wav,test,trial,places-07,3.405
+iany_046e9e11_a8eeca0f,iany-s-046e9e11,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_046e9e11_a8eeca0f.wav,test,trial,questions-06,2.006
+iany_046e9e11_4c30d8d6,iany-s-046e9e11,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_046e9e11_4c30d8d6.wav,test,trial,coverage-04,2.547
+iany_046e9e11_ffc16abb,iany-s-046e9e11,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_046e9e11_ffc16abb.wav,test,trial,nature-02,2.434
+iany_046e9e11_b62f1bb8,iany-s-046e9e11,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_046e9e11_b62f1bb8.wav,test,trial,food-04,2.613
+iany_046e9e11_9d64b7ec,iany-s-046e9e11,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_046e9e11_9d64b7ec.wav,test,trial,coverage-07,2.256
+iany_046e9e11_0f95e453,iany-s-046e9e11,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_046e9e11_0f95e453.wav,test,trial,health-04,2.877
+iany_046e9e11_cc152fc8,iany-s-046e9e11,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_046e9e11_cc152fc8.wav,test,trial,daily-04,3.165
+iany_046e9e11_d659c7f0,iany-s-046e9e11,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_046e9e11_d659c7f0.wav,test,trial,daily-10,2.21
+iany_046e9e11_a72f245b,iany-s-046e9e11,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_046e9e11_a72f245b.wav,test,trial,coverage-03,2.206
+iany_0591e118_47c3c81a,iany-s-0591e118,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_0591e118_47c3c81a.wav,dev,enroll,numbers-01,4.235
+iany_0591e118_84889bb0,iany-s-0591e118,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_0591e118_84889bb0.wav,dev,enroll,news-05,3.296
+iany_0591e118_a7547721,iany-s-0591e118,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_0591e118_a7547721.wav,dev,enroll,news-03,3.041
+iany_0591e118_6398c8e9,iany-s-0591e118,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_0591e118_6398c8e9.wav,dev,trial,places-07,4.327
+iany_0591e118_d2f729ec,iany-s-0591e118,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_0591e118_d2f729ec.wav,dev,trial,questions-06,2.016
+iany_0591e118_550b0f10,iany-s-0591e118,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_0591e118_550b0f10.wav,dev,trial,coverage-04,2.62
+iany_0591e118_aa997a78,iany-s-0591e118,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_0591e118_aa997a78.wav,dev,trial,nature-02,2.389
+iany_0591e118_84010a10,iany-s-0591e118,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_0591e118_84010a10.wav,dev,trial,food-04,3.047
+iany_0591e118_eb50f4a0,iany-s-0591e118,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_0591e118_eb50f4a0.wav,dev,trial,coverage-07,2.364
+iany_0591e118_d9667e47,iany-s-0591e118,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_0591e118_d9667e47.wav,dev,trial,health-04,3.303
+iany_0591e118_d5eea5b7,iany-s-0591e118,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_0591e118_d5eea5b7.wav,dev,trial,daily-04,3.381
+iany_0591e118_cafda8ae,iany-s-0591e118,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_0591e118_cafda8ae.wav,dev,trial,daily-10,2.364
+iany_0591e118_39ef6c37,iany-s-0591e118,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_0591e118_39ef6c37.wav,dev,trial,coverage-03,3.014
+iany_0b801284_c271e639,iany-s-0b801284,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_0b801284_c271e639.wav,test,enroll,news-05,2.845
+iany_0b801284_471c4391,iany-s-0b801284,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_0b801284_471c4391.wav,test,enroll,news-03,3.83
+iany_0b801284_54bad9ff,iany-s-0b801284,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_0b801284_54bad9ff.wav,test,enroll,places-07,3.26
+iany_0b801284_57ea38b8,iany-s-0b801284,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_0b801284_57ea38b8.wav,test,trial,nature-02,3.147
+iany_0b801284_b20a9da0,iany-s-0b801284,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_0b801284_b20a9da0.wav,test,trial,health-04,3.525
+iany_0b801284_b5a48958,iany-s-0b801284,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_0b801284_b5a48958.wav,test,trial,daily-10,2.485
+iany_0b801284_8c2823b2,iany-s-0b801284,male,iany,បងប្អូនយើងជួយគ្នាធ្វើកិច្ចការផ្ទះ,data/khm/clips/iany_0b801284_8c2823b2.wav,test,trial,family-03,2.891
+iany_0b801284_f97a7dd4,iany-s-0b801284,male,iany,សៀវភៅនេះនិយាយអំពីប្រវត្តិសាស្ត្រខ្មែរ,data/khm/clips/iany_0b801284_f97a7dd4.wav,test,trial,school-05,2.975
+iany_0b801284_e5c73b9a,iany-s-0b801284,male,iany,ហេតុអ្វីបានជាមេឃងងឹតយ៉ាងឆាប់,data/khm/clips/iany_0b801284_e5c73b9a.wav,test,trial,questions-03,2.845
+iany_0b801284_2d8f0c4f,iany-s-0b801284,male,iany,ថ្ងៃនេះខ្ញុំក្រោកពីព្រលឹមទៅសាលារៀន,data/khm/clips/iany_0b801284_2d8f0c4f.wav,test,trial,daily-01,3.085
+iany_0b801284_7b33a112,iany-s-0b801284,male,iany,នៅរដូវវស្សា ភ្លៀងធ្លាក់ច្រើននិងទន្លេឡើងទឹក,data/khm/clips/iany_0b801284_7b33a112.wav,test,trial,nature-01,3.398
+iany_0b801284_ef5ceb33,iany-s-0b801284,male,iany,ឆ្នេរសមុទ្រក្រុងព្រះសីហនុ ស្រស់ស្អាតណាស់,data/khm/clips/iany_0b801284_ef5ceb33.wav,test,trial,places-05,2.935
+iany_0b801284_207067ac,iany-s-0b801284,male,iany,ខ្ញុំចង់ក្លាយជាគ្រូបង្រៀននៅថ្ងៃអនាគត,data/khm/clips/iany_0b801284_207067ac.wav,test,trial,school-10,2.671
+iany_0d513a74_aac9d222,iany-s-0d513a74,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_0d513a74_aac9d222.wav,dev,enroll,numbers-01,5.005
+iany_0d513a74_37bdb709,iany-s-0d513a74,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_0d513a74_37bdb709.wav,dev,enroll,news-05,2.666
+iany_0d513a74_12b73928,iany-s-0d513a74,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_0d513a74_12b73928.wav,dev,enroll,news-03,4.713
+iany_0d513a74_bd8fb010,iany-s-0d513a74,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_0d513a74_bd8fb010.wav,dev,trial,places-07,3.526
+iany_0d513a74_0e5f2f82,iany-s-0d513a74,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_0d513a74_0e5f2f82.wav,dev,trial,questions-06,3.528
+iany_0d513a74_fc530bef,iany-s-0d513a74,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_0d513a74_fc530bef.wav,dev,trial,coverage-04,3.83
+iany_0d513a74_43d35591,iany-s-0d513a74,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_0d513a74_43d35591.wav,dev,trial,nature-02,4.036
+iany_0d513a74_3fa315b7,iany-s-0d513a74,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_0d513a74_3fa315b7.wav,dev,trial,food-04,3.443
+iany_0d513a74_e816fb7d,iany-s-0d513a74,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_0d513a74_e816fb7d.wav,dev,trial,coverage-07,3.975
+iany_0d513a74_0feb3dad,iany-s-0d513a74,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_0d513a74_0feb3dad.wav,dev,trial,health-04,5.49
+iany_0d513a74_96fd8f7c,iany-s-0d513a74,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_0d513a74_96fd8f7c.wav,dev,trial,numbers-04,2.92
+iany_0d513a74_e5387e6f,iany-s-0d513a74,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_0d513a74_e5387e6f.wav,dev,trial,daily-04,3.835
+iany_0d513a74_87171fc1,iany-s-0d513a74,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_0d513a74_87171fc1.wav,dev,trial,daily-10,3.091
+iany_101690b1_c2a6b38c,iany-s-101690b1,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_101690b1_c2a6b38c.wav,dev,enroll,numbers-01,2.545
+iany_101690b1_f8341b4e,iany-s-101690b1,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_101690b1_f8341b4e.wav,dev,enroll,news-05,3.585
+iany_101690b1_aeeabdd9,iany-s-101690b1,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_101690b1_aeeabdd9.wav,dev,enroll,news-03,3.845
+iany_101690b1_a18c48dd,iany-s-101690b1,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_101690b1_a18c48dd.wav,dev,trial,places-07,3.635
+iany_101690b1_b5b388e5,iany-s-101690b1,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_101690b1_b5b388e5.wav,dev,trial,questions-06,2.671
+iany_101690b1_d53b7269,iany-s-101690b1,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_101690b1_d53b7269.wav,dev,trial,health-04,3.375
+iany_101690b1_069ee828,iany-s-101690b1,male,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_101690b1_069ee828.wav,dev,trial,news-07,3.305
+iany_101690b1_8eed521f,iany-s-101690b1,male,iany,សិស្សគ្រប់រូបត្រូវខិតខំរៀនសូត្រ,data/khm/clips/iany_101690b1_8eed521f.wav,dev,trial,school-03,2.425
+iany_101690b1_b03ba795,iany-s-101690b1,male,iany,ហេតុអ្វីបានជាមេឃងងឹតយ៉ាងឆាប់,data/khm/clips/iany_101690b1_b03ba795.wav,dev,trial,questions-03,2.485
+iany_101690b1_c6a0ead1,iany-s-101690b1,male,iany,ថ្ងៃនេះខ្ញុំក្រោកពីព្រលឹមទៅសាលារៀន,data/khm/clips/iany_101690b1_c6a0ead1.wav,dev,trial,daily-01,2.731
+iany_101690b1_cfb64dc4,iany-s-101690b1,male,iany,ឆ្នេរសមុទ្រក្រុងព្រះសីហនុ ស្រស់ស្អាតណាស់,data/khm/clips/iany_101690b1_cfb64dc4.wav,dev,trial,places-05,3.205
+iany_101690b1_a5e20694,iany-s-101690b1,male,iany,ខ្ញុំចង់ក្លាយជាគ្រូបង្រៀននៅថ្ងៃអនាគត,data/khm/clips/iany_101690b1_a5e20694.wav,dev,trial,school-10,2.865
+iany_101690b1_4a91fa72,iany-s-101690b1,male,iany,គ្រូបង្រៀនពួកយើងឲ្យចេះអាននិងសរសេរ,data/khm/clips/iany_101690b1_4a91fa72.wav,dev,trial,school-02,2.845
+iany_16e7fb4d_3b22f1e2,iany-s-16e7fb4d,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_16e7fb4d_3b22f1e2.wav,dev,enroll,numbers-01,4.686
+iany_16e7fb4d_46fbacc3,iany-s-16e7fb4d,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_16e7fb4d_46fbacc3.wav,dev,enroll,news-05,4.665
+iany_16e7fb4d_6a73be19,iany-s-16e7fb4d,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_16e7fb4d_6a73be19.wav,dev,enroll,news-03,5.624
+iany_16e7fb4d_0b694c16,iany-s-16e7fb4d,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_16e7fb4d_0b694c16.wav,dev,trial,places-07,5.515
+iany_16e7fb4d_3df75a2b,iany-s-16e7fb4d,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_16e7fb4d_3df75a2b.wav,dev,trial,questions-06,3.229
+iany_16e7fb4d_be24bf30,iany-s-16e7fb4d,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_16e7fb4d_be24bf30.wav,dev,trial,coverage-04,3.84
+iany_16e7fb4d_6409bbf5,iany-s-16e7fb4d,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_16e7fb4d_6409bbf5.wav,dev,trial,nature-02,4.974
+iany_16e7fb4d_4640fc5d,iany-s-16e7fb4d,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_16e7fb4d_4640fc5d.wav,dev,trial,food-04,3.855
+iany_16e7fb4d_0bc9727b,iany-s-16e7fb4d,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_16e7fb4d_0bc9727b.wav,dev,trial,coverage-07,3.981
+iany_16e7fb4d_82e318d7,iany-s-16e7fb4d,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_16e7fb4d_82e318d7.wav,dev,trial,health-04,4.965
+iany_16e7fb4d_f2448a37,iany-s-16e7fb4d,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_16e7fb4d_f2448a37.wav,dev,trial,numbers-04,3.17
+iany_16e7fb4d_69999c6d,iany-s-16e7fb4d,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_16e7fb4d_69999c6d.wav,dev,trial,daily-04,4.673
+iany_16e7fb4d_76c9fabe,iany-s-16e7fb4d,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_16e7fb4d_76c9fabe.wav,dev,trial,daily-10,4.056
+iany_18151a80_8607ce2c,iany-s-18151a80,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_18151a80_8607ce2c.wav,test,enroll,numbers-01,4.497
+iany_18151a80_1917b67b,iany-s-18151a80,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_18151a80_1917b67b.wav,test,enroll,news-05,4.498
+iany_18151a80_841aa700,iany-s-18151a80,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_18151a80_841aa700.wav,test,enroll,news-03,4.327
+iany_18151a80_e398a9b4,iany-s-18151a80,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_18151a80_e398a9b4.wav,test,trial,places-07,5.351
+iany_18151a80_1760ed0c,iany-s-18151a80,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_18151a80_1760ed0c.wav,test,trial,questions-06,3.815
+iany_18151a80_32ac52ba,iany-s-18151a80,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_18151a80_32ac52ba.wav,test,trial,coverage-04,3.981
+iany_18151a80_b0f1226d,iany-s-18151a80,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_18151a80_b0f1226d.wav,test,trial,food-04,4.412
+iany_18151a80_10c90b57,iany-s-18151a80,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_18151a80_10c90b57.wav,test,trial,coverage-07,4.924
+iany_18151a80_3309d18a,iany-s-18151a80,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_18151a80_3309d18a.wav,test,trial,health-04,4.668
+iany_18151a80_eb783955,iany-s-18151a80,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_18151a80_eb783955.wav,test,trial,numbers-04,3.217
+iany_18151a80_25793264,iany-s-18151a80,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_18151a80_25793264.wav,test,trial,daily-04,5.522
+iany_18151a80_df0044b0,iany-s-18151a80,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_18151a80_df0044b0.wav,test,trial,daily-10,4.071
+iany_18151a80_d1ed64ea,iany-s-18151a80,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_18151a80_d1ed64ea.wav,test,trial,coverage-03,3.729
+iany_188ea0ce_99ccc30a,iany-s-188ea0ce,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_188ea0ce_99ccc30a.wav,dev,enroll,numbers-01,2.565
+iany_188ea0ce_7576e7b6,iany-s-188ea0ce,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_188ea0ce_7576e7b6.wav,dev,enroll,news-05,3.507
+iany_188ea0ce_2254d253,iany-s-188ea0ce,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_188ea0ce_2254d253.wav,dev,enroll,news-03,4.22
+iany_188ea0ce_34ccedea,iany-s-188ea0ce,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_188ea0ce_34ccedea.wav,dev,trial,places-07,3.886
+iany_188ea0ce_1304e5bd,iany-s-188ea0ce,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_188ea0ce_1304e5bd.wav,dev,trial,questions-06,2.655
+iany_188ea0ce_579bffbe,iany-s-188ea0ce,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_188ea0ce_579bffbe.wav,dev,trial,coverage-04,2.505
+iany_188ea0ce_27b8037e,iany-s-188ea0ce,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_188ea0ce_27b8037e.wav,dev,trial,nature-02,2.785
+iany_188ea0ce_886aad4b,iany-s-188ea0ce,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_188ea0ce_886aad4b.wav,dev,trial,food-04,3.374
+iany_188ea0ce_7186a329,iany-s-188ea0ce,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_188ea0ce_7186a329.wav,dev,trial,coverage-07,2.575
+iany_188ea0ce_365ff823,iany-s-188ea0ce,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_188ea0ce_365ff823.wav,dev,trial,health-04,3.125
+iany_188ea0ce_434f701a,iany-s-188ea0ce,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_188ea0ce_434f701a.wav,dev,trial,numbers-04,2.042
+iany_188ea0ce_1d4ad599,iany-s-188ea0ce,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_188ea0ce_1d4ad599.wav,dev,trial,daily-04,2.826
+iany_188ea0ce_3b3cce14,iany-s-188ea0ce,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_188ea0ce_3b3cce14.wav,dev,trial,daily-10,2.525
+iany_19ed77bb_20e4dee9,iany-s-19ed77bb,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_19ed77bb_20e4dee9.wav,test,enroll,numbers-01,5.915
+iany_19ed77bb_79429e0d,iany-s-19ed77bb,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_19ed77bb_79429e0d.wav,test,enroll,news-05,5.265
+iany_19ed77bb_1c6743dc,iany-s-19ed77bb,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_19ed77bb_1c6743dc.wav,test,enroll,news-03,5.645
+iany_19ed77bb_168c67e1,iany-s-19ed77bb,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_19ed77bb_168c67e1.wav,test,trial,places-07,5.607
+iany_19ed77bb_17f51ed4,iany-s-19ed77bb,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_19ed77bb_17f51ed4.wav,test,trial,questions-06,4.045
+iany_19ed77bb_a46aa23d,iany-s-19ed77bb,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_19ed77bb_a46aa23d.wav,test,trial,coverage-04,3.985
+iany_19ed77bb_9477d53c,iany-s-19ed77bb,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_19ed77bb_9477d53c.wav,test,trial,nature-02,4.576
+iany_19ed77bb_039dac7f,iany-s-19ed77bb,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_19ed77bb_039dac7f.wav,test,trial,food-04,4.815
+iany_19ed77bb_45ad4789,iany-s-19ed77bb,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_19ed77bb_45ad4789.wav,test,trial,coverage-07,3.445
+iany_19ed77bb_698ef324,iany-s-19ed77bb,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_19ed77bb_698ef324.wav,test,trial,health-04,4.585
+iany_19ed77bb_71604594,iany-s-19ed77bb,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_19ed77bb_71604594.wav,test,trial,numbers-04,2.526
+iany_19ed77bb_e0542ca2,iany-s-19ed77bb,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_19ed77bb_e0542ca2.wav,test,trial,daily-04,4.845
+iany_19ed77bb_3dc45fd2,iany-s-19ed77bb,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_19ed77bb_3dc45fd2.wav,test,trial,daily-10,3.283
+iany_1a804e4a_c3650696,iany-s-1a804e4a,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_1a804e4a_c3650696.wav,dev,enroll,numbers-01,3.015
+iany_1a804e4a_dff59d2e,iany-s-1a804e4a,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_1a804e4a_dff59d2e.wav,dev,enroll,news-05,4.397
+iany_1a804e4a_22d466fe,iany-s-1a804e4a,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_1a804e4a_22d466fe.wav,dev,enroll,news-03,4.321
+iany_1a804e4a_464113af,iany-s-1a804e4a,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_1a804e4a_464113af.wav,dev,trial,places-07,3.945
+iany_1a804e4a_5b29eff6,iany-s-1a804e4a,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_1a804e4a_5b29eff6.wav,dev,trial,questions-06,2.995
+iany_1a804e4a_3d082aaf,iany-s-1a804e4a,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_1a804e4a_3d082aaf.wav,dev,trial,coverage-04,3.205
+iany_1a804e4a_bfa2a8cd,iany-s-1a804e4a,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_1a804e4a_bfa2a8cd.wav,dev,trial,nature-02,3.807
+iany_1a804e4a_6a6665e5,iany-s-1a804e4a,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_1a804e4a_6a6665e5.wav,dev,trial,food-04,3.31
+iany_1a804e4a_4359a2db,iany-s-1a804e4a,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_1a804e4a_4359a2db.wav,dev,trial,coverage-07,3.363
+iany_1a804e4a_c1f4111c,iany-s-1a804e4a,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_1a804e4a_c1f4111c.wav,dev,trial,health-04,3.275
+iany_1a804e4a_88c8c1f0,iany-s-1a804e4a,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_1a804e4a_88c8c1f0.wav,dev,trial,numbers-04,2.305
+iany_1a804e4a_762ac800,iany-s-1a804e4a,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_1a804e4a_762ac800.wav,dev,trial,daily-04,3.385
+iany_1a804e4a_1926d35d,iany-s-1a804e4a,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_1a804e4a_1926d35d.wav,dev,trial,daily-10,3.015
+iany_1f8f808c_abfd4e51,iany-s-1f8f808c,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_1f8f808c_abfd4e51.wav,test,enroll,numbers-01,2.265
+iany_1f8f808c_746dddcc,iany-s-1f8f808c,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_1f8f808c_746dddcc.wav,test,enroll,news-05,3.123
+iany_1f8f808c_aa21c76c,iany-s-1f8f808c,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_1f8f808c_aa21c76c.wav,test,enroll,news-03,2.998
+iany_1f8f808c_c09db6d0,iany-s-1f8f808c,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_1f8f808c_c09db6d0.wav,test,trial,places-07,3.699
+iany_1f8f808c_c955c462,iany-s-1f8f808c,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_1f8f808c_c955c462.wav,test,trial,questions-06,2.882
+iany_1f8f808c_b0ee21dc,iany-s-1f8f808c,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_1f8f808c_b0ee21dc.wav,test,trial,coverage-04,3.978
+iany_1f8f808c_3e818a72,iany-s-1f8f808c,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_1f8f808c_3e818a72.wav,test,trial,nature-02,2.667
+iany_1f8f808c_355a260a,iany-s-1f8f808c,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_1f8f808c_355a260a.wav,test,trial,food-04,2.604
+iany_1f8f808c_c61545eb,iany-s-1f8f808c,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_1f8f808c_c61545eb.wav,test,trial,health-04,2.512
+iany_1f8f808c_44cd6bf2,iany-s-1f8f808c,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_1f8f808c_44cd6bf2.wav,test,trial,daily-04,3.11
+iany_1f8f808c_00c61046,iany-s-1f8f808c,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_1f8f808c_00c61046.wav,test,trial,daily-10,2.307
+iany_1f8f808c_b3a8d83c,iany-s-1f8f808c,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_1f8f808c_b3a8d83c.wav,test,trial,news-01,2.459
+iany_1f8f808c_098cc59f,iany-s-1f8f808c,female,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_1f8f808c_098cc59f.wav,test,trial,news-07,2.276
+iany_21c36386_f6794943,iany-s-21c36386,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_21c36386_f6794943.wav,test,enroll,numbers-01,3.439
+iany_21c36386_1b2b8696,iany-s-21c36386,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_21c36386_1b2b8696.wav,test,enroll,news-05,4.475
+iany_21c36386_7b8fd78a,iany-s-21c36386,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_21c36386_7b8fd78a.wav,test,enroll,news-03,5.029
+iany_21c36386_db05c5ab,iany-s-21c36386,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_21c36386_db05c5ab.wav,test,trial,places-07,4.38
+iany_21c36386_fecd5d63,iany-s-21c36386,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_21c36386_fecd5d63.wav,test,trial,questions-06,4.045
+iany_21c36386_4f4cd414,iany-s-21c36386,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_21c36386_4f4cd414.wav,test,trial,coverage-04,3.667
+iany_21c36386_af1b8693,iany-s-21c36386,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_21c36386_af1b8693.wav,test,trial,nature-02,3.665
+iany_21c36386_f84fb4d0,iany-s-21c36386,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_21c36386_f84fb4d0.wav,test,trial,food-04,4.744
+iany_21c36386_f5b0f7a3,iany-s-21c36386,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_21c36386_f5b0f7a3.wav,test,trial,coverage-07,3.475
+iany_21c36386_5b342eab,iany-s-21c36386,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_21c36386_5b342eab.wav,test,trial,health-04,3.55
+iany_21c36386_333eb997,iany-s-21c36386,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_21c36386_333eb997.wav,test,trial,numbers-04,2.243
+iany_21c36386_1931f569,iany-s-21c36386,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_21c36386_1931f569.wav,test,trial,daily-04,5.131
+iany_21c36386_e8d1aa6a,iany-s-21c36386,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_21c36386_e8d1aa6a.wav,test,trial,daily-10,3.107
+iany_24ace214_d3c801c8,iany-s-24ace214,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_24ace214_d3c801c8.wav,test,enroll,numbers-01,2.925
+iany_24ace214_5de6850a,iany-s-24ace214,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_24ace214_5de6850a.wav,test,enroll,news-05,4.021
+iany_24ace214_f3308e54,iany-s-24ace214,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_24ace214_f3308e54.wav,test,enroll,news-03,3.552
+iany_24ace214_4dfd586e,iany-s-24ace214,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_24ace214_4dfd586e.wav,test,trial,places-07,3.955
+iany_24ace214_d2efb3fb,iany-s-24ace214,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_24ace214_d2efb3fb.wav,test,trial,questions-06,2.295
+iany_24ace214_badc8d79,iany-s-24ace214,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_24ace214_badc8d79.wav,test,trial,coverage-04,3.575
+iany_24ace214_84274a7a,iany-s-24ace214,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_24ace214_84274a7a.wav,test,trial,nature-02,3.492
+iany_24ace214_9aed0c5d,iany-s-24ace214,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_24ace214_9aed0c5d.wav,test,trial,food-04,3.308
+iany_24ace214_571b0c77,iany-s-24ace214,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_24ace214_571b0c77.wav,test,trial,coverage-07,3.086
+iany_24ace214_c39f6e53,iany-s-24ace214,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_24ace214_c39f6e53.wav,test,trial,health-04,3.913
+iany_24ace214_410db0f6,iany-s-24ace214,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_24ace214_410db0f6.wav,test,trial,numbers-04,2.336
+iany_24ace214_eeb522ed,iany-s-24ace214,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_24ace214_eeb522ed.wav,test,trial,daily-04,3.625
+iany_24ace214_30fb6fd4,iany-s-24ace214,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_24ace214_30fb6fd4.wav,test,trial,daily-10,2.235
+iany_32bb69d3_bc3815f7,iany-s-32bb69d3,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_32bb69d3_bc3815f7.wav,test,enroll,numbers-01,2.615
+iany_32bb69d3_8934c5c6,iany-s-32bb69d3,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_32bb69d3_8934c5c6.wav,test,enroll,news-05,3.367
+iany_32bb69d3_20b6478b,iany-s-32bb69d3,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_32bb69d3_20b6478b.wav,test,enroll,news-03,3.984
+iany_32bb69d3_202d9d83,iany-s-32bb69d3,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_32bb69d3_202d9d83.wav,test,trial,places-07,3.825
+iany_32bb69d3_0026c305,iany-s-32bb69d3,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_32bb69d3_0026c305.wav,test,trial,questions-06,2.613
+iany_32bb69d3_6e834aa7,iany-s-32bb69d3,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_32bb69d3_6e834aa7.wav,test,trial,coverage-04,2.715
+iany_32bb69d3_231556f3,iany-s-32bb69d3,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_32bb69d3_231556f3.wav,test,trial,nature-02,3.855
+iany_32bb69d3_d638a15b,iany-s-32bb69d3,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_32bb69d3_d638a15b.wav,test,trial,food-04,2.94
+iany_32bb69d3_23a4bbbe,iany-s-32bb69d3,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_32bb69d3_23a4bbbe.wav,test,trial,coverage-07,2.695
+iany_32bb69d3_76a31c29,iany-s-32bb69d3,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_32bb69d3_76a31c29.wav,test,trial,health-04,2.915
+iany_32bb69d3_040661e8,iany-s-32bb69d3,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_32bb69d3_040661e8.wav,test,trial,daily-04,3.511
+iany_32bb69d3_4cd58360,iany-s-32bb69d3,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_32bb69d3_4cd58360.wav,test,trial,daily-10,2.655
+iany_32bb69d3_5e446897,iany-s-32bb69d3,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_32bb69d3_5e446897.wav,test,trial,coverage-03,2.793
+iany_36cfd93f_80ecf95a,iany-s-36cfd93f,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_36cfd93f_80ecf95a.wav,dev,enroll,numbers-01,4.158
+iany_36cfd93f_66d4b49a,iany-s-36cfd93f,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_36cfd93f_66d4b49a.wav,dev,enroll,news-05,3.69
+iany_36cfd93f_ebd8bce3,iany-s-36cfd93f,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_36cfd93f_ebd8bce3.wav,dev,enroll,news-03,3.533
+iany_36cfd93f_45f4fffd,iany-s-36cfd93f,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_36cfd93f_45f4fffd.wav,dev,trial,places-07,3.143
+iany_36cfd93f_0ae898ad,iany-s-36cfd93f,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_36cfd93f_0ae898ad.wav,dev,trial,questions-06,2.702
+iany_36cfd93f_2cd20270,iany-s-36cfd93f,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_36cfd93f_2cd20270.wav,dev,trial,coverage-04,3.14
+iany_36cfd93f_cbbbb59e,iany-s-36cfd93f,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_36cfd93f_cbbbb59e.wav,dev,trial,nature-02,2.981
+iany_36cfd93f_9f17ad05,iany-s-36cfd93f,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_36cfd93f_9f17ad05.wav,dev,trial,food-04,3.956
+iany_36cfd93f_30eeac65,iany-s-36cfd93f,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_36cfd93f_30eeac65.wav,dev,trial,coverage-07,4.245
+iany_36cfd93f_74536330,iany-s-36cfd93f,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_36cfd93f_74536330.wav,dev,trial,health-04,3.367
+iany_36cfd93f_44778c6d,iany-s-36cfd93f,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_36cfd93f_44778c6d.wav,dev,trial,numbers-04,2.955
+iany_36cfd93f_b5cbe8bb,iany-s-36cfd93f,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_36cfd93f_b5cbe8bb.wav,dev,trial,daily-04,2.444
+iany_36cfd93f_d578a752,iany-s-36cfd93f,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_36cfd93f_d578a752.wav,dev,trial,daily-10,2.262
+iany_37c81141_ecc419f1,iany-s-37c81141,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_37c81141_ecc419f1.wav,dev,enroll,food-04,5.085
+iany_37c81141_f335342a,iany-s-37c81141,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_37c81141_f335342a.wav,dev,enroll,coverage-07,3.305
+iany_37c81141_fc6ed545,iany-s-37c81141,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_37c81141_fc6ed545.wav,dev,enroll,health-04,3.565
+iany_37c81141_a10bb856,iany-s-37c81141,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_37c81141_a10bb856.wav,dev,trial,news-01,4.067
+iany_37c81141_48b2c6f8,iany-s-37c81141,female,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_37c81141_48b2c6f8.wav,dev,trial,news-07,5.156
+iany_37c81141_6b399e52,iany-s-37c81141,female,iany,សិស្សគ្រប់រូបត្រូវខិតខំរៀនសូត្រ,data/khm/clips/iany_37c81141_6b399e52.wav,dev,trial,school-03,2.615
+iany_37c81141_9aaafbc8,iany-s-37c81141,female,iany,ផ្កាឈូកនៅក្នុងស្រះ រីករាយពេលថ្ងៃរះ,data/khm/clips/iany_37c81141_9aaafbc8.wav,dev,trial,nature-04,5.261
+iany_37c81141_faf92300,iany-s-37c81141,female,iany,ហេតុអ្វីបានជាមេឃងងឹតយ៉ាងឆាប់,data/khm/clips/iany_37c81141_faf92300.wav,dev,trial,questions-03,3.695
+iany_37c81141_c46b3cdb,iany-s-37c81141,female,iany,ថ្ងៃនេះខ្ញុំក្រោកពីព្រលឹមទៅសាលារៀន,data/khm/clips/iany_37c81141_c46b3cdb.wav,dev,trial,daily-01,3.895
+iany_37c81141_58a96ecd,iany-s-37c81141,female,iany,នៅរដូវវស្សា ភ្លៀងធ្លាក់ច្រើននិងទន្លេឡើងទឹក,data/khm/clips/iany_37c81141_58a96ecd.wav,dev,trial,nature-01,4.215
+iany_37c81141_b579ed2e,iany-s-37c81141,female,iany,ខ្ញុំចង់ក្លាយជាគ្រូបង្រៀននៅថ្ងៃអនាគត,data/khm/clips/iany_37c81141_b579ed2e.wav,dev,trial,school-10,4.916
+iany_37c81141_a24c6f9c,iany-s-37c81141,female,iany,រដ្ឋាភិបាលបានប្រកាសគម្រោងអភិវឌ្ឍថ្មី,data/khm/clips/iany_37c81141_a24c6f9c.wav,dev,trial,news-02,3.98
+iany_37c81141_6bf3f2c8,iany-s-37c81141,female,iany,សត្វស្លាបហើរនៅលើមេឃពេលព្រឹកព្រលឹម,data/khm/clips/iany_37c81141_6bf3f2c8.wav,dev,trial,nature-03,3.81
+iany_427db163_e71f10b5,iany-s-427db163,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_427db163_e71f10b5.wav,test,enroll,numbers-01,2.775
+iany_427db163_ed14c157,iany-s-427db163,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_427db163_ed14c157.wav,test,enroll,news-05,3.795
+iany_427db163_0b914421,iany-s-427db163,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_427db163_0b914421.wav,test,enroll,news-03,4.207
+iany_427db163_0da8868c,iany-s-427db163,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_427db163_0da8868c.wav,test,trial,places-07,3.524
+iany_427db163_c6eff376,iany-s-427db163,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_427db163_c6eff376.wav,test,trial,questions-06,2.505
+iany_427db163_acdd41a5,iany-s-427db163,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_427db163_acdd41a5.wav,test,trial,coverage-04,2.575
+iany_427db163_e7238ecd,iany-s-427db163,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_427db163_e7238ecd.wav,test,trial,nature-02,3.185
+iany_427db163_31337ec1,iany-s-427db163,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_427db163_31337ec1.wav,test,trial,food-04,3.215
+iany_427db163_f80e0102,iany-s-427db163,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_427db163_f80e0102.wav,test,trial,coverage-07,2.915
+iany_427db163_4b973261,iany-s-427db163,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_427db163_4b973261.wav,test,trial,health-04,3.062
+iany_427db163_af7f4757,iany-s-427db163,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_427db163_af7f4757.wav,test,trial,numbers-04,2.795
+iany_427db163_7ba2f565,iany-s-427db163,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_427db163_7ba2f565.wav,test,trial,daily-04,3.287
+iany_427db163_ea91732b,iany-s-427db163,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_427db163_ea91732b.wav,test,trial,daily-10,2.577
+iany_4609f57a_21286ab4,iany-s-4609f57a,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_4609f57a_21286ab4.wav,dev,enroll,places-07,3.875
+iany_4609f57a_30f3881a,iany-s-4609f57a,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_4609f57a_30f3881a.wav,dev,enroll,nature-02,3.685
+iany_4609f57a_3a178b0a,iany-s-4609f57a,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_4609f57a_3a178b0a.wav,dev,enroll,food-04,2.945
+iany_4609f57a_9272ce46,iany-s-4609f57a,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_4609f57a_9272ce46.wav,dev,trial,health-04,2.715
+iany_4609f57a_4f28f485,iany-s-4609f57a,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_4609f57a_4f28f485.wav,dev,trial,numbers-04,2.145
+iany_4609f57a_d4391a1a,iany-s-4609f57a,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_4609f57a_d4391a1a.wav,dev,trial,daily-10,2.955
+iany_4609f57a_c09cfd11,iany-s-4609f57a,male,iany,សូមលាងដៃឲ្យបានស្អាតមុនពេលបរិភោគ,data/khm/clips/iany_4609f57a_c09cfd11.wav,dev,trial,health-02,4.435
+iany_4609f57a_4e9fd207,iany-s-4609f57a,male,iany,សៀវភៅនេះនិយាយអំពីប្រវត្តិសាស្ត្រខ្មែរ,data/khm/clips/iany_4609f57a_4e9fd207.wav,dev,trial,school-05,3.067
+iany_4609f57a_cea70d7d,iany-s-4609f57a,male,iany,ហេតុអ្វីបានជាមេឃងងឹតយ៉ាងឆាប់,data/khm/clips/iany_4609f57a_cea70d7d.wav,dev,trial,questions-03,3.291
+iany_4609f57a_1e8ebb6c,iany-s-4609f57a,male,iany,នៅរដូវវស្សា ភ្លៀងធ្លាក់ច្រើននិងទន្លេឡើងទឹក,data/khm/clips/iany_4609f57a_1e8ebb6c.wav,dev,trial,nature-01,4.335
+iany_4609f57a_e40e36d3,iany-s-4609f57a,male,iany,ឆ្នេរសមុទ្រក្រុងព្រះសីហនុ ស្រស់ស្អាតណាស់,data/khm/clips/iany_4609f57a_e40e36d3.wav,dev,trial,places-05,2.375
+iany_4609f57a_54588fec,iany-s-4609f57a,male,iany,គ្រូបង្រៀនពួកយើងឲ្យចេះអាននិងសរសេរ,data/khm/clips/iany_4609f57a_54588fec.wav,dev,trial,school-02,2.215
+iany_4609f57a_24cc3f99,iany-s-4609f57a,male,iany,សូមទោស ខ្ញុំមកយឺតបន្តិច,data/khm/clips/iany_4609f57a_24cc3f99.wav,dev,trial,greet-06,2.335
+iany_49b4ab7e_08b22d9c,iany-s-49b4ab7e,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_49b4ab7e_08b22d9c.wav,test,enroll,numbers-01,3.889
+iany_49b4ab7e_f6f6ffcf,iany-s-49b4ab7e,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_49b4ab7e_f6f6ffcf.wav,test,enroll,news-05,4.895
+iany_49b4ab7e_a2c7227b,iany-s-49b4ab7e,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_49b4ab7e_a2c7227b.wav,test,enroll,news-03,5.745
+iany_49b4ab7e_865b8dfe,iany-s-49b4ab7e,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_49b4ab7e_865b8dfe.wav,test,trial,places-07,5.431
+iany_49b4ab7e_c34786d8,iany-s-49b4ab7e,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_49b4ab7e_c34786d8.wav,test,trial,questions-06,3.595
+iany_49b4ab7e_060cdfd7,iany-s-49b4ab7e,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_49b4ab7e_060cdfd7.wav,test,trial,coverage-04,4.115
+iany_49b4ab7e_b33f5e8d,iany-s-49b4ab7e,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_49b4ab7e_b33f5e8d.wav,test,trial,nature-02,5.105
+iany_49b4ab7e_0a44a434,iany-s-49b4ab7e,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_49b4ab7e_0a44a434.wav,test,trial,food-04,4.479
+iany_49b4ab7e_2261adee,iany-s-49b4ab7e,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_49b4ab7e_2261adee.wav,test,trial,coverage-07,3.895
+iany_49b4ab7e_8f88cd1f,iany-s-49b4ab7e,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_49b4ab7e_8f88cd1f.wav,test,trial,health-04,4.965
+iany_49b4ab7e_31fde4aa,iany-s-49b4ab7e,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_49b4ab7e_31fde4aa.wav,test,trial,numbers-04,3.397
+iany_49b4ab7e_eb940730,iany-s-49b4ab7e,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_49b4ab7e_eb940730.wav,test,trial,daily-04,4.667
+iany_49b4ab7e_2f5f47ae,iany-s-49b4ab7e,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_49b4ab7e_2f5f47ae.wav,test,trial,daily-10,4.494
+iany_600bbcad_325d924e,iany-s-600bbcad,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_600bbcad_325d924e.wav,test,enroll,numbers-01,5.151
+iany_600bbcad_2f2a63e7,iany-s-600bbcad,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_600bbcad_2f2a63e7.wav,test,enroll,news-05,4.621
+iany_600bbcad_9c1b9049,iany-s-600bbcad,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_600bbcad_9c1b9049.wav,test,enroll,news-03,3.881
+iany_600bbcad_cd20a24b,iany-s-600bbcad,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_600bbcad_cd20a24b.wav,test,trial,places-07,3.575
+iany_600bbcad_820d468d,iany-s-600bbcad,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_600bbcad_820d468d.wav,test,trial,questions-06,2.865
+iany_600bbcad_aaadaf52,iany-s-600bbcad,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_600bbcad_aaadaf52.wav,test,trial,coverage-04,4.314
+iany_600bbcad_65c4632c,iany-s-600bbcad,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_600bbcad_65c4632c.wav,test,trial,nature-02,3.155
+iany_600bbcad_6ca96fb7,iany-s-600bbcad,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_600bbcad_6ca96fb7.wav,test,trial,food-04,3.541
+iany_600bbcad_899c3851,iany-s-600bbcad,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_600bbcad_899c3851.wav,test,trial,coverage-07,3.215
+iany_600bbcad_7b05a074,iany-s-600bbcad,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_600bbcad_7b05a074.wav,test,trial,health-04,4.24
+iany_600bbcad_3f054dd0,iany-s-600bbcad,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_600bbcad_3f054dd0.wav,test,trial,numbers-04,2.951
+iany_600bbcad_10f7caf3,iany-s-600bbcad,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_600bbcad_10f7caf3.wav,test,trial,daily-04,3.805
+iany_600bbcad_4aa14a48,iany-s-600bbcad,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_600bbcad_4aa14a48.wav,test,trial,daily-10,4.884
+iany_62a7ca7a_1b607837,iany-s-62a7ca7a,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_62a7ca7a_1b607837.wav,dev,enroll,numbers-01,3.037
+iany_62a7ca7a_193b578b,iany-s-62a7ca7a,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_62a7ca7a_193b578b.wav,dev,enroll,news-05,3.782
+iany_62a7ca7a_63b24c56,iany-s-62a7ca7a,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_62a7ca7a_63b24c56.wav,dev,enroll,news-03,3.789
+iany_62a7ca7a_58643ad1,iany-s-62a7ca7a,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_62a7ca7a_58643ad1.wav,dev,trial,places-07,3.675
+iany_62a7ca7a_9a4bc2a2,iany-s-62a7ca7a,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_62a7ca7a_9a4bc2a2.wav,dev,trial,questions-06,2.689
+iany_62a7ca7a_77780a4c,iany-s-62a7ca7a,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_62a7ca7a_77780a4c.wav,dev,trial,coverage-04,2.43
+iany_62a7ca7a_b8e3bce1,iany-s-62a7ca7a,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_62a7ca7a_b8e3bce1.wav,dev,trial,nature-02,3.29
+iany_62a7ca7a_bc30a622,iany-s-62a7ca7a,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_62a7ca7a_bc30a622.wav,dev,trial,food-04,2.78
+iany_62a7ca7a_4dbf8398,iany-s-62a7ca7a,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_62a7ca7a_4dbf8398.wav,dev,trial,coverage-07,3.035
+iany_62a7ca7a_f9117f24,iany-s-62a7ca7a,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_62a7ca7a_f9117f24.wav,dev,trial,health-04,2.864
+iany_62a7ca7a_05473389,iany-s-62a7ca7a,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_62a7ca7a_05473389.wav,dev,trial,numbers-04,2.605
+iany_62a7ca7a_de344a79,iany-s-62a7ca7a,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_62a7ca7a_de344a79.wav,dev,trial,daily-04,3.036
+iany_62a7ca7a_b8ea20bc,iany-s-62a7ca7a,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_62a7ca7a_b8ea20bc.wav,dev,trial,daily-10,2.611
+iany_707a4c7a_f373befd,iany-s-707a4c7a,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_707a4c7a_f373befd.wav,test,enroll,numbers-01,4.537
+iany_707a4c7a_c2e806bf,iany-s-707a4c7a,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_707a4c7a_c2e806bf.wav,test,enroll,news-05,4.637
+iany_707a4c7a_1d8b082e,iany-s-707a4c7a,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_707a4c7a_1d8b082e.wav,test,enroll,news-03,5.192
+iany_707a4c7a_7d49538f,iany-s-707a4c7a,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_707a4c7a_7d49538f.wav,test,trial,places-07,6.624
+iany_707a4c7a_9898ebe0,iany-s-707a4c7a,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_707a4c7a_9898ebe0.wav,test,trial,questions-06,2.948
+iany_707a4c7a_48862362,iany-s-707a4c7a,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_707a4c7a_48862362.wav,test,trial,coverage-04,4.06
+iany_707a4c7a_0be176ce,iany-s-707a4c7a,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_707a4c7a_0be176ce.wav,test,trial,nature-02,5.174
+iany_707a4c7a_f07ce7d3,iany-s-707a4c7a,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_707a4c7a_f07ce7d3.wav,test,trial,food-04,4.299
+iany_707a4c7a_4ce133e9,iany-s-707a4c7a,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_707a4c7a_4ce133e9.wav,test,trial,coverage-07,4.834
+iany_707a4c7a_a39c9c3d,iany-s-707a4c7a,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_707a4c7a_a39c9c3d.wav,test,trial,health-04,5.179
+iany_707a4c7a_a7b59ce8,iany-s-707a4c7a,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_707a4c7a_a7b59ce8.wav,test,trial,numbers-04,2.638
+iany_707a4c7a_ec6b242a,iany-s-707a4c7a,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_707a4c7a_ec6b242a.wav,test,trial,daily-04,5.168
+iany_707a4c7a_d81b4554,iany-s-707a4c7a,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_707a4c7a_d81b4554.wav,test,trial,daily-10,4.116
+iany_72adae69_17ec2d03,iany-s-72adae69,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_72adae69_17ec2d03.wav,dev,enroll,numbers-01,2.655
+iany_72adae69_464ee65e,iany-s-72adae69,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_72adae69_464ee65e.wav,dev,enroll,news-05,4.295
+iany_72adae69_5d0ffba5,iany-s-72adae69,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_72adae69_5d0ffba5.wav,dev,enroll,news-03,3.78
+iany_72adae69_57b4e9c6,iany-s-72adae69,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_72adae69_57b4e9c6.wav,dev,trial,places-07,4.025
+iany_72adae69_bdca30ff,iany-s-72adae69,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_72adae69_bdca30ff.wav,dev,trial,questions-06,2.601
+iany_72adae69_1450578d,iany-s-72adae69,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_72adae69_1450578d.wav,dev,trial,coverage-04,2.625
+iany_72adae69_0c0c02d7,iany-s-72adae69,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_72adae69_0c0c02d7.wav,dev,trial,nature-02,3.278
+iany_72adae69_fe478101,iany-s-72adae69,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_72adae69_fe478101.wav,dev,trial,food-04,2.995
+iany_72adae69_d22b6f4d,iany-s-72adae69,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_72adae69_d22b6f4d.wav,dev,trial,coverage-07,2.825
+iany_72adae69_77ac0a37,iany-s-72adae69,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_72adae69_77ac0a37.wav,dev,trial,health-04,3.815
+iany_72adae69_3498ff5f,iany-s-72adae69,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_72adae69_3498ff5f.wav,dev,trial,daily-04,3.525
+iany_72adae69_e05d6781,iany-s-72adae69,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_72adae69_e05d6781.wav,dev,trial,daily-10,2.621
+iany_72adae69_836eba2e,iany-s-72adae69,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_72adae69_836eba2e.wav,dev,trial,coverage-03,2.625
+iany_74711647_5a27f189,iany-s-74711647,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_74711647_5a27f189.wav,test,enroll,news-03,3.19
+iany_74711647_30fb588e,iany-s-74711647,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_74711647_30fb588e.wav,test,enroll,nature-02,2.915
+iany_74711647_24359421,iany-s-74711647,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_74711647_24359421.wav,test,enroll,health-04,4.437
+iany_74711647_9bc9949e,iany-s-74711647,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_74711647_9bc9949e.wav,test,trial,daily-04,4.437
+iany_74711647_5b7b2f9c,iany-s-74711647,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_74711647_5b7b2f9c.wav,test,trial,coverage-03,4.011
+iany_74711647_1bef7b9a,iany-s-74711647,male,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_74711647_1bef7b9a.wav,test,trial,news-07,5.145
+iany_74711647_ec67e6ca,iany-s-74711647,male,iany,សិស្សគ្រប់រូបត្រូវខិតខំរៀនសូត្រ,data/khm/clips/iany_74711647_ec67e6ca.wav,test,trial,school-03,2.645
+iany_74711647_a57216cf,iany-s-74711647,male,iany,បងប្អូនយើងជួយគ្នាធ្វើកិច្ចការផ្ទះ,data/khm/clips/iany_74711647_a57216cf.wav,test,trial,family-03,3.644
+iany_74711647_629cdbcf,iany-s-74711647,male,iany,សូមលាងដៃឲ្យបានស្អាតមុនពេលបរិភោគ,data/khm/clips/iany_74711647_629cdbcf.wav,test,trial,health-02,2.415
+iany_74711647_3f073f54,iany-s-74711647,male,iany,គ្រូបង្រៀនពួកយើងឲ្យចេះអាននិងសរសេរ,data/khm/clips/iany_74711647_3f073f54.wav,test,trial,school-02,2.935
+iany_74711647_75a2a412,iany-s-74711647,male,iany,ជម្រាបលា ថ្ងៃស្អែកជួបគ្នាទៀត,data/khm/clips/iany_74711647_75a2a412.wav,test,trial,greet-08,2.945
+iany_74711647_74834072,iany-s-74711647,male,iany,យើងទៅលេងផ្ទះជីតានៅចុងសប្ដាហ៍,data/khm/clips/iany_74711647_74834072.wav,test,trial,family-04,3.183
+iany_74711647_39a5453a,iany-s-74711647,male,iany,ទ្រព្យសម្បត្ដិវប្បធម៌ខ្មែរ គួរឲ្យមោទនភាព,data/khm/clips/iany_74711647_39a5453a.wav,test,trial,coverage-05,2.797
+iany_74a486db_fd0c98a2,iany-s-74a486db,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_74a486db_fd0c98a2.wav,test,enroll,numbers-01,2.743
+iany_74a486db_0614100e,iany-s-74a486db,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_74a486db_0614100e.wav,test,enroll,news-05,3.636
+iany_74a486db_51650305,iany-s-74a486db,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_74a486db_51650305.wav,test,enroll,news-03,4.235
+iany_74a486db_ad28e57d,iany-s-74a486db,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_74a486db_ad28e57d.wav,test,trial,places-07,4.176
+iany_74a486db_1817d60e,iany-s-74a486db,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_74a486db_1817d60e.wav,test,trial,questions-06,3.616
+iany_74a486db_41b74682,iany-s-74a486db,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_74a486db_41b74682.wav,test,trial,coverage-04,3.151
+iany_74a486db_05a32f39,iany-s-74a486db,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_74a486db_05a32f39.wav,test,trial,nature-02,3.541
+iany_74a486db_0ad20adc,iany-s-74a486db,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_74a486db_0ad20adc.wav,test,trial,food-04,3.287
+iany_74a486db_e1c015c0,iany-s-74a486db,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_74a486db_e1c015c0.wav,test,trial,coverage-07,3.293
+iany_74a486db_f728552f,iany-s-74a486db,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_74a486db_f728552f.wav,test,trial,health-04,4.315
+iany_74a486db_1e96502f,iany-s-74a486db,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_74a486db_1e96502f.wav,test,trial,numbers-04,2.875
+iany_74a486db_f4c8cb7c,iany-s-74a486db,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_74a486db_f4c8cb7c.wav,test,trial,daily-04,5.069
+iany_74a486db_69962f46,iany-s-74a486db,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_74a486db_69962f46.wav,test,trial,daily-10,3.172
+iany_7c7ad67c_24fc1c1c,iany-s-7c7ad67c,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_7c7ad67c_24fc1c1c.wav,test,enroll,numbers-01,3.025
+iany_7c7ad67c_50fce379,iany-s-7c7ad67c,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_7c7ad67c_50fce379.wav,test,enroll,news-05,4.785
+iany_7c7ad67c_83ed3600,iany-s-7c7ad67c,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_7c7ad67c_83ed3600.wav,test,enroll,news-03,4.315
+iany_7c7ad67c_00b9380a,iany-s-7c7ad67c,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_7c7ad67c_00b9380a.wav,test,trial,places-07,3.575
+iany_7c7ad67c_f80e828a,iany-s-7c7ad67c,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_7c7ad67c_f80e828a.wav,test,trial,questions-06,3.111
+iany_7c7ad67c_1500936b,iany-s-7c7ad67c,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_7c7ad67c_1500936b.wav,test,trial,coverage-04,2.655
+iany_7c7ad67c_4c3329e6,iany-s-7c7ad67c,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_7c7ad67c_4c3329e6.wav,test,trial,nature-02,5.345
+iany_7c7ad67c_d418c904,iany-s-7c7ad67c,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_7c7ad67c_d418c904.wav,test,trial,food-04,3.838
+iany_7c7ad67c_12b60d2a,iany-s-7c7ad67c,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_7c7ad67c_12b60d2a.wav,test,trial,coverage-07,2.905
+iany_7c7ad67c_a3c0b5a9,iany-s-7c7ad67c,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_7c7ad67c_a3c0b5a9.wav,test,trial,health-04,3.395
+iany_7c7ad67c_2d019436,iany-s-7c7ad67c,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_7c7ad67c_2d019436.wav,test,trial,numbers-04,2.375
+iany_7c7ad67c_70feea72,iany-s-7c7ad67c,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_7c7ad67c_70feea72.wav,test,trial,daily-04,2.995
+iany_7c7ad67c_6be84388,iany-s-7c7ad67c,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_7c7ad67c_6be84388.wav,test,trial,daily-10,2.864
+iany_914926eb_5884f240,iany-s-914926eb,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_914926eb_5884f240.wav,test,enroll,numbers-01,2.545
+iany_914926eb_811492ed,iany-s-914926eb,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_914926eb_811492ed.wav,test,enroll,news-05,2.912
+iany_914926eb_f91a53dc,iany-s-914926eb,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_914926eb_f91a53dc.wav,test,enroll,news-03,3.908
+iany_914926eb_4ba46ad8,iany-s-914926eb,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_914926eb_4ba46ad8.wav,test,trial,places-07,3.491
+iany_914926eb_e4fd5b6d,iany-s-914926eb,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_914926eb_e4fd5b6d.wav,test,trial,questions-06,2.525
+iany_914926eb_e2286cf7,iany-s-914926eb,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_914926eb_e2286cf7.wav,test,trial,coverage-04,2.075
+iany_914926eb_dae0bf3b,iany-s-914926eb,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_914926eb_dae0bf3b.wav,test,trial,nature-02,2.799
+iany_914926eb_4ce113af,iany-s-914926eb,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_914926eb_4ce113af.wav,test,trial,food-04,2.734
+iany_914926eb_2f289643,iany-s-914926eb,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_914926eb_2f289643.wav,test,trial,coverage-07,2.515
+iany_914926eb_55c0ea8f,iany-s-914926eb,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_914926eb_55c0ea8f.wav,test,trial,health-04,2.615
+iany_914926eb_1806f865,iany-s-914926eb,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_914926eb_1806f865.wav,test,trial,numbers-04,2.395
+iany_914926eb_a2529910,iany-s-914926eb,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_914926eb_a2529910.wav,test,trial,daily-04,3.552
+iany_914926eb_041cd222,iany-s-914926eb,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_914926eb_041cd222.wav,test,trial,daily-10,2.403
+iany_94b9b65e_e054e476,iany-s-94b9b65e,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_94b9b65e_e054e476.wav,test,enroll,numbers-01,5.882
+iany_94b9b65e_141001aa,iany-s-94b9b65e,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_94b9b65e_141001aa.wav,test,enroll,news-05,6.505
+iany_94b9b65e_40f766bd,iany-s-94b9b65e,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_94b9b65e_40f766bd.wav,test,enroll,news-03,5.895
+iany_94b9b65e_1dc1c39d,iany-s-94b9b65e,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_94b9b65e_1dc1c39d.wav,test,trial,places-07,4.492
+iany_94b9b65e_1c8d3bd5,iany-s-94b9b65e,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_94b9b65e_1c8d3bd5.wav,test,trial,questions-06,3.256
+iany_94b9b65e_5b886d10,iany-s-94b9b65e,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_94b9b65e_5b886d10.wav,test,trial,coverage-04,4.041
+iany_94b9b65e_6bd69316,iany-s-94b9b65e,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_94b9b65e_6bd69316.wav,test,trial,nature-02,5.84
+iany_94b9b65e_531e80f4,iany-s-94b9b65e,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_94b9b65e_531e80f4.wav,test,trial,food-04,5.204
+iany_94b9b65e_b9564898,iany-s-94b9b65e,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_94b9b65e_b9564898.wav,test,trial,coverage-07,4.054
+iany_94b9b65e_68211233,iany-s-94b9b65e,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_94b9b65e_68211233.wav,test,trial,health-04,4.128
+iany_94b9b65e_b8f2fdf3,iany-s-94b9b65e,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_94b9b65e_b8f2fdf3.wav,test,trial,numbers-04,3.116
+iany_94b9b65e_5b58e899,iany-s-94b9b65e,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_94b9b65e_5b58e899.wav,test,trial,daily-04,4.395
+iany_94b9b65e_bceeb4fc,iany-s-94b9b65e,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_94b9b65e_bceeb4fc.wav,test,trial,daily-10,5.584
+iany_a6cd7dca_d5ce774a,iany-s-a6cd7dca,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_a6cd7dca_d5ce774a.wav,test,enroll,numbers-01,3.685
+iany_a6cd7dca_1086f0c3,iany-s-a6cd7dca,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_a6cd7dca_1086f0c3.wav,test,enroll,news-05,3.705
+iany_a6cd7dca_cdbf6630,iany-s-a6cd7dca,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_a6cd7dca_cdbf6630.wav,test,enroll,news-03,6.145
+iany_a6cd7dca_4273084b,iany-s-a6cd7dca,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_a6cd7dca_4273084b.wav,test,trial,places-07,4.915
+iany_a6cd7dca_1e3558ad,iany-s-a6cd7dca,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_a6cd7dca_1e3558ad.wav,test,trial,questions-06,3.405
+iany_a6cd7dca_bbb2242f,iany-s-a6cd7dca,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_a6cd7dca_bbb2242f.wav,test,trial,coverage-04,3.495
+iany_a6cd7dca_df09d892,iany-s-a6cd7dca,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_a6cd7dca_df09d892.wav,test,trial,nature-02,4.315
+iany_a6cd7dca_10985c30,iany-s-a6cd7dca,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_a6cd7dca_10985c30.wav,test,trial,food-04,4.275
+iany_a6cd7dca_777a6b4e,iany-s-a6cd7dca,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_a6cd7dca_777a6b4e.wav,test,trial,coverage-07,4.215
+iany_a6cd7dca_5bdaae52,iany-s-a6cd7dca,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_a6cd7dca_5bdaae52.wav,test,trial,health-04,4.355
+iany_a6cd7dca_05a5c28f,iany-s-a6cd7dca,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_a6cd7dca_05a5c28f.wav,test,trial,numbers-04,2.835
+iany_a6cd7dca_d7fa18db,iany-s-a6cd7dca,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_a6cd7dca_d7fa18db.wav,test,trial,daily-04,4.385
+iany_a6cd7dca_94172338,iany-s-a6cd7dca,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_a6cd7dca_94172338.wav,test,trial,daily-10,4.015
+iany_ab586c1d_1ef975ed,iany-s-ab586c1d,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_ab586c1d_1ef975ed.wav,test,enroll,numbers-01,3.325
+iany_ab586c1d_8b3a2256,iany-s-ab586c1d,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_ab586c1d_8b3a2256.wav,test,enroll,news-05,3.975
+iany_ab586c1d_ab3b1c2f,iany-s-ab586c1d,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_ab586c1d_ab3b1c2f.wav,test,enroll,news-03,4.75
+iany_ab586c1d_98b3371e,iany-s-ab586c1d,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_ab586c1d_98b3371e.wav,test,trial,places-07,4.465
+iany_ab586c1d_7d577a2c,iany-s-ab586c1d,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_ab586c1d_7d577a2c.wav,test,trial,questions-06,3.105
+iany_ab586c1d_e6012b7c,iany-s-ab586c1d,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_ab586c1d_e6012b7c.wav,test,trial,coverage-04,3.195
+iany_ab586c1d_d3f55a35,iany-s-ab586c1d,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_ab586c1d_d3f55a35.wav,test,trial,nature-02,3.125
+iany_ab586c1d_0a63eddc,iany-s-ab586c1d,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_ab586c1d_0a63eddc.wav,test,trial,food-04,4.185
+iany_ab586c1d_428a3167,iany-s-ab586c1d,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_ab586c1d_428a3167.wav,test,trial,coverage-07,4.095
+iany_ab586c1d_6a68be09,iany-s-ab586c1d,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_ab586c1d_6a68be09.wav,test,trial,health-04,4.175
+iany_ab586c1d_6752a2be,iany-s-ab586c1d,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_ab586c1d_6752a2be.wav,test,trial,numbers-04,3.107
+iany_ab586c1d_f47d6d0a,iany-s-ab586c1d,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_ab586c1d_f47d6d0a.wav,test,trial,daily-04,6.065
+iany_ab586c1d_8ca4a00d,iany-s-ab586c1d,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_ab586c1d_8ca4a00d.wav,test,trial,daily-10,4.015
+iany_ad89c739_9d48b63e,iany-s-ad89c739,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_ad89c739_9d48b63e.wav,test,enroll,numbers-01,3.375
+iany_ad89c739_2c179d54,iany-s-ad89c739,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_ad89c739_2c179d54.wav,test,enroll,news-05,3.435
+iany_ad89c739_b351aa15,iany-s-ad89c739,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_ad89c739_b351aa15.wav,test,enroll,news-03,4.525
+iany_ad89c739_86e85a57,iany-s-ad89c739,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_ad89c739_86e85a57.wav,test,trial,places-07,5.385
+iany_ad89c739_2db043d9,iany-s-ad89c739,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_ad89c739_2db043d9.wav,test,trial,questions-06,2.785
+iany_ad89c739_7457bf91,iany-s-ad89c739,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_ad89c739_7457bf91.wav,test,trial,coverage-04,3.285
+iany_ad89c739_9a79a01c,iany-s-ad89c739,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_ad89c739_9a79a01c.wav,test,trial,nature-02,3.765
+iany_ad89c739_0a235545,iany-s-ad89c739,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_ad89c739_0a235545.wav,test,trial,food-04,3.145
+iany_ad89c739_011f3c84,iany-s-ad89c739,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_ad89c739_011f3c84.wav,test,trial,coverage-07,3.055
+iany_ad89c739_4fc9c372,iany-s-ad89c739,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_ad89c739_4fc9c372.wav,test,trial,health-04,4.115
+iany_ad89c739_e609b9d5,iany-s-ad89c739,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_ad89c739_e609b9d5.wav,test,trial,daily-04,3.965
+iany_ad89c739_4ca9d975,iany-s-ad89c739,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_ad89c739_4ca9d975.wav,test,trial,daily-10,3.035
+iany_ad89c739_54506996,iany-s-ad89c739,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_ad89c739_54506996.wav,test,trial,coverage-03,2.965
+iany_b26d4eb1_01d6b174,iany-s-b26d4eb1,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_b26d4eb1_01d6b174.wav,dev,enroll,numbers-01,2.955
+iany_b26d4eb1_a6048bc4,iany-s-b26d4eb1,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_b26d4eb1_a6048bc4.wav,dev,enroll,news-05,3.425
+iany_b26d4eb1_7943f82c,iany-s-b26d4eb1,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_b26d4eb1_7943f82c.wav,dev,enroll,news-03,3.715
+iany_b26d4eb1_daa777d1,iany-s-b26d4eb1,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_b26d4eb1_daa777d1.wav,dev,trial,places-07,3.315
+iany_b26d4eb1_04ea2289,iany-s-b26d4eb1,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_b26d4eb1_04ea2289.wav,dev,trial,questions-06,2.025
+iany_b26d4eb1_efe89623,iany-s-b26d4eb1,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_b26d4eb1_efe89623.wav,dev,trial,coverage-04,2.395
+iany_b26d4eb1_97b0baea,iany-s-b26d4eb1,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_b26d4eb1_97b0baea.wav,dev,trial,nature-02,2.965
+iany_b26d4eb1_a40c7bbb,iany-s-b26d4eb1,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_b26d4eb1_a40c7bbb.wav,dev,trial,food-04,2.725
+iany_b26d4eb1_319515a8,iany-s-b26d4eb1,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_b26d4eb1_319515a8.wav,dev,trial,coverage-07,2.485
+iany_b26d4eb1_86ef4028,iany-s-b26d4eb1,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_b26d4eb1_86ef4028.wav,dev,trial,health-04,3.19
+iany_b26d4eb1_ec59eab9,iany-s-b26d4eb1,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_b26d4eb1_ec59eab9.wav,dev,trial,daily-04,2.975
+iany_b26d4eb1_aa164bd9,iany-s-b26d4eb1,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_b26d4eb1_aa164bd9.wav,dev,trial,daily-10,2.475
+iany_b26d4eb1_ed7cf7b9,iany-s-b26d4eb1,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_b26d4eb1_ed7cf7b9.wav,dev,trial,coverage-03,2.695
+iany_b34d48db_60f4e320,iany-s-b34d48db,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_b34d48db_60f4e320.wav,test,enroll,numbers-01,3.681
+iany_b34d48db_5315459d,iany-s-b34d48db,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_b34d48db_5315459d.wav,test,enroll,news-05,7.295
+iany_b34d48db_fad8f74e,iany-s-b34d48db,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_b34d48db_fad8f74e.wav,test,enroll,news-03,4.915
+iany_b34d48db_31efd0c5,iany-s-b34d48db,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_b34d48db_31efd0c5.wav,test,trial,places-07,5.474
+iany_b34d48db_015c0032,iany-s-b34d48db,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_b34d48db_015c0032.wav,test,trial,questions-06,2.67
+iany_b34d48db_1df8544f,iany-s-b34d48db,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_b34d48db_1df8544f.wav,test,trial,coverage-04,3.915
+iany_b34d48db_2aea604f,iany-s-b34d48db,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_b34d48db_2aea604f.wav,test,trial,nature-02,4.335
+iany_b34d48db_eff6d376,iany-s-b34d48db,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_b34d48db_eff6d376.wav,test,trial,food-04,6.955
+iany_b34d48db_cf28c21d,iany-s-b34d48db,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_b34d48db_cf28c21d.wav,test,trial,coverage-07,2.99
+iany_b34d48db_266fe5b5,iany-s-b34d48db,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_b34d48db_266fe5b5.wav,test,trial,health-04,4.675
+iany_b34d48db_bd3d73ef,iany-s-b34d48db,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_b34d48db_bd3d73ef.wav,test,trial,numbers-04,3.105
+iany_b34d48db_4ba029c4,iany-s-b34d48db,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_b34d48db_4ba029c4.wav,test,trial,daily-04,4.825
+iany_b34d48db_950a906e,iany-s-b34d48db,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_b34d48db_950a906e.wav,test,trial,daily-10,4.178
+iany_b643351e_e8b053b1,iany-s-b643351e,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_b643351e_e8b053b1.wav,test,enroll,numbers-01,2.589
+iany_b643351e_9189420a,iany-s-b643351e,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_b643351e_9189420a.wav,test,enroll,news-05,3.837
+iany_b643351e_626fed39,iany-s-b643351e,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_b643351e_626fed39.wav,test,enroll,news-03,3.665
+iany_b643351e_7f73ac38,iany-s-b643351e,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_b643351e_7f73ac38.wav,test,trial,places-07,3.622
+iany_b643351e_bf022bb7,iany-s-b643351e,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_b643351e_bf022bb7.wav,test,trial,questions-06,2.111
+iany_b643351e_e683f221,iany-s-b643351e,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_b643351e_e683f221.wav,test,trial,coverage-04,2.503
+iany_b643351e_015b31cc,iany-s-b643351e,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_b643351e_015b31cc.wav,test,trial,nature-02,3.866
+iany_b643351e_f0b6bb14,iany-s-b643351e,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_b643351e_f0b6bb14.wav,test,trial,food-04,3.163
+iany_b643351e_7bf7b784,iany-s-b643351e,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_b643351e_7bf7b784.wav,test,trial,coverage-07,3.189
+iany_b643351e_e8064b6a,iany-s-b643351e,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_b643351e_e8064b6a.wav,test,trial,health-04,3.113
+iany_b643351e_6115c487,iany-s-b643351e,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_b643351e_6115c487.wav,test,trial,daily-04,3.259
+iany_b643351e_18298059,iany-s-b643351e,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_b643351e_18298059.wav,test,trial,daily-10,2.54
+iany_b643351e_c1887ada,iany-s-b643351e,female,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_b643351e_c1887ada.wav,test,trial,coverage-03,3.099
+iany_bb919e1f_35bf5683,iany-s-bb919e1f,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_bb919e1f_35bf5683.wav,test,enroll,numbers-01,3.363
+iany_bb919e1f_27f554db,iany-s-bb919e1f,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_bb919e1f_27f554db.wav,test,enroll,news-05,3.375
+iany_bb919e1f_cb5ec4d4,iany-s-bb919e1f,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_bb919e1f_cb5ec4d4.wav,test,enroll,news-03,4.335
+iany_bb919e1f_255a9713,iany-s-bb919e1f,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_bb919e1f_255a9713.wav,test,trial,places-07,3.915
+iany_bb919e1f_b4dfffae,iany-s-bb919e1f,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_bb919e1f_b4dfffae.wav,test,trial,questions-06,2.495
+iany_bb919e1f_1e3b15dc,iany-s-bb919e1f,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_bb919e1f_1e3b15dc.wav,test,trial,coverage-04,3.025
+iany_bb919e1f_28ae463d,iany-s-bb919e1f,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_bb919e1f_28ae463d.wav,test,trial,nature-02,3.185
+iany_bb919e1f_93c9d546,iany-s-bb919e1f,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_bb919e1f_93c9d546.wav,test,trial,food-04,3.409
+iany_bb919e1f_5c2dbbca,iany-s-bb919e1f,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_bb919e1f_5c2dbbca.wav,test,trial,coverage-07,2.625
+iany_bb919e1f_7518a139,iany-s-bb919e1f,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_bb919e1f_7518a139.wav,test,trial,health-04,2.725
+iany_bb919e1f_61bc05e3,iany-s-bb919e1f,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_bb919e1f_61bc05e3.wav,test,trial,daily-04,3.475
+iany_bb919e1f_5bfa951f,iany-s-bb919e1f,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_bb919e1f_5bfa951f.wav,test,trial,daily-10,3.313
+iany_bb919e1f_25c06dc0,iany-s-bb919e1f,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_bb919e1f_25c06dc0.wav,test,trial,coverage-03,2.875
+iany_bd3e38a4_0727ff03,iany-s-bd3e38a4,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_bd3e38a4_0727ff03.wav,test,enroll,numbers-01,3.755
+iany_bd3e38a4_de50c6b0,iany-s-bd3e38a4,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_bd3e38a4_de50c6b0.wav,test,enroll,news-05,4.267
+iany_bd3e38a4_3d1e0c86,iany-s-bd3e38a4,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_bd3e38a4_3d1e0c86.wav,test,enroll,news-03,4.096
+iany_bd3e38a4_47c8f9cc,iany-s-bd3e38a4,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_bd3e38a4_47c8f9cc.wav,test,trial,coverage-07,3.365
+iany_bd3e38a4_dcf03c89,iany-s-bd3e38a4,female,iany,ខ្ញុំចូលចិត្តរៀនមុខវិជ្ជាគណិតវិទ្យា,data/khm/clips/iany_bd3e38a4_dcf03c89.wav,test,trial,school-04,3.072
+iany_bd3e38a4_29038290,iany-s-bd3e38a4,female,iany,ថ្ងៃទីមួយ ខែមករា ជាថ្ងៃចូលឆ្នាំសកល,data/khm/clips/iany_bd3e38a4_29038290.wav,test,trial,numbers-06,4.096
+iany_bd3e38a4_0a9fa550,iany-s-bd3e38a4,female,iany,ផ្ទះខ្ញុំនៅចម្ងាយពីរគីឡូម៉ែត្រពីសាលា,data/khm/clips/iany_bd3e38a4_0a9fa550.wav,test,trial,numbers-07,3.768
+iany_bd3e38a4_833c854e,iany-s-bd3e38a4,female,iany,អរុណសួស្ដី សូមស្វាគមន៍មកកាន់ថ្នាក់រៀន,data/khm/clips/iany_bd3e38a4_833c854e.wav,test,trial,greet-02,3.413
+iany_bd3e38a4_82055394,iany-s-bd3e38a4,female,iany,ជម្រាបលា ថ្ងៃស្អែកជួបគ្នាទៀត,data/khm/clips/iany_bd3e38a4_82055394.wav,test,trial,greet-08,2.901
+iany_bd3e38a4_a44748e5,iany-s-bd3e38a4,female,iany,អ្នកភូមិប្រមូលផ្ដុំគ្នាធ្វើបុណ្យភ្ជុំបិណ្ឌ,data/khm/clips/iany_bd3e38a4_a44748e5.wav,test,trial,coverage-06,4.92
+iany_bd3e38a4_eb43ec99,iany-s-bd3e38a4,female,iany,យើងគួរថែរក្សាទឹកស្អាតនិងកុំបំពុលបរិស្ថាន,data/khm/clips/iany_bd3e38a4_eb43ec99.wav,test,trial,nature-05,4.406
+iany_bd3e38a4_1e480706,iany-s-bd3e38a4,female,iany,ទ្រព្យសម្បត្ដិវប្បធម៌ខ្មែរ គួរឲ្យមោទនភាព,data/khm/clips/iany_bd3e38a4_1e480706.wav,test,trial,coverage-05,4.608
+iany_bd3e38a4_fccd4c1f,iany-s-bd3e38a4,female,iany,ខ្ញុំសប្បាយចិត្តដែលបានស្គាល់អ្នក,data/khm/clips/iany_bd3e38a4_fccd4c1f.wav,test,trial,greet-05,4.608
+iany_c55ee1da_175bac06,iany-s-c55ee1da,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_c55ee1da_175bac06.wav,test,enroll,numbers-01,3.773
+iany_c55ee1da_475abd85,iany-s-c55ee1da,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_c55ee1da_475abd85.wav,test,enroll,news-05,4.737
+iany_c55ee1da_4278ef81,iany-s-c55ee1da,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_c55ee1da_4278ef81.wav,test,enroll,news-03,4.994
+iany_c55ee1da_cf425f75,iany-s-c55ee1da,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_c55ee1da_cf425f75.wav,test,trial,places-07,5.655
+iany_c55ee1da_d740b801,iany-s-c55ee1da,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_c55ee1da_d740b801.wav,test,trial,questions-06,3.35
+iany_c55ee1da_ce95387b,iany-s-c55ee1da,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_c55ee1da_ce95387b.wav,test,trial,coverage-04,4.495
+iany_c55ee1da_59d6606d,iany-s-c55ee1da,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_c55ee1da_59d6606d.wav,test,trial,nature-02,4.885
+iany_c55ee1da_09b45dba,iany-s-c55ee1da,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_c55ee1da_09b45dba.wav,test,trial,food-04,6.165
+iany_c55ee1da_4f0629cd,iany-s-c55ee1da,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_c55ee1da_4f0629cd.wav,test,trial,coverage-07,3.525
+iany_c55ee1da_748032fa,iany-s-c55ee1da,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_c55ee1da_748032fa.wav,test,trial,health-04,5.905
+iany_c55ee1da_3d39e7c5,iany-s-c55ee1da,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_c55ee1da_3d39e7c5.wav,test,trial,numbers-04,2.939
+iany_c55ee1da_b2654d81,iany-s-c55ee1da,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_c55ee1da_b2654d81.wav,test,trial,daily-04,4.745
+iany_c55ee1da_e208c1d4,iany-s-c55ee1da,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_c55ee1da_e208c1d4.wav,test,trial,daily-10,4.475
+iany_d37d4096_58a82aa7,iany-s-d37d4096,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_d37d4096_58a82aa7.wav,dev,enroll,numbers-01,3.034
+iany_d37d4096_0bbb086c,iany-s-d37d4096,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_d37d4096_0bbb086c.wav,dev,enroll,news-05,3.334
+iany_d37d4096_d712389e,iany-s-d37d4096,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_d37d4096_d712389e.wav,dev,enroll,news-03,4.855
+iany_d37d4096_6066b874,iany-s-d37d4096,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_d37d4096_6066b874.wav,dev,trial,places-07,3.538
+iany_d37d4096_801fc6ab,iany-s-d37d4096,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_d37d4096_801fc6ab.wav,dev,trial,questions-06,2.135
+iany_d37d4096_b800818c,iany-s-d37d4096,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_d37d4096_b800818c.wav,dev,trial,coverage-04,2.765
+iany_d37d4096_8df8778b,iany-s-d37d4096,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_d37d4096_8df8778b.wav,dev,trial,nature-02,3.575
+iany_d37d4096_160e7cd5,iany-s-d37d4096,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_d37d4096_160e7cd5.wav,dev,trial,food-04,3.145
+iany_d37d4096_31ba0108,iany-s-d37d4096,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_d37d4096_31ba0108.wav,dev,trial,coverage-07,2.635
+iany_d37d4096_844a92bf,iany-s-d37d4096,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_d37d4096_844a92bf.wav,dev,trial,health-04,2.755
+iany_d37d4096_bd8b5fd1,iany-s-d37d4096,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_d37d4096_bd8b5fd1.wav,dev,trial,numbers-04,2.602
+iany_d37d4096_cd37b925,iany-s-d37d4096,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_d37d4096_cd37b925.wav,dev,trial,daily-04,3.125
+iany_d37d4096_16ef7344,iany-s-d37d4096,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_d37d4096_16ef7344.wav,dev,trial,daily-10,3.16
+iany_daf4f662_1d40ff0d,iany-s-daf4f662,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_daf4f662_1d40ff0d.wav,test,enroll,numbers-01,4.265
+iany_daf4f662_d0353a2c,iany-s-daf4f662,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_daf4f662_d0353a2c.wav,test,enroll,news-05,4.025
+iany_daf4f662_c0a71e91,iany-s-daf4f662,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_daf4f662_c0a71e91.wav,test,enroll,news-03,5.175
+iany_daf4f662_124bf4f0,iany-s-daf4f662,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_daf4f662_124bf4f0.wav,test,trial,places-07,3.435
+iany_daf4f662_89dd6067,iany-s-daf4f662,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_daf4f662_89dd6067.wav,test,trial,questions-06,2.895
+iany_daf4f662_d8677eb9,iany-s-daf4f662,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_daf4f662_d8677eb9.wav,test,trial,coverage-04,3.995
+iany_daf4f662_2df96744,iany-s-daf4f662,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_daf4f662_2df96744.wav,test,trial,nature-02,4.335
+iany_daf4f662_f48b571b,iany-s-daf4f662,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_daf4f662_f48b571b.wav,test,trial,food-04,4.245
+iany_daf4f662_f80c5159,iany-s-daf4f662,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_daf4f662_f80c5159.wav,test,trial,coverage-07,4.395
+iany_daf4f662_273d2618,iany-s-daf4f662,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_daf4f662_273d2618.wav,test,trial,health-04,4.405
+iany_daf4f662_c26f5175,iany-s-daf4f662,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_daf4f662_c26f5175.wav,test,trial,numbers-04,3.045
+iany_daf4f662_f3de6fcc,iany-s-daf4f662,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_daf4f662_f3de6fcc.wav,test,trial,daily-04,4.085
+iany_daf4f662_f3932d02,iany-s-daf4f662,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_daf4f662_f3932d02.wav,test,trial,daily-10,3.515
+iany_e2186892_bdd9fef7,iany-s-e2186892,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_e2186892_bdd9fef7.wav,test,enroll,numbers-01,3.932
+iany_e2186892_fe74af8e,iany-s-e2186892,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_e2186892_fe74af8e.wav,test,enroll,news-05,4.024
+iany_e2186892_fc9281a0,iany-s-e2186892,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_e2186892_fc9281a0.wav,test,enroll,news-03,4.564
+iany_e2186892_b258dfd0,iany-s-e2186892,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_e2186892_b258dfd0.wav,test,trial,places-07,4.276
+iany_e2186892_c915f54b,iany-s-e2186892,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_e2186892_c915f54b.wav,test,trial,questions-06,2.315
+iany_e2186892_fcca32c2,iany-s-e2186892,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_e2186892_fcca32c2.wav,test,trial,coverage-04,3.205
+iany_e2186892_4122e11b,iany-s-e2186892,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_e2186892_4122e11b.wav,test,trial,nature-02,3.273
+iany_e2186892_775fc04c,iany-s-e2186892,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_e2186892_775fc04c.wav,test,trial,food-04,3.29
+iany_e2186892_a5b39c6b,iany-s-e2186892,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_e2186892_a5b39c6b.wav,test,trial,coverage-07,3.425
+iany_e2186892_a54f0f53,iany-s-e2186892,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_e2186892_a54f0f53.wav,test,trial,health-04,2.882
+iany_e2186892_c8a8bb35,iany-s-e2186892,male,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_e2186892_c8a8bb35.wav,test,trial,numbers-04,2.576
+iany_e2186892_cdc60c52,iany-s-e2186892,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_e2186892_cdc60c52.wav,test,trial,daily-04,3.935
+iany_e2186892_bb3ea512,iany-s-e2186892,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_e2186892_bb3ea512.wav,test,trial,daily-10,3.945
+iany_ea2f2c04_9f3c2ead,iany-s-ea2f2c04,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_ea2f2c04_9f3c2ead.wav,test,enroll,numbers-01,3.399
+iany_ea2f2c04_3b88065a,iany-s-ea2f2c04,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_ea2f2c04_3b88065a.wav,test,enroll,news-05,4.02
+iany_ea2f2c04_012d30b2,iany-s-ea2f2c04,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_ea2f2c04_012d30b2.wav,test,enroll,news-03,3.965
+iany_ea2f2c04_8b4dfed7,iany-s-ea2f2c04,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_ea2f2c04_8b4dfed7.wav,test,trial,places-07,3.294
+iany_ea2f2c04_ea1c6564,iany-s-ea2f2c04,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_ea2f2c04_ea1c6564.wav,test,trial,questions-06,2.055
+iany_ea2f2c04_52c4d597,iany-s-ea2f2c04,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_ea2f2c04_52c4d597.wav,test,trial,coverage-04,2.361
+iany_ea2f2c04_d95c92ad,iany-s-ea2f2c04,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_ea2f2c04_d95c92ad.wav,test,trial,nature-02,3.025
+iany_ea2f2c04_41edbc4a,iany-s-ea2f2c04,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_ea2f2c04_41edbc4a.wav,test,trial,food-04,2.722
+iany_ea2f2c04_cdf96e7c,iany-s-ea2f2c04,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_ea2f2c04_cdf96e7c.wav,test,trial,coverage-07,3.3
+iany_ea2f2c04_a7fbd003,iany-s-ea2f2c04,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_ea2f2c04_a7fbd003.wav,test,trial,health-04,2.625
+iany_ea2f2c04_66719590,iany-s-ea2f2c04,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_ea2f2c04_66719590.wav,test,trial,daily-04,2.975
+iany_ea2f2c04_72dc4a7c,iany-s-ea2f2c04,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_ea2f2c04_72dc4a7c.wav,test,trial,daily-10,2.139
+iany_ea2f2c04_5f3772f5,iany-s-ea2f2c04,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_ea2f2c04_5f3772f5.wav,test,trial,coverage-03,2.915
+iany_ed6b107a_f948a6c4,iany-s-ed6b107a,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_ed6b107a_f948a6c4.wav,dev,enroll,coverage-04,3.925
+iany_ed6b107a_1f161f42,iany-s-ed6b107a,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_ed6b107a_1f161f42.wav,dev,enroll,food-04,4.675
+iany_ed6b107a_8990ca9d,iany-s-ed6b107a,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_ed6b107a_8990ca9d.wav,dev,enroll,daily-04,4.497
+iany_ed6b107a_c037a353,iany-s-ed6b107a,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_ed6b107a_c037a353.wav,dev,trial,daily-10,3.635
+iany_ed6b107a_a1abceeb,iany-s-ed6b107a,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_ed6b107a_a1abceeb.wav,dev,trial,coverage-03,4.085
+iany_ed6b107a_ad452b93,iany-s-ed6b107a,male,iany,ទីផ្សារនាំចេញផលិតផលកសិកម្មកំពុងកើនឡើង,data/khm/clips/iany_ed6b107a_ad452b93.wav,dev,trial,news-07,4.736
+iany_ed6b107a_de04877d,iany-s-ed6b107a,male,iany,សូមលាងដៃឲ្យបានស្អាតមុនពេលបរិភោគ,data/khm/clips/iany_ed6b107a_de04877d.wav,dev,trial,health-02,4.415
+iany_ed6b107a_fe65fa93,iany-s-ed6b107a,male,iany,ថ្ងៃនេះខ្ញុំក្រោកពីព្រលឹមទៅសាលារៀន,data/khm/clips/iany_ed6b107a_fe65fa93.wav,dev,trial,daily-01,4.735
+iany_ed6b107a_f8a25cf1,iany-s-ed6b107a,male,iany,ឆ្នេរសមុទ្រក្រុងព្រះសីហនុ ស្រស់ស្អាតណាស់,data/khm/clips/iany_ed6b107a_f8a25cf1.wav,dev,trial,places-05,4.185
+iany_ed6b107a_a2990f89,iany-s-ed6b107a,male,iany,គ្រូបង្រៀនពួកយើងឲ្យចេះអាននិងសរសេរ,data/khm/clips/iany_ed6b107a_a2990f89.wav,dev,trial,school-02,4.555
+iany_ed6b107a_11475fc1,iany-s-ed6b107a,male,iany,រដ្ឋាភិបាលបានប្រកាសគម្រោងអភិវឌ្ឍថ្មី,data/khm/clips/iany_ed6b107a_11475fc1.wav,dev,trial,news-02,4.505
+iany_ed6b107a_bb4d7f73,iany-s-ed6b107a,male,iany,ជីដូនខ្ញុំនិទានរឿងព្រេងឲ្យស្ដាប់ពេលយប់,data/khm/clips/iany_ed6b107a_bb4d7f73.wav,dev,trial,family-02,5.525
+iany_ed6b107a_6d636194,iany-s-ed6b107a,male,iany,ម្ដាយខ្ញុំដាំបាយនៅផ្ទះរៀងរាល់ព្រឹក,data/khm/clips/iany_ed6b107a_6d636194.wav,dev,trial,daily-02,4.146
+iany_ef7cd82c_7b8d7815,iany-s-ef7cd82c,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_ef7cd82c_7b8d7815.wav,dev,enroll,places-07,4.455
+iany_ef7cd82c_5a168c2b,iany-s-ef7cd82c,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_ef7cd82c_5a168c2b.wav,dev,enroll,coverage-04,3.255
+iany_ef7cd82c_13652524,iany-s-ef7cd82c,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_ef7cd82c_13652524.wav,dev,enroll,nature-02,3.405
+iany_ef7cd82c_df0d081b,iany-s-ef7cd82c,female,iany,ព័ត៌មានពីស្រុកខ្មែរ ថ្ងៃនេះមេឃស្រឡះល្អ,data/khm/clips/iany_ef7cd82c_df0d081b.wav,dev,trial,news-01,3.945
+iany_ef7cd82c_94a73e92,iany-s-ef7cd82c,female,iany,សិស្សគ្រប់រូបត្រូវខិតខំរៀនសូត្រ,data/khm/clips/iany_ef7cd82c_94a73e92.wav,dev,trial,school-03,3.665
+iany_ef7cd82c_50939d9b,iany-s-ef7cd82c,female,iany,បងប្អូនយើងជួយគ្នាធ្វើកិច្ចការផ្ទះ,data/khm/clips/iany_ef7cd82c_50939d9b.wav,dev,trial,family-03,2.765
+iany_ef7cd82c_ddea7f3b,iany-s-ef7cd82c,female,iany,សូមលាងដៃឲ្យបានស្អាតមុនពេលបរិភោគ,data/khm/clips/iany_ef7cd82c_ddea7f3b.wav,dev,trial,health-02,3.155
+iany_ef7cd82c_2cf7643b,iany-s-ef7cd82c,female,iany,ហេតុអ្វីបានជាមេឃងងឹតយ៉ាងឆាប់,data/khm/clips/iany_ef7cd82c_2cf7643b.wav,dev,trial,questions-03,3.551
+iany_ef7cd82c_8f646d42,iany-s-ef7cd82c,female,iany,នៅរដូវវស្សា ភ្លៀងធ្លាក់ច្រើននិងទន្លេឡើងទឹក,data/khm/clips/iany_ef7cd82c_8f646d42.wav,dev,trial,nature-01,3.415
+iany_ef7cd82c_e33df7e9,iany-s-ef7cd82c,female,iany,ខ្ញុំចង់ក្លាយជាគ្រូបង្រៀននៅថ្ងៃអនាគត,data/khm/clips/iany_ef7cd82c_e33df7e9.wav,dev,trial,school-10,2.995
+iany_ef7cd82c_a2c41c9b,iany-s-ef7cd82c,female,iany,ខ្ញុំសង្ឃឹមថាគ្រប់គ្នានឹងមានសុភមង្គល,data/khm/clips/iany_ef7cd82c_a2c41c9b.wav,dev,trial,coverage-08,3.475
+iany_ef7cd82c_39a31977,iany-s-ef7cd82c,female,iany,ផ្ទះខ្ញុំនៅចម្ងាយពីរគីឡូម៉ែត្រពីសាលា,data/khm/clips/iany_ef7cd82c_39a31977.wav,dev,trial,numbers-07,4.211
+iany_ef7cd82c_d0596d1f,iany-s-ef7cd82c,female,iany,ការអានសៀវភៅជួយបើកទូលាយចំណេះដឹង,data/khm/clips/iany_ef7cd82c_d0596d1f.wav,dev,trial,school-07,2.821
+iany_f02bcdd0_e0c74f8d,iany-s-f02bcdd0,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_f02bcdd0_e0c74f8d.wav,test,enroll,numbers-01,3.201
+iany_f02bcdd0_3c81ae6a,iany-s-f02bcdd0,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_f02bcdd0_3c81ae6a.wav,test,enroll,news-05,4.245
+iany_f02bcdd0_56dd1554,iany-s-f02bcdd0,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_f02bcdd0_56dd1554.wav,test,enroll,news-03,5.555
+iany_f02bcdd0_8cdf1d9a,iany-s-f02bcdd0,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_f02bcdd0_8cdf1d9a.wav,test,trial,places-07,4.595
+iany_f02bcdd0_f5203e5a,iany-s-f02bcdd0,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_f02bcdd0_f5203e5a.wav,test,trial,questions-06,2.765
+iany_f02bcdd0_a872e586,iany-s-f02bcdd0,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_f02bcdd0_a872e586.wav,test,trial,coverage-04,3.185
+iany_f02bcdd0_52a31d08,iany-s-f02bcdd0,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_f02bcdd0_52a31d08.wav,test,trial,nature-02,4.135
+iany_f02bcdd0_f00cafb2,iany-s-f02bcdd0,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_f02bcdd0_f00cafb2.wav,test,trial,food-04,3.487
+iany_f02bcdd0_6f3501c6,iany-s-f02bcdd0,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_f02bcdd0_6f3501c6.wav,test,trial,coverage-07,2.665
+iany_f02bcdd0_c77ec1cc,iany-s-f02bcdd0,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_f02bcdd0_c77ec1cc.wav,test,trial,health-04,4.075
+iany_f02bcdd0_cd44688f,iany-s-f02bcdd0,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_f02bcdd0_cd44688f.wav,test,trial,numbers-04,3.364
+iany_f02bcdd0_3786fc82,iany-s-f02bcdd0,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_f02bcdd0_3786fc82.wav,test,trial,daily-04,3.835
+iany_f02bcdd0_2b24630c,iany-s-f02bcdd0,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_f02bcdd0_2b24630c.wav,test,trial,daily-10,3.675
+iany_f11e92b1_01f46c0b,iany-s-f11e92b1,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_f11e92b1_01f46c0b.wav,test,enroll,numbers-01,3.519
+iany_f11e92b1_2d87e9e2,iany-s-f11e92b1,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_f11e92b1_2d87e9e2.wav,test,enroll,news-05,4.395
+iany_f11e92b1_d55e25db,iany-s-f11e92b1,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_f11e92b1_d55e25db.wav,test,enroll,news-03,6.178
+iany_f11e92b1_cccaf481,iany-s-f11e92b1,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_f11e92b1_cccaf481.wav,test,trial,places-07,4.035
+iany_f11e92b1_79b6c9ed,iany-s-f11e92b1,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_f11e92b1_79b6c9ed.wav,test,trial,questions-06,3.834
+iany_f11e92b1_639c9e82,iany-s-f11e92b1,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_f11e92b1_639c9e82.wav,test,trial,coverage-04,3.545
+iany_f11e92b1_3fa9187f,iany-s-f11e92b1,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_f11e92b1_3fa9187f.wav,test,trial,nature-02,4.715
+iany_f11e92b1_5b339591,iany-s-f11e92b1,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_f11e92b1_5b339591.wav,test,trial,food-04,4.495
+iany_f11e92b1_f5fcef0e,iany-s-f11e92b1,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_f11e92b1_f5fcef0e.wav,test,trial,coverage-07,3.725
+iany_f11e92b1_be3649ce,iany-s-f11e92b1,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_f11e92b1_be3649ce.wav,test,trial,health-04,4.275
+iany_f11e92b1_5e8ffa81,iany-s-f11e92b1,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_f11e92b1_5e8ffa81.wav,test,trial,numbers-04,3.507
+iany_f11e92b1_a5e77d7a,iany-s-f11e92b1,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_f11e92b1_a5e77d7a.wav,test,trial,daily-04,4.147
+iany_f11e92b1_cf94697c,iany-s-f11e92b1,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_f11e92b1_cf94697c.wav,test,trial,daily-10,3.355
+iany_f3da3c00_919e42e7,iany-s-f3da3c00,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_f3da3c00_919e42e7.wav,test,enroll,numbers-01,3.355
+iany_f3da3c00_dd53f0e1,iany-s-f3da3c00,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_f3da3c00_dd53f0e1.wav,test,enroll,news-05,5.045
+iany_f3da3c00_e8ae946b,iany-s-f3da3c00,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_f3da3c00_e8ae946b.wav,test,enroll,news-03,5.071
+iany_f3da3c00_3c1ab099,iany-s-f3da3c00,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_f3da3c00_3c1ab099.wav,test,trial,places-07,5.14
+iany_f3da3c00_c0bac7a7,iany-s-f3da3c00,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_f3da3c00_c0bac7a7.wav,test,trial,questions-06,3.255
+iany_f3da3c00_21499ade,iany-s-f3da3c00,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_f3da3c00_21499ade.wav,test,trial,coverage-04,3.754
+iany_f3da3c00_2a9882dc,iany-s-f3da3c00,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_f3da3c00_2a9882dc.wav,test,trial,nature-02,4.505
+iany_f3da3c00_f5ecd3ee,iany-s-f3da3c00,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_f3da3c00_f5ecd3ee.wav,test,trial,food-04,4.335
+iany_f3da3c00_f23b46b5,iany-s-f3da3c00,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_f3da3c00_f23b46b5.wav,test,trial,coverage-07,3.102
+iany_f3da3c00_59974b1f,iany-s-f3da3c00,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_f3da3c00_59974b1f.wav,test,trial,health-04,4.335
+iany_f3da3c00_3f56959c,iany-s-f3da3c00,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_f3da3c00_3f56959c.wav,test,trial,numbers-04,3.175
+iany_f3da3c00_faa264b6,iany-s-f3da3c00,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_f3da3c00_faa264b6.wav,test,trial,daily-04,4.925
+iany_f3da3c00_4e727fb3,iany-s-f3da3c00,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_f3da3c00_4e727fb3.wav,test,trial,daily-10,3.425
+iany_f925f041_333ff4aa,iany-s-f925f041,female,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_f925f041_333ff4aa.wav,test,enroll,numbers-01,3.584
+iany_f925f041_3cecad43,iany-s-f925f041,female,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_f925f041_3cecad43.wav,test,enroll,news-05,3.39
+iany_f925f041_f729eab6,iany-s-f925f041,female,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_f925f041_f729eab6.wav,test,enroll,news-03,3.724
+iany_f925f041_87f48d7e,iany-s-f925f041,female,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_f925f041_87f48d7e.wav,test,trial,places-07,3.658
+iany_f925f041_70e16b14,iany-s-f925f041,female,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_f925f041_70e16b14.wav,test,trial,questions-06,2.731
+iany_f925f041_069af6c7,iany-s-f925f041,female,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_f925f041_069af6c7.wav,test,trial,coverage-04,2.605
+iany_f925f041_29bf7f35,iany-s-f925f041,female,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_f925f041_29bf7f35.wav,test,trial,nature-02,4.966
+iany_f925f041_075a8143,iany-s-f925f041,female,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_f925f041_075a8143.wav,test,trial,food-04,3.612
+iany_f925f041_3853099b,iany-s-f925f041,female,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_f925f041_3853099b.wav,test,trial,coverage-07,3.685
+iany_f925f041_67541e16,iany-s-f925f041,female,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_f925f041_67541e16.wav,test,trial,health-04,3.065
+iany_f925f041_ee98c5d1,iany-s-f925f041,female,iany,មួយឆ្នាំមានដប់ពីរខែ,data/khm/clips/iany_f925f041_ee98c5d1.wav,test,trial,numbers-04,2.116
+iany_f925f041_13a5bf4e,iany-s-f925f041,female,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_f925f041_13a5bf4e.wav,test,trial,daily-04,3.432
+iany_f925f041_90c8ee03,iany-s-f925f041,female,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_f925f041_90c8ee03.wav,test,trial,daily-10,3.499
+iany_fd396fb9_cd9f95fb,iany-s-fd396fb9,male,iany,ខ្ញុំមានអាយុដប់បួនឆ្នាំក្នុងឆ្នាំនេះ,data/khm/clips/iany_fd396fb9_cd9f95fb.wav,dev,enroll,numbers-01,3.495
+iany_fd396fb9_8dc08f11,iany-s-fd396fb9,male,iany,សិស្សានុសិស្សបានចូលរួមក្នុងពិធីប្រកួតប្រជែង,data/khm/clips/iany_fd396fb9_8dc08f11.wav,dev,enroll,news-05,4.12
+iany_fd396fb9_e4b20f8f,iany-s-fd396fb9,male,iany,អ្នកជំនាញព្យាករណ៍ថានឹងមានភ្លៀងធ្លាក់នៅសប្ដាហ៍ក្រោយ,data/khm/clips/iany_fd396fb9_e4b20f8f.wav,dev,enroll,news-03,4.591
+iany_fd396fb9_d92cf1b9,iany-s-fd396fb9,male,iany,បឹងទន្លេសាប ជាបឹងទឹកសាបធំបំផុតក្នុងតំបន់,data/khm/clips/iany_fd396fb9_d92cf1b9.wav,dev,trial,places-07,4.689
+iany_fd396fb9_8b4648e5,iany-s-fd396fb9,male,iany,ថ្ងៃស្អែកយើងទៅណាលេងល្អ,data/khm/clips/iany_fd396fb9_8b4648e5.wav,dev,trial,questions-06,3.312
+iany_fd396fb9_eeafa7cd,iany-s-fd396fb9,male,iany,ក្មេងៗហ្វឹកហាត់ច្រៀងចម្រៀងជាតិ,data/khm/clips/iany_fd396fb9_eeafa7cd.wav,dev,trial,coverage-04,2.115
+iany_fd396fb9_a773e98a,iany-s-fd396fb9,male,iany,ព្រៃឈើជួយថែរក្សាបរិស្ថាននិងខ្យល់អាកាស,data/khm/clips/iany_fd396fb9_a773e98a.wav,dev,trial,nature-02,2.805
+iany_fd396fb9_69bce6e5,iany-s-fd396fb9,male,iany,ម្ដាយធ្វើនំចំណីផ្អែមសម្រាប់ពិធីបុណ្យ,data/khm/clips/iany_fd396fb9_69bce6e5.wav,dev,trial,food-04,3.778
+iany_fd396fb9_65a15069,iany-s-fd396fb9,male,iany,ស្ពានឆ្លងទន្លេ ភ្ជាប់ភូមិទាំងពីរ,data/khm/clips/iany_fd396fb9_65a15069.wav,dev,trial,coverage-07,2.665
+iany_fd396fb9_5921b11e,iany-s-fd396fb9,male,iany,ផឹកទឹកឲ្យបានច្រើន ជៀសវាងការខ្សោះជាតិទឹក,data/khm/clips/iany_fd396fb9_5921b11e.wav,dev,trial,health-04,3.075
+iany_fd396fb9_853d2efa,iany-s-fd396fb9,male,iany,ពួកយើងលេងបាល់ទាត់នៅទីលានក្រោយម៉ោងរៀន,data/khm/clips/iany_fd396fb9_853d2efa.wav,dev,trial,daily-04,4.949
+iany_fd396fb9_2f95c462,iany-s-fd396fb9,male,iany,យើងស្រោចទឹកដើមឈើនៅសួនច្បារ,data/khm/clips/iany_fd396fb9_2f95c462.wav,dev,trial,daily-10,2.405
+iany_fd396fb9_e18c6cc9,iany-s-fd396fb9,male,iany,ព្រះអាទិត្យរះនៅទិសខាងកើតរាល់ព្រឹក,data/khm/clips/iany_fd396fb9_e18c6cc9.wav,dev,trial,coverage-03,3.039
+slr42_0308_1074998143,slr42-0308,female,slr42,រថយន្ត សាមុយ គ្លីនិក ច្បារអំពៅ បុក ម៉ូតូ គុប ជ្រុង របួស ធ្ងន់,data/khm/clips/slr42_0308_1074998143.wav,test,enroll,,4.275
+slr42_0308_3361247987,slr42-0308,female,slr42,ក្រឡឹង ផ្សារ អូឡាំពិក ពីរ ជុំ ទើប រក ហាង ហ្នឹង ឃើញ,data/khm/clips/slr42_0308_3361247987.wav,test,enroll,,3.745
+slr42_0308_0794692022,slr42-0308,female,slr42,ប៉ា គេ លេង បាល់ នៅ ស្តាត អូឡាំពិក,data/khm/clips/slr42_0308_0794692022.wav,test,enroll,,2.793
+slr42_0308_2048773496,slr42-0308,female,slr42,ស្វាយអន្ទរ នៅ ក្នុង ខេត្ត ណា,data/khm/clips/slr42_0308_2048773496.wav,test,trial,,2.135
+slr42_0308_1407652655,slr42-0308,female,slr42,ស្ពាន ជ្រោយចង្វា ថ្មី បាន បើក ការដ្ឋាន សាងសង់ នៅ ព្រឹក នេះ,data/khm/clips/slr42_0308_1407652655.wav,test,trial,,4.375
+slr42_0308_2558016039,slr42-0308,female,slr42,បុរស ម្នាក់ ដេក ស្លាប់ នៅ ជិត វត្ត តាំង ក្រសាំង,data/khm/clips/slr42_0308_2558016039.wav,test,trial,,3.185
+slr42_0308_0032157149,slr42-0308,female,slr42,ភ្លើង កំពុង ឆាប ឆេះ ផ្ទះ ប្រជា ពលរដ្ឋ នៅ សង្កាត់ ឫស្សីកែវ,data/khm/clips/slr42_0308_0032157149.wav,test,trial,,4.135
+slr42_0308_3241001667,slr42-0308,female,slr42,កម្ពុជា រៀបចំ បុណ្យ សមុទ្រ នៅ ខេត្ត កែប,data/khm/clips/slr42_0308_3241001667.wav,test,trial,,2.695
+slr42_0308_3178423391,slr42-0308,female,slr42,លោក អះអាង ថា ប៉ូលិស ស្រុក អារញ្ញ ប្រទេស ថៃ,data/khm/clips/slr42_0308_3178423391.wav,test,trial,,3.355
+slr42_0308_0921092662,slr42-0308,female,slr42,អ្នក ភូមិ ក្នុង សង្កាត់ សាមគ្គី ខេត្ត ស្ទឹងត្រែង ត្អូញត្អែរ ខ្វះ កន្លែង ធ្វើ បុណ្យ,data/khm/clips/slr42_0308_0921092662.wav,test,trial,,4.895
+slr42_0308_2582013291,slr42-0308,female,slr42,ក្មេង ប្រុស អាយុ ប្រាំមួយ ឆ្នាំ ជិះ កង់ ធ្លាក់ ទឹក ទន្លេ បាសាក់,data/khm/clips/slr42_0308_2582013291.wav,test,trial,,3.695
+slr42_0308_3609071813,slr42-0308,female,slr42,កំពង់ ចំលង ភ្នំពេញ អរិយក្សត្រ,data/khm/clips/slr42_0308_3609071813.wav,test,trial,,2.285
+slr42_0308_1647381184,slr42-0308,female,slr42,អភិបាល រង ខេត្ត កោះកុង,data/khm/clips/slr42_0308_1647381184.wav,test,trial,,2.005
+slr42_0877_3871695729,slr42-0877,female,slr42,មនុស្ស ស្លាប់ ម្នាក់ នៅ ក្លិប កម្សាន្ត មួយ ក្នុង សង្កាត់ បឹងសាឡាង,data/khm/clips/slr42_0877_3871695729.wav,test,enroll,,4.045
+slr42_0877_0435354763,slr42-0877,female,slr42,យុវជន ផ្សេង ទៀត កំពុង លេង បាល់ទាត់ នៅ ក្បែរ ផ្ទះ របស់ ខ្លួន នៅ ភូមិ ជ្រោយ បាសាក់ សង្កាត់ ព្រែកប្រា ខេត្ត ច្បារអំពៅ,data/khm/clips/slr42_0877_0435354763.wav,test,enroll,,7.665
+slr42_0877_2426696084,slr42-0877,female,slr42,ពេល ល្ងាច ទៅ ដើរ លេង នៅ ផាប់ ស្ទ្រីត,data/khm/clips/slr42_0877_2426696084.wav,test,enroll,,2.045
+slr42_0877_0693823517,slr42-0877,female,slr42,កង កម្លាំង រាជ អាវុធហត្ថ ខណ្ឌ ចំការមន ឃាត់ ខ្លួន ជន សង្ស័យ ពីរ នាក់ ជិះ ម៉ូតូ អត់ ស្លាក លេខ,data/khm/clips/slr42_0877_0693823517.wav,test,trial,,6.295
+slr42_0877_3629809050,slr42-0877,female,slr42,ស្ពាន ឆ្លងកាត់ ទន្លេ បាសាក់ ក្រុង តាខ្មៅ ស្ថាបនា បាន ជាង ចិត សិប ភាគរយ ហើយ,data/khm/clips/slr42_0877_3629809050.wav,test,trial,,5.815
+slr42_0877_2151980558,slr42-0877,female,slr42,ផ្ទះ ជន ជាតិ ភាគ តិច នៅ បឹង យក្សឡោម,data/khm/clips/slr42_0877_2151980558.wav,test,trial,,2.535
+slr42_0877_2407591070,slr42-0877,female,slr42,ដែន ជំរក សត្វ ព្រៃ ភ្នំ ឱរ៉ាល់ នៅ កំពង់ស្ពឺ,data/khm/clips/slr42_0877_2407591070.wav,test,trial,,3.675
+slr42_0877_2024325069,slr42-0877,female,slr42,ផ្លូវ ជាតិ លេខ ប្រាំមួយ ពី ខេត្ត កំពង់ចាម ទៅ ខេត្ត សៀមរាប,data/khm/clips/slr42_0877_2024325069.wav,test,trial,,3.925
+slr42_0877_3450893542,slr42-0877,female,slr42,សមត្ថកិច្ច ចម្រុះ ឆែកឆេរ ខុនដូ នៅ បឹងត្របែក សង្ស័យ ពាក់ព័ន្ធ បទ ល្មើស គ្រឿង ញៀន,data/khm/clips/slr42_0877_3450893542.wav,test,trial,,6.085
+slr42_0877_1153487542,slr42-0877,female,slr42,វិហារ ឥស្លាម នៅ ខាង ត្បូង គល់ ស្ពាន ព្រែក តាមាក់ ត្រើយ ខាង លិច,data/khm/clips/slr42_0877_1153487542.wav,test,trial,,4.445
+slr42_0877_1824826716,slr42-0877,female,slr42,បង្គោល ភ្លើង ជុំវិញ ផ្សារ សិរីសោភ័ណ ជា សំបុក ពីងពាង,data/khm/clips/slr42_0877_1824826716.wav,test,trial,,4.555
+slr42_0877_1309213422,slr42-0877,female,slr42,ទៅ កំពង់ចាម កាត់ តាម ស្ពាន ព្រែកក្ដាម ក៏ បាន ដែរ,data/khm/clips/slr42_0877_1309213422.wav,test,trial,,3.525
+slr42_0877_0587890502,slr42-0877,female,slr42,ពពក វិល លើ ភ្នំ បូកគោ,data/khm/clips/slr42_0877_0587890502.wav,test,trial,,2.025
+slr42_0995_1461004293,slr42-0995,female,slr42,វៀងចន្ទន៍ ជា ទីក្រុង ដ៏ ស្អាត មួយ,data/khm/clips/slr42_0995_1461004293.wav,test,enroll,,2.385
+slr42_0995_2144648731,slr42-0995,female,slr42,អ៊ីបេ ជា ក្រុមហ៊ុន ដែល លក់ ផលិតផល តាម អ៊ីនធឺណិត,data/khm/clips/slr42_0995_2144648731.wav,test,enroll,,3.365
+slr42_0995_1738553664,slr42-0995,female,slr42,ស្រាបៀរ កម្ពុជា ប្រគល់ រង្វាន់ ម៉ូតូ មួយ គ្រឿង ដល់ អតិថិជន,data/khm/clips/slr42_0995_1738553664.wav,test,enroll,,3.995
+slr42_0995_1993564965,slr42-0995,female,slr42,អាល់ប៊ុម ថ្មី របស់ ពួក គេ បាន ជាប់ ចំណាត់ថ្នាក់ លេខ មួយ នៅ ប្រទេស កាហ្សាក់ស្ថាន,data/khm/clips/slr42_0995_1993564965.wav,test,trial,,5.205
+slr42_0995_2039117499,slr42-0995,female,slr42,ប្រទេស កម្ពុជា សំបូរ ឡាន នីសសាន់ ចាស់ ចាស់ ណាស់,data/khm/clips/slr42_0995_2039117499.wav,test,trial,,2.975
+slr42_0995_3222555943,slr42-0995,female,slr42,ស្វ៊ីស ជា ប្រទេស ដែល ផលិត នាឡិកា ល្អ ផ្តាច់ គេ,data/khm/clips/slr42_0995_3222555943.wav,test,trial,,3.285
+slr42_0995_3564475764,slr42-0995,female,slr42,កេង វ៉ាន់សាក់ កើត នៅ ស្រុក កំពង់លែង ខេត្ត កំពង់ឆ្នាំង,data/khm/clips/slr42_0995_3564475764.wav,test,trial,,3.045
+slr42_0995_3968444708,slr42-0995,female,slr42,អូបាម៉ា បាន រៀន រាំ បទ ហ្គាង ណាំ ស្តាយ,data/khm/clips/slr42_0995_3968444708.wav,test,trial,,3.135
+slr42_0995_0102576285,slr42-0995,female,slr42,ឌុច សោភា បាន រៀបការ រួច ហើយ និង មាន កូន មួយ ថែម ទៀត,data/khm/clips/slr42_0995_0102576285.wav,test,trial,,3.645
+slr42_0995_3308600526,slr42-0995,female,slr42,បេនយ៉ាមីន ហ្វ្រែងគ្លីន ពោល ថា មិន បាន ត្រៀម ស្មើ នឹង ត្រៀម ដើម្បី បរាជ័យ,data/khm/clips/slr42_0995_3308600526.wav,test,trial,,4.305
+slr42_0995_2504578737,slr42-0995,female,slr42,អង្ករ សរីរាង្គ មាន លក់ នៅ ផ្សារ ឡាក់គី,data/khm/clips/slr42_0995_2504578737.wav,test,trial,,2.805
+slr42_0995_2414807676,slr42-0995,female,slr42,ព្រៃ អាម៉ាហ្សូន ស្ថិត នៅ ទ្វីប អាមេរិក ខាង ត្បូង,data/khm/clips/slr42_0995_2414807676.wav,test,trial,,2.795
+slr42_0995_4036801871,slr42-0995,female,slr42,អ្នក ណា ក៏ និយាយ ថា ព្រូដិនសល មាន សេវាកម្ម ល្អ ដែរ,data/khm/clips/slr42_0995_4036801871.wav,test,trial,,3.955
+slr42_1161_2136371765,slr42-1161,female,slr42,ប្រ៊ីដនី ស្ពៀរ បាន បាត់បង់ ភាព ល្បីល្បាញ ជិត ដប់ ឆ្នាំ ហើយ,data/khm/clips/slr42_1161_2136371765.wav,test,enroll,,3.835
+slr42_1161_0024618740,slr42-1161,female,slr42,ស៊ុយអែត បាន ជួយ ឧបត្ថម្ភ ដល់ កុមារ កំព្រា នៅ កម្ពុជា,data/khm/clips/slr42_1161_0024618740.wav,test,enroll,,3.915
+slr42_1161_1046569377,slr42-1161,female,slr42,លោក មាន ជំនាញ ឯកទេស ផ្លូវ ចិត្ត នៅ មន្ទីរ ពេទ្យ មិត្តភាព ខ្មែរ សូវៀត,data/khm/clips/slr42_1161_1046569377.wav,test,enroll,,4.335
+slr42_1161_1018229126,slr42-1161,female,slr42,លោក ជែកគី ចាន់ ជា តារា ហូលីវូដ ដែល ប្រជា ពលរដ្ឋ ខ្មែរ ស្គាល់ ទូទាំង ប្រទេស,data/khm/clips/slr42_1161_1018229126.wav,test,trial,,5.235
+slr42_1161_4130902981,slr42-1161,female,slr42,វ៉ាទីកង់ ជា ទីក្រុង ដែល មាន សុវត្ថិភាព ខ្ពស់,data/khm/clips/slr42_1161_4130902981.wav,test,trial,,3.055
+slr42_1161_3189978533,slr42-1161,female,slr42,រ៉ូណាដូ ជា កីឡា ករ បាល់ទាត់ ដ៏ ឆ្នើម,data/khm/clips/slr42_1161_3189978533.wav,test,trial,,3.165
+slr42_1161_3170598248,slr42-1161,female,slr42,ស៊ីដនី ជា ទីក្រុង ដ៏ ធំ ជាង គេ នៅ ប្រទេស អូស្ត្រាលី,data/khm/clips/slr42_1161_3170598248.wav,test,trial,,4.405
+slr42_1161_3945210975,slr42-1161,female,slr42,សាច់ អាំង តា សារ៉ាយ មាន រសជាតិ ឈ្ងុយឆ្ងាញ់,data/khm/clips/slr42_1161_3945210975.wav,test,trial,,3.005
+slr42_1161_3682343541,slr42-1161,female,slr42,លី គុនហេ មិន មែន ជា តារា ខេ ផប់ កូរ៉េ ទេ,data/khm/clips/slr42_1161_3682343541.wav,test,trial,,3.665
+slr42_1161_3064573602,slr42-1161,female,slr42,មន្ទីរ ពេទ្យ កាល់ម៉ែត ជា មន្ទីរ ពេទ្យ រដ្ឋ នៅ តាម ផ្លូវ ទៅ រង្វង់មូល កាំភ្លើង កួច កាណុង,data/khm/clips/slr42_1161_3064573602.wav,test,trial,,6.105
+slr42_1161_2032149946,slr42-1161,female,slr42,សាលា អាយ អែហ្វ អិល មាន សិស្ស ពូកែ ភាសា អង់គ្លេស ច្រើន ណាស់,data/khm/clips/slr42_1161_2032149946.wav,test,trial,,4.285
+slr42_1161_4008075380,slr42-1161,female,slr42,ប្រជា ជន នៅ ខាអ៊ីរ៉ូ មាន ការ គោរព គ្នា ទៅ វិញ ទៅ មក,data/khm/clips/slr42_1161_4008075380.wav,test,trial,,3.995
+slr42_1161_0837633660,slr42-1161,female,slr42,ភាសា អង់គ្លេស មាន ប្រយោជន៍ ណាស់ សម្រាប់ ការ ស្វែងរក ការងារ ធ្វើ,data/khm/clips/slr42_1161_0837633660.wav,test,trial,,4.835
+slr42_1443_1670666984,slr42-1443,female,slr42,ផ្លូវ ជាតិ លេខ បី ភ្ជាប់ ក្រុង ភ្នំពេញ នឹង វាលរេញ,data/khm/clips/slr42_1443_1670666984.wav,dev,enroll,,2.935
+slr42_1443_0093678497,slr42-1443,female,slr42,អាជ្ញាធរ ខណ្ឌ ដូនពេញ បន្ត ចាត់ វិធានការ ក្តៅ,data/khm/clips/slr42_1443_0093678497.wav,dev,enroll,,3.245
+slr42_1443_2627278185,slr42-1443,female,slr42,សិស្ស សាកល វិទ្យាល័យ អាយ យូ មាន តម្លៃ ថ្លៃ ណាស់,data/khm/clips/slr42_1443_2627278185.wav,dev,enroll,,2.895
+slr42_1443_4015603856,slr42-1443,female,slr42,ទេសចរណ៍ នៅ ខេត្ត ព្រះ សីហនុ នា រដូវ បុណ្យ ភ្ជុំ បិណ្ឌ នេះ មាន ការ កើន ឡើង យ៉ាង ខ្លាំង,data/khm/clips/slr42_1443_4015603856.wav,dev,trial,,4.795
+slr42_1443_1428621967,slr42-1443,female,slr42,ការ ប្រកួត បាល់ទាត់ ហ្វាំងឡង់ វេកូស្ល៊ីហ្គា ជុំ ទី ដប់ បី មាន ផ្សាយ នៅ ចុង សប្តាហ៍ នេះ,data/khm/clips/slr42_1443_1428621967.wav,dev,trial,,5.845
+slr42_1443_3453412701,slr42-1443,female,slr42,ពេល ល្ងាច ទៅ ដើរ លេង នៅ ផាប់ ស្ទ្រីត,data/khm/clips/slr42_1443_3453412701.wav,dev,trial,,2.145
+slr42_1443_1622894755,slr42-1443,female,slr42,ខុង ជឺ បាន អប់រំ មនុស្ស ឱ្យ មាន ចិត្ត សន្ដោស ប្រណី,data/khm/clips/slr42_1443_1622894755.wav,dev,trial,,3.325
+slr42_1443_1635002219,slr42-1443,female,slr42,កំពុង ឈរ ចាំ រថយន្ត ឈ្នួល នៅ ម្ដុំ រង្វង់មូល ស្តាត ចាស់,data/khm/clips/slr42_1443_1635002219.wav,dev,trial,,3.735
+slr42_1443_1725317213,slr42-1443,female,slr42,ប្រវត្តិ ពហុកីឡាដ្ឋាន ជាតិ អូឡាំពិក,data/khm/clips/slr42_1443_1725317213.wav,dev,trial,,2.355
+slr42_1443_2012459656,slr42-1443,female,slr42,មាន ទី លំនៅ ភូមិ ព្រែក ស្វាយ ឃុំ ព្រែកគយ ស្រុក ស្អាង,data/khm/clips/slr42_1443_2012459656.wav,dev,trial,,3.765
+slr42_1443_1604422202,slr42-1443,female,slr42,ខ្ញុំ បាទ មាន ផ្ទះ នៅ ក្នុង បុរី ប៉េងហួត ជា ច្រើន ខ្នង សំរាប់ លក់,data/khm/clips/slr42_1443_1604422202.wav,dev,trial,,3.885
+slr42_1443_2204021362,slr42-1443,female,slr42,នាយក រដ្ឋមន្ត្រី អញ្ជើញ សម្ពោធ ដាក់ ឱ្យ ប្រើប្រាស់ វារី អគ្គិសនី ស្ទឹង អាតៃ,data/khm/clips/slr42_1443_2204021362.wav,dev,trial,,4.465
+slr42_1443_3953315336,slr42-1443,female,slr42,នីតិ វិធី នៃ ការ បង្កើត ទីផ្សារ មូលបត្រ,data/khm/clips/slr42_1443_3953315336.wav,dev,trial,,2.795
+slr42_1728_3903500049,slr42-1728,female,slr42,ការ សម្រេចចិត្ត ទៅ សិក្សា នៅ ប៊ុលហ្គារី ជា ការ សម្រេច ដ៏ ត្រឹមត្រូវ មួយ,data/khm/clips/slr42_1728_3903500049.wav,test,enroll,,4.785
+slr42_1728_1756862028,slr42-1728,female,slr42,កូន ខ្ញុំ បាន ធ្វើ ដំណើរ ពី ប្រទេស កម្ពុជា ទៅ កាន់ ខេត្ដ ឈៀងម៉ៃ,data/khm/clips/slr42_1728_1756862028.wav,test,enroll,,3.825
+slr42_1728_0759627122,slr42-1728,female,slr42,កីឡា ករ អុង វិរៈ មក ពី ក្លឹប កងទ័ព ឆត្រ យោង ប្រកួត ជាមួយ កីឡា ករ មក ពី ប្រទេស ប្រេស៊ីល,data/khm/clips/slr42_1728_0759627122.wav,test,enroll,,6.625
+slr42_1728_2472968691,slr42-1728,female,slr42,ក្រុមហ៊ុន អាណាណា កុំព្យូទ័រ បាន បង្កើត ឡើង ក្នុង ឆ្នាំ មួយ ពាន់ ប្រាំបួន រយ កៅសិប ប្រាំ,data/khm/clips/slr42_1728_2472968691.wav,test,trial,,5.255
+slr42_1728_3018854742,slr42-1728,female,slr42,ក្រុមហ៊ុន រុស្ស៊ី មួយ ប្រឈមមុខ នឹង ការ ប្ដឹង ផ្តល់ ទារ សំណង ជំងឺ ចិត្ត ពី អតិថិជន ខេត្ត ព្រះ សីហនុ,data/khm/clips/slr42_1728_3018854742.wav,test,trial,,5.855
+slr42_1728_0484483553,slr42-1728,female,slr42,កាហ្វេ កយ ផ្ដល់ រង្វាន់ ដល់ អ្នក ទិញ សូម រួសរាន់ ឡើង,data/khm/clips/slr42_1728_0484483553.wav,test,trial,,3.675
+slr42_1728_1194721414,slr42-1728,female,slr42,ខ្ញុំ ចង់ ប្រឡង យក អាហារូបករណ៍ ទៅ ប្រទេស ហ្សង់ដានី,data/khm/clips/slr42_1728_1194721414.wav,test,trial,,3.535
+slr42_1728_4141694185,slr42-1728,female,slr42,កោះ សន្តិភាព ជា កាសែត ចេញ ផ្សាយ ប្រចាំ ថ្ងៃ ដ៏ ល្បី មួយ ក្នុង ប្រទេស កម្ពុជា,data/khm/clips/slr42_1728_4141694185.wav,test,trial,,4.865
+slr42_1728_0046991684,slr42-1728,female,slr42,ខេ អេហ្វ ស៊ី ច្រើន មាន ទីតាំង នៅ តាម កែង ផ្លូវ ធំ ធំ ក្នុង ក្រុង ភ្នំពេញ,data/khm/clips/slr42_1728_0046991684.wav,test,trial,,5.165
+slr42_1728_1366196160,slr42-1728,female,slr42,ខេមបូឌា ដេលី គឺ ជា កាសែត ដ៏ ធំ ហើយ ល្បី នៅ កម្ពុជា,data/khm/clips/slr42_1728_1366196160.wav,test,trial,,4.125
+slr42_1728_1872803347,slr42-1728,female,slr42,ក្រុម គ្រួសារ ខ្ញុំ បាន ទៅ ប្រទេស ណូវែលសេឡង់,data/khm/clips/slr42_1728_1872803347.wav,test,trial,,3.235
+slr42_1728_3451936981,slr42-1728,female,slr42,គ្រូ ពេទ្យ ជំនាញ ផ្នែក ជំងឺ ត្រចៀក បំពង់ ក ច្រមុះ នៃ មន្ទីរ ពហុព្យាបាល អូរ៉រ,data/khm/clips/slr42_1728_3451936981.wav,test,trial,,5.665
+slr42_1728_1663680302,slr42-1728,female,slr42,ជែក ម៉ា ថា រៀន មិន ចេះ មិន សំខាន់ សំខាន់ ឱ្យ តែ ចេះ រកស៊ី,data/khm/clips/slr42_1728_1663680302.wav,test,trial,,4.055
+slr42_2499_2065830810,slr42-2499,female,slr42,រ៉ូម មាន ផ្ទៃ ដី មួយ ពាន់ ពីរ រយ ប៉ែតសិប ប្រាំ គីឡូ ម៉ែត្រ ការ៉េ,data/khm/clips/slr42_2499_2065830810.wav,test,enroll,,4.165
+slr42_2499_0100335283,slr42-2499,female,slr42,ហ្សែនចា ជា ក្រុមហ៊ុន ភេសជ្ជៈ ដែល នាំចូល ពី ប្រទេស ជប៉ុន,data/khm/clips/slr42_2499_0100335283.wav,test,enroll,,3.525
+slr42_2499_2187812757,slr42-2499,female,slr42,ចេញ ពី ផ្សារ ប៉េសេ ទៅ ដល់ ផ្សារ រាត្រី,data/khm/clips/slr42_2499_2187812757.wav,test,enroll,,2.455
+slr42_2499_0675105590,slr42-2499,female,slr42,ទីក្រុង ប៊ុមបៃ នៃ ប្រទេស ឥណ្ឌា ត្រូវ បាន កែប្រែ មក ជា មុំបៃ,data/khm/clips/slr42_2499_0675105590.wav,test,trial,,4.125
+slr42_2499_1008361211,slr42-2499,female,slr42,លីណូវ៉ូ រចនា កុំព្យូទ័រ ដោយ ការ ច្នៃប្រឌិត ខ្ពស់,data/khm/clips/slr42_2499_1008361211.wav,test,trial,,3.455
+slr42_2499_3262674637,slr42-2499,female,slr42,បវរ កញ្ញា មក ពី ទីក្រុង មូស្គូ ប្រទេស រុស្ស៊ី ជាប់ ចំណាត់ថ្នាក់ លេខ មួយ,data/khm/clips/slr42_2499_3262674637.wav,test,trial,,4.565
+slr42_2499_4078210198,slr42-2499,female,slr42,ស៊ូបារូ ទទួល បាន ការ ចាប់អារម្មណ៍ ពី អតិថិជន វ័យ ចំណាស់,data/khm/clips/slr42_2499_4078210198.wav,test,trial,,4.105
+slr42_2499_3177647856,slr42-2499,female,slr42,ដើម អម្ពិល គឺ ជា គេហទំព័រ ព័ត៌មាន ដ៏ ល្បី នៅ កម្ពុជា,data/khm/clips/slr42_2499_3177647856.wav,test,trial,,3.925
+slr42_2499_1417301176,slr42-2499,female,slr42,មហាម៉ាត់ អាលី មាន ទេពកោសល្យ ក្នុង វិស័យ សិល្បៈ,data/khm/clips/slr42_2499_1417301176.wav,test,trial,,3.385
+slr42_2499_3285888485,slr42-2499,female,slr42,តំបន់ ព្រៃឡង់ ត្រូវ បាន គេ ចាត់ទុក ជា អាម៉ាហ្សូន កម្ពុជា,data/khm/clips/slr42_2499_3285888485.wav,test,trial,,3.505
+slr42_2499_0029453534,slr42-2499,female,slr42,នំប៉័ង សៀវម៉ៃ នៅ ផ្សារ ដើមគ ឆ្ងាញ់ ផស់ គេ,data/khm/clips/slr42_2499_0029453534.wav,test,trial,,2.915
+slr42_2499_3544971400,slr42-2499,female,slr42,ហាង នំប៉័ង ហេង ចេង មាន លក់ នំ លោក ខែ មាន រសជាតិ ឈ្ងុយឆ្ងាញ់,data/khm/clips/slr42_2499_3544971400.wav,test,trial,,4.125
+slr42_2499_2151467025,slr42-2499,female,slr42,នាយក រដ្ឋមន្ត្រី ស្ដីទី ប្រគល់ សញ្ញាបត្រ ដល់ និស្សិត វិទ្យាស្ថាន ស៊ីតិក,data/khm/clips/slr42_2499_2151467025.wav,test,trial,,4.685
+slr42_3116_2892581598,slr42-3116,female,slr42,មូលហេតុ អ្វី បាន ជា ខេមរៈ ស្រីពៅ មិន ហ៊ាន ថត ឈុត ស្នេហា,data/khm/clips/slr42_3116_2892581598.wav,test,enroll,,3.895
+slr42_3116_2346847387,slr42-3116,female,slr42,ឈឿន ឧត្ដម ច្រៀង តែ ចម្រៀង ជំនាន់ ដើម,data/khm/clips/slr42_3116_2346847387.wav,test,enroll,,4.115
+slr42_3116_1966219503,slr42-3116,female,slr42,មហា ជន មាន ពាក្យ ចចាមអារ៉ាម ស្នេហា រវាង គង់ សុជាតិ និង ជា វិបុល,data/khm/clips/slr42_3116_1966219503.wav,test,enroll,,4.895
+slr42_3116_0233372243,slr42-3116,female,slr42,កេង វ៉ាន់សាក់ ជា អ្នក បង្កើត ពុម្ព អក្សរ ខ្មែរ សម្រាប់ ប្រើ ក្នុង ម៉ាស៊ីន អង្គុលីលេខ,data/khm/clips/slr42_3116_0233372243.wav,test,trial,,6.515
+slr42_3116_3100853582,slr42-3116,female,slr42,នារីរ័ត្ន គន្ធា ជា តារា ទឹក ភ្នែក,data/khm/clips/slr42_3116_3100853582.wav,test,trial,,2.855
+slr42_3116_3498858703,slr42-3116,female,slr42,កែវ សារ៉ាត់ ជា ម្ចាស់ បទ ស្រណោះ ដី ខ្មែរ និង បទ ពិសាខ ដើម ឆ្នាំ,data/khm/clips/slr42_3116_3498858703.wav,test,trial,,4.065
+slr42_3116_0224772844,slr42-3116,female,slr42,កែវ សារ៉ាត់ ជា តារា ចម្រៀង សម័យ ដើម,data/khm/clips/slr42_3116_0224772844.wav,test,trial,,2.445
+slr42_3116_3390693938,slr42-3116,female,slr42,លោក ណយ វ៉ាន់ណេត នៅតែ ល្បី ឈ្មោះ,data/khm/clips/slr42_3116_3390693938.wav,test,trial,,2.425
+slr42_3116_0790914038,slr42-3116,female,slr42,ចំណង ស្នេហ៍ ឌុច សោភា ប្រែប្រួល,data/khm/clips/slr42_3116_0790914038.wav,test,trial,,4.145
+slr42_3116_0542591363,slr42-3116,female,slr42,លោកស្រី កែវ ច័ន្ទបូរណ៍ រំឭក រឿង អតីតកាល របស់ យុត្ថារ៉ា ឆានី,data/khm/clips/slr42_3116_0542591363.wav,test,trial,,5.395
+slr42_3116_2974945118,slr42-3116,female,slr42,កាសែត ភ្នំពេញ ប៉ុស្តិ៍ សរសេរ អត្ថបទ មួយ ទាក់ទង ទៅ នឹង ភាសា ខ្មែរ,data/khm/clips/slr42_3116_2974945118.wav,test,trial,,4.165
+slr42_3116_0205309898,slr42-3116,female,slr42,ហាទៀង ជា ខេត្ត មួយ ដ៏ ចំណាស់ នៅ ប្រទេស វៀតណាម,data/khm/clips/slr42_3116_0205309898.wav,test,trial,,3.205
+slr42_3116_2860785188,slr42-3116,female,slr42,នាយ យ៉ាន ចង់ បាន សញ្ជាតិ ខ្មែរ,data/khm/clips/slr42_3116_2860785188.wav,test,trial,,2.025
+slr42_3154_3276436558,slr42-3154,female,slr42,ការ ប្រើប្រាស់ ជី គីមី លើ ដំណាំ ស្រូវ,data/khm/clips/slr42_3154_3276436558.wav,test,enroll,,2.775
+slr42_3154_2921366296,slr42-3154,female,slr42,ខូវ គីមសែ លក់ ប៉ូឡុង និង ក្បាល ឡោស៊ី,data/khm/clips/slr42_3154_2921366296.wav,test,enroll,,2.635
+slr42_3154_2253007533,slr42-3154,female,slr42,ការ យាង ចេញ នៃ ព្រះ មហា ក្សត្រ កម្ពុជា,data/khm/clips/slr42_3154_2253007533.wav,test,enroll,,2.405
+slr42_3154_1039669691,slr42-3154,female,slr42,ខេត្ត ខ្មែរ ដែល បាត់បង់ ទៅ ប្រទេស ថៃ,data/khm/clips/slr42_3154_1039669691.wav,test,trial,,2.225
+slr42_3154_0034907503,slr42-3154,female,slr42,គីមហ្កិច ជា សាស្ត្រាចារ្យ មួយ រូប ដែល មាន បទពិសោធន៍ ខ្ពស់,data/khm/clips/slr42_3154_0034907503.wav,test,trial,,3.235
+slr42_3154_3259845872,slr42-3154,female,slr42,លោក ជា វណ្ណារិទ្ធ បាន ព្យាយាម លាក់ បាំង ចំណង ស្នេហ៍,data/khm/clips/slr42_3154_3259845872.wav,test,trial,,3.435
+slr42_3154_1431094102,slr42-3154,female,slr42,ប្រុស ប្រុស កុំ ងប់ងល់ នឹង ស្រី  ស្រា  ល្បែង ឱ្យ សោះ,data/khm/clips/slr42_3154_1431094102.wav,test,trial,,2.745
+slr42_3154_2847145586,slr42-3154,female,slr42,ប្រវែង ផ្លូវ ពី ភ្នំពេញ ទៅ ខេត្ត នានា,data/khm/clips/slr42_3154_2847145586.wav,test,trial,,3.205
+slr42_3154_3316371800,slr42-3154,female,slr42,ខ្ញុំ មាន កង្វល់ ក្នុង ចិត្ត ជា ច្រើន,data/khm/clips/slr42_3154_3316371800.wav,test,trial,,2.095
+slr42_3154_1319389013,slr42-3154,female,slr42,លោក សួស សងវាចា កើត ជំងឺ លើស ឈាម,data/khm/clips/slr42_3154_1319389013.wav,test,trial,,2.605
+slr42_3154_3457997098,slr42-3154,female,slr42,ការ ដាំដុះ ដំណាំ សាវម៉ាវ ដោយ គ្រាប់,data/khm/clips/slr42_3154_3457997098.wav,test,trial,,2.185
+slr42_3154_1079136117,slr42-3154,female,slr42,ទស្សនវិជ្ជា ក្នុង វិស័យ សុខាភិបាល,data/khm/clips/slr42_3154_1079136117.wav,test,trial,,2.535
+slr42_3154_3471069966,slr42-3154,female,slr42,លោក គាងហៀង  និង  លោក គាងថូង ជា បង ប្អូន បង្កើត,data/khm/clips/slr42_3154_3471069966.wav,test,trial,,2.885
+slr42_3444_1829700198,slr42-3444,female,slr42,ទឹម រដ្ឋា ក្លាយ ជា គ្រូ បង្រៀន ដើរ ម៉ូដ ឱ្យ ភ្នាក់ងារ ពី បារាំង,data/khm/clips/slr42_3444_1829700198.wav,dev,enroll,,3.795
+slr42_3444_2544028565,slr42-3444,female,slr42,ញ៉ែម សុគន្ធ និង ឌុច លីដា បង្ហាញ វត្តមាន នៅ លើ កញ្ចក់ ទូរទស្សន៍ ថៃ,data/khm/clips/slr42_3444_2544028565.wav,dev,enroll,,4.175
+slr42_3444_1576486084,slr42-3444,female,slr42,គង់ សុជាតិ ពី អ្នក លក់ ចេក ឆឹង ក្លាយ ជា ពិធី ការិនី ល្បី,data/khm/clips/slr42_3444_1576486084.wav,dev,enroll,,3.955
+slr42_3444_1450903714,slr42-3444,female,slr42,ខេម ចេញ បទ ថ្មី លើ លោក នេះ គ្មាន អ្នក ណា ចង់ ក្រ,data/khm/clips/slr42_3444_1450903714.wav,dev,trial,,3.035
+slr42_3444_2163446348,slr42-3444,female,slr42,ខាត់ សុឃីម បាន ផ្ដល់ បទ សម្ភាសន៍ តាម ទូរសព្ទ,data/khm/clips/slr42_3444_2163446348.wav,dev,trial,,2.905
+slr42_3444_1786153611,slr42-3444,female,slr42,ខាត់ សុឃីម លើក ទឹកចិត្ត ប៉ែន ចំរ៉ុង និង ភិន សុដាលីស,data/khm/clips/slr42_3444_1786153611.wav,dev,trial,,3.155
+slr42_3444_3384421896,slr42-3444,female,slr42,គង់ សំអឿន ជា តារា សម្ដែង ជំនាន់ ដើម,data/khm/clips/slr42_3444_3384421896.wav,dev,trial,,2.855
+slr42_3444_2940814870,slr42-3444,female,slr42,អាន ការ បកស្រាយ របស់ លោក បណ្ឌិត ច័ន្ទ សំណព្វ បន្តិច មើល,data/khm/clips/slr42_3444_2940814870.wav,dev,trial,,3.255
+slr42_3444_1645364548,slr42-3444,female,slr42,ជា វិបុល បាន រៀបការ ជាមួយ អ្នកនាង គង់ សុជាតិ,data/khm/clips/slr42_3444_1645364548.wav,dev,trial,,3.335
+slr42_3444_2873045215,slr42-3444,female,slr42,លោក ឈឿន ឧត្ដម នៅ មិន ទាន់ មាន ដំណឹង ល្អ នៅ ឡើយ ទេ,data/khm/clips/slr42_3444_2873045215.wav,dev,trial,,3.515
+slr42_3444_3304776000,slr42-3444,female,slr42,រឿង ព្រះ ថោង នាង នាគ ល្បី ជាង រឿង កាកី,data/khm/clips/slr42_3444_3304776000.wav,dev,trial,,2.945
+slr42_3444_2610360272,slr42-3444,female,slr42,ឌុច លីដា ប្រុង វាយលុក យក តំណែង តួ ឯក ប្រចាំ ឆ្នាំ ពីរ ពាន់ ដប់ បួន,data/khm/clips/slr42_3444_2610360272.wav,dev,trial,,4.575
+slr42_3444_3897778795,slr42-3444,female,slr42,គេ មិន ដឹង ពី ថ្ងៃ ខែ កំណើត របស់ អ្នក ភិរម្យ ភាសា អ៊ូ ហៅ ង៉ុយ ទេ,data/khm/clips/slr42_3444_3897778795.wav,dev,trial,,4.875
+slr42_4119_1067193139,slr42-4119,female,slr42,ខ្ញុំ ទៅ ភ្នំពេញថ្មី តាម ផ្លូវ ហាណូយ,data/khm/clips/slr42_4119_1067193139.wav,test,enroll,,2.565
+slr42_4119_3413273206,slr42-4119,female,slr42,ព្យាយាម បើក រត់ រហូត ដល់ ចំណុច ខាង លិច រង្វង់មូល កាំកូ,data/khm/clips/slr42_4119_3413273206.wav,test,enroll,,3.855
+slr42_4119_1447688923,slr42-4119,female,slr42,ដី សម្រាប់ លក់ ទុល មុខ ហ្គ្រេន ភ្នំពេញ មួយ ម៉ែត្រ ការេ បី រយ ហាសិប ដុល្លារ តែ អាច ចចារ បាន,data/khm/clips/slr42_4119_1447688923.wav,test,enroll,,5.905
+slr42_4119_0104778403,slr42-4119,female,slr42,បាន បញ្ជូន មក មន្ទីរពេទ្យ ពេទ្យ កាល់ម៉ែត,data/khm/clips/slr42_4119_0104778403.wav,test,trial,,2.155
+slr42_4119_2794215792,slr42-4119,female,slr42,ក្រុង បាត់ដំបង នឹង រៀបចំ តំបន់ ដើរ កម្សាន្ត,data/khm/clips/slr42_4119_2794215792.wav,test,trial,,2.865
+slr42_4119_3101432588,slr42-4119,female,slr42,ភ្នំ ជីសូរ គឺ ជា ភ្នំ ធម្មជាតិ មួយ ដ៏ ស្រស់ ត្រកាល សម្បូរ ទៅ ដោយ ទេសភាព បៃតង,data/khm/clips/slr42_4119_3101432588.wav,test,trial,,5.425
+slr42_4119_3390538241,slr42-4119,female,slr42,ស្គន់ បាន ជាប់ ជា ទីក្រុង អា ពីង ដោយសារ នៅ ទី នោះ មាន លក់ អាពីង ទាំង រស់,data/khm/clips/slr42_4119_3390538241.wav,test,trial,,4.705
+slr42_4119_3188713809,slr42-4119,female,slr42,ចាស់ ចាស់ នៅ ស្រុក មេសាង មើល ចៅ និង ចិញ្ចឹម សត្វ លក់,data/khm/clips/slr42_4119_3188713809.wav,test,trial,,3.295
+slr42_4119_2661144692,slr42-4119,female,slr42,ម្នាក់ ទៀត មាន អាយុ ម្ភៃ មួយ ឆ្នាំ ស្នាក់នៅ មុខ ម៉ុងឌីយ៉ាល់,data/khm/clips/slr42_4119_2661144692.wav,test,trial,,3.495
+slr42_4119_0485073944,slr42-4119,female,slr42,ផ្លូវ ហាណូយ ហ្នឹង ផ្លូវ ពីរ ពាន់ មួយ មែន អត់,data/khm/clips/slr42_4119_0485073944.wav,test,trial,,2.725
+slr42_4119_2199265721,slr42-4119,female,slr42,ផ្លូវ ជាតិ លេខ បួន ពី ចោមចៅ ដល់ ផ្សារ បែកចាន កកស្ទះ ខ្លាំង,data/khm/clips/slr42_4119_2199265721.wav,test,trial,,3.915
+slr42_4119_0638073875,slr42-4119,female,slr42,សាលា ខណ្ឌ ឫស្សីកែវ ប្រមូល បូក សរុប លទ្ធផល ការងារ,data/khm/clips/slr42_4119_0638073875.wav,test,trial,,3.595
+slr42_4119_3932058965,slr42-4119,female,slr42,មីង ខ្ញុំ ទៅ ផ្សារ អូរឫស្សី ទិញ ឥវ៉ាន់ យក ទៅ លក់,data/khm/clips/slr42_4119_3932058965.wav,test,trial,,3.175
+slr42_6438_3552549558,slr42-6438,female,slr42,សិស្ស វិទ្យាល័យ ទួលទំពូង ដេញ វាយ គ្នា ពេញ សាលា,data/khm/clips/slr42_6438_3552549558.wav,test,enroll,,3.215
+slr42_6438_2791016381,slr42-6438,female,slr42,កោះ ត្រល់ មាន ផ្ទៃ ដី សរុប ប្រាំ រយ ចិតសិប បួន គីឡូ ម៉ែត ក្រឡា ព័ទ្ធ ដោយ កូន កោះ តូច តូច ចំនួន ម្ភៃ,data/khm/clips/slr42_6438_2791016381.wav,test,enroll,,6.635
+slr42_6438_3345919266,slr42-6438,female,slr42,ភ្នំ ឱរ៉ាល់ ជា ភ្នំ ដែល ខ្ពស់ ជាង គេ នៅ ក្នុង ប្រទេស កម្ពុជា,data/khm/clips/slr42_6438_3345919266.wav,test,enroll,,3.655
+slr42_6438_0749317983,slr42-6438,female,slr42,ពលរដ្ឋ រស់នៅ ស្រុក បាឆាយ ពុល នំបញ្ចុក,data/khm/clips/slr42_6438_0749317983.wav,test,trial,,2.955
+slr42_6438_0762964928,slr42-6438,female,slr42,អ្នក ភូមិ ស្គាល់ ថា ក្រុមហ៊ុន កាណាឌីយ៉ា នៅ សង្កាត់ ព្រែកលៀប,data/khm/clips/slr42_6438_0762964928.wav,test,trial,,3.745
+slr42_6438_0565484496,slr42-6438,female,slr42,ទេសចរណ៍ ធម្មជាតិ នៅ ខេត្ត កោះកុង,data/khm/clips/slr42_6438_0565484496.wav,test,trial,,2.295
+slr42_6438_0464987833,slr42-6438,female,slr42,តោះ ទៅ មើល ថ្ងៃ លិច នៅ ភ្នំបាខែង,data/khm/clips/slr42_6438_0464987833.wav,test,trial,,2.425
+slr42_6438_3036737261,slr42-6438,female,slr42,នំបញ្ចុក ដើម ឫស្សី នៅ ជិត គល់ ស្ពាន ព្រែក តាម៉ក់,data/khm/clips/slr42_6438_3036737261.wav,test,trial,,3.045
+slr42_6438_3574630901,slr42-6438,female,slr42,ចាប់ បាន ចោរ ប្លន់ ហាង មាស នៅ ភ្នំ ក្រវាញ ពីរ នាក់,data/khm/clips/slr42_6438_3574630901.wav,test,trial,,3.175
+slr42_6438_1652933038,slr42-6438,female,slr42,ជា យូរ លង់ ណាស់ មក ហើយ ល្បី ថា អ្នក ស្រុក មេសាង,data/khm/clips/slr42_6438_1652933038.wav,test,trial,,3.415
+slr42_6438_0759894733,slr42-6438,female,slr42,ព្រឹក ថ្ងៃ នេះ ទឹក ភ្លៀង ហូរ លិច ក្រុង កំពត ហើយ,data/khm/clips/slr42_6438_0759894733.wav,test,trial,,3.275
+slr42_6438_3066244311,slr42-6438,female,slr42,ស្ថិត នៅ ក្នុង បរិវេណ វត្ត តាំង ក្រសាំង,data/khm/clips/slr42_6438_3066244311.wav,test,trial,,2.705
+slr42_6438_0921168566,slr42-6438,female,slr42,អាជីវករ ផ្សារ បាន ឡុង ឈ្លោះ គ្នា ជាមួយ អាជ្ញាធរ ក្រុង បាន ឡុង,data/khm/clips/slr42_6438_0921168566.wav,test,trial,,4.045
+slr42_6444_0081903255,slr42-6444,female,slr42,កញ្ញា សុខ ពិសី មាន ការ គាំទ្រ ច្រើន ពី ស្រទាប់ យុវវ័យ,data/khm/clips/slr42_6444_0081903255.wav,dev,enroll,,4.165
+slr42_6444_2447302853,slr42-6444,female,slr42,សុខ ស្រីនាង នឹង ចេញ បទ ថ្មី នៅ ចុង ខែ នេះ,data/khm/clips/slr42_6444_2447302853.wav,dev,enroll,,3.595
+slr42_6444_0969935699,slr42-6444,female,slr42,ពិធី ការិនី អ្នកនាង យុគ ចិន្ដា ធ្លាប់ ឆ្លងកាត់ ជីវិត ជា អ្នក រត់ តុ,data/khm/clips/slr42_6444_0969935699.wav,dev,enroll,,4.475
+slr42_6444_0617855211,slr42-6444,female,slr42,ចូហានែស ជា ឈ្មោះ តំបន់ កំសាន្ត ដ៏ ល្បី មួយ នៅ អឺរ៉ុប,data/khm/clips/slr42_6444_0617855211.wav,dev,trial,,3.365
+slr42_6444_1099928559,slr42-6444,female,slr42,ដូមេនធួល ជា ឈ្មោះ របស់ ក្រុមហ៊ុន ពាណិជ្ជកម្ម,data/khm/clips/slr42_6444_1099928559.wav,dev,trial,,3.065
+slr42_6444_2552380069,slr42-6444,female,slr42,លាង ហាប់អាន នៅតែ ចូលចិត្ត ហាត់ កីឡា,data/khm/clips/slr42_6444_2552380069.wav,dev,trial,,3.125
+slr42_6444_3172896360,slr42-6444,female,slr42,ម៉េង កែវពេជ្រចិន្ដា ជា តារា ចម្រៀង ផ្នែក បុរាណ,data/khm/clips/slr42_6444_3172896360.wav,dev,trial,,3.375
+slr42_6444_0140554227,slr42-6444,female,slr42,គូតហ្សា ទៅ លេង ប្រាសាទ អង្គរវត្ត នៅ ខេត្ត សៀមរាប,data/khm/clips/slr42_6444_0140554227.wav,dev,trial,,3.015
+slr42_6444_1767329289,slr42-6444,female,slr42,ដេហ្សឺត ដេឡារ៉ូហ្សែល ជា ឈ្មោះ អាគារ ពាណិជ្ជកម្ម ដ៏ ធំ លើ ពិភព លោក,data/khm/clips/slr42_6444_1767329289.wav,dev,trial,,4.295
+slr42_6444_0403636918,slr42-6444,female,slr42,ស៊ីម ថៃណា បាន ចាកចេញ ពី ផលិតកម្ម អឹម,data/khm/clips/slr42_6444_0403636918.wav,dev,trial,,2.685
+slr42_6444_2523537393,slr42-6444,female,slr42,រិន សាវេត ក៏ ជា តារា ចម្រៀង ចាស់ វស្សា ម្នាក់ ប្រចាំ ផលិតកម្ម រស្មី ហង្ស មាស,data/khm/clips/slr42_6444_2523537393.wav,dev,trial,,5.115
+slr42_6444_2645875386,slr42-6444,female,slr42,រ៉ូលីន ជា តារា សម្ដែង ធ្វើ សំលេង ស្រី ក៏ បាន ប្រុស ក៏ បាន,data/khm/clips/slr42_6444_2645875386.wav,dev,trial,,4.155
+slr42_6444_0601916907,slr42-6444,female,slr42,ឌីដេលហ្វៀ ជា ផ្លូវ ដែល ធំ ជាង គេ លើ ពិភព លោក,data/khm/clips/slr42_6444_0601916907.wav,dev,trial,,2.995
+slr42_6753_3003928903,slr42-6753,female,slr42,ប្រវត្តិ វិទ្យា និង មុខវិជ្ជា ផ្សេង ផ្សេង,data/khm/clips/slr42_6753_3003928903.wav,dev,enroll,,2.645
+slr42_6753_2191083530,slr42-6753,female,slr42,ឥណ្ឌូនេស៊ី នឹង កាត់ទោស ប្រហារ ជីវិត អ្នក ជួញដូរ គ្រឿង ញៀន,data/khm/clips/slr42_6753_2191083530.wav,dev,enroll,,3.875
+slr42_6753_3487093456,slr42-6753,female,slr42,ធ្វើ បុណ្យ បាន បុណ្យ ធ្វើ បាប បាន បាប,data/khm/clips/slr42_6753_3487093456.wav,dev,enroll,,2.405
+slr42_6753_2853936909,slr42-6753,female,slr42,អូទ្រីស និង អាល្លឺម៉ង់ កំពុង បើក ចំហ ព្រំដែន,data/khm/clips/slr42_6753_2853936909.wav,dev,trial,,3.595
+slr42_6753_3657507387,slr42-6753,female,slr42,ប្រវត្តិ ពិធី បុណ្យ ពូនភ្នំ ខ្សាច់,data/khm/clips/slr42_6753_3657507387.wav,dev,trial,,2.325
+slr42_6753_1502329152,slr42-6753,female,slr42,ហតចបស៍ ផ្សព្វផ្សាយ ជ្រើសរើស បុគ្គលិក ផ្នែក លក់ និង ទីផ្សារ,data/khm/clips/slr42_6753_1502329152.wav,dev,trial,,3.375
+slr42_6753_0681872982,slr42-6753,female,slr42,ពិធី ភ្ជាប់ ពាក្យ តាម ប្រពៃណី ខ្មែរ,data/khm/clips/slr42_6753_0681872982.wav,dev,trial,,2.505
+slr42_6753_1787777546,slr42-6753,female,slr42,ធ្លាប់ សន្យា ហើយ ថា មិន ធ្វើ ឱ្យ អូន យំ,data/khm/clips/slr42_6753_1787777546.wav,dev,trial,,2.675
+slr42_6753_0862719169,slr42-6753,female,slr42,ទម្រង់ ច្បាប់ ក្នុង ការ បើក អាជីវកម្ម,data/khm/clips/slr42_6753_0862719169.wav,dev,trial,,2.585
+slr42_6753_3640125376,slr42-6753,female,slr42,មធ្យោបាយ នៃ ការ ចាប់ផ្តើម អាជីវកម្ម,data/khm/clips/slr42_6753_3640125376.wav,dev,trial,,2.715
+slr42_6753_4050233771,slr42-6753,female,slr42,វត្តមាន ព្រះ ពុទ្ធសាសនា នៅ កម្ពុជា,data/khm/clips/slr42_6753_4050233771.wav,dev,trial,,2.775
+slr42_6753_2900555681,slr42-6753,female,slr42,កោះញែក  ជា ស្រុក មួយ ដែល ស្ថិត នៅ ខេត្ត មណ្ឌលគិរី,data/khm/clips/slr42_6753_2900555681.wav,dev,trial,,3.015
+slr42_6753_1374866481,slr42-6753,female,slr42,ញ៉េប ស្រែក ញ៉េវញ៉ាវ ពេញ ផ្ទះ,data/khm/clips/slr42_6753_1374866481.wav,dev,trial,,2.345
+slr42_7548_2896382796,slr42-7548,female,slr42,មជ្ឈមណ្ឌល កែ សម្ផស្ស ព្រាប សុវត្ថិ,data/khm/clips/slr42_7548_2896382796.wav,test,enroll,,2.015
+slr42_7548_4000900685,slr42-7548,female,slr42,ដាវីដ  ខូភើហ្វៀល  លេង សៀក ដូច មែនទែន,data/khm/clips/slr42_7548_4000900685.wav,test,enroll,,2.615
+slr42_7548_0321092596,slr42-7548,female,slr42,ហៃ សាំងហេង សិប្បកម្ម ដែក និង អ៊ីណុក,data/khm/clips/slr42_7548_0321092596.wav,test,enroll,,2.105
+slr42_7548_0483551559,slr42-7548,female,slr42,មែនញូឡៃ មាន ច្រើន សាខា ក្នុង តំបន់ អាស៊ី,data/khm/clips/slr42_7548_0483551559.wav,test,trial,,3.175
+slr42_7548_2248421483,slr42-7548,female,slr42,ក្រុមហ៊ុន លក់ ម្ហូបអាហារ ជីប ស៊្រុន,data/khm/clips/slr42_7548_2248421483.wav,test,trial,,2.075
+slr42_7548_2557996526,slr42-7548,female,slr42,ក្រុមហ៊ុន អាហរ័ណ នីហរ័ណ អ៊ុយញ៉ុង,data/khm/clips/slr42_7548_2557996526.wav,test,trial,,2.305
+slr42_7548_2314264389,slr42-7548,female,slr42,រ៉ូណាល់ឌីញ៉ូ ជា កីឡា ករ បាល់ទាត់ ដែល មាន រូបរាង សង្ហារ,data/khm/clips/slr42_7548_2314264389.wav,test,trial,,4.085
+slr42_7548_0654135195,slr42-7548,female,slr42,ពេទ្យ អន្តរជាតិ អេស អូ អេស ជា មន្ទីរពេទ្យ ពេទ្យ ដែល មាន គុណភាព ខ្ពស់,data/khm/clips/slr42_7548_0654135195.wav,test,trial,,3.865
+slr42_7548_0754669290,slr42-7548,female,slr42,ហ្គាតា មាន តំបន់ ទេសចរណ៍ ល្បី ល្បី ច្រើន,data/khm/clips/slr42_7548_0754669290.wav,test,trial,,2.605
+slr42_7548_1077756198,slr42-7548,female,slr42,ភីហ្សា វើល ផ្តល់ ជូន នូវ ប្រភេទ ផ្សេង ផ្សេង គ្នា នៃ ភីហ្សា សាឡាត់ ស៊ុប សាច់ មាន់ បង្អែម និង ភេសជ្ជៈ,data/khm/clips/slr42_7548_1077756198.wav,test,trial,,6.535
+slr42_7548_2931259667,slr42-7548,female,slr42,អប្សរា ជា អត្តសញ្ញាណ ជាតិ ខ្មែរ,data/khm/clips/slr42_7548_2931259667.wav,test,trial,,2.165
+slr42_7548_2058532132,slr42-7548,female,slr42,សប្បាយ គឺ ជា គេហទំព័រ នាំ មុខ គេ ក្នុង ប្រទេស កម្ពុជា សម្រាប់ យុវវ័យ,data/khm/clips/slr42_7548_2058532132.wav,test,trial,,4.375
+slr42_7548_0880316022,slr42-7548,female,slr42,ហ្វង់តានីល ជា សាស្ត្រាចារ្យ ដែល មាន វ័យ ចំណាស់,data/khm/clips/slr42_7548_0880316022.wav,test,trial,,2.675
+slr42_8029_2818624602,slr42-8029,female,slr42,ក្រុម ប្រឹក្សា សន្តិសុខ អន្តរជាតិ,data/khm/clips/slr42_8029_2818624602.wav,dev,enroll,,2.255
+slr42_8029_2851518149,slr42-8029,female,slr42,សេដ្ឋា រស់នៅ ខេត្ត កោះកុង,data/khm/clips/slr42_8029_2851518149.wav,dev,enroll,,2.095
+slr42_8029_2633782438,slr42-8029,female,slr42,លោក រ៉ូប៊ើត ជា តារា ភាពយន្ត ដ៏ មាន ប្រជាប្រិយភាព,data/khm/clips/slr42_8029_2633782438.wav,dev,enroll,,3.235
+slr42_8029_0634091190,slr42-8029,female,slr42,សូ មុយឃៀង ជា សភាចារ្យ និង សាស្ត្រាចារ្យ ដែល គួរ ឱ្យ គោរព,data/khm/clips/slr42_8029_0634091190.wav,dev,trial,,3.835
+slr42_8029_3320059490,slr42-8029,female,slr42,ប៉ីប៉ីលី បាន រក ចំណូល យ៉ាង ច្រើន តាម រយៈ ហ្វេសប៊ុក,data/khm/clips/slr42_8029_3320059490.wav,dev,trial,,3.915
+slr42_8029_2317949377,slr42-8029,female,slr42,ហ្ស៊កដានី ជា ឈ្មោះ ប្រទេស មួយ អឺរ៉ុប,data/khm/clips/slr42_8029_2317949377.wav,dev,trial,,3.375
+slr42_8029_1909568786,slr42-8029,female,slr42,ក្រុង បាត់ដំបង នឹង រៀបចំ តំបន់ ដើរ កម្សាន្ត,data/khm/clips/slr42_8029_1909568786.wav,dev,trial,,3.005
+slr42_8029_1604173457,slr42-8029,female,slr42,កែវ តារា ភព មាន សំបុរ ស្រអែម ប៉ុន្តែ សង្ហារ,data/khm/clips/slr42_8029_1604173457.wav,dev,trial,,3.135
+slr42_8029_2321897481,slr42-8029,female,slr42,កត្តា នាំ ឱ្យ ទទួល ជោគជ័យ ក្នុង មុខ ជំនួញ,data/khm/clips/slr42_8029_2321897481.wav,dev,trial,,2.815
+slr42_8029_1670384092,slr42-8029,female,slr42,សារឿប និង យឿប ទៅ កំសាន្ត នៅ ភ្នំ បូកគោ,data/khm/clips/slr42_8029_1670384092.wav,dev,trial,,2.805
+slr42_8029_3286427518,slr42-8029,female,slr42,កំនើន ប្រជា ជន ប៉ះពាល់ ដល់ ការ អប់រំ,data/khm/clips/slr42_8029_3286427518.wav,dev,trial,,2.565
+slr42_8029_3497077331,slr42-8029,female,slr42,កីឡា ករ វ៉ន វីវ៉ា មាន កំពស់ ខ្ពស់ ជាង គេ នៅ ស្រុក ខ្មែរ,data/khm/clips/slr42_8029_3497077331.wav,dev,trial,,3.765
+slr42_8029_1541123801,slr42-8029,female,slr42,លីអូណាដូ ដាវីន ស៊ី ជា វិចិត្រករ ដៃ ឯក,data/khm/clips/slr42_8029_1541123801.wav,dev,trial,,3.005

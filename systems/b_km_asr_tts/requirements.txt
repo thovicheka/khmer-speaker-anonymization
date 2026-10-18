@@ -1,0 +1,9 @@
+# Tested 2026-10-02, macOS arm64 (Apple M3 Pro), Python 3.12. Venv: .venvs/b_km_asr_tts
+accelerate==1.12.0
+numpy==2.5.3
+qwen-asr==0.0.6
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.8.0
+torchaudio==2.8.0
+transformers==4.57.6

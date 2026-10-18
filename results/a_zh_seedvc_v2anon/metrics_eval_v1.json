@@ -1,0 +1,110 @@
+{
+  "system_id": "a_zh_seedvc_v2anon",
+  "eval_set": "khm_eval_v1",
+  "split": "test",
+  "date": "2026-10-08",
+  "n_speakers": 43,
+  "n_trials": 9650,
+  "eer_ignorant": 50.27,
+  "eer_lazy": 45.15,
+  "eer_semi": null,
+  "eer_ci95": {
+    "eer_ignorant": [
+      46.05,
+      54.19
+    ],
+    "eer_lazy": [
+      42.81,
+      47.45
+    ]
+  },
+  "cer": 69.43,
+  "cer_original": 7.58,
+  "utmos": 2.61,
+  "utmos_original": 2.4,
+  "rho_f0": 0.135,
+  "demo_similarity": {
+    "slr42_7548_3412151647": 0.038,
+    "slr42_7548_0402083719": 0.037,
+    "slr42_3154_4104924772": 0.048,
+    "slr42_3154_0657701350": 0.067,
+    "slr42_6438_0808051780": 0.009,
+    "slr42_6438_4294471887": -0.006,
+    "iany_ab586c1d_52008df7": 0.124,
+    "iany_ab586c1d_c1396ba8": 0.073,
+    "iany_b643351e_2d6423e4": 0.106,
+    "iany_b643351e_3f003edd": 0.139,
+    "iany_32bb69d3_2c02ab33": -0.195,
+    "iany_32bb69d3_df7ee2c9": -0.047,
+    "iany_7c7ad67c_31719ef4": 0.113,
+    "iany_7c7ad67c_d933c231": 0.092,
+    "iany_f925f041_569e84d2": 0.023,
+    "iany_f925f041_a7527a1d": 0.001,
+    "iany_ad89c739_3dee3a99": 0.245,
+    "iany_ad89c739_5e3f67dd": 0.263,
+    "iany_ea2f2c04_8406c570": 0.171,
+    "iany_ea2f2c04_8ff0fe03": 0.175
+  },
+  "demo_similarity_against": "enrollment",
+  "notes": "Units: EER/CER in %. Headline = test split, same-gender trials, pretrained ECAPA. eer_semi pending task B7.",
+  "details": {
+    "test": {
+      "n_speakers": 43,
+      "n_trials": 9650,
+      "n_target_trials": 430,
+      "coverage": "559/559",
+      "asv": {
+        "ignorant": {
+          "eer": 50.27,
+          "ci95": [
+            46.05,
+            54.19
+          ],
+          "eer_male": 50.38,
+          "eer_female": 48.24,
+          "eer_all_trials": 48.63
+        },
+        "lazy": {
+          "eer": 45.15,
+          "ci95": [
+            42.81,
+            47.45
+          ],
+          "eer_male": 44.23,
+          "eer_female": 46.69,
+          "eer_all_trials": 44.19
+        }
+      },
+      "cer": 69.43,
+      "cer_original": 7.58,
+      "cer_by_dataset": {
+        "iany": 74.83,
+        "slr42": 57.9
+      },
+      "utmos": 2.61,
+      "utmos_original": 2.4,
+      "utmos_n": 215,
+      "utmos_device": "mps",
+      "rho_f0": 0.135,
+      "rho_f0_dtw_fraction": 0.4372
+    }
+  },
+  "harness": {
+    "version": "1.1",
+    "asv": "speechbrain/spkrec-ecapa-voxceleb",
+    "asr": "seanghay/Qwen3-ASR-0.6B-Khmer",
+    "asr_alt": "seanghay/whisper-small-khmer-v2",
+    "mos": "UTMOSv2 fusion_stage3 fold0",
+    "f0": "pyworld dio+stonemask",
+    "python": "3.12.2",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.8.0",
+      "speechbrain": "1.1.1",
+      "qwen-asr": "0.0.6",
+      "transformers": "4.57.6",
+      "utmosv2": "1.3.1.dev0",
+      "pyworld": "0.3.5"
+    }
+  }
+}

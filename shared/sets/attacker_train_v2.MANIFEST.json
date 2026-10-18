@@ -1,0 +1,53 @@
+{
+ "set": "attacker",
+ "date": "2026-10-07T22:21:02",
+ "frozen": true,
+ "builder": "shared/data_prep/build_v2.py",
+ "stats": {
+  "speakers_v1": 251,
+  "speakers_v2": 231,
+  "clips_v1": 1530,
+  "clips_v2": 1405,
+  "gender_v1": {
+   "male": 126,
+   "female": 125
+  },
+  "gender_v2": {
+   "male": 118,
+   "female": 113
+  },
+  "dropped": [
+   "libri-103",
+   "libri-1034",
+   "libri-1040",
+   "libri-1069",
+   "libri-1081",
+   "libri-1088",
+   "libri-1098",
+   "libri-1116",
+   "libri-118",
+   "libri-1183",
+   "libri-1235",
+   "libri-1246",
+   "libri-125",
+   "libri-1263",
+   "libri-1334",
+   "libri-1355",
+   "libri-1363",
+   "libri-1447",
+   "libri-1455",
+   "libri-150"
+  ],
+  "dropped_gender": {
+   "female": 12,
+   "male": 8
+  }
+ },
+ "inputs": {
+  "shared/sets/attacker_train_v1.csv": "0415486457d18039dfc38bbfec69b33704b0489a082e8e0ea2c294e2862152d3",
+  "data/d_agent/leakage_audit.json": "32611fc33953a415cbfe0709db5777f81fef177836d620e9c987f4efd193c27d"
+ },
+ "outputs": {
+  "shared/sets/attacker_train_v2.csv": "3c195a75d85f1a2736396270637b6d60c0f533811ae40d9be26920b5f072e5e9"
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "a_en_mcadams",
+  "name": "McAdams coefficient (VPC B2-style)",
+  "track": "A",
+  "origin_language": "en",
+  "family": "signal-processing",
+  "how_it_works": "Moves the resonances of the vocal tract (formants) with a simple formula, frame by frame. No training and no neural network.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://arxiv.org/abs/2011.01130",
+    "code": "https://github.com/Voice-Privacy-Challenge/Voice-Privacy-Challenge-2024"
+  },
+  "license": "demo re-implementation in demo/khmer_anonymization_demo.py",
+  "params": {
+    "alpha": 0.8,
+    "lp_order": 20,
+    "winlen_s": 0.02,
+    "shift_s": 0.01
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": null,
+  "live_demo": true,
+  "entrypoint": "systems/a_en_mcadams/anonymize.py:anonymize",
+  "status": "done",
+  "mock": true,
+  "notes": "MOCK built by website/make_mock.py from demo/outputs/ (4 SLR42 clips, 2 speakers). Not an evaluation."
+}

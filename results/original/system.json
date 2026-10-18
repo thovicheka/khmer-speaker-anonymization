@@ -1,0 +1,18 @@
+{
+  "id": "original",
+  "name": "Original audio (no anonymization)",
+  "track": "reference",
+  "origin_language": "km",
+  "family": "none",
+  "how_it_works": "The unmodified Khmer recording. Every system is compared against this row: it shows how easily the attacker recognizes real voices and how well the ASR understands real speech.",
+  "khmer_adaptation": "none",
+  "source": {"paper": null, "code": "shared/eval/identity.py", "weights": null},
+  "license": "Audio: OpenSLR 42 (CC-BY-SA-4.0, Google) and iAny Khmer Voice (CC-BY-SA-4.0, E-KHMER Technology)",
+  "params": {},
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.0,
+  "live_demo": false,
+  "entrypoint": "shared/eval/identity.py:anonymize",
+  "status": "done",
+  "notes": "Reference row. eer_ignorant = eer_lazy = the attacker's EER on real voices; cer = cer_original = the ASR's own error on real Khmer speech."
+}

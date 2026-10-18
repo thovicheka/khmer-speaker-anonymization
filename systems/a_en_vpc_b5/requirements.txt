@@ -1,0 +1,33 @@
+# a_en_vpc_b5: full pinned lock for macOS arm64, Python 3.11 (VPC 2026 00_install.sh: python=3.11, TORCH_VERSION=2.8.0).
+# Install exactly these:
+#   uv venv -p 3.11 .venvs/a_en_vpc_b5
+#   uv pip install -p .venvs/a_en_vpc_b5/bin/python --no-deps -r systems/a_en_vpc_b5/requirements.txt
+# Source of the pins: VPC 2024/2026 anonymization/pipelines/asrbn/requirements.txt (torch, torchaudio, soundfile, numpy,
+# configargparse; unpinned upstream) with VPC 2026's torch 2.8.0, + scipy (systems/a_common/runner.py, shared/io.py)
+# + requests (imported unconditionally by SA-toolkit satools/script_utils.py, not listed upstream; found 2026-10-03).
+# Resolved with: uv pip compile <that list> --python-version 3.11 --python-platform aarch64-apple-darwin
+#   --exclude-newer 2026-08-31   (the date of VPC 2026's published B5 results, which used SA-toolkit master)
+# Checked 2026-10-03 in the cloud (Linux x86-64): the same list resolved for Python 3.12 (numpy 2.5.2 / scipy 1.18.1 there;
+# torch 2.8.0 cp311 is not cached in that VM) installs, SA-toolkit @ 22c298e (satools, the B5 model definitions) imports,
+# and satools' YAAPT runs. Not checked: the release weights (GitHub release downloads are blocked there).
+certifi==2026.7.22
+cffi==2.1.1
+charset-normalizer==3.5.1
+configargparse==1.7.5
+filelock==3.32.5
+fsspec==2026.7.0
+idna==3.19
+jinja2==3.1.6
+markupsafe==3.0.3
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.4.6
+pycparser==3.0
+requests==2.34.2
+scipy==1.17.1
+soundfile==0.14.0
+sympy==1.14.0
+torch==2.8.0
+torchaudio==2.8.0
+typing-extensions==4.16.0
+urllib3==2.7.0

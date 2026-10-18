@@ -1,0 +1,19 @@
+{
+  "system": "original",
+  "entrypoint": "shared/eval/identity.py:anonymize",
+  "params": {},
+  "date": "2026-10-02T18:02:31",
+  "machine": "macOS-26.6-arm64-arm-64bit",
+  "sets": {
+    "demo_v1": {
+      "n": 20,
+      "done": 20,
+      "skipped_existing": 0,
+      "failed": 0,
+      "failures": [],
+      "audio_seconds": 73.2,
+      "processing_seconds": 0.0,
+      "rtf": 0.0002
+    }
+  }
+}

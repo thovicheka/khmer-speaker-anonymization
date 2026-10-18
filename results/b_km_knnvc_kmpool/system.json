@@ -1,0 +1,44 @@
+{
+  "id": "b_km_knnvc_kmpool",
+  "name": "kNN-VC (Khmer target pool)",
+  "track": "B",
+  "origin_language": "km",
+  "family": "voice-conversion",
+  "how_it_works": "Same as kNN-VC with the English pool, but the new voices are 17 Khmer speakers. Every 20 ms of speech is rebuilt from the 4 most similar 20 ms pieces of a Khmer stranger's voice.",
+  "khmer_adaptation": "Target pool = 17 Khmer DDD speakers (~8 min each) instead of 40 English LibriSpeech speakers. Everything else identical to a_en_knnvc (baseline).",
+  "baseline": "a_en_knnvc",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.18975",
+    "code": "https://github.com/bshall/knn-vc",
+    "weights": "https://github.com/bshall/knn-vc/releases/tag/v0.1"
+  },
+  "license": "MIT (code + weights), CC-BY-SA-4.0 (DDD target voices: outputs are derivatives, attribute DDD)",
+  "params": {
+    "topk": 4,
+    "wavlm_layer": 6,
+    "vocoder": "prematched HiFi-GAN",
+    "code_commit": "c616845c4e309e24d5927f15adbdf277a3d65358",
+    "target_pool": "Digital-Divide-Data/khmer-speech-dataset (CC-BY-SA-4.0): 17 speakers (7 F / 10 M), ~8 min each, systems/b_km_knnvc_kmpool/build_pool.py",
+    "target_selection": "random speaker per utterance (any gender), seeded with sha256(utt_id)",
+    "run_params": {
+      "pool": "km",
+      "selection": "random"
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.1586,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 0.8 s",
+  "entrypoint": "systems/b_km_knnvc_kmpool/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-10-02"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "a_en_openvoice",
+  "name": "OpenVoice V2 tone-color converter (random English LibriSpeech voice)",
+  "track": "A",
+  "origin_language": "en",
+  "family": "voice-conversion",
+  "how_it_works": "A small neural model measures the 'tone color' (timbre) of the Khmer recording and of a randomly chosen English speaker, then re-renders the recording with the English speaker's timbre. Rhythm, pitch movement and the words are kept from the original.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://arxiv.org/abs/2312.01479",
+    "code": "https://github.com/myshell-ai/OpenVoice",
+    "weights": "https://huggingface.co/myshell-ai/OpenVoiceV2"
+  },
+  "license": "MIT (code + weights); targets from LibriSpeech (CC-BY-4.0)",
+  "params": {
+    "tau": 0.3,
+    "model": "OpenVoice V2 converter (checkpoints_v2/converter)",
+    "target_pool": "LibriSpeech test-clean, 40 speakers (20F/20M), first ~20 s of each speaker",
+    "target_selection": "random speaker per utterance (any gender), seeded with hash(utt_id) (same rule and seed as a_en_knnvc and a_zh_seedvc)",
+    "target_embedding": "se_extractor.get_se(reference, vad=True), as in demo_part3.ipynb",
+    "source_embedding": "ToneColorConverter.extract_se on the whole input clip",
+    "watermark": "on (released default, message 'default')",
+    "seed": "torch seeded with hash(utt_id) per utterance",
+    "code_commit": "74a1d147b17a8c3092dd5430504bd83ef6c7eb23"
+  },
+  "device_tested": "arm64 Darwin (CPU)",
+  "rtf": 0.328,
+  "live_demo": false,
+  "entrypoint": "systems/a_en_openvoice/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "Official V2 converter, demo_part3 settings (tau 0.3, watermark on). OpenVoice keeps the source rhythm and intonation and changes only the timbre, so informed attackers may still link speakers. The source tone-color embedding is extracted from the whole clip with the converter's extract_se, because se_extractor.get_se needs >= ~5 s of speech. Output resampled from the model rate to 16 kHz.",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "eval_splits": [
+    "dev",
+    "test"
+  ],
+  "n_outputs": {
+    "audio": 20,
+    "eval_audio": 832
+  },
+  "date_run": "2026-10-08"
+}

@@ -1,0 +1,9 @@
+# Tested 2026-10-02, macOS arm64, Python 3.12. Venv: .venvs/a_zh_salt
+# Code: git clone https://github.com/BakerBunker/SALT data/a_agent/SALT && git -C data/a_agent/SALT checkout 4616f3af3dc55e4175ceaf821639e76399593c8e
+# Pool: release 1.0.0 librispeech-pack.zip unzipped into data/a_agent/SALT/assets/
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.5.1
+torchaudio==2.5.1

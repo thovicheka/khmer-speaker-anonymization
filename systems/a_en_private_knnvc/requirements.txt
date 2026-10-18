@@ -1,0 +1,10 @@
+# Tested 2026-10-02, macOS arm64 (Apple M3 Pro), Python 3.12. Venv: .venvs/a_en_private_knnvc
+# Code: git clone https://github.com/carlosfranzreb/private_knnvc data/a_agent/private_knnvc && git -C data/a_agent/private_knnvc checkout 39e7570834534ab7ee3e30a15047ee6ba67a9e9e
+# Weights: release v1.0.0 checkpoints.zip + target_feats.zip, unzipped inside data/a_agent/private_knnvc/
+numpy==2.5.3
+scikit-learn==1.9.1
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.5.1
+torchaudio==2.5.1
+tqdm==4.70.1

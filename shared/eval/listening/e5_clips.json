@@ -1,0 +1,42 @@
+{
+ "conditions": [
+  "original",
+  "b_km_knnvc_kmpool",
+  "a_en_knnvc",
+  "b_km_asr_tts",
+  "b_km_private_knnvc",
+  "a_en_mcadams"
+ ],
+ "C": 6,
+ "groups": 3,
+ "max_raters": 18,
+ "k": 6,
+ "m": 4,
+ "seed": 20261008,
+ "gender_source": "shared/sets/eval_v2/utts.csv",
+ "items_per_rater": 65,
+ "part1_items": 36,
+ "part2_system_pairs": 20,
+ "anchors_checks": 9,
+ "eligible_trial_utts": 430,
+ "speakers_part1_per_group": [
+  25,
+  25,
+  25
+ ],
+ "gender_part1_per_group": [
+  {
+   "female": 19,
+   "male": 6
+  },
+  {
+   "female": 16,
+   "male": 9
+  },
+  {
+   "female": 17,
+   "male": 8
+  }
+ ],
+ "audio_minutes_per_rater": 5.9
+}

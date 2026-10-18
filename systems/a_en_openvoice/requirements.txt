@@ -1,0 +1,127 @@
+# a_en_openvoice: full pinned lock for macOS arm64, Python 3.10. Install EXACTLY these, without dependency resolution:
+#   uv venv -p 3.10 .venvs/a_en_openvoice
+#   uv pip install -p .venvs/a_en_openvoice/bin/python --no-deps -r systems/a_en_openvoice/requirements.txt
+# Source of the pins: the official install_requires of myshell-ai/OpenVoice setup.py @ 74a1d14 (librosa 0.9.1,
+# faster-whisper 0.9.0, pydub 0.25.1, wavmark 0.0.3, numpy 1.22.0, eng_to_ipa 0.0.2, inflect 7.0.0, unidecode 1.3.7,
+# whisper-timestamped 1.14.2, pypinyin 0.50.0, cn2an 0.5.22, jieba 0.42.1, gradio 3.48.0, langid 1.1.6), plus pins upstream
+# leaves open: torch/torchaudio 2.8.0, soundfile, scipy. Resolved with
+#   uv pip compile <those> --override "av==12.3.0" --python-version 3.10 --python-platform aarch64-apple-darwin --exclude-newer 2026-10-01
+# Deviations from the official install, all outside the converter's code path:
+#   * av==12.3.0 instead of faster-whisper 0.9.0's av<11: PyPI has only an sdist for av 10.0.0 (must be built against FFmpeg
+#     dev libs; accepted FFmpeg versions [verify]). faster-whisper is only used by se_extractor.split_audio_whisper (vad=False), which this wrapper never calls.
+#   * setuptools<81: librosa 0.9.1 imports pkg_resources, which newer setuptools no longer ships.
+#   * Python 3.10 instead of the USAGE.md conda python=3.9 (setup.py: python_requires >= 3.9; numpy 1.22.0 has no wheels
+#     for >= 3.11). Imports checked 2026-10-03 on Linux x86-64 / Python 3.10 with the same pins (+ torch's CUDA libs).
+# Runtime extras: the ffmpeg CLI (get_se's VAD reads the target reference via whisper.load_audio) and network on first run
+# (silero-vad from GitHub via torch.hub; wavmark weights from HF M4869/WavMark).
+aiofiles==23.2.1
+altair==5.5.0
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+attrs==26.1.0
+audioread==3.1.0
+av==12.3.0
+certifi==2026.7.22
+cffi==2.1.1
+charset-normalizer==3.5.2
+click==8.5.0
+cloudpickle==3.1.2
+cn2an==0.5.22
+coloredlogs==15.0.1
+contourpy==1.2.1
+ctranslate2==3.24.0
+cycler==0.12.1
+cython==3.3.0
+decorator==5.3.1
+dtw-python==1.4.4
+eng-to-ipa==0.0.2
+exceptiongroup==1.3.1
+fastapi==0.142.2
+faster-whisper==0.9.0
+ffmpy==1.0.0
+filelock==4.0.9
+flatbuffers==25.12.19
+fonttools==4.65.0
+fsspec==2026.9.0
+gradio==3.48.0
+gradio-client==0.6.1
+h11==0.16.0
+hf-xet==1.6.0
+httpcore==1.0.9
+httpcore2==2.13.1
+httpx==0.28.1
+httpx2==2.13.1
+huggingface-hub==2.1.1
+humanfriendly==10.0
+idna==3.20
+importlib-resources==6.5.2
+inflect==7.0.0
+jieba==0.42.1
+jinja2==3.1.6
+joblib==1.6.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+kiwisolver==1.5.1
+langid==1.1.6
+librosa==0.9.1
+llvmlite==0.50.0
+markupsafe==2.1.5
+matplotlib==3.8.4
+more-itertools==11.1.0
+mpmath==1.3.0
+narwhals==2.26.0
+networkx==3.4.2
+numba==0.68.0
+numpy==1.22.0
+onnxruntime==1.23.2
+openai-whisper==20250625
+opentelemetry-api==1.45.0
+orjson==3.12.0
+packaging==26.3
+pandas==2.0.3
+pillow==10.4.0
+platformdirs==4.12.2
+pooch==1.9.0
+proces==0.1.7
+protobuf==7.36.2
+pycparser==3.0
+pydantic==2.13.5
+pydantic-core==2.46.5
+pydub==0.25.1
+pyparsing==3.3.3
+pypinyin==0.50.0
+python-dateutil==2.9.0.post0
+python-multipart==0.0.32
+pytz==2026.4
+pyyaml==6.0.3
+referencing==0.37.0
+regex==2026.9.29
+requests==2.34.2
+resampy==0.4.3
+rpds-py==0.30.0
+scikit-learn==1.7.2
+scipy==1.11.4
+semantic-version==2.10.0
+setuptools==80.10.2
+six==1.17.0
+soundfile==0.14.0
+starlette==1.7.0
+sympy==1.14.0
+threadpoolctl==3.7.0
+tiktoken==0.14.0
+tokenizers==0.13.3
+tomli==2.4.1
+torch==2.8.0
+torchaudio==2.8.0
+tqdm==4.70.1
+truststore==0.10.4
+typing-extensions==4.16.0
+typing-inspection==0.4.4
+tzdata==2026.4
+unidecode==1.3.7
+urllib3==2.8.0
+uvicorn==0.54.0
+wavmark==0.0.3
+websockets==11.0.3
+whisper-timestamped==1.14.2

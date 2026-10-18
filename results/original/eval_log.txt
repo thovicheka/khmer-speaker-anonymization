@@ -1,0 +1,49 @@
+[original] split=dev
+  ASR (original): computing 210/210 ...
+  UTMOSv2/mps (original): computing 105/105 ...
+/Users/thovicheka/Downloads/Speech-Model-Base-Research/.venvs/eval/lib/python3.12/site-packages/transformers/configuration_utils.py:335: UserWarning: Passing `gradient_checkpointing` to a config initialization is deprecated and will be removed in v5 Transformers. Using `model.gradient_checkpointing_enable()` instead, or if you are using the `Trainer` API, pass `gradient_checkpointing=True` in your `TrainingArguments`.
+Loading pretrained weights from Hugging Face hub (timm/tf_efficientnetv2_s.in21k_ft_in1k)
+[timm/tf_efficientnetv2_s.in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+Loading pretrained weights from Hugging Face hub (timm/tf_efficientnetv2_s.in21k_ft_in1k)
+[timm/tf_efficientnetv2_s.in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+Loading pretrained weights from Hugging Face hub (timm/tf_efficientnetv2_s.in21k_ft_in1k)
+[timm/tf_efficientnetv2_s.in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+Loading pretrained weights from Hugging Face hub (timm/tf_efficientnetv2_s.in21k_ft_in1k)
+[timm/tf_efficientnetv2_s.in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+/Users/thovicheka/Downloads/Speech-Model-Base-Research/.venvs/eval/lib/python3.12/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+/Users/thovicheka/Downloads/Speech-Model-Base-Research/.venvs/eval/lib/python3.12/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+Loaded checkpoint from /Users/thovicheka/.cache/utmosv2/models/fusion_stage3/fold0_s42_best_model.pth
+[original] split=test
+  ASR (original): computing 430/430 ...
+  UTMOSv2/mps (original): computing 215/215 ...
+/Users/thovicheka/Downloads/Speech-Model-Base-Research/.venvs/eval/lib/python3.12/site-packages/torch/utils/data/dataloader.py:684: UserWarning: 'pin_memory' argument is set as true but not supported on MPS now, then device pinned memory won't be used.
+{
+  "system_id": "original",
+  "eval_set": "khm_eval_v1",
+  "split": "test",
+  "date": "2026-10-02",
+  "n_speakers": 43,
+  "n_trials": 9650,
+  "eer_ignorant": 2.09,
+  "eer_lazy": 2.09,
+  "eer_semi": null,
+  "eer_ci95": {
+    "eer_ignorant": [
+      1.32,
+      3.16
+    ],
+    "eer_lazy": [
+      1.32,
+      3.16
+    ]
+  },
+  "cer": 7.58,
+  "cer_original": 7.58,
+  "utmos": 2.39,
+  "utmos_original": 2.39,
+  "rho_f0": 1.0,
+  "demo_similarity_against": "enrollment",
+  "demo_stranger_similarity": 0.2681,
+  "notes": "Units: EER/CER in %. Headline = test split, same-gender trials, pretrained ECAPA. eer_semi pending task B7."
+}
+→ /Users/thovicheka/Downloads/Speech-Model-Base-Research/results/original/metrics.json

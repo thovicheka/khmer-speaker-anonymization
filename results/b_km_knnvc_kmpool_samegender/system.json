@@ -1,0 +1,44 @@
+{
+  "id": "b_km_knnvc_kmpool_samegender",
+  "name": "kNN-VC (Khmer target pool, same-gender target)",
+  "track": "B",
+  "origin_language": "km",
+  "family": "voice-conversion",
+  "how_it_works": "kNN-VC with the Khmer pool, but a woman's speech is always rebuilt from another Khmer woman's voice and a man's from another man's.",
+  "khmer_adaptation": "Khmer DDD target pool + same-gender target selection (research/01 §1 caveat).",
+  "baseline": "b_km_knnvc_kmpool (random selection); a_en_knnvc (English pool)",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.18975",
+    "code": "https://github.com/bshall/knn-vc",
+    "weights": "https://github.com/bshall/knn-vc/releases/tag/v0.1"
+  },
+  "license": "MIT (code + weights), CC-BY-SA-4.0 (DDD target voices)",
+  "params": {
+    "topk": 4,
+    "wavlm_layer": 6,
+    "vocoder": "prematched HiFi-GAN",
+    "code_commit": "c616845c4e309e24d5927f15adbdf277a3d65358",
+    "target_pool": "Digital-Divide-Data/khmer-speech-dataset (CC-BY-SA-4.0): 17 speakers (7 F / 10 M), ~8 min each, systems/b_km_knnvc_kmpool/build_pool.py",
+    "target_selection": "random SAME-GENDER speaker per utterance, seeded with sha256(utt_id)",
+    "run_params": {
+      "pool": "km",
+      "selection": "same_gender"
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.1592,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 0.8 s",
+  "entrypoint": "systems/b_km_knnvc_kmpool/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-10-02"
+}

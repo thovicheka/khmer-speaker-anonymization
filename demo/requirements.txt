@@ -1,0 +1,9 @@
+# Tested 2026-10-01 on macOS (Apple M3 Pro), Python 3.12
+torch==2.5.1
+torchaudio==2.5.1
+speechbrain==1.0.3
+huggingface_hub<0.26   # speechbrain 1.0.3 breaks with newer huggingface_hub (use_auth_token)
+librosa
+soundfile
+scipy
+numpy

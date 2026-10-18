@@ -1,0 +1,13 @@
+# Website (AGENT-W). Tested 2026-10-02 on macOS arm64, Python 3.12, env .venvs/website
+# The Space build writes its own copy with the CPU-only torch index (build_space.py).
+gradio==6.29.0
+pandas==3.0.6
+plotly==7.1.0
+# Try-it tab: live McAdams (systems/a_en_mcadams) + ECAPA similarity (same model as shared/eval)
+numpy==2.4.6
+scipy==1.15.3
+soundfile==0.14.0
+librosa==0.11.0
+torch==2.8.0
+torchaudio==2.8.0
+speechbrain==1.1.1

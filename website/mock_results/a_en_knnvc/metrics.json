@@ -1,0 +1,23 @@
+{
+  "system_id": "a_en_knnvc",
+  "eval_set": "mock_demo_slr42_4clips",
+  "date": "2026-10-01",
+  "n_speakers": 2,
+  "n_trials": null,
+  "eer_ignorant": null,
+  "eer_lazy": null,
+  "eer_semi": null,
+  "eer_ci95": {},
+  "cer": null,
+  "cer_original": null,
+  "utmos": null,
+  "rho_f0": null,
+  "demo_similarity": {
+    "khm_7548_0018883571": 0.3302,
+    "khm_7548_0028642620": 0.235,
+    "khm_3154_0004412961": 0.2868,
+    "khm_3154_0011380942": 0.2722
+  },
+  "demo_similarity_against": "enrollment",
+  "notes": "MOCK built by website/make_mock.py from demo/outputs/ (4 SLR42 clips, 2 speakers). Not an evaluation. Similarity = ECAPA cosine to a different (enrollment) clip of the same speaker."
+}

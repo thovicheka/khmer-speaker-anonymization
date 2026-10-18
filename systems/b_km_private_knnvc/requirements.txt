@@ -1,0 +1,17 @@
+# Tested 2026-10-02, macOS arm64 (Apple M3 Pro), Python 3.12. Venv: .venvs/b_km_private_knnvc (A4's pins + kfa)
+huggingface_hub==2.1.1
+kfa @ git+https://github.com/seanghay/kfa@da7dbfb66dff38964343e175934068b848906ce0
+khmercut==0.2.0
+khmernormalizer==0.0.4
+librosa==1.0.0
+numpy==2.5.3
+onnxruntime==1.30.0
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.1
+scipy==1.18.1
+sosap==0.4.3
+soundfile==0.14.0
+torch==2.5.1
+torchaudio==2.5.1
+tqdm==4.70.1

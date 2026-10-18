@@ -1,0 +1,41 @@
+{
+  "id": "a_en_vpc_b5",
+  "name": "VoicePrivacy baseline B5: English ASR bottleneck + VQ + HiFi-GAN",
+  "track": "A",
+  "origin_language": "en",
+  "family": "ssl-disentanglement",
+  "how_it_works": "An English speech recognizer's internal features (squeezed into 48 'sound codes') keep what was said; the pitch curve is kept; a vocoder then speaks those codes in the voice of one of its English training speakers, chosen at random for every recording.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://arxiv.org/abs/2308.04455",
+    "code": "https://github.com/Voice-Privacy-Challenge/Voice-Privacy-Challenge-2024 (configs/anon_asrbn.yaml); https://github.com/deep-privacy/SA-toolkit",
+    "weights": "https://github.com/deep-privacy/SA-toolkit/releases/tag/hifigan_bn_tdnnf_wav2vec2_vq_48_v1"
+  },
+  "license": "GPL-3.0 (VPC pipeline code), Apache-2.0 (SA-toolkit code); weights: see the SA-toolkit release [verify]",
+  "params": {
+    "model_tag_version": "hifigan_bn_tdnnf_wav2vec2_vq_48_v1",
+    "target_selection": "anon_level_random_per_utt: one of the model's one-hot training speakers per utterance, uniform, seeded with hash(utt_id)",
+    "f0": "YAAPT, unchanged",
+    "batch_size": 1,
+    "sa_toolkit_commit": "22c298edfa3ef92accf347053cd00826702a2c0d"
+  },
+  "device_tested": "arm64 Darwin (CPU)",
+  "rtf": 0.163,
+  "live_demo": false,
+  "entrypoint": "systems/a_en_vpc_b5/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "VPC 2024 B5 as configured (also VPC 2026 Track 1 B5). Content is carried by an ENGLISH ASR bottleneck quantized to 48 codes, so Khmer content loss is expected [hypothesis]. Targets are the model's own training speakers (one-hot), as released.",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "eval_splits": [
+    "dev",
+    "test"
+  ],
+  "n_outputs": {
+    "audio": 20,
+    "eval_audio": 832
+  },
+  "date_run": "2026-10-08"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "b_en_knnvc_samegender",
+  "name": "kNN-VC (English pool, same-gender target) — control",
+  "track": "B",
+  "origin_language": "en",
+  "family": "voice-conversion",
+  "how_it_works": "Control experiment: kNN-VC with the English LibriSpeech voices, but always a same-gender voice. Together with the other kNN-VC rows it separates the effect of the pool language from the effect of the target-selection rule.",
+  "khmer_adaptation": "none (control for B1: English pool of a_en_knnvc + same-gender selection)",
+  "baseline": "a_en_knnvc",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.18975",
+    "code": "https://github.com/bshall/knn-vc",
+    "weights": "https://github.com/bshall/knn-vc/releases/tag/v0.1"
+  },
+  "license": "MIT (code + weights), CC-BY-4.0 (LibriSpeech target voices)",
+  "params": {
+    "topk": 4,
+    "wavlm_layer": 6,
+    "vocoder": "prematched HiFi-GAN",
+    "code_commit": "c616845c4e309e24d5927f15adbdf277a3d65358",
+    "target_pool": "LibriSpeech test-clean, 40 speakers (20 F / 20 M), AGENT-A's matching sets (read-only)",
+    "target_selection": "random SAME-GENDER speaker per utterance, seeded with sha256(utt_id)",
+    "run_params": {
+      "pool": "en",
+      "selection": "same_gender"
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.1402,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 0.7 s",
+  "entrypoint": "systems/b_km_knnvc_kmpool/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-10-02"
+}

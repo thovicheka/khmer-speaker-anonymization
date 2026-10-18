@@ -1,0 +1,43 @@
+{
+  "system_id": "original",
+  "set": "librispeech dev-clean, 40 spk, 3 enroll + 10 trial each",
+  "n_trials": 8000,
+  "eer_ignorant": 1.0000000000000009,
+  "eer_lazy": 1.0000000000000009,
+  "eer_ci95": {
+    "eer_ignorant": [
+      0.0,
+      3.0
+    ],
+    "eer_lazy": [
+      0.0,
+      3.0
+    ]
+  },
+  "details": {
+    "ignorant": {
+      "eer": 1.0000000000000009,
+      "ci95": [
+        0.0,
+        3.0
+      ],
+      "eer_male": 0.0,
+      "eer_female": 2.0000000000000018,
+      "eer_all_trials": 1.0000000000000009
+    },
+    "lazy": {
+      "eer": 1.0000000000000009,
+      "ci95": [
+        0.0,
+        3.0
+      ],
+      "eer_male": 0.0,
+      "eer_female": 2.0000000000000018,
+      "eer_all_trials": 1.0000000000000009
+    }
+  },
+  "wer": 3.9616891597736172,
+  "wer_original": 3.9616891597736172,
+  "asr": "openai/whisper-small (Whisper English normalizer)",
+  "asv": "speechbrain/spkrec-ecapa-voxceleb"
+}

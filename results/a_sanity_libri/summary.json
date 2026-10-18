@@ -1,0 +1,26 @@
+{
+  "original": {
+    "eer_ignorant": 1.0,
+    "eer_lazy": 1.0,
+    "wer": 3.96,
+    "wer_original": 3.96
+  },
+  "a_en_mcadams": {
+    "eer_ignorant": 24.25,
+    "eer_lazy": 23.66,
+    "wer": 10.43,
+    "wer_original": 3.96
+  },
+  "a_en_knnvc": {
+    "eer_ignorant": 36.64,
+    "eer_lazy": 43.0,
+    "wer": 5.46,
+    "wer_original": 3.96
+  },
+  "a_en_sslsas": {
+    "eer_ignorant": 57.5,
+    "eer_lazy": 8.75,
+    "wer": 4.65,
+    "wer_original": 3.96
+  }
+}

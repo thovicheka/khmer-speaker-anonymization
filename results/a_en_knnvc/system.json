@@ -1,0 +1,42 @@
+{
+  "id": "a_en_knnvc",
+  "name": "kNN-VC (English LibriSpeech target pool)",
+  "track": "A",
+  "origin_language": "en",
+  "family": "voice-conversion",
+  "how_it_works": "A large speech model (WavLM) turns the Khmer recording into one vector every 20 ms. Each vector is replaced by the average of the 4 most similar vectors from about 8 minutes of an English speaker's speech, and a vocoder turns the result back into audio: the same sounds, rebuilt from someone else's voice.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.18975",
+    "code": "https://github.com/bshall/knn-vc",
+    "weights": "https://github.com/bshall/knn-vc/releases/tag/v0.1"
+  },
+  "license": "MIT (code + weights), CC-BY-4.0 (LibriSpeech target pool)",
+  "params": {
+    "topk": 4,
+    "wavlm_layer": 6,
+    "vocoder": "prematched HiFi-GAN",
+    "target_pool": "LibriSpeech test-clean, 40 speakers (20F/20M), all of a speaker's test-clean speech (~8 min) as matching set",
+    "target_selection": "random speaker per utterance (any gender), seeded with hash(utt_id)",
+    "code_commit": "c616845c4e309e24d5927f15adbdf277a3d65358"
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.146,
+  "live_demo": true,
+  "entrypoint": "systems/a_en_knnvc/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "Official code and weights, default settings. kNN-VC does not define a target-selection policy; we draw a random LibriSpeech test-clean speaker per utterance, like VPC 2024's utterance-level random pseudo-speakers. Target per clip is in run_log.json. RTF excludes the one-off pool feature extraction. Reference (English VPC 2024 setup, semi-informed, as tabulated in arXiv 2505.17584): EER 10.4%, WER 2.9%.",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "eval_splits": [
+    "dev",
+    "test"
+  ],
+  "n_outputs": {
+    "audio": 20,
+    "eval_audio": 832
+  },
+  "date_run": "2026-10-02"
+}

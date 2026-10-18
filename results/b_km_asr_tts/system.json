@@ -1,0 +1,38 @@
+{
+  "id": "b_km_asr_tts",
+  "name": "ASR → TTS cascade (Khmer ASR + Khmer TTS)",
+  "track": "B",
+  "origin_language": "km",
+  "family": "asr-tts",
+  "how_it_works": "A Khmer speech recognizer writes down the words, then a Khmer text-to-speech voice reads them aloud. Only the words survive; every speaker comes out with the same synthetic voice.",
+  "khmer_adaptation": "Both components are Khmer models: Qwen3-ASR-0.6B-Khmer → MMS-TTS-khm (VITS). Maximum-privacy baseline (VPC 2024 B3 idea).",
+  "baseline": "original; a_en_mcadams / a_en_knnvc for the trade-off",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.13516 (MMS)",
+    "code": "https://huggingface.co/seanghay/Qwen3-ASR-0.6B-Khmer + https://huggingface.co/facebook/mms-tts-khm",
+    "weights": "https://huggingface.co/facebook/mms-tts-khm"
+  },
+  "license": "Apache-2.0 (Qwen3-ASR-Khmer), CC-BY-NC-4.0 (MMS-TTS: research / non-commercial only)",
+  "params": {
+    "asr": "seanghay/Qwen3-ASR-0.6B-Khmer, CPU fp32",
+    "tts": "facebook/mms-tts-khm, single voice",
+    "tts_seed": "sha256(utt_id)",
+    "run_params": {}
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.8637,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 4.3 s",
+  "entrypoint": "systems/b_km_asr_tts/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "CER is circular: the harness ASR (Qwen3-ASR-Khmer) is also the ASR inside this system, so `cer` is optimistic. Use `cer_alt` (independent Whisper-small-Khmer, iAny clips only) and compare it with `cer_alt_original`, never with `cer`. Every speaker gets the same single MMS-TTS voice. The run was resumed after a restart: RTF and per-utterance ASR text in run_log.json cover only the 419 eval clips made in the resumed run (the other 413 were already on disk).",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-10-03"
+}

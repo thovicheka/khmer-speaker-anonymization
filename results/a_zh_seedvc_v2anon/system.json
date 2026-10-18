@@ -1,0 +1,48 @@
+{
+  "id": "a_zh_seedvc_v2anon",
+  "name": "Seed-VC v2, anonymization-only mode ('average voice')",
+  "track": "A",
+  "origin_language": "zh",
+  "family": "voice-conversion",
+  "how_it_works": "Speech is turned into compact content tokens; an autoregressive model regenerates rhythm and accent without any reference voice, and a diffusion transformer paints the result in an 'average' voice instead of a real person's.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://github.com/Plachtaa/seed-vc (v2: no paper; ASTRAL quantization: https://github.com/Plachtaa/ASTRAL-quantization)",
+    "code": "https://github.com/Plachtaa/seed-vc",
+    "weights": "https://huggingface.co/Plachta/Seed-VC/tree/main/v2"
+  },
+  "license": "GPL-3.0 (code + weights)",
+  "params": {
+    "diffusion_steps": 25,
+    "length_adjust": 1.0,
+    "intelligebility_cfg_rate": 0.7,
+    "similarity_cfg_rate": 0.7,
+    "top_p": 0.9,
+    "temperature": 1.0,
+    "repetition_penalty": 1.0,
+    "convert_style": true,
+    "anonymization_only": true,
+    "model": "v2 hubert-bsqvae-small (cfm_small.pth + ar_base.pth)",
+    "reference": "fixed (LibriSpeech 1089, ~20 s); zeroed inside the model in anonymization mode",
+    "seed": "torch/numpy seeded with hash(utt_id) per utterance",
+    "code_commit": "51383efd921027683c89e5348211d93ff12ac2a8"
+  },
+  "device_tested": "Apple M3 Pro (MPS)",
+  "rtf": 10.333,
+  "live_demo": false,
+  "entrypoint": "systems/a_zh_seedvc_v2anon/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "Official v2 VoiceConversionWrapper with the README flags convert_style=true, anonymization_only=true (25 diffusion steps, cfg 0.7/0.7, top_p 0.9, temperature 1.0). The README says this mode 'will ignore reference audio but only anonymize source speech to an average voice'. Same 'average voice' for every speaker. Output 22.05 kHz resampled to 16 kHz.",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "eval_splits": [
+    "test"
+  ],
+  "n_outputs": {
+    "audio": 20,
+    "eval_audio": 559
+  },
+  "date_run": "2026-10-08"
+}

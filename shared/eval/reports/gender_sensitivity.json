@@ -1,0 +1,588 @@
+{
+ "date": "2026-10-08",
+ "relabelled": {
+  "slr42-0308": "female",
+  "slr42-0877": "female",
+  "slr42-0995": "female",
+  "slr42-1161": "female",
+  "slr42-1728": "female",
+  "slr42-2499": "female",
+  "slr42-3116": "female",
+  "slr42-3154": "female",
+  "slr42-4119": "female",
+  "slr42-6438": "female",
+  "slr42-7548": "female"
+ },
+ "test_speakers_male_female": [
+  15,
+  28
+ ],
+ "same_gender_trials": {
+  "v1": 9650,
+  "corrected": 10090,
+  "within_corpus": 6350
+ },
+ "rows": [
+  {
+   "system": "a_en_knnvc",
+   "ignorant": {
+    "v1": 41.02,
+    "corrected": 40.62,
+    "corrected_ci95": [
+     37.91,
+     44.04
+    ],
+    "corrected_male": 41.33,
+    "corrected_female": 42.1,
+    "within_corpus": 42.09,
+    "within_corpus_ci95": [
+     38.84,
+     45.35
+    ]
+   },
+   "lazy": {
+    "v1": 43.26,
+    "corrected": 43.65,
+    "corrected_ci95": [
+     41.0,
+     46.51
+    ],
+    "corrected_male": 44.24,
+    "corrected_female": 42.42,
+    "within_corpus": 43.68,
+    "within_corpus_ci95": [
+     40.93,
+     46.59
+    ]
+   }
+  },
+  {
+   "system": "a_en_mcadams",
+   "ignorant": {
+    "v1": 25.84,
+    "corrected": 29.63,
+    "corrected_ci95": [
+     26.51,
+     32.99
+    ],
+    "corrected_male": 27.81,
+    "corrected_female": 31.07,
+    "within_corpus": 31.15,
+    "within_corpus_ci95": [
+     27.67,
+     34.16
+    ]
+   },
+   "lazy": {
+    "v1": 20.93,
+    "corrected": 25.27,
+    "corrected_ci95": [
+     21.63,
+     28.06
+    ],
+    "corrected_male": 23.33,
+    "corrected_female": 25.71,
+    "within_corpus": 25.98,
+    "within_corpus_ci95": [
+     22.09,
+     28.84
+    ]
+   }
+  },
+  {
+   "system": "a_en_private_knnvc",
+   "ignorant": {
+    "v1": 47.91,
+    "corrected": 48.13,
+    "corrected_ci95": [
+     44.19,
+     51.63
+    ],
+    "corrected_male": 46.38,
+    "corrected_female": 49.29,
+    "within_corpus": 50.93,
+    "within_corpus_ci95": [
+     46.53,
+     54.67
+    ]
+   },
+   "lazy": {
+    "v1": 48.37,
+    "corrected": 36.82,
+    "corrected_ci95": [
+     33.91,
+     39.77
+    ],
+    "corrected_male": 46.24,
+    "corrected_female": 33.21,
+    "within_corpus": 48.14,
+    "within_corpus_ci95": [
+     45.75,
+     50.93
+    ]
+   }
+  },
+  {
+   "system": "a_en_sslsas",
+   "ignorant": {
+    "v1": 45.12,
+    "corrected": 50.7,
+    "corrected_ci95": [
+     44.96,
+     55.35
+    ],
+    "corrected_male": 55.52,
+    "corrected_female": 48.57,
+    "within_corpus": 52.79,
+    "within_corpus_ci95": [
+     46.74,
+     57.55
+    ]
+   },
+   "lazy": {
+    "v1": 12.95,
+    "corrected": 12.82,
+    "corrected_ci95": [
+     11.05,
+     14.87
+    ],
+    "corrected_male": 8.48,
+    "corrected_female": 13.54,
+    "within_corpus": 16.28,
+    "within_corpus_ci95": [
+     13.72,
+     18.98
+    ]
+   }
+  },
+  {
+   "system": "a_zh_salt",
+   "ignorant": {
+    "v1": 36.48,
+    "corrected": 36.37,
+    "corrected_ci95": [
+     33.02,
+     40.47
+    ],
+    "corrected_male": 35.14,
+    "corrected_female": 38.86,
+    "within_corpus": 38.5,
+    "within_corpus_ci95": [
+     34.88,
+     43.26
+    ]
+   },
+   "lazy": {
+    "v1": 39.35,
+    "corrected": 40.14,
+    "corrected_ci95": [
+     37.67,
+     43.26
+    ],
+    "corrected_male": 40.0,
+    "corrected_female": 40.05,
+    "within_corpus": 41.6,
+    "within_corpus_ci95": [
+     38.7,
+     44.28
+    ]
+   }
+  },
+  {
+   "system": "a_zh_seedvc_v2anon",
+   "ignorant": {
+    "v1": 50.27,
+    "corrected": 45.81,
+    "corrected_ci95": [
+     42.56,
+     49.83
+    ],
+    "corrected_male": 51.33,
+    "corrected_female": 46.43,
+    "within_corpus": 49.56,
+    "within_corpus_ci95": [
+     46.05,
+     53.51
+    ]
+   },
+   "lazy": {
+    "v1": 45.15,
+    "corrected": 45.35,
+    "corrected_ci95": [
+     43.06,
+     47.44
+    ],
+    "corrected_male": 43.19,
+    "corrected_female": 44.99,
+    "within_corpus": 45.12,
+    "within_corpus_ci95": [
+     42.95,
+     47.21
+    ]
+   }
+  },
+  {
+   "system": "b_en_knnvc_samegender",
+   "ignorant": {
+    "v1": 37.56,
+    "corrected": 37.06,
+    "corrected_ci95": [
+     33.95,
+     40.7
+    ],
+    "corrected_male": 36.76,
+    "corrected_female": 38.88,
+    "within_corpus": 40.02,
+    "within_corpus_ci95": [
+     36.62,
+     43.62
+    ]
+   },
+   "lazy": {
+    "v1": 40.86,
+    "corrected": 33.02,
+    "corrected_ci95": [
+     30.85,
+     36.28
+    ],
+    "corrected_male": 44.0,
+    "corrected_female": 29.6,
+    "within_corpus": 43.49,
+    "within_corpus_ci95": [
+     41.17,
+     46.05
+    ]
+   }
+  },
+  {
+   "system": "b_en_sslsas",
+   "ignorant": {
+    "v1": 41.86,
+    "corrected": 45.28,
+    "corrected_ci95": [
+     38.84,
+     50.23
+    ],
+    "corrected_male": 42.29,
+    "corrected_female": 47.86,
+    "within_corpus": 46.98,
+    "within_corpus_ci95": [
+     40.23,
+     52.56
+    ]
+   },
+   "lazy": {
+    "v1": 4.88,
+    "corrected": 4.73,
+    "corrected_ci95": [
+     3.66,
+     6.05
+    ],
+    "corrected_male": 4.0,
+    "corrected_female": 4.52,
+    "within_corpus": 6.35,
+    "within_corpus_ci95": [
+     4.87,
+     7.67
+    ]
+   }
+  },
+  {
+   "system": "b_km_asr_tts",
+   "ignorant": {
+    "v1": 51.16,
+    "corrected": 45.31,
+    "corrected_ci95": [
+     41.14,
+     49.72
+    ],
+    "corrected_male": 48.33,
+    "corrected_female": 48.37,
+    "within_corpus": 48.37,
+    "within_corpus_ci95": [
+     45.72,
+     51.69
+    ]
+   },
+   "lazy": {
+    "v1": 49.77,
+    "corrected": 49.99,
+    "corrected_ci95": [
+     47.36,
+     52.35
+    ],
+    "corrected_male": 50.33,
+    "corrected_female": 51.43,
+    "within_corpus": 51.32,
+    "within_corpus_ci95": [
+     48.84,
+     53.92
+    ]
+   }
+  },
+  {
+   "system": "b_km_knnvc_kmpool",
+   "ignorant": {
+    "v1": 45.12,
+    "corrected": 43.98,
+    "corrected_ci95": [
+     40.7,
+     47.67
+    ],
+    "corrected_male": 44.67,
+    "corrected_female": 44.87,
+    "within_corpus": 45.12,
+    "within_corpus_ci95": [
+     42.32,
+     48.6
+    ]
+   },
+   "lazy": {
+    "v1": 46.74,
+    "corrected": 46.74,
+    "corrected_ci95": [
+     44.14,
+     49.35
+    ],
+    "corrected_male": 44.52,
+    "corrected_female": 47.86,
+    "within_corpus": 46.66,
+    "within_corpus_ci95": [
+     43.95,
+     48.84
+    ]
+   }
+  },
+  {
+   "system": "b_km_knnvc_kmpool_samegender",
+   "ignorant": {
+    "v1": 39.93,
+    "corrected": 40.7,
+    "corrected_ci95": [
+     37.67,
+     44.88
+    ],
+    "corrected_male": 37.57,
+    "corrected_female": 45.0,
+    "within_corpus": 42.67,
+    "within_corpus_ci95": [
+     39.39,
+     48.14
+    ]
+   },
+   "lazy": {
+    "v1": 42.79,
+    "corrected": 33.95,
+    "corrected_ci95": [
+     31.06,
+     36.74
+    ],
+    "corrected_male": 40.67,
+    "corrected_female": 30.67,
+    "within_corpus": 43.55,
+    "within_corpus_ci95": [
+     41.04,
+     47.21
+    ]
+   }
+  },
+  {
+   "system": "b_km_mcadams_tuned",
+   "ignorant": {
+    "v1": 25.84,
+    "corrected": 29.63,
+    "corrected_ci95": [
+     26.51,
+     32.99
+    ],
+    "corrected_male": 27.81,
+    "corrected_female": 31.07,
+    "within_corpus": 31.15,
+    "within_corpus_ci95": [
+     27.67,
+     34.16
+    ]
+   },
+   "lazy": {
+    "v1": 20.93,
+    "corrected": 25.27,
+    "corrected_ci95": [
+     21.63,
+     28.06
+    ],
+    "corrected_male": 23.33,
+    "corrected_female": 25.71,
+    "within_corpus": 25.98,
+    "within_corpus_ci95": [
+     22.09,
+     28.84
+    ]
+   }
+  },
+  {
+   "system": "b_km_private_knnvc",
+   "ignorant": {
+    "v1": 47.94,
+    "corrected": 48.14,
+    "corrected_ci95": [
+     44.09,
+     52.1
+    ],
+    "corrected_male": 49.05,
+    "corrected_female": 50.37,
+    "within_corpus": 49.3,
+    "within_corpus_ci95": [
+     46.28,
+     54.83
+    ]
+   },
+   "lazy": {
+    "v1": 47.91,
+    "corrected": 36.74,
+    "corrected_ci95": [
+     33.95,
+     39.48
+    ],
+    "corrected_male": 45.14,
+    "corrected_female": 33.02,
+    "within_corpus": 48.09,
+    "within_corpus_ci95": [
+     45.34,
+     50.88
+    ]
+   }
+  },
+  {
+   "system": "b_km_private_knnvc_enpred",
+   "ignorant": {
+    "v1": 48.55,
+    "corrected": 46.85,
+    "corrected_ci95": [
+     43.04,
+     50.7
+    ],
+    "corrected_male": 44.71,
+    "corrected_female": 48.66,
+    "within_corpus": 50.44,
+    "within_corpus_ci95": [
+     46.33,
+     53.72
+    ]
+   },
+   "lazy": {
+    "v1": 46.78,
+    "corrected": 35.58,
+    "corrected_ci95": [
+     33.02,
+     38.52
+    ],
+    "corrected_male": 45.05,
+    "corrected_female": 32.86,
+    "within_corpus": 46.77,
+    "within_corpus_ci95": [
+     44.17,
+     49.77
+    ]
+   }
+  },
+  {
+   "system": "b_km_sslsas_kmpool",
+   "ignorant": {
+    "v1": 38.84,
+    "corrected": 43.49,
+    "corrected_ci95": [
+     38.55,
+     48.88
+    ],
+    "corrected_male": 50.0,
+    "corrected_female": 41.27,
+    "within_corpus": 44.19,
+    "within_corpus_ci95": [
+     39.53,
+     50.05
+    ]
+   },
+   "lazy": {
+    "v1": 7.44,
+    "corrected": 7.44,
+    "corrected_ci95": [
+     5.74,
+     9.07
+    ],
+    "corrected_male": 4.76,
+    "corrected_female": 8.93,
+    "within_corpus": 9.12,
+    "within_corpus_ci95": [
+     7.21,
+     11.23
+    ]
+   }
+  },
+  {
+   "system": "b_km_sslsas_multilan_kmpool",
+   "ignorant": {
+    "v1": 36.98,
+    "corrected": 42.62,
+    "corrected_ci95": [
+     38.6,
+     46.28
+    ],
+    "corrected_male": 48.0,
+    "corrected_female": 40.36,
+    "within_corpus": 44.24,
+    "within_corpus_ci95": [
+     39.53,
+     47.84
+    ]
+   },
+   "lazy": {
+    "v1": 7.44,
+    "corrected": 7.22,
+    "corrected_ci95": [
+     5.69,
+     8.37
+    ],
+    "corrected_male": 4.19,
+    "corrected_female": 8.21,
+    "within_corpus": 8.89,
+    "within_corpus_ci95": [
+     7.21,
+     10.7
+    ]
+   }
+  },
+  {
+   "system": "original",
+   "ignorant": {
+    "v1": 2.09,
+    "corrected": 2.4,
+    "corrected_ci95": [
+     1.4,
+     3.49
+    ],
+    "corrected_male": 2.0,
+    "corrected_female": 2.5,
+    "within_corpus": 3.02,
+    "within_corpus_ci95": [
+     1.54,
+     3.83
+    ]
+   },
+   "lazy": {
+    "v1": 2.09,
+    "corrected": 2.4,
+    "corrected_ci95": [
+     1.4,
+     3.49
+    ],
+    "corrected_male": 2.0,
+    "corrected_female": 2.5,
+    "within_corpus": 3.02,
+    "within_corpus_ci95": [
+     1.54,
+     3.83
+    ]
+   }
+  }
+ ]
+}

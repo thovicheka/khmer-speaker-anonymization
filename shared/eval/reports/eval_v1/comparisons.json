@@ -1,0 +1,669 @@
+{
+ "n_boot": 2000,
+ "ni_margin": 5.0,
+ "alpha": 0.05,
+ "primary": [
+  {
+   "id": "C1",
+   "a": "a_en_knnvc",
+   "b": "b_km_knnvc_kmpool",
+   "question": "B1: Khmer target pool vs. English pool (kNN-VC, random targets)",
+   "primary": "cer",
+   "seen_before_registration": true,
+   "result": {
+    "a": "a_en_knnvc",
+    "b": "b_km_knnvc_kmpool",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 4.1,
+     "ci95": [
+      0.33,
+      7.62
+     ],
+     "share_le_0": 0.019,
+     "share_lt_0": 0.018
+    },
+    "delta_eer_lazy": {
+     "observed": 3.49,
+     "ci95": [
+      -0.25,
+      7.42
+     ],
+     "share_le_0": 0.0335,
+     "share_lt_0": 0.032
+    },
+    "delta_cer": {
+     "observed": -3.14,
+     "ci95": [
+      -6.25,
+      -0.05
+     ],
+     "share_le_0": 0.9775,
+     "share_lt_0": 0.9775
+    },
+    "delta_eer_semi": {
+     "observed": 6.05,
+     "ci95": [
+      1.77,
+      9.62
+     ],
+     "share_le_0": 0.004,
+     "share_lt_0": 0.003
+    }
+   },
+   "error": null,
+   "status": "done",
+   "primary_metric": "delta_cer",
+   "p_two_sided": 0.04499999999999993,
+   "holm_reject": false,
+   "holm_m": 7,
+   "verdict": "no evidence"
+  },
+  {
+   "id": "C2",
+   "a": "b_en_knnvc_samegender",
+   "b": "b_km_knnvc_kmpool_samegender",
+   "question": "B1: Khmer vs. English pool, same-gender targets",
+   "primary": "cer",
+   "seen_before_registration": true,
+   "result": {
+    "a": "b_en_knnvc_samegender",
+    "b": "b_km_knnvc_kmpool_samegender",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 2.38,
+     "ci95": [
+      -1.96,
+      7.91
+     ],
+     "share_le_0": 0.1355,
+     "share_lt_0": 0.1305
+    },
+    "delta_eer_lazy": {
+     "observed": 1.93,
+     "ci95": [
+      -1.7,
+      5.44
+     ],
+     "share_le_0": 0.139,
+     "share_lt_0": 0.133
+    },
+    "delta_cer": {
+     "observed": -4.55,
+     "ci95": [
+      -9.34,
+      0.96
+     ],
+     "share_le_0": 0.957,
+     "share_lt_0": 0.957
+    },
+    "delta_eer_semi": {
+     "observed": 2.96,
+     "ci95": [
+      -0.48,
+      5.84
+     ],
+     "share_le_0": 0.0455,
+     "share_lt_0": 0.0435
+    }
+   },
+   "error": null,
+   "status": "done",
+   "primary_metric": "delta_cer",
+   "p_two_sided": 0.08600000000000008,
+   "holm_reject": false,
+   "holm_m": 7,
+   "verdict": "no evidence"
+  },
+  {
+   "id": "C3",
+   "a": "a_en_private_knnvc",
+   "b": "b_km_private_knnvc",
+   "question": "B3: Khmer phone + duration predictors vs. released English ones",
+   "primary": "cer",
+   "seen_before_registration": false,
+   "result": {
+    "a": "a_en_private_knnvc",
+    "b": "b_km_private_knnvc",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 0.03,
+     "ci95": [
+      -5.35,
+      5.31
+     ],
+     "share_le_0": 0.468,
+     "share_lt_0": 0.4615
+    },
+    "delta_eer_lazy": {
+     "observed": -0.47,
+     "ci95": [
+      -4.35,
+      2.9
+     ],
+     "share_le_0": 0.6365,
+     "share_lt_0": 0.627
+    },
+    "delta_cer": {
+     "observed": -64.54,
+     "ci95": [
+      -75.11,
+      -54.26
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 1.0
+    },
+    "delta_eer_semi": {
+     "observed": -0.97,
+     "ci95": [
+      -3.72,
+      2.79
+     ],
+     "share_le_0": 0.705,
+     "share_lt_0": 0.6895
+    }
+   },
+   "error": null,
+   "status": "done",
+   "primary_metric": "delta_cer",
+   "p_two_sided": 0.0,
+   "holm_reject": true,
+   "holm_m": 7,
+   "verdict": "better"
+  },
+  {
+   "id": "C4",
+   "a": "a_en_sslsas",
+   "b": "b_km_sslsas_kmpool",
+   "question": "B4: SSL-SAS Khmer pseudo-speaker pool vs. released LibriTTS-500 pool",
+   "primary": "cer",
+   "seen_before_registration": false,
+   "result": {
+    "a": "a_en_sslsas",
+    "b": "b_km_sslsas_kmpool",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": -6.28,
+     "ci95": [
+      -11.55,
+      -1.87
+     ],
+     "share_le_0": 0.997,
+     "share_lt_0": 0.997
+    },
+    "delta_eer_lazy": {
+     "observed": -5.51,
+     "ci95": [
+      -7.4,
+      -3.13
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 1.0
+    },
+    "delta_cer": {
+     "observed": -2.58,
+     "ci95": [
+      -6.17,
+      0.78
+     ],
+     "share_le_0": 0.931,
+     "share_lt_0": 0.9305
+    },
+    "delta_eer_semi": {
+     "observed": -3.77,
+     "ci95": [
+      -5.91,
+      -1.87
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 1.0
+    }
+   },
+   "error": null,
+   "status": "done",
+   "primary_metric": "delta_cer",
+   "p_two_sided": 0.13849999999999996,
+   "holm_reject": false,
+   "holm_m": 7,
+   "verdict": "no evidence"
+  },
+  {
+   "id": "C5",
+   "a": "a_en_mcadams",
+   "b": "b_km_mcadams_tuned",
+   "question": "B5: McAdams α range tuned on Khmer dev vs. VPC default",
+   "primary": "cer",
+   "seen_before_registration": false,
+   "result": {
+    "a": "a_en_mcadams",
+    "b": "b_km_mcadams_tuned",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 0.0
+    },
+    "delta_eer_lazy": {
+     "observed": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 0.0
+    },
+    "delta_cer": {
+     "observed": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 0.0
+    }
+   },
+   "error": null,
+   "status": "done",
+   "primary_metric": "delta_cer",
+   "p_two_sided": 1.0,
+   "holm_reject": false,
+   "holm_m": 7,
+   "verdict": "no evidence"
+  },
+  {
+   "id": "C6",
+   "a": "b_km_knnvc_kmpool",
+   "b": "b_km_knnvc_vocft",
+   "question": "B6: Khmer fine-tuned vocoder vs. released vocoder (both Khmer pool)",
+   "primary": "cer",
+   "seen_before_registration": false,
+   "result": null,
+   "error": null,
+   "status": "pending"
+  },
+  {
+   "id": "C7",
+   "a": "b_km_knnvc_kmpool",
+   "b": "b_km_asr_tts",
+   "question": "B2: ASR→TTS cascade vs. best B1 (privacy gained, CER cost)",
+   "primary": "privacy",
+   "seen_before_registration": true,
+   "result": {
+    "a": "b_km_knnvc_kmpool",
+    "b": "b_km_asr_tts",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 6.05,
+     "ci95": [
+      2.09,
+      10.0
+     ],
+     "share_le_0": 0.0035,
+     "share_lt_0": 0.0035
+    },
+    "delta_eer_lazy": {
+     "observed": 3.02,
+     "ci95": [
+      -0.78,
+      6.8
+     ],
+     "share_le_0": 0.061,
+     "share_lt_0": 0.059
+    },
+    "delta_cer": {
+     "observed": 6.83,
+     "ci95": [
+      0.17,
+      12.22
+     ],
+     "share_le_0": 0.024,
+     "share_lt_0": 0.024
+    }
+   },
+   "error": null,
+   "status": "done",
+   "primary_metric": "delta_eer_lazy",
+   "p_two_sided": 0.12,
+   "holm_reject": false,
+   "holm_m": 7,
+   "verdict": "no evidence"
+  }
+ ],
+ "secondary": [
+  {
+   "id": "S1",
+   "a": "a_en_knnvc",
+   "b": "b_en_knnvc_samegender",
+   "question": "same-gender targets, English pool",
+   "result": {
+    "a": "a_en_knnvc",
+    "b": "b_en_knnvc_samegender",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": -3.46,
+     "ci95": [
+      -6.84,
+      -0.84
+     ],
+     "share_le_0": 0.995,
+     "share_lt_0": 0.995
+    },
+    "delta_eer_lazy": {
+     "observed": -2.4,
+     "ci95": [
+      -5.58,
+      1.85
+     ],
+     "share_le_0": 0.8615,
+     "share_lt_0": 0.8535
+    },
+    "delta_cer": {
+     "observed": 1.56,
+     "ci95": [
+      -1.17,
+      4.64
+     ],
+     "share_le_0": 0.148,
+     "share_lt_0": 0.1465
+    },
+    "delta_eer_semi": {
+     "observed": -2.09,
+     "ci95": [
+      -5.51,
+      1.01
+     ],
+     "share_le_0": 0.9075,
+     "share_lt_0": 0.9025
+    }
+   },
+   "error": null,
+   "status": "done"
+  },
+  {
+   "id": "S2",
+   "a": "b_km_knnvc_kmpool",
+   "b": "b_km_knnvc_kmpool_samegender",
+   "question": "same-gender targets, Khmer pool",
+   "result": {
+    "a": "b_km_knnvc_kmpool",
+    "b": "b_km_knnvc_kmpool_samegender",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": -5.18,
+     "ci95": [
+      -10.27,
+      1.12
+     ],
+     "share_le_0": 0.9475,
+     "share_lt_0": 0.9445
+    },
+    "delta_eer_lazy": {
+     "observed": -3.95,
+     "ci95": [
+      -6.8,
+      -0.37
+     ],
+     "share_le_0": 0.982,
+     "share_lt_0": 0.98
+    },
+    "delta_cer": {
+     "observed": 0.14,
+     "ci95": [
+      -4.42,
+      4.92
+     ],
+     "share_le_0": 0.4665,
+     "share_lt_0": 0.466
+    },
+    "delta_eer_semi": {
+     "observed": -5.18,
+     "ci95": [
+      -8.34,
+      -1.34
+     ],
+     "share_le_0": 0.9955,
+     "share_lt_0": 0.995
+    }
+   },
+   "error": null,
+   "status": "done"
+  },
+  {
+   "id": "S3",
+   "a": "b_km_private_knnvc_enpred",
+   "b": "b_km_private_knnvc",
+   "question": "B3: predictors only (same Khmer targets)",
+   "result": {
+    "a": "b_km_private_knnvc_enpred",
+    "b": "b_km_private_knnvc",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": -0.61,
+     "ci95": [
+      -3.29,
+      1.48
+     ],
+     "share_le_0": 0.7,
+     "share_lt_0": 0.68
+    },
+    "delta_eer_lazy": {
+     "observed": 1.13,
+     "ci95": [
+      -1.81,
+      3.77
+     ],
+     "share_le_0": 0.26,
+     "share_lt_0": 0.245
+    },
+    "delta_cer": {
+     "observed": -50.61,
+     "ci95": [
+      -60.17,
+      -41.05
+     ],
+     "share_le_0": 1.0,
+     "share_lt_0": 1.0
+    },
+    "delta_eer_semi": {
+     "observed": -1.28,
+     "ci95": [
+      -3.98,
+      1.92
+     ],
+     "share_le_0": 0.7995,
+     "share_lt_0": 0.786
+    }
+   },
+   "error": null,
+   "status": "done"
+  },
+  {
+   "id": "S4",
+   "a": "b_en_sslsas",
+   "b": "b_km_sslsas_kmpool",
+   "question": "B4: pool language at similar pool size",
+   "result": {
+    "a": "b_en_sslsas",
+    "b": "b_km_sslsas_kmpool",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": -3.02,
+     "ci95": [
+      -9.64,
+      2.19
+     ],
+     "share_le_0": 0.882,
+     "share_lt_0": 0.877
+    },
+    "delta_eer_lazy": {
+     "observed": 2.56,
+     "ci95": [
+      0.9,
+      4.51
+     ],
+     "share_le_0": 0.001,
+     "share_lt_0": 0.001
+    },
+    "delta_cer": {
+     "observed": -1.46,
+     "ci95": [
+      -5.11,
+      2.34
+     ],
+     "share_le_0": 0.7845,
+     "share_lt_0": 0.783
+    },
+    "delta_eer_semi": {
+     "observed": 2.14,
+     "ci95": [
+      0.7,
+      3.83
+     ],
+     "share_le_0": 0.0035,
+     "share_lt_0": 0.0025
+    }
+   },
+   "error": null,
+   "status": "done"
+  },
+  {
+   "id": "S5",
+   "a": "b_km_sslsas_kmpool",
+   "b": "b_km_sslsas_multilan_kmpool",
+   "question": "B4: multilingual vs. LibriTTS vocoder",
+   "result": {
+    "a": "b_km_sslsas_kmpool",
+    "b": "b_km_sslsas_multilan_kmpool",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": -1.86,
+     "ci95": [
+      -5.15,
+      1.76
+     ],
+     "share_le_0": 0.855,
+     "share_lt_0": 0.8495
+    },
+    "delta_eer_lazy": {
+     "observed": 0.0,
+     "ci95": [
+      -1.86,
+      1.4
+     ],
+     "share_le_0": 0.5885,
+     "share_lt_0": 0.551
+    },
+    "delta_cer": {
+     "observed": 0.15,
+     "ci95": [
+      -1.97,
+      2.98
+     ],
+     "share_le_0": 0.503,
+     "share_lt_0": 0.5005
+    },
+    "delta_eer_semi": {
+     "observed": -0.48,
+     "ci95": [
+      -1.6,
+      0.45
+     ],
+     "share_le_0": 0.8575,
+     "share_lt_0": 0.8405
+    }
+   },
+   "error": null,
+   "status": "done"
+  },
+  {
+   "id": "S6",
+   "a": "a_en_knnvc",
+   "b": "b_km_private_knnvc",
+   "question": "B3 vs. plain kNN-VC (A2)",
+   "result": {
+    "a": "a_en_knnvc",
+    "b": "b_km_private_knnvc",
+    "split": "test",
+    "eval_set": "eval_v1",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 6.92,
+     "ci95": [
+      0.37,
+      12.25
+     ],
+     "share_le_0": 0.019,
+     "share_lt_0": 0.019
+    },
+    "delta_eer_lazy": {
+     "observed": 4.65,
+     "ci95": [
+      0.53,
+      9.07
+     ],
+     "share_le_0": 0.014,
+     "share_lt_0": 0.0125
+    },
+    "delta_cer": {
+     "observed": 21.51,
+     "ci95": [
+      16.37,
+      27.17
+     ],
+     "share_le_0": 0.0,
+     "share_lt_0": 0.0
+    },
+    "delta_eer_semi": {
+     "observed": 9.07,
+     "ci95": [
+      5.35,
+      12.79
+     ],
+     "share_le_0": 0.0,
+     "share_lt_0": 0.0
+    }
+   },
+   "error": null,
+   "status": "done"
+  }
+ ],
+ "eval_set": "eval_v1"
+}

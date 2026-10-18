@@ -1,0 +1,8 @@
+# Tested 2026-10-02, macOS arm64 (Apple M3 Pro), Python 3.12. Venv: .venvs/b_km_knnvc_kmpool (same pins as a_en_knnvc)
+# kNN-VC code: git clone https://github.com/bshall/knn-vc data/b_agent/knn-vc && git -C data/b_agent/knn-vc checkout c616845c4e309e24d5927f15adbdf277a3d65358
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+soundfile==0.14.0
+torch==2.5.1
+torchaudio==2.5.1

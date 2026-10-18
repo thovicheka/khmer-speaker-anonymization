@@ -1,0 +1,7670 @@
+[
+  {
+    "utt_id": "iany_046e9e11_07b87ad4",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 3.405,
+    "proc_s": 1.143,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_046e9e11_0f95e453",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.877,
+    "proc_s": 1.147,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_046e9e11_23873e18",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 3.154,
+    "proc_s": 1.113,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_046e9e11_37064b29",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 3.208,
+    "proc_s": 1.154,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_046e9e11_40ca030e",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.33,
+    "proc_s": 1.041,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_046e9e11_4c30d8d6",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.547,
+    "proc_s": 1.035,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_046e9e11_9d64b7ec",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.256,
+    "proc_s": 1.001,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_046e9e11_a72f245b",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.206,
+    "proc_s": 1.014,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_046e9e11_a8eeca0f",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.006,
+    "proc_s": 0.631,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "iany_046e9e11_b62f1bb8",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.613,
+    "proc_s": 1.041,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_046e9e11_cc152fc8",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 3.165,
+    "proc_s": 1.164,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_046e9e11_d659c7f0",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.21,
+    "proc_s": 0.997,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_046e9e11_ffc16abb",
+    "speaker": "iany-s-046e9e11",
+    "duration_s": 2.434,
+    "proc_s": 1.024,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0591e118_39ef6c37",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 3.014,
+    "proc_s": 1.104,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0591e118_47c3c81a",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 4.235,
+    "proc_s": 1.268,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0591e118_550b0f10",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 2.62,
+    "proc_s": 1.045,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0591e118_6398c8e9",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 4.327,
+    "proc_s": 1.283,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0591e118_84010a10",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 3.047,
+    "proc_s": 1.103,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0591e118_84889bb0",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 3.296,
+    "proc_s": 1.131,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0591e118_a7547721",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 3.041,
+    "proc_s": 1.102,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0591e118_aa997a78",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 2.389,
+    "proc_s": 1.106,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_0591e118_cafda8ae",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 2.364,
+    "proc_s": 1.016,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0591e118_d2f729ec",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 2.016,
+    "proc_s": 0.622,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_0591e118_d5eea5b7",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 3.381,
+    "proc_s": 1.15,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_0591e118_d9667e47",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 3.303,
+    "proc_s": 1.167,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0591e118_eb50f4a0",
+    "speaker": "iany-s-0591e118",
+    "duration_s": 2.364,
+    "proc_s": 1.016,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0b801284_207067ac",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.671,
+    "proc_s": 1.053,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0b801284_2d8f0c4f",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 3.085,
+    "proc_s": 1.109,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0b801284_471c4391",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 3.83,
+    "proc_s": 1.192,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0b801284_54bad9ff",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 3.26,
+    "proc_s": 1.246,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0b801284_57ea38b8",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 3.147,
+    "proc_s": 1.124,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0b801284_7b33a112",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 3.398,
+    "proc_s": 1.16,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0b801284_8c2823b2",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.891,
+    "proc_s": 1.077,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0b801284_b20a9da0",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 3.525,
+    "proc_s": 1.164,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0b801284_b5a48958",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.485,
+    "proc_s": 1.047,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0b801284_c271e639",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.845,
+    "proc_s": 1.078,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0b801284_e5c73b9a",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.845,
+    "proc_s": 1.072,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0b801284_ef5ceb33",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.935,
+    "proc_s": 1.178,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0b801284_f97a7dd4",
+    "speaker": "iany-s-0b801284",
+    "duration_s": 2.975,
+    "proc_s": 1.201,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_0d513a74_0e5f2f82",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.528,
+    "proc_s": 1.158,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0d513a74_0feb3dad",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 5.49,
+    "proc_s": 1.486,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0d513a74_12b73928",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 4.713,
+    "proc_s": 1.3,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0d513a74_37bdb709",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 2.666,
+    "proc_s": 1.061,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_0d513a74_3fa315b7",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.443,
+    "proc_s": 1.211,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0d513a74_43d35591",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 4.036,
+    "proc_s": 1.265,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0d513a74_87171fc1",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.091,
+    "proc_s": 1.12,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_0d513a74_96fd8f7c",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 2.92,
+    "proc_s": 1.083,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0d513a74_aac9d222",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 5.005,
+    "proc_s": 1.348,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_0d513a74_bd8fb010",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.526,
+    "proc_s": 1.161,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_0d513a74_e5387e6f",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.835,
+    "proc_s": 1.209,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_0d513a74_e816fb7d",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.975,
+    "proc_s": 1.213,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_0d513a74_fc530bef",
+    "speaker": "iany-s-0d513a74",
+    "duration_s": 3.83,
+    "proc_s": 1.195,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_101690b1_069ee828",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 3.305,
+    "proc_s": 1.161,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_101690b1_4a91fa72",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.845,
+    "proc_s": 1.074,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_101690b1_8eed521f",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.425,
+    "proc_s": 1.063,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_101690b1_a18c48dd",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 3.635,
+    "proc_s": 1.174,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_101690b1_a5e20694",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.865,
+    "proc_s": 1.149,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_101690b1_aeeabdd9",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 3.845,
+    "proc_s": 1.277,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_101690b1_b03ba795",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.485,
+    "proc_s": 1.033,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_101690b1_b5b388e5",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.671,
+    "proc_s": 1.054,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_101690b1_c2a6b38c",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.545,
+    "proc_s": 1.038,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_101690b1_c6a0ead1",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 2.731,
+    "proc_s": 1.062,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_101690b1_cfb64dc4",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 3.205,
+    "proc_s": 1.138,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_101690b1_d53b7269",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 3.375,
+    "proc_s": 1.161,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_101690b1_f8341b4e",
+    "speaker": "iany-s-101690b1",
+    "duration_s": 3.585,
+    "proc_s": 1.183,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_16e7fb4d_0b694c16",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 5.515,
+    "proc_s": 1.397,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_16e7fb4d_0bc9727b",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 3.981,
+    "proc_s": 1.213,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_16e7fb4d_3b22f1e2",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 4.686,
+    "proc_s": 1.304,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_16e7fb4d_3df75a2b",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 3.229,
+    "proc_s": 1.125,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_16e7fb4d_4640fc5d",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 3.855,
+    "proc_s": 1.216,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_16e7fb4d_46fbacc3",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 4.665,
+    "proc_s": 1.317,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_16e7fb4d_6409bbf5",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 4.974,
+    "proc_s": 1.44,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_16e7fb4d_69999c6d",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 4.673,
+    "proc_s": 1.31,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_16e7fb4d_6a73be19",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 5.624,
+    "proc_s": 1.449,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_16e7fb4d_76c9fabe",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 4.056,
+    "proc_s": 1.23,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_16e7fb4d_82e318d7",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 4.965,
+    "proc_s": 1.338,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_16e7fb4d_be24bf30",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 3.84,
+    "proc_s": 1.198,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_16e7fb4d_f2448a37",
+    "speaker": "iany-s-16e7fb4d",
+    "duration_s": 3.17,
+    "proc_s": 1.119,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_18151a80_10c90b57",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.924,
+    "proc_s": 1.357,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_18151a80_1760ed0c",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 3.815,
+    "proc_s": 1.251,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_18151a80_1917b67b",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.498,
+    "proc_s": 1.346,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_18151a80_25793264",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 5.522,
+    "proc_s": 1.388,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_18151a80_32ac52ba",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 3.981,
+    "proc_s": 1.29,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_18151a80_3309d18a",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.668,
+    "proc_s": 1.261,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_18151a80_841aa700",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.327,
+    "proc_s": 1.279,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_18151a80_8607ce2c",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.497,
+    "proc_s": 1.278,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_18151a80_b0f1226d",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.412,
+    "proc_s": 1.29,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_18151a80_d1ed64ea",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 3.729,
+    "proc_s": 1.163,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_18151a80_df0044b0",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 4.071,
+    "proc_s": 1.211,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_18151a80_e398a9b4",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 5.351,
+    "proc_s": 1.416,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_18151a80_eb783955",
+    "speaker": "iany-s-18151a80",
+    "duration_s": 3.217,
+    "proc_s": 1.174,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_188ea0ce_1304e5bd",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.655,
+    "proc_s": 1.041,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_188ea0ce_1d4ad599",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.826,
+    "proc_s": 1.041,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_188ea0ce_2254d253",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 4.22,
+    "proc_s": 1.203,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_188ea0ce_27b8037e",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.785,
+    "proc_s": 1.032,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_188ea0ce_34ccedea",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 3.886,
+    "proc_s": 1.175,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_188ea0ce_365ff823",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 3.125,
+    "proc_s": 1.081,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_188ea0ce_3b3cce14",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.525,
+    "proc_s": 1.001,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_188ea0ce_434f701a",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.042,
+    "proc_s": 0.605,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "iany_188ea0ce_579bffbe",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.505,
+    "proc_s": 1.077,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_188ea0ce_7186a329",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.575,
+    "proc_s": 1.029,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_188ea0ce_7576e7b6",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 3.507,
+    "proc_s": 1.129,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_188ea0ce_886aad4b",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 3.374,
+    "proc_s": 1.116,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_188ea0ce_99ccc30a",
+    "speaker": "iany-s-188ea0ce",
+    "duration_s": 2.565,
+    "proc_s": 1.014,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_19ed77bb_039dac7f",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 4.815,
+    "proc_s": 1.285,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_19ed77bb_168c67e1",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 5.607,
+    "proc_s": 1.388,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_19ed77bb_17f51ed4",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 4.045,
+    "proc_s": 1.225,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_19ed77bb_1c6743dc",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 5.645,
+    "proc_s": 1.374,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_19ed77bb_20e4dee9",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 5.915,
+    "proc_s": 1.417,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_19ed77bb_3dc45fd2",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 3.283,
+    "proc_s": 1.12,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_19ed77bb_45ad4789",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 3.445,
+    "proc_s": 1.15,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_19ed77bb_698ef324",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 4.585,
+    "proc_s": 1.326,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_19ed77bb_71604594",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 2.526,
+    "proc_s": 1.01,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_19ed77bb_79429e0d",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 5.265,
+    "proc_s": 1.443,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_19ed77bb_9477d53c",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 4.576,
+    "proc_s": 1.255,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_19ed77bb_a46aa23d",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 3.985,
+    "proc_s": 1.178,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_19ed77bb_e0542ca2",
+    "speaker": "iany-s-19ed77bb",
+    "duration_s": 4.845,
+    "proc_s": 1.274,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_1a804e4a_1926d35d",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.015,
+    "proc_s": 1.056,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_1a804e4a_22d466fe",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 4.321,
+    "proc_s": 1.234,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_1a804e4a_3d082aaf",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.205,
+    "proc_s": 1.167,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_1a804e4a_4359a2db",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.363,
+    "proc_s": 1.126,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1a804e4a_464113af",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.945,
+    "proc_s": 1.167,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1a804e4a_5b29eff6",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 2.995,
+    "proc_s": 1.054,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_1a804e4a_6a6665e5",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.31,
+    "proc_s": 1.091,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_1a804e4a_762ac800",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.385,
+    "proc_s": 1.101,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1a804e4a_88c8c1f0",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 2.305,
+    "proc_s": 0.972,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_1a804e4a_bfa2a8cd",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.807,
+    "proc_s": 1.148,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_1a804e4a_c1f4111c",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.275,
+    "proc_s": 1.09,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_1a804e4a_c3650696",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 3.015,
+    "proc_s": 1.062,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_1a804e4a_dff59d2e",
+    "speaker": "iany-s-1a804e4a",
+    "duration_s": 4.397,
+    "proc_s": 1.219,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1f8f808c_00c61046",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.307,
+    "proc_s": 0.965,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_1f8f808c_098cc59f",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.276,
+    "proc_s": 0.977,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_1f8f808c_355a260a",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.604,
+    "proc_s": 1.039,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_1f8f808c_3e818a72",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.667,
+    "proc_s": 1.006,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_1f8f808c_44cd6bf2",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 3.11,
+    "proc_s": 1.067,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_1f8f808c_746dddcc",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 3.123,
+    "proc_s": 1.126,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_1f8f808c_aa21c76c",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.998,
+    "proc_s": 1.099,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_1f8f808c_abfd4e51",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.265,
+    "proc_s": 0.962,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_1f8f808c_b0ee21dc",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 3.978,
+    "proc_s": 1.185,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1f8f808c_b3a8d83c",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.459,
+    "proc_s": 1.051,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_1f8f808c_c09db6d0",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 3.699,
+    "proc_s": 1.133,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1f8f808c_c61545eb",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.512,
+    "proc_s": 1.016,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_1f8f808c_c955c462",
+    "speaker": "iany-s-1f8f808c",
+    "duration_s": 2.882,
+    "proc_s": 1.085,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_1931f569",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 5.131,
+    "proc_s": 1.417,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_21c36386_1b2b8696",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 4.475,
+    "proc_s": 1.26,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_333eb997",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 2.243,
+    "proc_s": 1.036,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_4f4cd414",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 3.667,
+    "proc_s": 1.223,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_21c36386_5b342eab",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 3.55,
+    "proc_s": 1.236,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_21c36386_7b8fd78a",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 5.029,
+    "proc_s": 1.297,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_21c36386_af1b8693",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 3.665,
+    "proc_s": 1.295,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_21c36386_db05c5ab",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 4.38,
+    "proc_s": 1.213,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_e8d1aa6a",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 3.107,
+    "proc_s": 1.147,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_21c36386_f5b0f7a3",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 3.475,
+    "proc_s": 1.175,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_f6794943",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 3.439,
+    "proc_s": 1.142,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_f84fb4d0",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 4.744,
+    "proc_s": 1.535,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_21c36386_fecd5d63",
+    "speaker": "iany-s-21c36386",
+    "duration_s": 4.045,
+    "proc_s": 1.206,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_24ace214_30fb6fd4",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 2.235,
+    "proc_s": 1.041,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_24ace214_410db0f6",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 2.336,
+    "proc_s": 1.078,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_24ace214_4dfd586e",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.955,
+    "proc_s": 1.435,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_24ace214_571b0c77",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.086,
+    "proc_s": 1.22,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_24ace214_5de6850a",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 4.021,
+    "proc_s": 1.277,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_24ace214_84274a7a",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.492,
+    "proc_s": 1.131,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_24ace214_9aed0c5d",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.308,
+    "proc_s": 1.109,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_24ace214_badc8d79",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.575,
+    "proc_s": 1.126,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_24ace214_c39f6e53",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.913,
+    "proc_s": 1.395,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_24ace214_d2efb3fb",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 2.295,
+    "proc_s": 1.207,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_24ace214_d3c801c8",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 2.925,
+    "proc_s": 1.128,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_24ace214_eeb522ed",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.625,
+    "proc_s": 1.221,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_24ace214_f3308e54",
+    "speaker": "iany-s-24ace214",
+    "duration_s": 3.552,
+    "proc_s": 1.37,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_32bb69d3_0026c305",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.613,
+    "proc_s": 1.093,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_32bb69d3_040661e8",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.511,
+    "proc_s": 1.15,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_32bb69d3_202d9d83",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.825,
+    "proc_s": 1.277,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_32bb69d3_20b6478b",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.984,
+    "proc_s": 1.208,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_32bb69d3_231556f3",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.855,
+    "proc_s": 1.392,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_32bb69d3_23a4bbbe",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.695,
+    "proc_s": 1.083,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_32bb69d3_2c02ab33",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.059,
+    "proc_s": 1.103,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_32bb69d3_4cd58360",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.655,
+    "proc_s": 1.035,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_32bb69d3_5e446897",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.793,
+    "proc_s": 1.079,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_32bb69d3_6e834aa7",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.715,
+    "proc_s": 1.092,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_32bb69d3_76a31c29",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.915,
+    "proc_s": 1.073,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_32bb69d3_8934c5c6",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.367,
+    "proc_s": 1.143,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_32bb69d3_bc3815f7",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.615,
+    "proc_s": 1.14,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_32bb69d3_d638a15b",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 2.94,
+    "proc_s": 1.083,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_32bb69d3_df7ee2c9",
+    "speaker": "iany-s-32bb69d3",
+    "duration_s": 3.554,
+    "proc_s": 1.254,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_36cfd93f_0ae898ad",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 2.702,
+    "proc_s": 1.15,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_36cfd93f_2cd20270",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 3.14,
+    "proc_s": 1.208,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_36cfd93f_30eeac65",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 4.245,
+    "proc_s": 1.381,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_36cfd93f_44778c6d",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 2.955,
+    "proc_s": 1.19,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_36cfd93f_45f4fffd",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 3.143,
+    "proc_s": 1.164,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_36cfd93f_66d4b49a",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 3.69,
+    "proc_s": 1.283,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_36cfd93f_74536330",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 3.367,
+    "proc_s": 1.181,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_36cfd93f_80ecf95a",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 4.158,
+    "proc_s": 1.246,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_36cfd93f_9f17ad05",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 3.956,
+    "proc_s": 1.426,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_36cfd93f_b5cbe8bb",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 2.444,
+    "proc_s": 1.063,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_36cfd93f_cbbbb59e",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 2.981,
+    "proc_s": 1.323,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_36cfd93f_d578a752",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 2.262,
+    "proc_s": 1.055,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_36cfd93f_ebd8bce3",
+    "speaker": "iany-s-36cfd93f",
+    "duration_s": 3.533,
+    "proc_s": 1.344,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_37c81141_48b2c6f8",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 5.156,
+    "proc_s": 1.464,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_37c81141_58a96ecd",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 4.215,
+    "proc_s": 1.275,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_37c81141_6b399e52",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 2.615,
+    "proc_s": 1.2,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_37c81141_6bf3f2c8",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 3.81,
+    "proc_s": 1.32,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_37c81141_9aaafbc8",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 5.261,
+    "proc_s": 1.418,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_37c81141_a10bb856",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 4.067,
+    "proc_s": 1.328,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_37c81141_a24c6f9c",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 3.98,
+    "proc_s": 1.257,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_37c81141_b579ed2e",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 4.916,
+    "proc_s": 1.322,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_37c81141_c46b3cdb",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 3.895,
+    "proc_s": 1.263,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_37c81141_ecc419f1",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 5.085,
+    "proc_s": 1.433,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_37c81141_f335342a",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 3.305,
+    "proc_s": 1.183,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_37c81141_faf92300",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 3.695,
+    "proc_s": 1.254,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_37c81141_fc6ed545",
+    "speaker": "iany-s-37c81141",
+    "duration_s": 3.565,
+    "proc_s": 1.231,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_427db163_0b914421",
+    "speaker": "iany-s-427db163",
+    "duration_s": 4.207,
+    "proc_s": 1.228,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_427db163_0da8868c",
+    "speaker": "iany-s-427db163",
+    "duration_s": 3.524,
+    "proc_s": 1.166,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_427db163_31337ec1",
+    "speaker": "iany-s-427db163",
+    "duration_s": 3.215,
+    "proc_s": 1.217,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_427db163_4b973261",
+    "speaker": "iany-s-427db163",
+    "duration_s": 3.062,
+    "proc_s": 1.218,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_427db163_7ba2f565",
+    "speaker": "iany-s-427db163",
+    "duration_s": 3.287,
+    "proc_s": 1.179,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_427db163_acdd41a5",
+    "speaker": "iany-s-427db163",
+    "duration_s": 2.575,
+    "proc_s": 1.015,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_427db163_af7f4757",
+    "speaker": "iany-s-427db163",
+    "duration_s": 2.795,
+    "proc_s": 1.156,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_427db163_c6eff376",
+    "speaker": "iany-s-427db163",
+    "duration_s": 2.505,
+    "proc_s": 1.021,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_427db163_e71f10b5",
+    "speaker": "iany-s-427db163",
+    "duration_s": 2.775,
+    "proc_s": 1.205,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_427db163_e7238ecd",
+    "speaker": "iany-s-427db163",
+    "duration_s": 3.185,
+    "proc_s": 1.1,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_427db163_ea91732b",
+    "speaker": "iany-s-427db163",
+    "duration_s": 2.577,
+    "proc_s": 1.04,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_427db163_ed14c157",
+    "speaker": "iany-s-427db163",
+    "duration_s": 3.795,
+    "proc_s": 1.23,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_427db163_f80e0102",
+    "speaker": "iany-s-427db163",
+    "duration_s": 2.915,
+    "proc_s": 1.156,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_4609f57a_1e8ebb6c",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 4.335,
+    "proc_s": 1.306,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_4609f57a_21286ab4",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 3.875,
+    "proc_s": 1.255,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_4609f57a_24cc3f99",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.335,
+    "proc_s": 1.017,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_4609f57a_30f3881a",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 3.685,
+    "proc_s": 1.27,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_4609f57a_3a178b0a",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.945,
+    "proc_s": 1.116,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_4609f57a_4e9fd207",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 3.067,
+    "proc_s": 1.177,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_4609f57a_4f28f485",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.145,
+    "proc_s": 0.689,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_4609f57a_54588fec",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.215,
+    "proc_s": 1.003,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_4609f57a_9272ce46",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.715,
+    "proc_s": 1.077,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_4609f57a_c09cfd11",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 4.435,
+    "proc_s": 1.323,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_4609f57a_cea70d7d",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 3.291,
+    "proc_s": 1.214,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_4609f57a_d4391a1a",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.955,
+    "proc_s": 1.197,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_4609f57a_e40e36d3",
+    "speaker": "iany-s-4609f57a",
+    "duration_s": 2.375,
+    "proc_s": 1.035,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_49b4ab7e_060cdfd7",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 4.115,
+    "proc_s": 1.239,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_49b4ab7e_08b22d9c",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 3.889,
+    "proc_s": 1.302,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_49b4ab7e_0a44a434",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 4.479,
+    "proc_s": 1.277,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_2261adee",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 3.895,
+    "proc_s": 1.283,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_2f5f47ae",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 4.494,
+    "proc_s": 1.282,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_49b4ab7e_31fde4aa",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 3.397,
+    "proc_s": 1.168,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_865b8dfe",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 5.431,
+    "proc_s": 1.409,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_8f88cd1f",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 4.965,
+    "proc_s": 1.351,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_a2c7227b",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 5.745,
+    "proc_s": 1.474,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_b33f5e8d",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 5.105,
+    "proc_s": 1.35,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_c34786d8",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 3.595,
+    "proc_s": 1.177,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_eb940730",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 4.667,
+    "proc_s": 1.319,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_49b4ab7e_f6f6ffcf",
+    "speaker": "iany-s-49b4ab7e",
+    "duration_s": 4.895,
+    "proc_s": 1.362,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_600bbcad_10f7caf3",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 3.805,
+    "proc_s": 1.4,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_600bbcad_2f2a63e7",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 4.621,
+    "proc_s": 1.416,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_600bbcad_325d924e",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 5.151,
+    "proc_s": 1.368,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_600bbcad_3f054dd0",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 2.951,
+    "proc_s": 1.217,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_600bbcad_4aa14a48",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 4.884,
+    "proc_s": 1.465,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_600bbcad_65c4632c",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 3.155,
+    "proc_s": 1.188,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_600bbcad_6ca96fb7",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 3.541,
+    "proc_s": 1.228,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_600bbcad_7b05a074",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 4.24,
+    "proc_s": 1.36,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_600bbcad_820d468d",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 2.865,
+    "proc_s": 1.165,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_600bbcad_899c3851",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 3.215,
+    "proc_s": 1.228,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_600bbcad_9c1b9049",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 3.881,
+    "proc_s": 1.315,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_600bbcad_aaadaf52",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 4.314,
+    "proc_s": 1.322,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_600bbcad_cd20a24b",
+    "speaker": "iany-s-600bbcad",
+    "duration_s": 3.575,
+    "proc_s": 1.284,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_62a7ca7a_05473389",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 2.605,
+    "proc_s": 1.148,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_193b578b",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.782,
+    "proc_s": 1.261,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_1b607837",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.037,
+    "proc_s": 1.164,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_4dbf8398",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.035,
+    "proc_s": 1.161,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_58643ad1",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.675,
+    "proc_s": 1.265,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_63b24c56",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.789,
+    "proc_s": 1.269,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_62a7ca7a_77780a4c",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 2.43,
+    "proc_s": 1.079,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_9a4bc2a2",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 2.689,
+    "proc_s": 1.112,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_b8e3bce1",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.29,
+    "proc_s": 1.222,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_62a7ca7a_b8ea20bc",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 2.611,
+    "proc_s": 1.143,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_62a7ca7a_bc30a622",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 2.78,
+    "proc_s": 1.132,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_de344a79",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 3.036,
+    "proc_s": 1.153,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_62a7ca7a_f9117f24",
+    "speaker": "iany-s-62a7ca7a",
+    "duration_s": 2.864,
+    "proc_s": 1.153,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_707a4c7a_0be176ce",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 5.174,
+    "proc_s": 1.427,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_707a4c7a_1d8b082e",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 5.192,
+    "proc_s": 1.529,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_707a4c7a_48862362",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 4.06,
+    "proc_s": 1.286,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_707a4c7a_4ce133e9",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 4.834,
+    "proc_s": 1.476,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_707a4c7a_7d49538f",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 6.624,
+    "proc_s": 1.661,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_707a4c7a_9898ebe0",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 2.948,
+    "proc_s": 1.154,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_707a4c7a_a39c9c3d",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 5.179,
+    "proc_s": 1.503,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_707a4c7a_a7b59ce8",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 2.638,
+    "proc_s": 1.144,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_707a4c7a_c2e806bf",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 4.637,
+    "proc_s": 1.356,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_707a4c7a_d81b4554",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 4.116,
+    "proc_s": 1.298,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_707a4c7a_ec6b242a",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 5.168,
+    "proc_s": 1.459,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_707a4c7a_f07ce7d3",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 4.299,
+    "proc_s": 1.325,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_707a4c7a_f373befd",
+    "speaker": "iany-s-707a4c7a",
+    "duration_s": 4.537,
+    "proc_s": 1.353,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_72adae69_0c0c02d7",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 3.278,
+    "proc_s": 1.197,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_72adae69_1450578d",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.625,
+    "proc_s": 1.124,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_72adae69_17ec2d03",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.655,
+    "proc_s": 1.124,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_72adae69_3498ff5f",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 3.525,
+    "proc_s": 1.196,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_72adae69_464ee65e",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 4.295,
+    "proc_s": 1.315,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_72adae69_57b4e9c6",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 4.025,
+    "proc_s": 1.291,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_72adae69_5d0ffba5",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 3.78,
+    "proc_s": 1.259,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_72adae69_77ac0a37",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 3.815,
+    "proc_s": 1.305,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_72adae69_836eba2e",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.625,
+    "proc_s": 1.089,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_72adae69_bdca30ff",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.601,
+    "proc_s": 1.223,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_72adae69_d22b6f4d",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.825,
+    "proc_s": 1.127,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_72adae69_e05d6781",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.621,
+    "proc_s": 1.045,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_72adae69_fe478101",
+    "speaker": "iany-s-72adae69",
+    "duration_s": 2.995,
+    "proc_s": 1.167,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_74711647_1bef7b9a",
+    "speaker": "iany-s-74711647",
+    "duration_s": 5.145,
+    "proc_s": 1.362,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_74711647_24359421",
+    "speaker": "iany-s-74711647",
+    "duration_s": 4.437,
+    "proc_s": 1.296,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74711647_30fb588e",
+    "speaker": "iany-s-74711647",
+    "duration_s": 2.915,
+    "proc_s": 1.091,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_74711647_39a5453a",
+    "speaker": "iany-s-74711647",
+    "duration_s": 2.797,
+    "proc_s": 1.113,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_74711647_3f073f54",
+    "speaker": "iany-s-74711647",
+    "duration_s": 2.935,
+    "proc_s": 1.106,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_74711647_5a27f189",
+    "speaker": "iany-s-74711647",
+    "duration_s": 3.19,
+    "proc_s": 1.193,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_74711647_5b7b2f9c",
+    "speaker": "iany-s-74711647",
+    "duration_s": 4.011,
+    "proc_s": 1.23,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74711647_629cdbcf",
+    "speaker": "iany-s-74711647",
+    "duration_s": 2.415,
+    "proc_s": 1.141,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_74711647_74834072",
+    "speaker": "iany-s-74711647",
+    "duration_s": 3.183,
+    "proc_s": 1.142,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74711647_75a2a412",
+    "speaker": "iany-s-74711647",
+    "duration_s": 2.945,
+    "proc_s": 1.094,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_74711647_9bc9949e",
+    "speaker": "iany-s-74711647",
+    "duration_s": 4.437,
+    "proc_s": 1.285,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74711647_a57216cf",
+    "speaker": "iany-s-74711647",
+    "duration_s": 3.644,
+    "proc_s": 1.219,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_74711647_ec67e6ca",
+    "speaker": "iany-s-74711647",
+    "duration_s": 2.645,
+    "proc_s": 1.061,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_74a486db_05a32f39",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.541,
+    "proc_s": 1.234,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_74a486db_0614100e",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.636,
+    "proc_s": 1.18,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74a486db_0ad20adc",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.287,
+    "proc_s": 1.142,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_74a486db_1817d60e",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.616,
+    "proc_s": 1.267,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_74a486db_1e96502f",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 2.875,
+    "proc_s": 1.077,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_74a486db_41b74682",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.151,
+    "proc_s": 1.126,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74a486db_51650305",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 4.235,
+    "proc_s": 1.281,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_74a486db_69962f46",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.172,
+    "proc_s": 1.223,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74a486db_ad28e57d",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 4.176,
+    "proc_s": 1.236,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_74a486db_e1c015c0",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 3.293,
+    "proc_s": 1.166,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_74a486db_f4c8cb7c",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 5.069,
+    "proc_s": 1.373,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_74a486db_f728552f",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 4.315,
+    "proc_s": 1.27,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_74a486db_fd0c98a2",
+    "speaker": "iany-s-74a486db",
+    "duration_s": 2.743,
+    "proc_s": 1.09,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_7c7ad67c_00b9380a",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.575,
+    "proc_s": 1.168,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_7c7ad67c_12b60d2a",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 2.905,
+    "proc_s": 1.134,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_7c7ad67c_1500936b",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 2.655,
+    "proc_s": 1.067,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_7c7ad67c_24fc1c1c",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.025,
+    "proc_s": 1.126,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_7c7ad67c_2d019436",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 2.375,
+    "proc_s": 1.044,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_7c7ad67c_31719ef4",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.315,
+    "proc_s": 1.136,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_7c7ad67c_4c3329e6",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 5.345,
+    "proc_s": 1.416,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_7c7ad67c_50fce379",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 4.785,
+    "proc_s": 1.328,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_7c7ad67c_6be84388",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 2.864,
+    "proc_s": 1.082,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_7c7ad67c_70feea72",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 2.995,
+    "proc_s": 1.106,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_7c7ad67c_83ed3600",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 4.315,
+    "proc_s": 1.266,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_7c7ad67c_a3c0b5a9",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.395,
+    "proc_s": 1.161,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_7c7ad67c_d418c904",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.838,
+    "proc_s": 1.244,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_7c7ad67c_d933c231",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.386,
+    "proc_s": 1.16,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_7c7ad67c_f80e828a",
+    "speaker": "iany-s-7c7ad67c",
+    "duration_s": 3.111,
+    "proc_s": 1.113,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_914926eb_041cd222",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.403,
+    "proc_s": 1.019,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "iany_914926eb_1806f865",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.395,
+    "proc_s": 1.021,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_914926eb_2f289643",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.515,
+    "proc_s": 1.063,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_914926eb_4ba46ad8",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 3.491,
+    "proc_s": 1.213,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_914926eb_4ce113af",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.734,
+    "proc_s": 1.076,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_914926eb_55c0ea8f",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.615,
+    "proc_s": 1.046,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_914926eb_5884f240",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.545,
+    "proc_s": 1.037,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_914926eb_811492ed",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.912,
+    "proc_s": 1.083,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_914926eb_a2529910",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 3.552,
+    "proc_s": 1.167,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_914926eb_dae0bf3b",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.799,
+    "proc_s": 1.071,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_914926eb_e2286cf7",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.075,
+    "proc_s": 0.632,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_914926eb_e4fd5b6d",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 2.525,
+    "proc_s": 1.096,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_914926eb_f91a53dc",
+    "speaker": "iany-s-914926eb",
+    "duration_s": 3.908,
+    "proc_s": 1.281,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_94b9b65e_141001aa",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 6.505,
+    "proc_s": 1.649,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_94b9b65e_1c8d3bd5",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 3.256,
+    "proc_s": 1.165,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_94b9b65e_1dc1c39d",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 4.492,
+    "proc_s": 1.277,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_94b9b65e_40f766bd",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 5.895,
+    "proc_s": 1.462,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_94b9b65e_531e80f4",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 5.204,
+    "proc_s": 1.489,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_94b9b65e_5b58e899",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 4.395,
+    "proc_s": 1.309,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_94b9b65e_5b886d10",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 4.041,
+    "proc_s": 1.243,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_94b9b65e_68211233",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 4.128,
+    "proc_s": 1.233,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_94b9b65e_6bd69316",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 5.84,
+    "proc_s": 1.439,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_94b9b65e_b8f2fdf3",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 3.116,
+    "proc_s": 1.146,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_94b9b65e_b9564898",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 4.054,
+    "proc_s": 1.26,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_94b9b65e_bceeb4fc",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 5.584,
+    "proc_s": 1.498,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_94b9b65e_e054e476",
+    "speaker": "iany-s-94b9b65e",
+    "duration_s": 5.882,
+    "proc_s": 1.535,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_05a5c28f",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 2.835,
+    "proc_s": 1.124,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_1086f0c3",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 3.705,
+    "proc_s": 1.181,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_a6cd7dca_10985c30",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.275,
+    "proc_s": 1.319,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_1e3558ad",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 3.405,
+    "proc_s": 1.148,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_4273084b",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.915,
+    "proc_s": 1.329,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_5bdaae52",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.355,
+    "proc_s": 1.264,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_a6cd7dca_777a6b4e",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.215,
+    "proc_s": 1.242,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_a6cd7dca_94172338",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.015,
+    "proc_s": 1.216,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_a6cd7dca_bbb2242f",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 3.495,
+    "proc_s": 1.174,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_a6cd7dca_cdbf6630",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 6.145,
+    "proc_s": 1.559,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_d5ce774a",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 3.685,
+    "proc_s": 1.191,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_a6cd7dca_d7fa18db",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.385,
+    "proc_s": 1.325,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_a6cd7dca_df09d892",
+    "speaker": "iany-s-a6cd7dca",
+    "duration_s": 4.315,
+    "proc_s": 1.253,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_0a63eddc",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.185,
+    "proc_s": 1.289,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ab586c1d_1ef975ed",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.325,
+    "proc_s": 1.155,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ab586c1d_428a3167",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.095,
+    "proc_s": 1.304,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_52008df7",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.155,
+    "proc_s": 1.232,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_6752a2be",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.107,
+    "proc_s": 1.111,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_6a68be09",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.175,
+    "proc_s": 1.256,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_7d577a2c",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.105,
+    "proc_s": 1.111,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_8b3a2256",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.975,
+    "proc_s": 1.22,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ab586c1d_8ca4a00d",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.015,
+    "proc_s": 1.214,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_98b3371e",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.465,
+    "proc_s": 1.362,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ab586c1d_ab3b1c2f",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 4.75,
+    "proc_s": 1.307,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ab586c1d_c1396ba8",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.895,
+    "proc_s": 1.2,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ab586c1d_d3f55a35",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.125,
+    "proc_s": 1.201,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ab586c1d_e6012b7c",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 3.195,
+    "proc_s": 1.12,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ab586c1d_f47d6d0a",
+    "speaker": "iany-s-ab586c1d",
+    "duration_s": 6.065,
+    "proc_s": 1.487,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ad89c739_011f3c84",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.055,
+    "proc_s": 1.108,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ad89c739_0a235545",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.145,
+    "proc_s": 1.116,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ad89c739_2c179d54",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.435,
+    "proc_s": 1.252,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ad89c739_2db043d9",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 2.785,
+    "proc_s": 1.066,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_ad89c739_3dee3a99",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.745,
+    "proc_s": 1.188,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ad89c739_4ca9d975",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.035,
+    "proc_s": 1.101,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ad89c739_4fc9c372",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 4.115,
+    "proc_s": 1.304,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ad89c739_54506996",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 2.965,
+    "proc_s": 1.115,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ad89c739_5e3f67dd",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.225,
+    "proc_s": 1.128,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ad89c739_7457bf91",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.285,
+    "proc_s": 1.131,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ad89c739_86e85a57",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 5.385,
+    "proc_s": 1.387,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ad89c739_9a79a01c",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.765,
+    "proc_s": 1.207,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ad89c739_9d48b63e",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.375,
+    "proc_s": 1.146,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ad89c739_b351aa15",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 4.525,
+    "proc_s": 1.279,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ad89c739_e609b9d5",
+    "speaker": "iany-s-ad89c739",
+    "duration_s": 3.965,
+    "proc_s": 1.245,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b26d4eb1_01d6b174",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.955,
+    "proc_s": 1.085,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b26d4eb1_04ea2289",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.025,
+    "proc_s": 0.624,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b26d4eb1_319515a8",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.485,
+    "proc_s": 1.024,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_b26d4eb1_7943f82c",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 3.715,
+    "proc_s": 1.18,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b26d4eb1_86ef4028",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 3.19,
+    "proc_s": 1.128,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b26d4eb1_97b0baea",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.965,
+    "proc_s": 1.181,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b26d4eb1_a40c7bbb",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.725,
+    "proc_s": 1.059,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b26d4eb1_a6048bc4",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 3.425,
+    "proc_s": 1.153,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_b26d4eb1_aa164bd9",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.475,
+    "proc_s": 1.029,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b26d4eb1_daa777d1",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 3.315,
+    "proc_s": 1.131,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b26d4eb1_ec59eab9",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.975,
+    "proc_s": 1.242,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b26d4eb1_ed7cf7b9",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.695,
+    "proc_s": 1.081,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b26d4eb1_efe89623",
+    "speaker": "iany-s-b26d4eb1",
+    "duration_s": 2.395,
+    "proc_s": 1.025,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b34d48db_015c0032",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 2.67,
+    "proc_s": 1.071,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_b34d48db_1df8544f",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 3.915,
+    "proc_s": 1.207,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b34d48db_266fe5b5",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 4.675,
+    "proc_s": 1.381,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b34d48db_2aea604f",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 4.335,
+    "proc_s": 1.257,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b34d48db_31efd0c5",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 5.474,
+    "proc_s": 1.397,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b34d48db_4ba029c4",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 4.825,
+    "proc_s": 1.308,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b34d48db_5315459d",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 7.295,
+    "proc_s": 1.819,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b34d48db_60f4e320",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 3.681,
+    "proc_s": 1.184,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_b34d48db_950a906e",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 4.178,
+    "proc_s": 1.241,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b34d48db_bd3d73ef",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 3.105,
+    "proc_s": 1.117,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b34d48db_cf28c21d",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 2.99,
+    "proc_s": 1.1,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b34d48db_eff6d376",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 6.955,
+    "proc_s": 1.583,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_b34d48db_fad8f74e",
+    "speaker": "iany-s-b34d48db",
+    "duration_s": 4.915,
+    "proc_s": 1.343,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b643351e_015b31cc",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.866,
+    "proc_s": 1.308,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b643351e_18298059",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 2.54,
+    "proc_s": 1.034,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_b643351e_2d6423e4",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.173,
+    "proc_s": 1.118,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b643351e_3f003edd",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.791,
+    "proc_s": 1.189,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b643351e_6115c487",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.259,
+    "proc_s": 1.165,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b643351e_626fed39",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.665,
+    "proc_s": 1.177,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b643351e_7bf7b784",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.189,
+    "proc_s": 1.142,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b643351e_7f73ac38",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.622,
+    "proc_s": 1.167,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b643351e_9189420a",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.837,
+    "proc_s": 1.201,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_b643351e_bf022bb7",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 2.111,
+    "proc_s": 0.632,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "iany_b643351e_c1887ada",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.099,
+    "proc_s": 1.106,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b643351e_e683f221",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 2.503,
+    "proc_s": 1.074,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_b643351e_e8064b6a",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.113,
+    "proc_s": 1.132,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_b643351e_e8b053b1",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 2.589,
+    "proc_s": 1.038,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_b643351e_f0b6bb14",
+    "speaker": "iany-s-b643351e",
+    "duration_s": 3.163,
+    "proc_s": 1.18,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bb919e1f_1e3b15dc",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.025,
+    "proc_s": 1.118,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bb919e1f_255a9713",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.915,
+    "proc_s": 1.214,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bb919e1f_25c06dc0",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 2.875,
+    "proc_s": 1.072,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_bb919e1f_27f554db",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.375,
+    "proc_s": 1.219,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bb919e1f_28ae463d",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.185,
+    "proc_s": 1.121,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bb919e1f_35bf5683",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.363,
+    "proc_s": 1.146,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bb919e1f_5bfa951f",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.313,
+    "proc_s": 1.134,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bb919e1f_5c2dbbca",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 2.625,
+    "proc_s": 1.05,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_bb919e1f_61bc05e3",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.475,
+    "proc_s": 1.24,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bb919e1f_7518a139",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 2.725,
+    "proc_s": 1.059,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_bb919e1f_93c9d546",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 3.409,
+    "proc_s": 1.145,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bb919e1f_b4dfffae",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 2.495,
+    "proc_s": 1.051,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_bb919e1f_cb5ec4d4",
+    "speaker": "iany-s-bb919e1f",
+    "duration_s": 4.335,
+    "proc_s": 1.266,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bd3e38a4_0727ff03",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 3.755,
+    "proc_s": 1.194,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bd3e38a4_0a9fa550",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 3.768,
+    "proc_s": 1.306,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bd3e38a4_1e480706",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.608,
+    "proc_s": 1.309,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bd3e38a4_29038290",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.096,
+    "proc_s": 1.291,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bd3e38a4_3d1e0c86",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.096,
+    "proc_s": 1.287,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bd3e38a4_47c8f9cc",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 3.365,
+    "proc_s": 1.138,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_bd3e38a4_82055394",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 2.901,
+    "proc_s": 1.099,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_bd3e38a4_833c854e",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 3.413,
+    "proc_s": 1.149,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_bd3e38a4_a44748e5",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.92,
+    "proc_s": 1.342,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bd3e38a4_dcf03c89",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 3.072,
+    "proc_s": 1.14,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_bd3e38a4_de50c6b0",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.267,
+    "proc_s": 1.244,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bd3e38a4_eb43ec99",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.406,
+    "proc_s": 1.264,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_bd3e38a4_fccd4c1f",
+    "speaker": "iany-s-bd3e38a4",
+    "duration_s": 4.608,
+    "proc_s": 1.309,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_c55ee1da_09b45dba",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 6.165,
+    "proc_s": 1.494,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_c55ee1da_175bac06",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 3.773,
+    "proc_s": 1.209,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_c55ee1da_3d39e7c5",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 2.939,
+    "proc_s": 1.077,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_c55ee1da_4278ef81",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 4.994,
+    "proc_s": 1.348,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_c55ee1da_475abd85",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 4.737,
+    "proc_s": 1.394,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_c55ee1da_4f0629cd",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 3.525,
+    "proc_s": 1.233,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_c55ee1da_59d6606d",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 4.885,
+    "proc_s": 1.35,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_c55ee1da_748032fa",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 5.905,
+    "proc_s": 1.499,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_c55ee1da_b2654d81",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 4.745,
+    "proc_s": 1.411,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_c55ee1da_ce95387b",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 4.495,
+    "proc_s": 1.275,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_c55ee1da_cf425f75",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 5.655,
+    "proc_s": 1.44,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_c55ee1da_d740b801",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 3.35,
+    "proc_s": 1.194,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_c55ee1da_e208c1d4",
+    "speaker": "iany-s-c55ee1da",
+    "duration_s": 4.475,
+    "proc_s": 1.273,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_0bbb086c",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.334,
+    "proc_s": 1.144,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_160e7cd5",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.145,
+    "proc_s": 1.135,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_d37d4096_16ef7344",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.16,
+    "proc_s": 1.16,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_31ba0108",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 2.635,
+    "proc_s": 1.045,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_d37d4096_58a82aa7",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.034,
+    "proc_s": 1.102,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_6066b874",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.538,
+    "proc_s": 1.248,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_d37d4096_801fc6ab",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 2.135,
+    "proc_s": 0.698,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "iany_d37d4096_844a92bf",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 2.755,
+    "proc_s": 1.061,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_8df8778b",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.575,
+    "proc_s": 1.165,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_d37d4096_b800818c",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 2.765,
+    "proc_s": 1.069,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_bd8b5fd1",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 2.602,
+    "proc_s": 1.084,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_cd37b925",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 3.125,
+    "proc_s": 1.106,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_d37d4096_d712389e",
+    "speaker": "iany-s-d37d4096",
+    "duration_s": 4.855,
+    "proc_s": 1.318,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_daf4f662_124bf4f0",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 3.435,
+    "proc_s": 1.163,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_daf4f662_1d40ff0d",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.265,
+    "proc_s": 1.337,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_daf4f662_273d2618",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.405,
+    "proc_s": 1.296,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_daf4f662_2df96744",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.335,
+    "proc_s": 1.255,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_daf4f662_89dd6067",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 2.895,
+    "proc_s": 1.078,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_daf4f662_c0a71e91",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 5.175,
+    "proc_s": 1.368,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_daf4f662_c26f5175",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 3.045,
+    "proc_s": 1.103,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_daf4f662_d0353a2c",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.025,
+    "proc_s": 1.223,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_daf4f662_d8677eb9",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 3.995,
+    "proc_s": 1.258,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_daf4f662_f3932d02",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 3.515,
+    "proc_s": 1.156,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_daf4f662_f3de6fcc",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.085,
+    "proc_s": 1.236,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_daf4f662_f48b571b",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.245,
+    "proc_s": 1.247,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_daf4f662_f80c5159",
+    "speaker": "iany-s-daf4f662",
+    "duration_s": 4.395,
+    "proc_s": 1.307,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_e2186892_4122e11b",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.273,
+    "proc_s": 1.138,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_e2186892_775fc04c",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.29,
+    "proc_s": 1.14,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_e2186892_a54f0f53",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 2.882,
+    "proc_s": 1.127,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_e2186892_a5b39c6b",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.425,
+    "proc_s": 1.147,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_e2186892_b258dfd0",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 4.276,
+    "proc_s": 1.346,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_e2186892_bb3ea512",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.945,
+    "proc_s": 1.24,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_e2186892_bdd9fef7",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.932,
+    "proc_s": 1.205,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_e2186892_c8a8bb35",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 2.576,
+    "proc_s": 1.039,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_e2186892_c915f54b",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 2.315,
+    "proc_s": 1.072,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_e2186892_cdc60c52",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.935,
+    "proc_s": 1.207,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_e2186892_fc9281a0",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 4.564,
+    "proc_s": 1.278,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_e2186892_fcca32c2",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 3.205,
+    "proc_s": 1.136,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_e2186892_fe74af8e",
+    "speaker": "iany-s-e2186892",
+    "duration_s": 4.024,
+    "proc_s": 1.217,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ea2f2c04_012d30b2",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.965,
+    "proc_s": 1.221,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ea2f2c04_3b88065a",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 4.02,
+    "proc_s": 1.215,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ea2f2c04_41edbc4a",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.722,
+    "proc_s": 1.059,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ea2f2c04_52c4d597",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.361,
+    "proc_s": 1.012,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ea2f2c04_5f3772f5",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.915,
+    "proc_s": 1.101,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ea2f2c04_66719590",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.975,
+    "proc_s": 1.244,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ea2f2c04_72dc4a7c",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.139,
+    "proc_s": 0.664,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ea2f2c04_8406c570",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.97,
+    "proc_s": 1.216,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ea2f2c04_8b4dfed7",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.294,
+    "proc_s": 1.122,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ea2f2c04_8ff0fe03",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.602,
+    "proc_s": 1.23,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ea2f2c04_9f3c2ead",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.399,
+    "proc_s": 1.234,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ea2f2c04_a7fbd003",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.625,
+    "proc_s": 1.118,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ea2f2c04_cdf96e7c",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.3,
+    "proc_s": 1.145,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ea2f2c04_d95c92ad",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 3.025,
+    "proc_s": 1.117,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ea2f2c04_ea1c6564",
+    "speaker": "iany-s-ea2f2c04",
+    "duration_s": 2.055,
+    "proc_s": 0.628,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ed6b107a_11475fc1",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.505,
+    "proc_s": 1.296,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ed6b107a_1f161f42",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.675,
+    "proc_s": 1.298,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ed6b107a_6d636194",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.146,
+    "proc_s": 1.274,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ed6b107a_8990ca9d",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.497,
+    "proc_s": 1.272,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ed6b107a_a1abceeb",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.085,
+    "proc_s": 1.224,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ed6b107a_a2990f89",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.555,
+    "proc_s": 1.329,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ed6b107a_ad452b93",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.736,
+    "proc_s": 1.401,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ed6b107a_bb4d7f73",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 5.525,
+    "proc_s": 1.402,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ed6b107a_c037a353",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 3.635,
+    "proc_s": 1.166,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ed6b107a_de04877d",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.415,
+    "proc_s": 1.282,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ed6b107a_f8a25cf1",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.185,
+    "proc_s": 1.289,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ed6b107a_f948a6c4",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 3.925,
+    "proc_s": 1.203,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ed6b107a_fe65fa93",
+    "speaker": "iany-s-ed6b107a",
+    "duration_s": 4.735,
+    "proc_s": 1.321,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ef7cd82c_13652524",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.405,
+    "proc_s": 1.165,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ef7cd82c_2cf7643b",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.551,
+    "proc_s": 1.166,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ef7cd82c_39a31977",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 4.211,
+    "proc_s": 1.256,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ef7cd82c_50939d9b",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 2.765,
+    "proc_s": 1.063,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ef7cd82c_5a168c2b",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.255,
+    "proc_s": 1.171,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ef7cd82c_7b8d7815",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 4.455,
+    "proc_s": 1.328,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ef7cd82c_8f646d42",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.415,
+    "proc_s": 1.219,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_ef7cd82c_94a73e92",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.665,
+    "proc_s": 1.186,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ef7cd82c_a2c41c9b",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.475,
+    "proc_s": 1.15,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_ef7cd82c_d0596d1f",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 2.821,
+    "proc_s": 1.069,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_ef7cd82c_ddea7f3b",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.155,
+    "proc_s": 1.115,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_ef7cd82c_df0d081b",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 3.945,
+    "proc_s": 1.205,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_ef7cd82c_e33df7e9",
+    "speaker": "iany-s-ef7cd82c",
+    "duration_s": 2.995,
+    "proc_s": 1.112,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "iany_f02bcdd0_2b24630c",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 3.675,
+    "proc_s": 1.269,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f02bcdd0_3786fc82",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 3.835,
+    "proc_s": 1.198,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f02bcdd0_3c81ae6a",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 4.245,
+    "proc_s": 1.238,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f02bcdd0_52a31d08",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 4.135,
+    "proc_s": 1.265,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f02bcdd0_56dd1554",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 5.555,
+    "proc_s": 1.415,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f02bcdd0_6f3501c6",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 2.665,
+    "proc_s": 1.05,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f02bcdd0_8cdf1d9a",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 4.595,
+    "proc_s": 1.302,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f02bcdd0_a872e586",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 3.185,
+    "proc_s": 1.115,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f02bcdd0_c77ec1cc",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 4.075,
+    "proc_s": 1.223,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_f02bcdd0_cd44688f",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 3.364,
+    "proc_s": 1.136,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_f02bcdd0_e0c74f8d",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 3.201,
+    "proc_s": 1.116,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_f02bcdd0_f00cafb2",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 3.487,
+    "proc_s": 1.182,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f02bcdd0_f5203e5a",
+    "speaker": "iany-s-f02bcdd0",
+    "duration_s": 2.765,
+    "proc_s": 1.152,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f11e92b1_01f46c0b",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 3.519,
+    "proc_s": 1.16,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f11e92b1_2d87e9e2",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 4.395,
+    "proc_s": 1.259,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f11e92b1_3fa9187f",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 4.715,
+    "proc_s": 1.313,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f11e92b1_5b339591",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 4.495,
+    "proc_s": 1.327,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f11e92b1_5e8ffa81",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 3.507,
+    "proc_s": 1.172,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f11e92b1_639c9e82",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 3.545,
+    "proc_s": 1.16,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f11e92b1_79b6c9ed",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 3.834,
+    "proc_s": 1.201,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f11e92b1_a5e77d7a",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 4.147,
+    "proc_s": 1.232,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f11e92b1_be3649ce",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 4.275,
+    "proc_s": 1.312,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f11e92b1_cccaf481",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 4.035,
+    "proc_s": 1.22,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f11e92b1_cf94697c",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 3.355,
+    "proc_s": 1.188,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_f11e92b1_d55e25db",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 6.178,
+    "proc_s": 1.526,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f11e92b1_f5fcef0e",
+    "speaker": "iany-s-f11e92b1",
+    "duration_s": 3.725,
+    "proc_s": 1.282,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_f3da3c00_21499ade",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 3.754,
+    "proc_s": 1.205,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f3da3c00_2a9882dc",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 4.505,
+    "proc_s": 1.3,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f3da3c00_3c1ab099",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 5.14,
+    "proc_s": 1.392,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f3da3c00_3f56959c",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 3.175,
+    "proc_s": 1.117,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f3da3c00_4e727fb3",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 3.425,
+    "proc_s": 1.145,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f3da3c00_59974b1f",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 4.335,
+    "proc_s": 1.252,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f3da3c00_919e42e7",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 3.355,
+    "proc_s": 1.185,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_f3da3c00_c0bac7a7",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 3.255,
+    "proc_s": 1.161,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f3da3c00_dd53f0e1",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 5.045,
+    "proc_s": 1.345,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f3da3c00_e8ae946b",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 5.071,
+    "proc_s": 1.418,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f3da3c00_f23b46b5",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 3.102,
+    "proc_s": 1.107,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f3da3c00_f5ecd3ee",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 4.335,
+    "proc_s": 1.252,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f3da3c00_faa264b6",
+    "speaker": "iany-s-f3da3c00",
+    "duration_s": 4.925,
+    "proc_s": 1.466,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f925f041_069af6c7",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 2.605,
+    "proc_s": 1.086,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f925f041_075a8143",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.612,
+    "proc_s": 1.173,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f925f041_13a5bf4e",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.432,
+    "proc_s": 1.145,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f925f041_29bf7f35",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 4.966,
+    "proc_s": 1.404,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f925f041_333ff4aa",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.584,
+    "proc_s": 1.196,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f925f041_3853099b",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.685,
+    "proc_s": 1.179,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f925f041_3cecad43",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.39,
+    "proc_s": 1.175,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f925f041_569e84d2",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.198,
+    "proc_s": 1.132,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f925f041_67541e16",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.065,
+    "proc_s": 1.157,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f925f041_70e16b14",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 2.731,
+    "proc_s": 1.064,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f925f041_87f48d7e",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.658,
+    "proc_s": 1.183,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_f925f041_90c8ee03",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.499,
+    "proc_s": 1.153,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f925f041_a7527a1d",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.735,
+    "proc_s": 1.19,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_f925f041_ee98c5d1",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 2.116,
+    "proc_s": 0.632,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_f925f041_f729eab6",
+    "speaker": "iany-s-f925f041",
+    "duration_s": 3.724,
+    "proc_s": 1.246,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_fd396fb9_2f95c462",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 2.405,
+    "proc_s": 1.064,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_fd396fb9_5921b11e",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 3.075,
+    "proc_s": 1.139,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_fd396fb9_65a15069",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 2.665,
+    "proc_s": 1.089,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_fd396fb9_69bce6e5",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 3.778,
+    "proc_s": 1.184,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_fd396fb9_853d2efa",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 4.949,
+    "proc_s": 1.331,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_fd396fb9_8b4648e5",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 3.312,
+    "proc_s": 1.127,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_fd396fb9_8dc08f11",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 4.12,
+    "proc_s": 1.232,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_fd396fb9_a773e98a",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 2.805,
+    "proc_s": 1.068,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_fd396fb9_cd9f95fb",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 3.495,
+    "proc_s": 1.158,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "iany_fd396fb9_d92cf1b9",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 4.689,
+    "proc_s": 1.299,
+    "target": "5639",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "iany_fd396fb9_e18c6cc9",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 3.039,
+    "proc_s": 1.144,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "iany_fd396fb9_e4b20f8f",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 4.591,
+    "proc_s": 1.382,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "iany_fd396fb9_eeafa7cd",
+    "speaker": "iany-s-fd396fb9",
+    "duration_s": 2.115,
+    "proc_s": 0.643,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0308_0032157149",
+    "speaker": "slr42-0308",
+    "duration_s": 4.135,
+    "proc_s": 1.263,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0308_0794692022",
+    "speaker": "slr42-0308",
+    "duration_s": 2.793,
+    "proc_s": 1.109,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0308_0921092662",
+    "speaker": "slr42-0308",
+    "duration_s": 4.895,
+    "proc_s": 1.326,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0308_1074998143",
+    "speaker": "slr42-0308",
+    "duration_s": 4.275,
+    "proc_s": 1.31,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0308_1407652655",
+    "speaker": "slr42-0308",
+    "duration_s": 4.375,
+    "proc_s": 1.304,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0308_1647381184",
+    "speaker": "slr42-0308",
+    "duration_s": 2.005,
+    "proc_s": 0.628,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_0308_2048773496",
+    "speaker": "slr42-0308",
+    "duration_s": 2.135,
+    "proc_s": 0.637,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "slr42_0308_2558016039",
+    "speaker": "slr42-0308",
+    "duration_s": 3.185,
+    "proc_s": 1.129,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0308_2582013291",
+    "speaker": "slr42-0308",
+    "duration_s": 3.695,
+    "proc_s": 1.199,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0308_3178423391",
+    "speaker": "slr42-0308",
+    "duration_s": 3.355,
+    "proc_s": 1.23,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_0308_3241001667",
+    "speaker": "slr42-0308",
+    "duration_s": 2.695,
+    "proc_s": 1.133,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0308_3361247987",
+    "speaker": "slr42-0308",
+    "duration_s": 3.745,
+    "proc_s": 1.195,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0308_3609071813",
+    "speaker": "slr42-0308",
+    "duration_s": 2.285,
+    "proc_s": 1.014,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_0877_0435354763",
+    "speaker": "slr42-0877",
+    "duration_s": 7.665,
+    "proc_s": 1.705,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0877_0587890502",
+    "speaker": "slr42-0877",
+    "duration_s": 2.025,
+    "proc_s": 0.629,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0877_0693823517",
+    "speaker": "slr42-0877",
+    "duration_s": 6.295,
+    "proc_s": 1.581,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0877_1153487542",
+    "speaker": "slr42-0877",
+    "duration_s": 4.445,
+    "proc_s": 1.271,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0877_1309213422",
+    "speaker": "slr42-0877",
+    "duration_s": 3.525,
+    "proc_s": 1.227,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0877_1824826716",
+    "speaker": "slr42-0877",
+    "duration_s": 4.555,
+    "proc_s": 1.33,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0877_2024325069",
+    "speaker": "slr42-0877",
+    "duration_s": 3.925,
+    "proc_s": 1.203,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0877_2151980558",
+    "speaker": "slr42-0877",
+    "duration_s": 2.535,
+    "proc_s": 1.036,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0877_2407591070",
+    "speaker": "slr42-0877",
+    "duration_s": 3.675,
+    "proc_s": 1.212,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0877_2426696084",
+    "speaker": "slr42-0877",
+    "duration_s": 2.045,
+    "proc_s": 0.655,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0877_3450893542",
+    "speaker": "slr42-0877",
+    "duration_s": 6.085,
+    "proc_s": 1.504,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0877_3629809050",
+    "speaker": "slr42-0877",
+    "duration_s": 5.815,
+    "proc_s": 1.46,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0877_3871695729",
+    "speaker": "slr42-0877",
+    "duration_s": 4.045,
+    "proc_s": 1.236,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0995_0102576285",
+    "speaker": "slr42-0995",
+    "duration_s": 3.645,
+    "proc_s": 1.167,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_0995_1461004293",
+    "speaker": "slr42-0995",
+    "duration_s": 2.385,
+    "proc_s": 1.017,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0995_1738553664",
+    "speaker": "slr42-0995",
+    "duration_s": 3.995,
+    "proc_s": 1.267,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0995_1993564965",
+    "speaker": "slr42-0995",
+    "duration_s": 5.205,
+    "proc_s": 1.449,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0995_2039117499",
+    "speaker": "slr42-0995",
+    "duration_s": 2.975,
+    "proc_s": 1.249,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0995_2144648731",
+    "speaker": "slr42-0995",
+    "duration_s": 3.365,
+    "proc_s": 1.152,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_0995_2414807676",
+    "speaker": "slr42-0995",
+    "duration_s": 2.795,
+    "proc_s": 1.105,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_0995_2504578737",
+    "speaker": "slr42-0995",
+    "duration_s": 2.805,
+    "proc_s": 1.086,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0995_3222555943",
+    "speaker": "slr42-0995",
+    "duration_s": 3.285,
+    "proc_s": 1.13,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_0995_3308600526",
+    "speaker": "slr42-0995",
+    "duration_s": 4.305,
+    "proc_s": 1.256,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_0995_3564475764",
+    "speaker": "slr42-0995",
+    "duration_s": 3.045,
+    "proc_s": 1.102,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_0995_3968444708",
+    "speaker": "slr42-0995",
+    "duration_s": 3.135,
+    "proc_s": 1.189,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_0995_4036801871",
+    "speaker": "slr42-0995",
+    "duration_s": 3.955,
+    "proc_s": 1.228,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1161_0024618740",
+    "speaker": "slr42-1161",
+    "duration_s": 3.915,
+    "proc_s": 1.205,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1161_0837633660",
+    "speaker": "slr42-1161",
+    "duration_s": 4.835,
+    "proc_s": 1.394,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1161_1018229126",
+    "speaker": "slr42-1161",
+    "duration_s": 5.235,
+    "proc_s": 1.46,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1161_1046569377",
+    "speaker": "slr42-1161",
+    "duration_s": 4.335,
+    "proc_s": 1.266,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1161_2032149946",
+    "speaker": "slr42-1161",
+    "duration_s": 4.285,
+    "proc_s": 1.244,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_1161_2136371765",
+    "speaker": "slr42-1161",
+    "duration_s": 3.835,
+    "proc_s": 1.201,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1161_3064573602",
+    "speaker": "slr42-1161",
+    "duration_s": 6.105,
+    "proc_s": 1.48,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1161_3170598248",
+    "speaker": "slr42-1161",
+    "duration_s": 4.405,
+    "proc_s": 1.258,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1161_3189978533",
+    "speaker": "slr42-1161",
+    "duration_s": 3.165,
+    "proc_s": 1.184,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1161_3682343541",
+    "speaker": "slr42-1161",
+    "duration_s": 3.665,
+    "proc_s": 1.178,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1161_3945210975",
+    "speaker": "slr42-1161",
+    "duration_s": 3.005,
+    "proc_s": 1.099,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_1161_4008075380",
+    "speaker": "slr42-1161",
+    "duration_s": 3.995,
+    "proc_s": 1.355,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_1161_4130902981",
+    "speaker": "slr42-1161",
+    "duration_s": 3.055,
+    "proc_s": 1.107,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1443_0093678497",
+    "speaker": "slr42-1443",
+    "duration_s": 3.245,
+    "proc_s": 1.134,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1443_1428621967",
+    "speaker": "slr42-1443",
+    "duration_s": 5.845,
+    "proc_s": 1.441,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1443_1604422202",
+    "speaker": "slr42-1443",
+    "duration_s": 3.885,
+    "proc_s": 1.201,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1443_1622894755",
+    "speaker": "slr42-1443",
+    "duration_s": 3.325,
+    "proc_s": 1.183,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1443_1635002219",
+    "speaker": "slr42-1443",
+    "duration_s": 3.735,
+    "proc_s": 1.229,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1443_1670666984",
+    "speaker": "slr42-1443",
+    "duration_s": 2.935,
+    "proc_s": 1.113,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_1443_1725317213",
+    "speaker": "slr42-1443",
+    "duration_s": 2.355,
+    "proc_s": 1.015,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_1443_2012459656",
+    "speaker": "slr42-1443",
+    "duration_s": 3.765,
+    "proc_s": 1.222,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1443_2204021362",
+    "speaker": "slr42-1443",
+    "duration_s": 4.465,
+    "proc_s": 1.347,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1443_2627278185",
+    "speaker": "slr42-1443",
+    "duration_s": 2.895,
+    "proc_s": 1.076,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1443_3453412701",
+    "speaker": "slr42-1443",
+    "duration_s": 2.145,
+    "proc_s": 0.661,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_1443_3953315336",
+    "speaker": "slr42-1443",
+    "duration_s": 2.795,
+    "proc_s": 1.108,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_1443_4015603856",
+    "speaker": "slr42-1443",
+    "duration_s": 4.795,
+    "proc_s": 1.309,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_1728_0046991684",
+    "speaker": "slr42-1728",
+    "duration_s": 5.165,
+    "proc_s": 1.378,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1728_0484483553",
+    "speaker": "slr42-1728",
+    "duration_s": 3.675,
+    "proc_s": 1.194,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1728_0759627122",
+    "speaker": "slr42-1728",
+    "duration_s": 6.625,
+    "proc_s": 1.623,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1728_1194721414",
+    "speaker": "slr42-1728",
+    "duration_s": 3.535,
+    "proc_s": 1.214,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1728_1366196160",
+    "speaker": "slr42-1728",
+    "duration_s": 4.125,
+    "proc_s": 1.285,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1728_1663680302",
+    "speaker": "slr42-1728",
+    "duration_s": 4.055,
+    "proc_s": 1.227,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1728_1756862028",
+    "speaker": "slr42-1728",
+    "duration_s": 3.825,
+    "proc_s": 1.188,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1728_1872803347",
+    "speaker": "slr42-1728",
+    "duration_s": 3.235,
+    "proc_s": 1.164,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1728_2472968691",
+    "speaker": "slr42-1728",
+    "duration_s": 5.255,
+    "proc_s": 1.392,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1728_3018854742",
+    "speaker": "slr42-1728",
+    "duration_s": 5.855,
+    "proc_s": 1.518,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_1728_3451936981",
+    "speaker": "slr42-1728",
+    "duration_s": 5.665,
+    "proc_s": 1.413,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_1728_3903500049",
+    "speaker": "slr42-1728",
+    "duration_s": 4.785,
+    "proc_s": 1.33,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_1728_4141694185",
+    "speaker": "slr42-1728",
+    "duration_s": 4.865,
+    "proc_s": 1.315,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_2499_0029453534",
+    "speaker": "slr42-2499",
+    "duration_s": 2.915,
+    "proc_s": 1.079,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_2499_0100335283",
+    "speaker": "slr42-2499",
+    "duration_s": 3.525,
+    "proc_s": 1.169,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_2499_0675105590",
+    "speaker": "slr42-2499",
+    "duration_s": 4.125,
+    "proc_s": 1.227,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_2499_1008361211",
+    "speaker": "slr42-2499",
+    "duration_s": 3.455,
+    "proc_s": 1.151,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_2499_1417301176",
+    "speaker": "slr42-2499",
+    "duration_s": 3.385,
+    "proc_s": 1.148,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_2499_2065830810",
+    "speaker": "slr42-2499",
+    "duration_s": 4.165,
+    "proc_s": 1.232,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_2499_2151467025",
+    "speaker": "slr42-2499",
+    "duration_s": 4.685,
+    "proc_s": 1.293,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_2499_2187812757",
+    "speaker": "slr42-2499",
+    "duration_s": 2.455,
+    "proc_s": 1.025,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_2499_3177647856",
+    "speaker": "slr42-2499",
+    "duration_s": 3.925,
+    "proc_s": 1.221,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_2499_3262674637",
+    "speaker": "slr42-2499",
+    "duration_s": 4.565,
+    "proc_s": 1.373,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_2499_3285888485",
+    "speaker": "slr42-2499",
+    "duration_s": 3.505,
+    "proc_s": 1.152,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_2499_3544971400",
+    "speaker": "slr42-2499",
+    "duration_s": 4.125,
+    "proc_s": 1.229,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_2499_4078210198",
+    "speaker": "slr42-2499",
+    "duration_s": 4.105,
+    "proc_s": 1.226,
+    "target": "7021",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3116_0205309898",
+    "speaker": "slr42-3116",
+    "duration_s": 3.205,
+    "proc_s": 1.165,
+    "target": "5105",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3116_0224772844",
+    "speaker": "slr42-3116",
+    "duration_s": 2.445,
+    "proc_s": 1.037,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3116_0233372243",
+    "speaker": "slr42-3116",
+    "duration_s": 6.515,
+    "proc_s": 1.562,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3116_0542591363",
+    "speaker": "slr42-3116",
+    "duration_s": 5.395,
+    "proc_s": 1.526,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3116_0790914038",
+    "speaker": "slr42-3116",
+    "duration_s": 4.145,
+    "proc_s": 1.286,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3116_1966219503",
+    "speaker": "slr42-3116",
+    "duration_s": 4.895,
+    "proc_s": 1.397,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3116_2346847387",
+    "speaker": "slr42-3116",
+    "duration_s": 4.115,
+    "proc_s": 1.279,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3116_2860785188",
+    "speaker": "slr42-3116",
+    "duration_s": 2.025,
+    "proc_s": 0.634,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3116_2892581598",
+    "speaker": "slr42-3116",
+    "duration_s": 3.895,
+    "proc_s": 1.285,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3116_2974945118",
+    "speaker": "slr42-3116",
+    "duration_s": 4.165,
+    "proc_s": 1.25,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3116_3100853582",
+    "speaker": "slr42-3116",
+    "duration_s": 2.855,
+    "proc_s": 1.083,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_3116_3390693938",
+    "speaker": "slr42-3116",
+    "duration_s": 2.425,
+    "proc_s": 1.071,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_3116_3498858703",
+    "speaker": "slr42-3116",
+    "duration_s": 4.065,
+    "proc_s": 1.239,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3154_0034907503",
+    "speaker": "slr42-3154",
+    "duration_s": 3.235,
+    "proc_s": 1.152,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3154_0657701350",
+    "speaker": "slr42-3154",
+    "duration_s": 3.415,
+    "proc_s": 1.15,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3154_1039669691",
+    "speaker": "slr42-3154",
+    "duration_s": 2.225,
+    "proc_s": 1.006,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3154_1079136117",
+    "speaker": "slr42-3154",
+    "duration_s": 2.535,
+    "proc_s": 1.057,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3154_1319389013",
+    "speaker": "slr42-3154",
+    "duration_s": 2.605,
+    "proc_s": 1.165,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3154_1431094102",
+    "speaker": "slr42-3154",
+    "duration_s": 2.745,
+    "proc_s": 1.133,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3154_2253007533",
+    "speaker": "slr42-3154",
+    "duration_s": 2.405,
+    "proc_s": 1.032,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3154_2847145586",
+    "speaker": "slr42-3154",
+    "duration_s": 3.205,
+    "proc_s": 1.147,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3154_2921366296",
+    "speaker": "slr42-3154",
+    "duration_s": 2.635,
+    "proc_s": 1.059,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_3154_3259845872",
+    "speaker": "slr42-3154",
+    "duration_s": 3.435,
+    "proc_s": 1.272,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3154_3276436558",
+    "speaker": "slr42-3154",
+    "duration_s": 2.775,
+    "proc_s": 1.076,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3154_3316371800",
+    "speaker": "slr42-3154",
+    "duration_s": 2.095,
+    "proc_s": 0.652,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3154_3457997098",
+    "speaker": "slr42-3154",
+    "duration_s": 2.185,
+    "proc_s": 0.995,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3154_3471069966",
+    "speaker": "slr42-3154",
+    "duration_s": 2.885,
+    "proc_s": 1.141,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3154_4104924772",
+    "speaker": "slr42-3154",
+    "duration_s": 3.155,
+    "proc_s": 1.185,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3444_1450903714",
+    "speaker": "slr42-3444",
+    "duration_s": 3.035,
+    "proc_s": 1.084,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3444_1576486084",
+    "speaker": "slr42-3444",
+    "duration_s": 3.955,
+    "proc_s": 1.223,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3444_1645364548",
+    "speaker": "slr42-3444",
+    "duration_s": 3.335,
+    "proc_s": 1.115,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3444_1786153611",
+    "speaker": "slr42-3444",
+    "duration_s": 3.155,
+    "proc_s": 1.097,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3444_1829700198",
+    "speaker": "slr42-3444",
+    "duration_s": 3.795,
+    "proc_s": 1.19,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3444_2163446348",
+    "speaker": "slr42-3444",
+    "duration_s": 2.905,
+    "proc_s": 1.073,
+    "target": "3729",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3444_2544028565",
+    "speaker": "slr42-3444",
+    "duration_s": 4.175,
+    "proc_s": 1.305,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3444_2610360272",
+    "speaker": "slr42-3444",
+    "duration_s": 4.575,
+    "proc_s": 1.268,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_3444_2873045215",
+    "speaker": "slr42-3444",
+    "duration_s": 3.515,
+    "proc_s": 1.139,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_3444_2940814870",
+    "speaker": "slr42-3444",
+    "duration_s": 3.255,
+    "proc_s": 1.148,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_3444_3304776000",
+    "speaker": "slr42-3444",
+    "duration_s": 2.945,
+    "proc_s": 1.141,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_3444_3384421896",
+    "speaker": "slr42-3444",
+    "duration_s": 2.855,
+    "proc_s": 1.053,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_3444_3897778795",
+    "speaker": "slr42-3444",
+    "duration_s": 4.875,
+    "proc_s": 1.303,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_4119_0104778403",
+    "speaker": "slr42-4119",
+    "duration_s": 2.155,
+    "proc_s": 0.626,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_4119_0485073944",
+    "speaker": "slr42-4119",
+    "duration_s": 2.725,
+    "proc_s": 1.06,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_4119_0638073875",
+    "speaker": "slr42-4119",
+    "duration_s": 3.595,
+    "proc_s": 1.144,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_4119_1067193139",
+    "speaker": "slr42-4119",
+    "duration_s": 2.565,
+    "proc_s": 1.04,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_4119_1447688923",
+    "speaker": "slr42-4119",
+    "duration_s": 5.905,
+    "proc_s": 1.456,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_4119_2199265721",
+    "speaker": "slr42-4119",
+    "duration_s": 3.915,
+    "proc_s": 1.185,
+    "target": "4077",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_4119_2661144692",
+    "speaker": "slr42-4119",
+    "duration_s": 3.495,
+    "proc_s": 1.141,
+    "target": "1188",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_4119_2794215792",
+    "speaker": "slr42-4119",
+    "duration_s": 2.865,
+    "proc_s": 1.055,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_4119_3101432588",
+    "speaker": "slr42-4119",
+    "duration_s": 5.425,
+    "proc_s": 1.364,
+    "target": "260",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_4119_3188713809",
+    "speaker": "slr42-4119",
+    "duration_s": 3.295,
+    "proc_s": 1.115,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_4119_3390538241",
+    "speaker": "slr42-4119",
+    "duration_s": 4.705,
+    "proc_s": 1.371,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_4119_3413273206",
+    "speaker": "slr42-4119",
+    "duration_s": 3.855,
+    "proc_s": 1.195,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_4119_3932058965",
+    "speaker": "slr42-4119",
+    "duration_s": 3.175,
+    "proc_s": 1.101,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6438_0464987833",
+    "speaker": "slr42-6438",
+    "duration_s": 2.425,
+    "proc_s": 1.042,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_6438_0565484496",
+    "speaker": "slr42-6438",
+    "duration_s": 2.295,
+    "proc_s": 0.993,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6438_0749317983",
+    "speaker": "slr42-6438",
+    "duration_s": 2.955,
+    "proc_s": 1.076,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6438_0759894733",
+    "speaker": "slr42-6438",
+    "duration_s": 3.275,
+    "proc_s": 1.116,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_6438_0762964928",
+    "speaker": "slr42-6438",
+    "duration_s": 3.745,
+    "proc_s": 1.179,
+    "target": "3570",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6438_0808051780",
+    "speaker": "slr42-6438",
+    "duration_s": 3.355,
+    "proc_s": 1.19,
+    "target": "1221",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6438_0921168566",
+    "speaker": "slr42-6438",
+    "duration_s": 4.045,
+    "proc_s": 1.231,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6438_1652933038",
+    "speaker": "slr42-6438",
+    "duration_s": 3.415,
+    "proc_s": 1.133,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_6438_2791016381",
+    "speaker": "slr42-6438",
+    "duration_s": 6.635,
+    "proc_s": 1.566,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6438_3036737261",
+    "speaker": "slr42-6438",
+    "duration_s": 3.045,
+    "proc_s": 1.085,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6438_3066244311",
+    "speaker": "slr42-6438",
+    "duration_s": 2.705,
+    "proc_s": 1.182,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_6438_3345919266",
+    "speaker": "slr42-6438",
+    "duration_s": 3.655,
+    "proc_s": 1.219,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6438_3552549558",
+    "speaker": "slr42-6438",
+    "duration_s": 3.215,
+    "proc_s": 1.118,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6438_3574630901",
+    "speaker": "slr42-6438",
+    "duration_s": 3.175,
+    "proc_s": 1.1,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6438_4294471887",
+    "speaker": "slr42-6438",
+    "duration_s": 3.855,
+    "proc_s": 1.234,
+    "target": "7729",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_6444_0081903255",
+    "speaker": "slr42-6444",
+    "duration_s": 4.165,
+    "proc_s": 1.222,
+    "target": "5683",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6444_0140554227",
+    "speaker": "slr42-6444",
+    "duration_s": 3.015,
+    "proc_s": 1.128,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6444_0403636918",
+    "speaker": "slr42-6444",
+    "duration_s": 2.685,
+    "proc_s": 1.034,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6444_0601916907",
+    "speaker": "slr42-6444",
+    "duration_s": 2.995,
+    "proc_s": 1.065,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_6444_0617855211",
+    "speaker": "slr42-6444",
+    "duration_s": 3.365,
+    "proc_s": 1.118,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6444_0969935699",
+    "speaker": "slr42-6444",
+    "duration_s": 4.475,
+    "proc_s": 1.255,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6444_1099928559",
+    "speaker": "slr42-6444",
+    "duration_s": 3.065,
+    "proc_s": 1.116,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_6444_1767329289",
+    "speaker": "slr42-6444",
+    "duration_s": 4.295,
+    "proc_s": 1.228,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6444_2447302853",
+    "speaker": "slr42-6444",
+    "duration_s": 3.595,
+    "proc_s": 1.159,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6444_2523537393",
+    "speaker": "slr42-6444",
+    "duration_s": 5.115,
+    "proc_s": 1.378,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6444_2552380069",
+    "speaker": "slr42-6444",
+    "duration_s": 3.125,
+    "proc_s": 1.089,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6444_2645875386",
+    "speaker": "slr42-6444",
+    "duration_s": 4.155,
+    "proc_s": 1.208,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6444_3172896360",
+    "speaker": "slr42-6444",
+    "duration_s": 3.375,
+    "proc_s": 1.162,
+    "target": "3575",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6753_0681872982",
+    "speaker": "slr42-6753",
+    "duration_s": 2.505,
+    "proc_s": 1.005,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_6753_0862719169",
+    "speaker": "slr42-6753",
+    "duration_s": 2.585,
+    "proc_s": 1.008,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6753_1374866481",
+    "speaker": "slr42-6753",
+    "duration_s": 2.345,
+    "proc_s": 1.047,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.995
+  },
+  {
+    "utt_id": "slr42_6753_1502329152",
+    "speaker": "slr42-6753",
+    "duration_s": 3.375,
+    "proc_s": 1.121,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6753_1787777546",
+    "speaker": "slr42-6753",
+    "duration_s": 2.675,
+    "proc_s": 1.022,
+    "target": "672",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6753_2191083530",
+    "speaker": "slr42-6753",
+    "duration_s": 3.875,
+    "proc_s": 1.167,
+    "target": "7127",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6753_2853936909",
+    "speaker": "slr42-6753",
+    "duration_s": 3.595,
+    "proc_s": 1.188,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_6753_2900555681",
+    "speaker": "slr42-6753",
+    "duration_s": 3.015,
+    "proc_s": 1.073,
+    "target": "8224",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_6753_3003928903",
+    "speaker": "slr42-6753",
+    "duration_s": 2.645,
+    "proc_s": 1.016,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_6753_3487093456",
+    "speaker": "slr42-6753",
+    "duration_s": 2.405,
+    "proc_s": 1.027,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6753_3640125376",
+    "speaker": "slr42-6753",
+    "duration_s": 2.715,
+    "proc_s": 1.024,
+    "target": "1995",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_6753_3657507387",
+    "speaker": "slr42-6753",
+    "duration_s": 2.325,
+    "proc_s": 1.01,
+    "target": "4446",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_6753_4050233771",
+    "speaker": "slr42-6753",
+    "duration_s": 2.775,
+    "proc_s": 1.034,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_7548_0321092596",
+    "speaker": "slr42-7548",
+    "duration_s": 2.105,
+    "proc_s": 0.614,
+    "target": "4507",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_0402083719",
+    "speaker": "slr42-7548",
+    "duration_s": 3.345,
+    "proc_s": 1.187,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_7548_0483551559",
+    "speaker": "slr42-7548",
+    "duration_s": 3.175,
+    "proc_s": 1.094,
+    "target": "7176",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_0654135195",
+    "speaker": "slr42-7548",
+    "duration_s": 3.865,
+    "proc_s": 1.186,
+    "target": "8230",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_7548_0754669290",
+    "speaker": "slr42-7548",
+    "duration_s": 2.605,
+    "proc_s": 1.051,
+    "target": "1580",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_0880316022",
+    "speaker": "slr42-7548",
+    "duration_s": 2.675,
+    "proc_s": 1.031,
+    "target": "1320",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_1077756198",
+    "speaker": "slr42-7548",
+    "duration_s": 6.535,
+    "proc_s": 1.546,
+    "target": "1089",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_2058532132",
+    "speaker": "slr42-7548",
+    "duration_s": 4.375,
+    "proc_s": 1.274,
+    "target": "8455",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_2248421483",
+    "speaker": "slr42-7548",
+    "duration_s": 2.075,
+    "proc_s": 0.609,
+    "target": "2094",
+    "target_gender": "F",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_7548_2314264389",
+    "speaker": "slr42-7548",
+    "duration_s": 4.085,
+    "proc_s": 1.191,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_7548_2557996526",
+    "speaker": "slr42-7548",
+    "duration_s": 2.305,
+    "proc_s": 0.981,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_7548_2896382796",
+    "speaker": "slr42-7548",
+    "duration_s": 2.015,
+    "proc_s": 0.652,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_7548_2931259667",
+    "speaker": "slr42-7548",
+    "duration_s": 2.165,
+    "proc_s": 0.667,
+    "target": "6829",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_7548_3412151647",
+    "speaker": "slr42-7548",
+    "duration_s": 6.265,
+    "proc_s": 1.541,
+    "target": "6930",
+    "target_gender": "M",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_7548_4000900685",
+    "speaker": "slr42-7548",
+    "duration_s": 2.615,
+    "proc_s": 1.018,
+    "target": "8463",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_8029_0634091190",
+    "speaker": "slr42-8029",
+    "duration_s": 3.835,
+    "proc_s": 1.165,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_8029_1541123801",
+    "speaker": "slr42-8029",
+    "duration_s": 3.005,
+    "proc_s": 1.073,
+    "target": "2300",
+    "target_gender": "M",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_8029_1604173457",
+    "speaker": "slr42-8029",
+    "duration_s": 3.135,
+    "proc_s": 1.104,
+    "target": "2830",
+    "target_gender": "M",
+    "out_dur_ratio": 1.0
+  },
+  {
+    "utt_id": "slr42_8029_1670384092",
+    "speaker": "slr42-8029",
+    "duration_s": 2.805,
+    "proc_s": 1.057,
+    "target": "237",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_8029_1909568786",
+    "speaker": "slr42-8029",
+    "duration_s": 3.005,
+    "proc_s": 1.136,
+    "target": "2961",
+    "target_gender": "F",
+    "out_dur_ratio": 0.997
+  },
+  {
+    "utt_id": "slr42_8029_2317949377",
+    "speaker": "slr42-8029",
+    "duration_s": 3.375,
+    "proc_s": 1.114,
+    "target": "908",
+    "target_gender": "M",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_8029_2321897481",
+    "speaker": "slr42-8029",
+    "duration_s": 2.815,
+    "proc_s": 1.049,
+    "target": "4970",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_8029_2633782438",
+    "speaker": "slr42-8029",
+    "duration_s": 3.235,
+    "proc_s": 1.096,
+    "target": "4992",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_8029_2818624602",
+    "speaker": "slr42-8029",
+    "duration_s": 2.255,
+    "proc_s": 0.999,
+    "target": "121",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_8029_2851518149",
+    "speaker": "slr42-8029",
+    "duration_s": 2.095,
+    "proc_s": 0.622,
+    "target": "1284",
+    "target_gender": "F",
+    "out_dur_ratio": 0.998
+  },
+  {
+    "utt_id": "slr42_8029_3286427518",
+    "speaker": "slr42-8029",
+    "duration_s": 2.565,
+    "proc_s": 1.033,
+    "target": "61",
+    "target_gender": "M",
+    "out_dur_ratio": 0.996
+  },
+  {
+    "utt_id": "slr42_8029_3320059490",
+    "speaker": "slr42-8029",
+    "duration_s": 3.915,
+    "proc_s": 1.175,
+    "target": "8555",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  },
+  {
+    "utt_id": "slr42_8029_3497077331",
+    "speaker": "slr42-8029",
+    "duration_s": 3.765,
+    "proc_s": 1.178,
+    "target": "5142",
+    "target_gender": "F",
+    "out_dur_ratio": 0.999
+  }
+]

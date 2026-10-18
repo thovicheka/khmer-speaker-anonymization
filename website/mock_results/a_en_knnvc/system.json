@@ -1,0 +1,26 @@
+{
+  "id": "a_en_knnvc",
+  "name": "kNN-VC (target pool: SLR42 speaker 6753)",
+  "track": "A",
+  "origin_language": "en",
+  "family": "voice-conversion",
+  "how_it_works": "Turns each 20 ms of speech into WavLM features, swaps every frame for the closest-matching frames of another speaker, then turns the result back into audio with a HiFi-GAN vocoder.",
+  "khmer_adaptation": "none (but this mock's target pool is a Khmer speaker, unlike Agent A's English pool)",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.18975",
+    "code": "https://github.com/bshall/knn-vc"
+  },
+  "license": "MIT (code)",
+  "params": {
+    "k": 4,
+    "prematched": true,
+    "target_pool": "SLR42 speaker 6753, 100 clips, ~4.9 min"
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": null,
+  "live_demo": false,
+  "entrypoint": null,
+  "status": "done",
+  "mock": true,
+  "notes": "MOCK built by website/make_mock.py from demo/outputs/ (4 SLR42 clips, 2 speakers). Not an evaluation."
+}

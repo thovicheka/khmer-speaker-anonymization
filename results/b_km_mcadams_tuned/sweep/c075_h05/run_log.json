@@ -1,0 +1,843 @@
+{
+  "system": "b_km_mcadams_tuned/sweep/c075_h05",
+  "entrypoint": "systems/b_km_mcadams_tuned/anonymize.py:anonymize",
+  "params": {
+    "alpha_low": 0.7,
+    "alpha_high": 0.8
+  },
+  "date": "2026-10-08T10:24:20",
+  "machine": "macOS-26.6-arm64-arm-64bit",
+  "sets": {
+    "eval_v2": {
+      "n": 273,
+      "done": 273,
+      "skipped_existing": 0,
+      "failed": 0,
+      "failures": [],
+      "audio_seconds": 925.1,
+      "processing_seconds": 12.4,
+      "rtf": 0.0134,
+      "per_utt": {
+        "iany_0591e118_47c3c81a": {
+          "mcadams": 0.7722
+        },
+        "iany_0591e118_84889bb0": {
+          "mcadams": 0.7949
+        },
+        "iany_0591e118_a7547721": {
+          "mcadams": 0.7794
+        },
+        "iany_0591e118_6398c8e9": {
+          "mcadams": 0.7113
+        },
+        "iany_0591e118_d2f729ec": {
+          "mcadams": 0.7244
+        },
+        "iany_0591e118_550b0f10": {
+          "mcadams": 0.753
+        },
+        "iany_0591e118_aa997a78": {
+          "mcadams": 0.7678
+        },
+        "iany_0591e118_84010a10": {
+          "mcadams": 0.7623
+        },
+        "iany_0591e118_eb50f4a0": {
+          "mcadams": 0.7465
+        },
+        "iany_0591e118_d9667e47": {
+          "mcadams": 0.7788
+        },
+        "iany_0591e118_d5eea5b7": {
+          "mcadams": 0.7007
+        },
+        "iany_0591e118_cafda8ae": {
+          "mcadams": 0.7655
+        },
+        "iany_0591e118_39ef6c37": {
+          "mcadams": 0.7619
+        },
+        "iany_0d513a74_aac9d222": {
+          "mcadams": 0.7205
+        },
+        "iany_0d513a74_37bdb709": {
+          "mcadams": 0.7628
+        },
+        "iany_0d513a74_12b73928": {
+          "mcadams": 0.7228
+        },
+        "iany_0d513a74_bd8fb010": {
+          "mcadams": 0.7524
+        },
+        "iany_0d513a74_0e5f2f82": {
+          "mcadams": 0.7264
+        },
+        "iany_0d513a74_fc530bef": {
+          "mcadams": 0.7934
+        },
+        "iany_0d513a74_43d35591": {
+          "mcadams": 0.7695
+        },
+        "iany_0d513a74_3fa315b7": {
+          "mcadams": 0.7934
+        },
+        "iany_0d513a74_e816fb7d": {
+          "mcadams": 0.7544
+        },
+        "iany_0d513a74_0feb3dad": {
+          "mcadams": 0.7252
+        },
+        "iany_0d513a74_96fd8f7c": {
+          "mcadams": 0.7084
+        },
+        "iany_0d513a74_e5387e6f": {
+          "mcadams": 0.7239
+        },
+        "iany_0d513a74_87171fc1": {
+          "mcadams": 0.7295
+        },
+        "iany_101690b1_c2a6b38c": {
+          "mcadams": 0.7006
+        },
+        "iany_101690b1_f8341b4e": {
+          "mcadams": 0.7496
+        },
+        "iany_101690b1_aeeabdd9": {
+          "mcadams": 0.7266
+        },
+        "iany_101690b1_a18c48dd": {
+          "mcadams": 0.7827
+        },
+        "iany_101690b1_b5b388e5": {
+          "mcadams": 0.7034
+        },
+        "iany_101690b1_d53b7269": {
+          "mcadams": 0.7425
+        },
+        "iany_101690b1_069ee828": {
+          "mcadams": 0.7163
+        },
+        "iany_101690b1_8eed521f": {
+          "mcadams": 0.7983
+        },
+        "iany_101690b1_b03ba795": {
+          "mcadams": 0.728
+        },
+        "iany_101690b1_c6a0ead1": {
+          "mcadams": 0.7187
+        },
+        "iany_101690b1_cfb64dc4": {
+          "mcadams": 0.7768
+        },
+        "iany_101690b1_a5e20694": {
+          "mcadams": 0.7433
+        },
+        "iany_101690b1_4a91fa72": {
+          "mcadams": 0.7268
+        },
+        "iany_16e7fb4d_3b22f1e2": {
+          "mcadams": 0.7837
+        },
+        "iany_16e7fb4d_46fbacc3": {
+          "mcadams": 0.7559
+        },
+        "iany_16e7fb4d_6a73be19": {
+          "mcadams": 0.7712
+        },
+        "iany_16e7fb4d_0b694c16": {
+          "mcadams": 0.7773
+        },
+        "iany_16e7fb4d_3df75a2b": {
+          "mcadams": 0.7292
+        },
+        "iany_16e7fb4d_be24bf30": {
+          "mcadams": 0.7993
+        },
+        "iany_16e7fb4d_6409bbf5": {
+          "mcadams": 0.7802
+        },
+        "iany_16e7fb4d_4640fc5d": {
+          "mcadams": 0.7987
+        },
+        "iany_16e7fb4d_0bc9727b": {
+          "mcadams": 0.7863
+        },
+        "iany_16e7fb4d_82e318d7": {
+          "mcadams": 0.7785
+        },
+        "iany_16e7fb4d_f2448a37": {
+          "mcadams": 0.7261
+        },
+        "iany_16e7fb4d_69999c6d": {
+          "mcadams": 0.7053
+        },
+        "iany_16e7fb4d_76c9fabe": {
+          "mcadams": 0.7887
+        },
+        "iany_188ea0ce_99ccc30a": {
+          "mcadams": 0.704
+        },
+        "iany_188ea0ce_7576e7b6": {
+          "mcadams": 0.7129
+        },
+        "iany_188ea0ce_2254d253": {
+          "mcadams": 0.7041
+        },
+        "iany_188ea0ce_34ccedea": {
+          "mcadams": 0.7892
+        },
+        "iany_188ea0ce_1304e5bd": {
+          "mcadams": 0.7635
+        },
+        "iany_188ea0ce_579bffbe": {
+          "mcadams": 0.7647
+        },
+        "iany_188ea0ce_27b8037e": {
+          "mcadams": 0.7661
+        },
+        "iany_188ea0ce_886aad4b": {
+          "mcadams": 0.7908
+        },
+        "iany_188ea0ce_7186a329": {
+          "mcadams": 0.7784
+        },
+        "iany_188ea0ce_365ff823": {
+          "mcadams": 0.7983
+        },
+        "iany_188ea0ce_434f701a": {
+          "mcadams": 0.7596
+        },
+        "iany_188ea0ce_1d4ad599": {
+          "mcadams": 0.7638
+        },
+        "iany_188ea0ce_3b3cce14": {
+          "mcadams": 0.7401
+        },
+        "iany_1a804e4a_c3650696": {
+          "mcadams": 0.7733
+        },
+        "iany_1a804e4a_dff59d2e": {
+          "mcadams": 0.7339
+        },
+        "iany_1a804e4a_22d466fe": {
+          "mcadams": 0.7435
+        },
+        "iany_1a804e4a_464113af": {
+          "mcadams": 0.7333
+        },
+        "iany_1a804e4a_5b29eff6": {
+          "mcadams": 0.774
+        },
+        "iany_1a804e4a_3d082aaf": {
+          "mcadams": 0.7934
+        },
+        "iany_1a804e4a_bfa2a8cd": {
+          "mcadams": 0.7986
+        },
+        "iany_1a804e4a_6a6665e5": {
+          "mcadams": 0.7257
+        },
+        "iany_1a804e4a_4359a2db": {
+          "mcadams": 0.7975
+        },
+        "iany_1a804e4a_c1f4111c": {
+          "mcadams": 0.7148
+        },
+        "iany_1a804e4a_88c8c1f0": {
+          "mcadams": 0.7207
+        },
+        "iany_1a804e4a_762ac800": {
+          "mcadams": 0.7621
+        },
+        "iany_1a804e4a_1926d35d": {
+          "mcadams": 0.7648
+        },
+        "iany_36cfd93f_80ecf95a": {
+          "mcadams": 0.7014
+        },
+        "iany_36cfd93f_66d4b49a": {
+          "mcadams": 0.7784
+        },
+        "iany_36cfd93f_ebd8bce3": {
+          "mcadams": 0.7862
+        },
+        "iany_36cfd93f_45f4fffd": {
+          "mcadams": 0.7317
+        },
+        "iany_36cfd93f_0ae898ad": {
+          "mcadams": 0.7095
+        },
+        "iany_36cfd93f_2cd20270": {
+          "mcadams": 0.778
+        },
+        "iany_36cfd93f_cbbbb59e": {
+          "mcadams": 0.7676
+        },
+        "iany_36cfd93f_9f17ad05": {
+          "mcadams": 0.7626
+        },
+        "iany_36cfd93f_30eeac65": {
+          "mcadams": 0.7
+        },
+        "iany_36cfd93f_74536330": {
+          "mcadams": 0.7281
+        },
+        "iany_36cfd93f_44778c6d": {
+          "mcadams": 0.7649
+        },
+        "iany_36cfd93f_b5cbe8bb": {
+          "mcadams": 0.7539
+        },
+        "iany_36cfd93f_d578a752": {
+          "mcadams": 0.7996
+        },
+        "iany_37c81141_ecc419f1": {
+          "mcadams": 0.7081
+        },
+        "iany_37c81141_f335342a": {
+          "mcadams": 0.7445
+        },
+        "iany_37c81141_fc6ed545": {
+          "mcadams": 0.7569
+        },
+        "iany_37c81141_a10bb856": {
+          "mcadams": 0.7945
+        },
+        "iany_37c81141_48b2c6f8": {
+          "mcadams": 0.765
+        },
+        "iany_37c81141_6b399e52": {
+          "mcadams": 0.7016
+        },
+        "iany_37c81141_9aaafbc8": {
+          "mcadams": 0.7115
+        },
+        "iany_37c81141_faf92300": {
+          "mcadams": 0.7239
+        },
+        "iany_37c81141_c46b3cdb": {
+          "mcadams": 0.7353
+        },
+        "iany_37c81141_58a96ecd": {
+          "mcadams": 0.7499
+        },
+        "iany_37c81141_b579ed2e": {
+          "mcadams": 0.7037
+        },
+        "iany_37c81141_a24c6f9c": {
+          "mcadams": 0.7575
+        },
+        "iany_37c81141_6bf3f2c8": {
+          "mcadams": 0.7367
+        },
+        "iany_4609f57a_21286ab4": {
+          "mcadams": 0.714
+        },
+        "iany_4609f57a_30f3881a": {
+          "mcadams": 0.7123
+        },
+        "iany_4609f57a_3a178b0a": {
+          "mcadams": 0.7475
+        },
+        "iany_4609f57a_9272ce46": {
+          "mcadams": 0.7368
+        },
+        "iany_4609f57a_4f28f485": {
+          "mcadams": 0.708
+        },
+        "iany_4609f57a_d4391a1a": {
+          "mcadams": 0.7912
+        },
+        "iany_4609f57a_c09cfd11": {
+          "mcadams": 0.797
+        },
+        "iany_4609f57a_4e9fd207": {
+          "mcadams": 0.7753
+        },
+        "iany_4609f57a_cea70d7d": {
+          "mcadams": 0.7448
+        },
+        "iany_4609f57a_1e8ebb6c": {
+          "mcadams": 0.7849
+        },
+        "iany_4609f57a_e40e36d3": {
+          "mcadams": 0.7257
+        },
+        "iany_4609f57a_54588fec": {
+          "mcadams": 0.7944
+        },
+        "iany_4609f57a_24cc3f99": {
+          "mcadams": 0.7806
+        },
+        "iany_62a7ca7a_1b607837": {
+          "mcadams": 0.7329
+        },
+        "iany_62a7ca7a_193b578b": {
+          "mcadams": 0.7283
+        },
+        "iany_62a7ca7a_63b24c56": {
+          "mcadams": 0.7805
+        },
+        "iany_62a7ca7a_58643ad1": {
+          "mcadams": 0.7822
+        },
+        "iany_62a7ca7a_9a4bc2a2": {
+          "mcadams": 0.7922
+        },
+        "iany_62a7ca7a_77780a4c": {
+          "mcadams": 0.7151
+        },
+        "iany_62a7ca7a_b8e3bce1": {
+          "mcadams": 0.7018
+        },
+        "iany_62a7ca7a_bc30a622": {
+          "mcadams": 0.7948
+        },
+        "iany_62a7ca7a_4dbf8398": {
+          "mcadams": 0.7828
+        },
+        "iany_62a7ca7a_f9117f24": {
+          "mcadams": 0.7564
+        },
+        "iany_62a7ca7a_05473389": {
+          "mcadams": 0.7609
+        },
+        "iany_62a7ca7a_de344a79": {
+          "mcadams": 0.7512
+        },
+        "iany_62a7ca7a_b8ea20bc": {
+          "mcadams": 0.7024
+        },
+        "iany_72adae69_17ec2d03": {
+          "mcadams": 0.768
+        },
+        "iany_72adae69_464ee65e": {
+          "mcadams": 0.798
+        },
+        "iany_72adae69_5d0ffba5": {
+          "mcadams": 0.7848
+        },
+        "iany_72adae69_57b4e9c6": {
+          "mcadams": 0.7055
+        },
+        "iany_72adae69_bdca30ff": {
+          "mcadams": 0.7446
+        },
+        "iany_72adae69_1450578d": {
+          "mcadams": 0.713
+        },
+        "iany_72adae69_0c0c02d7": {
+          "mcadams": 0.7932
+        },
+        "iany_72adae69_fe478101": {
+          "mcadams": 0.7809
+        },
+        "iany_72adae69_d22b6f4d": {
+          "mcadams": 0.7011
+        },
+        "iany_72adae69_77ac0a37": {
+          "mcadams": 0.7756
+        },
+        "iany_72adae69_3498ff5f": {
+          "mcadams": 0.711
+        },
+        "iany_72adae69_e05d6781": {
+          "mcadams": 0.7645
+        },
+        "iany_72adae69_836eba2e": {
+          "mcadams": 0.77
+        },
+        "iany_b26d4eb1_01d6b174": {
+          "mcadams": 0.7645
+        },
+        "iany_b26d4eb1_a6048bc4": {
+          "mcadams": 0.7804
+        },
+        "iany_b26d4eb1_7943f82c": {
+          "mcadams": 0.7644
+        },
+        "iany_b26d4eb1_daa777d1": {
+          "mcadams": 0.7363
+        },
+        "iany_b26d4eb1_04ea2289": {
+          "mcadams": 0.7863
+        },
+        "iany_b26d4eb1_efe89623": {
+          "mcadams": 0.7732
+        },
+        "iany_b26d4eb1_97b0baea": {
+          "mcadams": 0.7636
+        },
+        "iany_b26d4eb1_a40c7bbb": {
+          "mcadams": 0.7459
+        },
+        "iany_b26d4eb1_319515a8": {
+          "mcadams": 0.7815
+        },
+        "iany_b26d4eb1_86ef4028": {
+          "mcadams": 0.7885
+        },
+        "iany_b26d4eb1_ec59eab9": {
+          "mcadams": 0.7572
+        },
+        "iany_b26d4eb1_aa164bd9": {
+          "mcadams": 0.7558
+        },
+        "iany_b26d4eb1_ed7cf7b9": {
+          "mcadams": 0.7295
+        },
+        "iany_d37d4096_58a82aa7": {
+          "mcadams": 0.7808
+        },
+        "iany_d37d4096_0bbb086c": {
+          "mcadams": 0.7964
+        },
+        "iany_d37d4096_d712389e": {
+          "mcadams": 0.7875
+        },
+        "iany_d37d4096_6066b874": {
+          "mcadams": 0.731
+        },
+        "iany_d37d4096_801fc6ab": {
+          "mcadams": 0.7702
+        },
+        "iany_d37d4096_b800818c": {
+          "mcadams": 0.7589
+        },
+        "iany_d37d4096_8df8778b": {
+          "mcadams": 0.7997
+        },
+        "iany_d37d4096_160e7cd5": {
+          "mcadams": 0.7282
+        },
+        "iany_d37d4096_31ba0108": {
+          "mcadams": 0.7462
+        },
+        "iany_d37d4096_844a92bf": {
+          "mcadams": 0.7909
+        },
+        "iany_d37d4096_bd8b5fd1": {
+          "mcadams": 0.7895
+        },
+        "iany_d37d4096_cd37b925": {
+          "mcadams": 0.7602
+        },
+        "iany_d37d4096_16ef7344": {
+          "mcadams": 0.7931
+        },
+        "iany_ed6b107a_f948a6c4": {
+          "mcadams": 0.7407
+        },
+        "iany_ed6b107a_1f161f42": {
+          "mcadams": 0.721
+        },
+        "iany_ed6b107a_8990ca9d": {
+          "mcadams": 0.7706
+        },
+        "iany_ed6b107a_c037a353": {
+          "mcadams": 0.7719
+        },
+        "iany_ed6b107a_a1abceeb": {
+          "mcadams": 0.728
+        },
+        "iany_ed6b107a_ad452b93": {
+          "mcadams": 0.7486
+        },
+        "iany_ed6b107a_de04877d": {
+          "mcadams": 0.774
+        },
+        "iany_ed6b107a_fe65fa93": {
+          "mcadams": 0.7732
+        },
+        "iany_ed6b107a_f8a25cf1": {
+          "mcadams": 0.7118
+        },
+        "iany_ed6b107a_a2990f89": {
+          "mcadams": 0.7848
+        },
+        "iany_ed6b107a_11475fc1": {
+          "mcadams": 0.7622
+        },
+        "iany_ed6b107a_bb4d7f73": {
+          "mcadams": 0.7249
+        },
+        "iany_ed6b107a_6d636194": {
+          "mcadams": 0.7993
+        },
+        "iany_ef7cd82c_7b8d7815": {
+          "mcadams": 0.7596
+        },
+        "iany_ef7cd82c_5a168c2b": {
+          "mcadams": 0.775
+        },
+        "iany_ef7cd82c_13652524": {
+          "mcadams": 0.7362
+        },
+        "iany_ef7cd82c_df0d081b": {
+          "mcadams": 0.7907
+        },
+        "iany_ef7cd82c_94a73e92": {
+          "mcadams": 0.778
+        },
+        "iany_ef7cd82c_50939d9b": {
+          "mcadams": 0.763
+        },
+        "iany_ef7cd82c_ddea7f3b": {
+          "mcadams": 0.7697
+        },
+        "iany_ef7cd82c_2cf7643b": {
+          "mcadams": 0.7513
+        },
+        "iany_ef7cd82c_8f646d42": {
+          "mcadams": 0.7891
+        },
+        "iany_ef7cd82c_e33df7e9": {
+          "mcadams": 0.7024
+        },
+        "iany_ef7cd82c_a2c41c9b": {
+          "mcadams": 0.7504
+        },
+        "iany_ef7cd82c_39a31977": {
+          "mcadams": 0.7073
+        },
+        "iany_ef7cd82c_d0596d1f": {
+          "mcadams": 0.7868
+        },
+        "iany_fd396fb9_cd9f95fb": {
+          "mcadams": 0.7917
+        },
+        "iany_fd396fb9_8dc08f11": {
+          "mcadams": 0.7983
+        },
+        "iany_fd396fb9_e4b20f8f": {
+          "mcadams": 0.7297
+        },
+        "iany_fd396fb9_d92cf1b9": {
+          "mcadams": 0.7857
+        },
+        "iany_fd396fb9_8b4648e5": {
+          "mcadams": 0.7497
+        },
+        "iany_fd396fb9_eeafa7cd": {
+          "mcadams": 0.7369
+        },
+        "iany_fd396fb9_a773e98a": {
+          "mcadams": 0.7261
+        },
+        "iany_fd396fb9_69bce6e5": {
+          "mcadams": 0.7896
+        },
+        "iany_fd396fb9_65a15069": {
+          "mcadams": 0.7372
+        },
+        "iany_fd396fb9_5921b11e": {
+          "mcadams": 0.786
+        },
+        "iany_fd396fb9_853d2efa": {
+          "mcadams": 0.7444
+        },
+        "iany_fd396fb9_2f95c462": {
+          "mcadams": 0.7901
+        },
+        "iany_fd396fb9_e18c6cc9": {
+          "mcadams": 0.7881
+        },
+        "slr42_1443_1670666984": {
+          "mcadams": 0.7155
+        },
+        "slr42_1443_0093678497": {
+          "mcadams": 0.7544
+        },
+        "slr42_1443_2627278185": {
+          "mcadams": 0.7812
+        },
+        "slr42_1443_4015603856": {
+          "mcadams": 0.7375
+        },
+        "slr42_1443_1428621967": {
+          "mcadams": 0.7802
+        },
+        "slr42_1443_3453412701": {
+          "mcadams": 0.7326
+        },
+        "slr42_1443_1622894755": {
+          "mcadams": 0.7382
+        },
+        "slr42_1443_1635002219": {
+          "mcadams": 0.7499
+        },
+        "slr42_1443_1725317213": {
+          "mcadams": 0.7499
+        },
+        "slr42_1443_2012459656": {
+          "mcadams": 0.7696
+        },
+        "slr42_1443_1604422202": {
+          "mcadams": 0.7142
+        },
+        "slr42_1443_2204021362": {
+          "mcadams": 0.7095
+        },
+        "slr42_1443_3953315336": {
+          "mcadams": 0.7093
+        },
+        "slr42_3444_1829700198": {
+          "mcadams": 0.7413
+        },
+        "slr42_3444_2544028565": {
+          "mcadams": 0.714
+        },
+        "slr42_3444_1576486084": {
+          "mcadams": 0.7905
+        },
+        "slr42_3444_1450903714": {
+          "mcadams": 0.734
+        },
+        "slr42_3444_2163446348": {
+          "mcadams": 0.7502
+        },
+        "slr42_3444_1786153611": {
+          "mcadams": 0.7422
+        },
+        "slr42_3444_3384421896": {
+          "mcadams": 0.7916
+        },
+        "slr42_3444_2940814870": {
+          "mcadams": 0.7701
+        },
+        "slr42_3444_1645364548": {
+          "mcadams": 0.7209
+        },
+        "slr42_3444_2873045215": {
+          "mcadams": 0.7753
+        },
+        "slr42_3444_3304776000": {
+          "mcadams": 0.7694
+        },
+        "slr42_3444_2610360272": {
+          "mcadams": 0.723
+        },
+        "slr42_3444_3897778795": {
+          "mcadams": 0.7865
+        },
+        "slr42_6444_0081903255": {
+          "mcadams": 0.7109
+        },
+        "slr42_6444_2447302853": {
+          "mcadams": 0.7698
+        },
+        "slr42_6444_0969935699": {
+          "mcadams": 0.741
+        },
+        "slr42_6444_0617855211": {
+          "mcadams": 0.7318
+        },
+        "slr42_6444_1099928559": {
+          "mcadams": 0.7929
+        },
+        "slr42_6444_2552380069": {
+          "mcadams": 0.7853
+        },
+        "slr42_6444_3172896360": {
+          "mcadams": 0.7933
+        },
+        "slr42_6444_0140554227": {
+          "mcadams": 0.7453
+        },
+        "slr42_6444_1767329289": {
+          "mcadams": 0.7645
+        },
+        "slr42_6444_0403636918": {
+          "mcadams": 0.7752
+        },
+        "slr42_6444_2523537393": {
+          "mcadams": 0.7562
+        },
+        "slr42_6444_2645875386": {
+          "mcadams": 0.7416
+        },
+        "slr42_6444_0601916907": {
+          "mcadams": 0.766
+        },
+        "slr42_6753_3003928903": {
+          "mcadams": 0.7953
+        },
+        "slr42_6753_2191083530": {
+          "mcadams": 0.7101
+        },
+        "slr42_6753_3487093456": {
+          "mcadams": 0.7376
+        },
+        "slr42_6753_2853936909": {
+          "mcadams": 0.713
+        },
+        "slr42_6753_3657507387": {
+          "mcadams": 0.752
+        },
+        "slr42_6753_1502329152": {
+          "mcadams": 0.7885
+        },
+        "slr42_6753_0681872982": {
+          "mcadams": 0.743
+        },
+        "slr42_6753_1787777546": {
+          "mcadams": 0.7505
+        },
+        "slr42_6753_0862719169": {
+          "mcadams": 0.7562
+        },
+        "slr42_6753_3640125376": {
+          "mcadams": 0.7181
+        },
+        "slr42_6753_4050233771": {
+          "mcadams": 0.7631
+        },
+        "slr42_6753_2900555681": {
+          "mcadams": 0.7953
+        },
+        "slr42_6753_1374866481": {
+          "mcadams": 0.7023
+        },
+        "slr42_8029_2818624602": {
+          "mcadams": 0.714
+        },
+        "slr42_8029_2851518149": {
+          "mcadams": 0.7378
+        },
+        "slr42_8029_2633782438": {
+          "mcadams": 0.7388
+        },
+        "slr42_8029_0634091190": {
+          "mcadams": 0.772
+        },
+        "slr42_8029_3320059490": {
+          "mcadams": 0.7137
+        },
+        "slr42_8029_2317949377": {
+          "mcadams": 0.7595
+        },
+        "slr42_8029_1909568786": {
+          "mcadams": 0.7407
+        },
+        "slr42_8029_1604173457": {
+          "mcadams": 0.7746
+        },
+        "slr42_8029_2321897481": {
+          "mcadams": 0.7654
+        },
+        "slr42_8029_1670384092": {
+          "mcadams": 0.7825
+        },
+        "slr42_8029_3286427518": {
+          "mcadams": 0.7441
+        },
+        "slr42_8029_3497077331": {
+          "mcadams": 0.7929
+        },
+        "slr42_8029_1541123801": {
+          "mcadams": 0.7497
+        }
+      }
+    }
+  }
+}

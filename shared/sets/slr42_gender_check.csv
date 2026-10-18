@@ -1,0 +1,17 @@
+speaker,utt_id,path,current_label,f0_median_hz,perceived_gender,listener,notes
+slr42-0308,slr42_0308_1074998143,data/khm/clips/slr42_0308_1074998143.wav,male,,,,
+slr42-0877,slr42_0877_3871695729,data/khm/clips/slr42_0877_3871695729.wav,male,,,,
+slr42-0995,slr42_0995_1461004293,data/khm/clips/slr42_0995_1461004293.wav,male,,,,
+slr42-1161,slr42_1161_2136371765,data/khm/clips/slr42_1161_2136371765.wav,male,,,,
+slr42-1443,slr42_1443_1670666984,data/khm/clips/slr42_1443_1670666984.wav,male,,,,
+slr42-1728,slr42_1728_3903500049,data/khm/clips/slr42_1728_3903500049.wav,male,,,,
+slr42-2499,slr42_2499_2065830810,data/khm/clips/slr42_2499_2065830810.wav,male,,,,
+slr42-3116,slr42_3116_2892581598,data/khm/clips/slr42_3116_2892581598.wav,male,,,,
+slr42-3154,slr42_3154_3276436558,data/khm/clips/slr42_3154_3276436558.wav,male,206.68,,,"f0: AGENT-P lab01 cell 7 (Praat, demo_v1 clips)"
+slr42-3444,slr42_3444_1829700198,data/khm/clips/slr42_3444_1829700198.wav,male,,,,
+slr42-4119,slr42_4119_1067193139,data/khm/clips/slr42_4119_1067193139.wav,male,,,,
+slr42-6438,slr42_6438_3552549558,data/khm/clips/slr42_6438_3552549558.wav,male,233.09,,,"f0: AGENT-P lab01 cell 7 (Praat, demo_v1 clips)"
+slr42-6444,slr42_6444_0081903255,data/khm/clips/slr42_6444_0081903255.wav,male,,,,
+slr42-6753,slr42_6753_3003928903,data/khm/clips/slr42_6753_3003928903.wav,male,,,,
+slr42-7548,slr42_7548_2896382796,data/khm/clips/slr42_7548_2896382796.wav,male,208.97,,,"f0: AGENT-P lab01 cell 7 (Praat, demo_v1 clips)"
+slr42-8029,slr42_8029_2818624602,data/khm/clips/slr42_8029_2818624602.wav,male,,,,

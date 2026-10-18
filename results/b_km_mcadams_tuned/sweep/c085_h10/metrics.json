@@ -1,0 +1,77 @@
+{
+  "system_id": "b_km_mcadams_tuned/sweep/c085_h10",
+  "eval_set": "khm_eval_v2",
+  "split": null,
+  "date": "2026-10-08",
+  "n_speakers": null,
+  "n_trials": null,
+  "eer_ignorant": null,
+  "eer_lazy": null,
+  "eer_semi": null,
+  "eer_ci95": {
+    "eer_ignorant": null,
+    "eer_lazy": null
+  },
+  "cer": null,
+  "cer_original": null,
+  "utmos": null,
+  "utmos_original": null,
+  "rho_f0": null,
+  "demo_similarity": {},
+  "demo_similarity_against": "enrollment",
+  "notes": "Units: EER/CER in %. Headline = test split, same-gender trials, pretrained ECAPA. eer_semi pending task B7.",
+  "details": {
+    "dev": {
+      "n_speakers": 21,
+      "n_trials": 2330,
+      "n_target_trials": 210,
+      "coverage": "273/273",
+      "asv": {
+        "ignorant": {
+          "eer": 15.66,
+          "ci95": [
+            11.9,
+            19.52
+          ],
+          "eer_male": 13.75,
+          "eer_female": 16.73,
+          "eer_all_trials": 12.17
+        },
+        "lazy": {
+          "eer": 10.95,
+          "ci95": [
+            7.62,
+            14.15
+          ],
+          "eer_male": 8.75,
+          "eer_female": 10.32,
+          "eer_all_trials": 7.14
+        }
+      },
+      "cer": 14.07,
+      "cer_original": 7.7,
+      "cer_by_dataset": {
+        "iany": 14.46,
+        "slr42": 13.07
+      }
+    }
+  },
+  "harness": {
+    "version": "1.1",
+    "asv": "speechbrain/spkrec-ecapa-voxceleb",
+    "asr": "seanghay/Qwen3-ASR-0.6B-Khmer",
+    "asr_alt": "seanghay/whisper-small-khmer-v2",
+    "mos": "UTMOSv2 fusion_stage3 fold0",
+    "f0": "pyworld dio+stonemask",
+    "python": "3.12.2",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.8.0",
+      "speechbrain": "1.1.1",
+      "qwen-asr": "0.0.6",
+      "transformers": "4.57.6",
+      "utmosv2": "1.3.1.dev0",
+      "pyworld": "0.3.5"
+    }
+  }
+}

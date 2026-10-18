@@ -1,0 +1,5 @@
+- [Khmer speech capstone](khmer-speech-capstone.md) — CONFIRMED topic: Khmer voice anonymization (advisor HIM Soklong); read repo CLAUDE.md + PROGRESS.md + research/01 first
+- [Research rigor preference](research-rigor-preference.md) — researcher-style work, link every source, tag [verify]
+- [User profile](user-profile.md) — year-3 bachelor student, leader of a 6-person team; write team/faculty docs at undergrad level
+- [No LaTeX in chat](no-latex-in-terminal.md) — terminal shows LaTeX raw; write maths as plain Unicode text
+- [Tutor bootcamp style](tutor-bootcamp-style.md) — tutoring: fast, intuition + use-case, minimal maths

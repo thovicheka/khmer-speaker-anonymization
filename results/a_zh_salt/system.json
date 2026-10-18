@@ -1,0 +1,41 @@
+{
+  "id": "a_zh_salt",
+  "name": "SALT (kNN-VC with a mix of 4 random English voices)",
+  "track": "A",
+  "origin_language": "zh",
+  "family": "voice-conversion",
+  "how_it_works": "Like kNN-VC, each 20 ms of speech is rebuilt from other people's speech, but from a weighted mix of 4 randomly chosen English speakers at once. The result is a made-up voice that belongs to nobody.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://arxiv.org/abs/2310.05051",
+    "code": "https://github.com/BakerBunker/SALT",
+    "weights": "https://github.com/BakerBunker/SALT/releases/tag/1.0.0"
+  },
+  "license": "no license file in the repo (all rights reserved by default) [verify]; kNN-VC parts MIT; LibriSpeech pool CC-BY-4.0",
+  "params": {
+    "wavlm": "WavLM-Base (base=True, README quick start)",
+    "topk": 4,
+    "pool": "authors' prebuilt LibriSpeech speaker packs (librispeech-pack.zip)",
+    "pseudo_speaker": "get_random_speaker(speakers=4, preservation_factor=0): softmax(randn) weights, new mix per utterance seeded with hash(utt_id)",
+    "code_commit": "4616f3af3dc55e4175ceaf821639e76399593c8e"
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.144,
+  "live_demo": true,
+  "entrypoint": "systems/a_zh_salt/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "README / web-demo defaults (WavLM-Base, LibriSpeech packs, 4-speaker random mix, k=4). Mix weights per clip are in run_log.json. Paper: ASRU 2023 (NWPU / ByteDance authors [verify]). Live use (2026-10-03, M3 Pro CPU, 5 s 44.1 kHz stereo clip): cold 3.5 s, warm 0.7 s.",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "eval_splits": [
+    "dev",
+    "test"
+  ],
+  "n_outputs": {
+    "audio": 20,
+    "eval_audio": 832
+  },
+  "date_run": "2026-10-03"
+}

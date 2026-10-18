@@ -1,0 +1,43 @@
+{
+  "id": "b_km_private_knnvc_enpred",
+  "name": "Private kNN-VC, English predictors + Khmer targets (ablation)",
+  "track": "B",
+  "origin_language": "km",
+  "family": "voice-conversion",
+  "how_it_works": "Ablation: the released English phone and duration predictors, but the same 17 Khmer target voices as the Khmer version. Comparing the two isolates the effect of the Khmer predictors.",
+  "khmer_adaptation": "Khmer DDD target pool only; predictors as released (English).",
+  "baseline": "a_en_private_knnvc",
+  "source": {
+    "paper": "https://arxiv.org/abs/2505.17584",
+    "code": "https://github.com/carlosfranzreb/private_knnvc",
+    "weights": "https://github.com/carlosfranzreb/private_knnvc/releases/tag/v1.0.0"
+  },
+  "license": "MIT (code + weights), CC-BY-SA-4.0 (DDD target voices)",
+  "params": {
+    "duration_prediction_weight": 0.7,
+    "n_phone_clusters": 16,
+    "predictors": "English (released)",
+    "target_pool": "Digital-Divide-Data/khmer-speech-dataset (CC-BY-SA-4.0): 17 speakers (7 F / 10 M), ~8 min each, systems/b_km_knnvc_kmpool/build_pool.py",
+    "target_selection": "random SAME-GENDER per utterance, sha256(utt_id)",
+    "code_commit": "39e7570834534ab7ee3e30a15047ee6ba67a9e9e",
+    "run_params": {
+      "predictors": "en"
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU)",
+  "rtf": 0.3746,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 1.9 s",
+  "entrypoint": "systems/b_km_private_knnvc/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-10-07"
+}
