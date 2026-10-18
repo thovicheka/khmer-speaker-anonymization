@@ -1,1 +1,2 @@
 wandb>=0.18
+soundfile>=0.12   # wandb.Audio needs it
