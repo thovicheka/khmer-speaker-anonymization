@@ -100,7 +100,7 @@ Run from the Mac inside the old repo. Each `rsync` is restartable; `rclone copy`
 cd /Users/thovicheka/Downloads/Speech-Model-Base-Research
 P=lab:~/projects/khmer-speaker-anonymization
 rsync -aP data/attacker/libri100/ $P/data/attacker/libri100/                                # 284 MB
-rsync -aP --include='*/' --include='eval_audio/**' --exclude='*' results/ $P/results/       # 3.9 GB, the evidence
+for d in results/*/eval_audio; do rsync -aP "$d/" "$P/results/$(basename $(dirname $d))/eval_audio/"; done   # 1.6 GB, the evidence (macOS ships openrsync: no --include filters, no --info)
 rsync -aP data/raw/slr42_hf/ $P/data/raw/slr42_hf/ && rsync -aP data/raw/iany/ $P/data/raw/iany/   # 1.6 GB
 ```
 Then **on the server** (inside `tmux`), push each folder to R2 and free the disk when done:
@@ -110,7 +110,7 @@ R=r2:cloud-ai-lab/khmer-speaker-anonymization
 rclone copy -P data/attacker/libri100 $R/datasets/attacker/libri100
 for d in results/*/eval_audio; do id=$(basename $(dirname $d)); rclone copy -P $d $R/runs/$id/eval_audio; done
 rclone copy -P data/raw/slr42_hf $R/datasets/raw/slr42_hf && rclone copy -P data/raw/iany $R/datasets/raw/iany
-rclone size $R          # expect ≈ 6 GB
+rclone size $R          # expect ≈ 3.6 GB
 ```
 Pools (`data/a_agent/*pool*`, `data/b_agent/*`, 10 GB) go up the same way under `datasets/pools/<name>/` only when a Modal job for that system exists. The server disk (58 GB free) is staging only: delete `results/*/eval_audio` there after the copy is verified.
 

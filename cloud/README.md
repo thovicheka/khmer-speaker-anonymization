@@ -20,7 +20,7 @@ The lab (built 2026-10-12 to 2026-10-17) is an always-on Hetzner server `lab` re
 | `datasets/attacker/libri100/` | semi-informed attacker training set | 284 MB |
 | `datasets/raw/{slr42_hf,iany}/` | source corpora | 1.6 GB |
 | `datasets/pools/<name>/` | target pools and features (`knnvc_pool_*`, `sslsas_pool`, …) | 10 GB, per system |
-| `runs/<system_id>/eval_audio/` | the 832 anonymized evaluation outputs per system (the evidence behind `metrics.json`) | 3.9 GB total |
+| `runs/<system_id>/eval_audio/` | the 832 anonymized evaluation outputs per system (the evidence behind `metrics.json`) | 1.6 GB total (the manifest's 3.9 GB includes caches) |
 | `runs/<system_id>/eval_cache/` | ECAPA / ASR / UTMOS feature caches | regenerable |
 | `checkpoints/<run>/` | fine-tune checkpoints (best + latest only, lab rule) | B6 vocoder, B3 predictors, E1 attacker |
 | `hf-cache/` | optional mirror of the Hugging Face model cache for Modal volumes | several GB |
