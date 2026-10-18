@@ -47,3 +47,14 @@ Year-3 bachelor's capstone (Group 11, six students, team leader Tho Vicheka): **
 - Research rigor: cite links for every claim, mark unconfirmed facts **[verify]**, never invent results or numbers. A failure is a result: record it.
 - Splits must avoid speaker/text/generator leakage (`shared/sets/LEAKAGE_AUDIT.md`). Tune on `dev`, report on `test`.
 - Keep large data outside git. Update `PROGRESS.md` at the end of each session with date, what was done, next steps.
+
+## On the lab server (`lab`, `~/projects/khmer-speaker-anonymization`)
+This repo is a project inside the cloud-ai-lab. Its rules (`~/projects/lab-runtime/CLAUDE.md`) apply here unchanged:
+1. **Branches only:** `task/<id>-<short-name>`; never commit to `main`, never force-push. The human merges.
+2. **No `sudo`**; write the command and ask.
+3. **Never spend money:** no Modal / RunPod jobs, no billing changes. Write the job, give the human the command and the cost estimate.
+4. **Secrets only in `.env`** (keys listed in `.env.example`); never print or commit them.
+5. **No security changes** (SSH, ufw, Tailscale, users). **Nothing destructive** on real data: `rclone copy` only.
+6. **No models on the server** (2 vCPU / 4 GB): no `shared.batch`, no `shared.eval.run`, no torch venvs. Those run on Modal or the Mac. Tests on synthetic audio (`shared/tests`) are fine.
+7. Big files: `r2:cloud-ai-lab/khmer-speaker-anonymization/{datasets,runs,checkpoints}/…` (`cloud/README.md` §2).
+Log progress in `PROGRESS.md` as before.

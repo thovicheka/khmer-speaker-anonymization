@@ -25,3 +25,6 @@ wandb/
 production_ready/tmp/
 
 # kept in git on purpose: results/*/audio/*.wav (20 demo clips per system, ~45 MB total)
+
+# secrets (lab rule 5)
+.env

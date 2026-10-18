@@ -10,7 +10,7 @@ Follow the parts in order. Each part ends with a check so you know it worked bef
 | New GitHub account | `thovicheka`. The SSH key `~/.ssh/id_ed25519_lab` (comment `thovicheka-new-github-account`) is already registered there; `ssh -T github-lab` answers "Hi thovicheka!" |
 | Old GitHub account | `Vicheese369`, remote of the old repo over HTTPS. Leave it as is |
 | `~/.ssh/config` | `Host github.com` points to a key file `~/.ssh/PrivateAccount` that **does not exist**. Harmless today (SSH fell back to another key), but fix it in step 1.2 so pushes are predictable |
-| Lab server | Hetzner VM, public IP `5.223.48.87`, Tailscale name `lab` (`100.90.141.94`), still online. Port 22 is closed from the public internet (good), reachable only through Tailscale. `ssh lab` as user `thovicheka` with `~/.ssh/id_ed25519_hetzner` is refused ("Permission denied (publickey)"), so either the user or the key on the server differs from the Mac's config. Step 2.0 sorts this out |
+| Lab server | Hetzner CPX22, Tailscale name `lab`, online, part of the cloud-ai-lab (Prefect, R2, Modal, W&B, Telegram all set up). `ssh lab` works after adding `UseKeychain yes` to the `Host lab` block (the key has a passphrase) |
 | Tools missing on the Mac | `gh`, `rclone`, `wandb`, `hcloud` are not installed. Only `gh` is needed for Part 1; `rclone` only if you choose bucket storage |
 
 ## 1. GitHub: new private repo on the `thovicheka` account
@@ -76,99 +76,70 @@ At https://claude.ai/code connect GitHub, pick `thovicheka/khmer-speaker-anonymi
 ### 1.9 Tidy the old repo
 In `Speech-Model-Base-Research`, the folder you moved away no longer appears. Commit the remaining pending work there when you want (`git add -A && git commit -m "..." && git push`), or leave that repo frozen as the pre-split archive. Nothing in the new repo depends on it.
 
-## 2. The lab server (Hetzner VM, reached through Tailscale)
+## 2. The lab server: this project inside the cloud-ai-lab
 
-### 2.0 Decide: reuse the existing VM or rebuild it
-First find out who you are on it. Try, in order, until one logs in:
+The server already exists and is fully set up (Stage 1 of `thovicheka/cloud-ai-lab`): Hetzner CPX22 in Singapore, Ubuntu 24.04, 2 vCPU / 4 GB, Tailscale-only access, user `thovicheka`, Prefect server, R2 remote, Modal CLI, W&B and Telegram. **It is a control plane, not a compute box**: it holds the code, the queue and the agents; models run on Modal GPUs or on the Mac.
+
+### 2.0 Done on 2026-10-18 (by the lead session)
+- `ssh lab` works again. Cause of the earlier refusal: the Hetzner key has a passphrase and the `Host lab` block lacked `UseKeychain yes`; added.
+- Repo cloned to `~/projects/khmer-speaker-anonymization` on the server (107 MB with the demo clips).
+- `data/khm` (97 MB) copied to the server and to `r2:cloud-ai-lab/khmer-speaker-anonymization/datasets/khm`.
+- `.env.example`, `cloud/README.md` (lab layout), `CLAUDE.md` lab rules.
+
+### 2.1 Secrets on the server  (**on the server**, you, once)
 ```bash
-ssh root@lab
-ssh -i ~/.ssh/id_ed25519_hetzner root@5.223.48.87
+cd ~/projects/khmer-speaker-anonymization
+cp ~/projects/lab-runtime/.env .env        # same R2 / W&B / Telegram keys as the lab
+nano .env                                   # add: WANDB_PROJECT=khmer-speaker-anonymization, WANDB_ENTITY=<your W&B user or team>
 ```
-- **Logs in:** continue at 2.3 (skip creating the server). Note the user name and fix `~/.ssh/config` (`Host lab` → `User root`, or add your user as in 2.2).
-- **Nothing logs in:** open https://console.hetzner.cloud, select the server, use **Rescue → Reset root password** or the web console, add the public key below to `/root/.ssh/authorized_keys`, then continue at 2.3. Or delete it and rebuild (2.1), which takes about 10 minutes.
-```
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOju6ysgpeguIX0zDd0fqNMl4Seb2Vxdb7bn8+QxTK8P mac-to-hetzner
-```
+Check: `grep -c = .env` prints at least 8; `git status` does not list `.env`.
 
-### 2.1 Create the server (rebuild path)
-In https://console.hetzner.cloud: New project `khmer-speaker-anonymization` → **Security → SSH keys → Add** and paste the `mac-to-hetzner` public key above → **Servers → Add server**:
-| Setting | Choice | Why |
-|---|---|---|
-| Location | Singapore | closest to Cambodia; the old VM was there (IP range 5.223.x.x) |
-| Image | Ubuntu 24.04 | Python 3.12, long support |
-| Type | CPX41 (8 vCPU, 16 GB) or CCX33 (dedicated 8 vCPU, 32 GB) | evaluation harness and kNN-VC run on CPU; CosyVoice and Seed-VC stay in Colab (no GPU on Hetzner Cloud VMs; GPU dedicated servers GEX44 cost far more) |
-| Volume | 100 GB, ext4, mounted at `/mnt/lab` | `data/` 21 GB + `results/*/eval_audio/` 3.9 GB + venvs 19 GB + caches |
-| Firewall | inbound: nothing (or 22/tcp only from your home IP) | all access goes through Tailscale |
-| Cloud-init | paste the block below | installs Tailscale and the basics on first boot |
-```yaml
-#cloud-config
-package_update: true
-packages: [git, python3-venv, python3-pip, build-essential, ffmpeg, libsndfile1, rsync, htop, tmux]
-runcmd:
-  - curl -fsSL https://tailscale.com/install.sh | sh
-  - tailscale up --ssh --authkey=<tailscale-auth-key from https://login.tailscale.com/admin/settings/keys>
-```
-If you leave `--authkey` out, run `tailscale up --ssh` once over the public SSH port, then close that port in the firewall.
-Check: `tailscale status` on the Mac lists the new machine as `lab` (rename it in https://login.tailscale.com/admin/machines if needed).
-
-### 2.2 First login and a normal user  (**on the server**)
-```bash
-ssh root@lab
-adduser --disabled-password --gecos "" thovicheka
-usermod -aG sudo thovicheka && echo "thovicheka ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/thovicheka
-mkdir -p /home/thovicheka/.ssh && cp /root/.ssh/authorized_keys /home/thovicheka/.ssh/ && chown -R thovicheka: /home/thovicheka/.ssh && chmod 700 /home/thovicheka/.ssh
-mkdir -p /mnt/lab && chown thovicheka: /mnt/lab     # the 100 GB volume; Hetzner mounts it automatically if you chose "automount"
-exit
-```
-Check: `ssh lab` from the Mac (the config already says `User thovicheka`) logs in without a password.
-
-### 2.3 Let the server read the GitHub repo  (**on the server**)
-```bash
-ssh-keygen -t ed25519 -C "lab-server" -f ~/.ssh/id_ed25519 -N ""
-cat ~/.ssh/id_ed25519.pub
-```
-Add that public key as a **Deploy key** (read and write) at https://github.com/thovicheka/khmer-speaker-anonymization/settings/keys. Then:
-```bash
-ssh -T git@github.com                      # Hi thovicheka/khmer-speaker-anonymization!
-cd /mnt/lab && git clone git@github.com:thovicheka/khmer-speaker-anonymization.git && cd khmer-speaker-anonymization
-git config user.name "lab-server" && git config user.email "vichekatho4@gmail.com"
-```
-
-### 2.4 Environments and tests  (**on the server**)
-```bash
-cd /mnt/lab/khmer-speaker-anonymization
-python3 -m venv .venvs/eval && .venvs/eval/bin/pip install -U pip && .venvs/eval/bin/pip install -r shared/eval/requirements.txt
-.venvs/eval/bin/python -m pytest shared/tests -q          # expect 84 passed (synthetic audio, no data needed)
-.venvs/eval/bin/python -m shared.eval.leaderboard         # rebuilds shared/eval/reports/leaderboard.md from results/*/metrics.json
-```
-Then one venv per system you will run there, exactly as `README.md` "Run (any machine)" shows. Install CPU torch first (`pip install torch --index-url https://download.pytorch.org/whl/cpu`) to avoid the 2 GB CUDA wheels.
-
-### 2.5 Data: copy from the Mac over Tailscale (no bucket needed yet)
-Order and sizes from `cloud/DATA_MANIFEST.md`. Run from the Mac, inside the old repo where `data/` lives:
+### 2.2 Upload the rest of the data (Mac → server → R2), in this order
+Run from the Mac inside the old repo. Each `rsync` is restartable; `rclone copy` only adds, never deletes.
 ```bash
 cd /Users/thovicheka/Downloads/Speech-Model-Base-Research
-rsync -avP data/khm/ lab:/mnt/lab/khmer-speaker-anonymization/data/khm/                 # 97 MB, needed by every run
-rsync -avP data/attacker/libri100/ lab:/mnt/lab/khmer-speaker-anonymization/data/attacker/libri100/   # 284 MB, semi-informed attacker
-rsync -avP --include='*/' --include='eval_audio/**' --exclude='*' results/ lab:/mnt/lab/khmer-speaker-anonymization/results/   # 3.9 GB evidence
-rsync -avP data/raw/ lab:/mnt/lab/khmer-speaker-anonymization/data/raw/                 # 2.6 GB corpora (or re-download on the server)
+P=lab:~/projects/khmer-speaker-anonymization
+rsync -aP data/attacker/libri100/ $P/data/attacker/libri100/                                # 284 MB
+rsync -aP --include='*/' --include='eval_audio/**' --exclude='*' results/ $P/results/       # 3.9 GB, the evidence
+rsync -aP data/raw/slr42_hf/ $P/data/raw/slr42_hf/ && rsync -aP data/raw/iany/ $P/data/raw/iany/   # 1.6 GB
 ```
-Pools and third-party checkouts (`data/a_agent/`, `data/b_agent/`, 10 GB plus 7 GB) only when a system on the server needs them; each system's README names its pool. Use `tmux` for anything longer than a few minutes so a dropped connection does not kill it.
-Check: **on the server** `du -sh data results` and `ls data/khm`.
-
-### 2.6 Run one system end to end  (**on the server**, inside `tmux`)
+Then **on the server** (inside `tmux`), push each folder to R2 and free the disk when done:
 ```bash
-cd /mnt/lab/khmer-speaker-anonymization
-python3 -m venv .venvs/b_km_knnvc_kmpool && .venvs/b_km_knnvc_kmpool/bin/pip install -r systems/b_km_knnvc_kmpool/requirements.txt
-.venvs/b_km_knnvc_kmpool/bin/python -m shared.batch --system b_km_knnvc_kmpool --entrypoint systems/b_km_knnvc_kmpool/anonymize.py:anonymize
-.venvs/eval/bin/python -m shared.eval.run --system b_km_knnvc_kmpool
-git add results/b_km_knnvc_kmpool && git commit -m "results: b_km_knnvc_kmpool re-run on lab server" && git push
+cd ~/projects/khmer-speaker-anonymization
+R=r2:cloud-ai-lab/khmer-speaker-anonymization
+rclone copy -P data/attacker/libri100 $R/datasets/attacker/libri100
+for d in results/*/eval_audio; do id=$(basename $(dirname $d)); rclone copy -P $d $R/runs/$id/eval_audio; done
+rclone copy -P data/raw/slr42_hf $R/datasets/raw/slr42_hf && rclone copy -P data/raw/iany $R/datasets/raw/iany
+rclone size $R          # expect ≈ 6 GB
 ```
-Pull on the Mac afterwards. One job at a time per machine replaces the Mac's `.gpu.lock` rule.
+Pools (`data/a_agent/*pool*`, `data/b_agent/*`, 10 GB) go up the same way under `datasets/pools/<name>/` only when a Modal job for that system exists. The server disk (58 GB free) is staging only: delete `results/*/eval_audio` there after the copy is verified.
 
-### 2.7 Website for the team (optional)
-**On the server:** `cd /mnt/lab/khmer-speaker-anonymization && website/run_lab.sh --local --ignore-lock`, then on any device in the tailnet open `http://lab:7860`. Tailscale **Funnel** (`tailscale funnel 7860`) gives a public HTTPS link for a meeting; stop it afterwards. This keeps the 2026-10-03 decision (no permanent public site) while letting the six teammates use every system.
+### 2.3 Log the existing results to W&B  (**on the server**)
+Light work (JSON + 45 MB of clips), fine on the 4 GB box:
+```bash
+cd ~/projects/khmer-speaker-anonymization
+uv venv .venvs/wandb && uv pip install --python .venvs/wandb/bin/python -r cloud/requirements.txt
+set -a; . ./.env; set +a
+.venvs/wandb/bin/python cloud/log_results_to_wandb.py --dry-run     # 20 systems listed, nothing sent
+.venvs/wandb/bin/python cloud/log_results_to_wandb.py --audio       # one run per system + leaderboard table
+```
+Check: https://wandb.ai → project `khmer-speaker-anonymization` shows the systems and the `leaderboard` table.
 
-## 3. Still open (your call, then the scaffold in `cloud/README.md` §5 is complete)
-1. Storage: with the server's 100 GB volume plus rsync, a bucket is not needed now. Add Hetzner Object Storage or Hugging Face Hub later if the team needs the data without the Mac.
-2. Weights & Biases: create the team entity, `pip install wandb && wandb login` on the server, then `python cloud/log_results_to_wandb.py`.
-3. Rename the Tailscale machine and the `Host lab` block if you rebuilt the VM.
+### 2.4 GPU evaluation on Modal (next agent task, not yet written)
+Give an agent on the server this task: *"Read CLAUDE.md and cloud/README.md. On branch `task/c1-modal-eval`, write `cloud/jobs/eval_system.py`: a Modal function (T4, `shared/eval/requirements.txt` + the system's requirements) that downloads `datasets/khm` and the system's pool from R2 with `lab.storage`, runs `shared.batch` and `shared.eval.run` for one `--system`, uploads `runs/<id>/eval_audio` to R2 and returns `metrics.json`. Wrap it in a Prefect flow with `ask_approval` and `notify_job` like `flows/train.py` in lab-runtime, work pool `ksa`. Do not run it."* Then you create the pool (`prefect work-pool create ksa --type process`), deploy the flow, and run the first system from `http://lab:4200`; Telegram shows the cost before anything is charged.
+
+### 2.5 Agents on the server
+```bash
+ssh lab
+tmux new -s ksa
+cd ~/projects/khmer-speaker-anonymization && claude
+```
+Paste a task in the cloud-ai-lab format (Context / Branch / Job / Decisions / Limits / Finish). The agent reads `CLAUDE.md` (lab rules at the bottom) and works on a `task/…` branch; you merge on GitHub and `git pull` on the Mac and on the server. The earlier `agents/scripts/cloud_manager_prompt.md` remains for Claude Code on the web (claude.ai/code), which is a separate, optional workspace with no access to the lab's data.
+
+### 2.6 Website for teammates (optional, Tailscale only)
+`website/app.py` in plain mode only reads `results/` (no models), so it fits on the server. In `tmux`: `uv venv .venvs/website && uv pip install --python .venvs/website/bin/python -r website/requirements.txt && .venvs/website/bin/python website/app.py --no-warmup` → teammates on the tailnet open `http://lab:7860`. Measure memory first (`free -h`); stop it after the meeting. No public link without the advisor's approval.
+
+## 3. Still open
+1. W&B entity: your personal account or a team entity for the six students and the advisor (viewer). Set `WANDB_ENTITY` in `.env` accordingly.
+2. Teammates: GitHub collaborator invites (step 1.7) and Tailscale invites for `lab` (https://login.tailscale.com/admin/users).
+3. Rename UTMOS to MOS in the docs and the `utmos` metrics key (your decision of 2026-10-18), as one separate commit.

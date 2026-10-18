@@ -1,6 +1,6 @@
 # cloud/DATA_MANIFEST.md — what is NOT in git and must live in the lab's cloud storage
 
-Measured on the Mac on 2026-10-15 (`du -sh`). Everything below is gitignored. Upload it once to the lab bucket, then every VM pulls only the folders it needs. Paths are relative to the repo root, so a sync of `data/` and `results/` back into a clone restores the exact Mac layout.
+Measured on the Mac on 2026-10-15 (`du -sh`). Everything below is gitignored. Upload it once to R2 (`r2:cloud-ai-lab/khmer-speaker-anonymization/`, layout in `cloud/README.md` §2), then every Modal job pulls only the folders it needs. Paths are relative to the repo root, so a sync of `data/` and `results/` back into a clone restores the exact Mac layout.
 
 ## A. Raw corpora (re-downloadable, but upload once to save time and bandwidth)
 | Path | Size | Source | Licence | Used for |
