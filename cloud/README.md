@@ -28,11 +28,11 @@ The lab (built 2026-10-12 to 2026-10-17) is an always-on Hetzner server `lab` re
 Upload path: Mac → `rsync` over Tailscale into `~/projects/khmer-speaker-anonymization/data/…` on the server → `rclone copy` to R2 (the server already holds the R2 token; the Mac never needs it). Commands in `SETUP_GUIDE.md` §2.
 
 ## 3. Workflow for a system run in the lab
-1. Human: approve the Prefect flow run (`http://lab:4200` → Deployments → `ksa-eval/<system>` → Run); Telegram shows the cost estimate first.
+1. Human: approve the Prefect flow run (`http://lab:4200` → Deployments → `ksa-eval/<system>` → Run). Telegram first sends a 📋 report (the model, the machine, time and cost, expected and worst case), then the ⏸️ link; after the run, a 📊 results report (real time and cost, scores next to the original) or a ❗ failure report (`cloud/flows/report.py`).
 2. Modal job (T4 or A10G): pull `datasets/khm` + the system's pool from R2, run `shared.batch` then `shared.eval.run` and `attacker`, write `runs/<id>/eval_audio` back to R2, return `metrics.json`.
 3. Flow commits `results/<id>/metrics.json` on a `task/…` branch and pushes; `cloud/log_results_to_wandb.py` logs the run.
 4. Human reviews the PR, merges, pulls on the Mac.
-Step 2 is `cloud/jobs/eval_system.py` (Modal function, one registry entry per Track B system and its R2 inputs) wrapped by `cloud/flows/eval_system.py` (Prefect flow `ksa-eval`, one deployment per system, R2 checks then `ask_approval`). Written 2026-10-18, **not run yet**; steps 3-4 (commit, W&B) are still manual. Track A systems and `shared.eval.attacker` still run on the Mac.
+Step 2 is `cloud/jobs/eval_system.py` (Modal function, one registry entry per Track B system and its R2 inputs) wrapped by `cloud/flows/eval_system.py` (Prefect flow `ksa-eval`, one deployment per system, R2 checks then `ask_approval`). Written 2026-10-18; first real run 2026-10-19 (`b_km_knnvc_kmpool_samegender_v2`, 1 h 31 min on Modal, about $1.37 with CPU and memory); steps 3-4 (commit, W&B) are still manual. Track A systems and `shared.eval.attacker` still run on the Mac.
 
 ## 4. Access
 | Who | Gets |
