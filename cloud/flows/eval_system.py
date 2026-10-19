@@ -2,9 +2,9 @@
 cloud/jobs/eval_system.py's `eval_system` on a T4 (cloud/README.md §3). Same pattern as
 lab-runtime's flows/train.py, in this project's own work pool `ksa`.
 
-States: Scheduled → Running → (R2 checks, $0) → Paused (⏸️ on Telegram, with cost and link) → Resume in the UI:
-  - approve ticked: Running → ▶️ Started → ✅ Finished with the headline numbers, or ❌ Failed
-  - approve unticked: 🚫 Declined (Cancelled); nothing runs on Modal
+States: Scheduled → Running → (R2 checks, $0) → Paused (📋 report + ⏸️ on Telegram, with cost and link) → Resume:
+  - approve switch on: Running → ▶️ Started → ✅ Finished + 📊 results report, or ❌ Failed + ❗ what it cost
+  - approve switch off: 🚫 Declined (Cancelled); nothing runs on Modal
   - no answer in 24 h: ⌛ (Failed); nothing runs on Modal
   - an R2 input missing, or runs/<id>/eval_audio/ already there without overwrite: Failed before the
     approval message; nothing runs on Modal
@@ -19,17 +19,18 @@ Set up once (🧑, on the server, from ~/projects/khmer-speaker-anonymization af
     PREFECT_API_URL=http://127.0.0.1:4200/api ~/projects/lab-runtime/.venv/bin/prefect worker start \\
         --pool ksa --type process --limit 1          # in tmux, or as a service like natalia's
     ~/projects/lab-runtime/.venv/bin/python -m cloud.flows.eval_system [system ...]   # register
-Run: UI → Deployments → ksa-eval/<system> → Run (tick overwrite to replace R2 outputs; set limit for
+Run: UI → Deployments → ksa-eval/<system> → Run (turn overwrite on to replace R2 outputs; set limit for
 a smoke test), or
     ~/projects/lab-runtime/.venv/bin/prefect deployment run ksa-eval/b_km_mcadams_tuned_v2
 
-Cost: not measured yet, see the estimate below and cloud/jobs/eval_system.py. Update the constants
-after the first real run, as flows/train.py did.
+Cost: the estimate below, measured once (b_km_knnvc_kmpool_samegender_v2, 2026-10-19: 1 h 31 min on
+Modal, about $1.37). The reports are in cloud/flows/report.py.
 """
 
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -44,20 +45,26 @@ from prefect.states import Cancelled  # noqa: E402
 from cloud.jobs.eval_system import (  # noqa: E402
     GPU, SYSTEMS, TIMEOUT, app, cpu_ram_fraction, eval_system, has_eval_audio, missing_inputs, spec, summary,
 )
-from flows.approval import ask_approval  # noqa: E402
+from cloud.flows.report import failure_report, plan_report, result_report  # noqa: E402
+from flows.approval import ask_approval, tell  # noqa: E402
 from lab.notify import notify_job  # noqa: E402
 
-STARTUP_SECONDS = 10 * 60  # container start, R2 downloads (up to a few GB of pool), first model downloads
+# Measured once (b_km_knnvc_kmpool_samegender_v2, 2026-10-19, run_log seconds): start-up + downloads + upload
+# ~2 min, conversion 1,165 s (Mac RTF 0.16 → SLOWDOWN 2.4), scoring 4,164 s. One run: other systems may differ.
+STARTUP_SECONDS = 5 * 60  # container start, R2 downloads (up to a few GB of pool), the R2 upload at the end
 AUDIO_SECONDS = 3002 + 67  # eval_v1/v2 (832 utts) + demo (20 clips), from results/*/run_log.json
-SLOWDOWN = 2.0  # assumed: Modal's 4 cores vs the M3 Pro the RTFs were measured on (unmeasured)
-EVAL_SECONDS = 45 * 60  # Mac: ~15 min per system + the reference row's caches, rebuilt every run; CPU
+SLOWDOWN = 2.4  # Modal's 4 cores vs the M3 Pro the RTFs were measured on
+EVAL_SECONDS = 70 * 60  # all metrics on CPU, plus the original row's caches, rebuilt every run
 SMOKE_SECONDS = 15 * 60
 
 
-def expected_seconds(system: str, limit: int) -> float:
+def phases(system: str, limit: int) -> dict[str, float]:
+    """Expected seconds per step, for the 📋 report; their sum is what ⏸️ prices."""
     if limit:
-        return SMOKE_SECONDS
-    return STARTUP_SECONDS + AUDIO_SECONDS * spec(system)["rtf"] * SLOWDOWN + EVAL_SECONDS
+        return {"Quick test": SMOKE_SECONDS}
+    return {"Start-up, downloads and upload": STARTUP_SECONDS,
+            "Converting voices": AUDIO_SECONDS * spec(system)["rtf"] * SLOWDOWN,
+            "Scoring": EVAL_SECONDS}
 
 
 # Paid: never retried by Prefect (Modal's retries=0 too). A human re-runs it, with a new approval.
@@ -82,9 +89,17 @@ def ksa_eval(system: str, overwrite: bool = False, limit: int = 0):
         )
     job = f"eval {system}" + (f" (smoke, {limit} utts)" if limit else "")
     job += f" [GPU only; CPU+RAM add ~{cpu_ram_fraction():.0%}]"
-    if not ask_approval(job, gpu=GPU, expected_seconds=expected_seconds(system, limit), max_seconds=TIMEOUT):
+    expected = phases(system, limit)
+    tell(plan_report(system, limit, expected))
+    if not ask_approval(job, gpu=GPU, expected_seconds=sum(expected.values()), max_seconds=TIMEOUT):
         return Cancelled(message="Declined in the UI; nothing ran on Modal")
-    result = run_on_modal(system, overwrite, limit)
+    start = time.monotonic()
+    try:
+        result = run_on_modal(system, overwrite, limit)
+    except Exception as e:
+        tell(failure_report(system, e, time.monotonic() - start))
+        raise
+    tell(result_report(result, time.monotonic() - start, sum(expected.values())))
     print(json.dumps(result["metrics"], ensure_ascii=False, indent=2))
     print(summary(result))
     print("seconds:", result["seconds"])
