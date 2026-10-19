@@ -1,0 +1,43 @@
+# Prefect process worker for the Khmer Speaker Anonymization project: polls work pool "ksa" and
+# runs each ksa-eval flow run as a subprocess on this server. The GPU work happens on Modal; the
+# flow here only checks R2, waits for approval and waits on Modal, so it is light.
+#
+# Own pool and worker (not the lab's): a flow paused for approval holds a worker slot for up to
+# 24 h, and the lab worker's memory cap is shared with lab training. Same reasoning as natalia's.
+#
+# Runs from ~/projects/lab-runtime's venv (prefect + modal + lab.* helpers); the flow code is read
+# from ~/projects/khmer-speaker-anonymization at each run (deployment source), so a `git pull`
+# there is enough after a merge. Re-register with
+#   cd ~/projects/khmer-speaker-anonymization && ~/projects/lab-runtime/.venv/bin/python -m cloud.flows.eval_system
+# only when the flow's parameters or the SYSTEMS registry change.
+#
+# Install (sudo, once; stop the tmux worker first):
+#   sudo cp ~/projects/khmer-speaker-anonymization/cloud/deploy/ksa-worker.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now ksa-worker
+#   systemctl status ksa-worker --no-pager
+# Adapting: change User and the /home/thovicheka paths to yours.
+
+[Unit]
+Description=Prefect worker for khmer-speaker-anonymization (work pool "ksa")
+After=prefect-server.service
+Wants=prefect-server.service
+
+[Service]
+Type=simple
+User=thovicheka
+WorkingDirectory=/home/thovicheka/projects/khmer-speaker-anonymization
+Environment=PREFECT_API_URL=http://127.0.0.1:4200/api
+Environment=PREFECT_UI_URL=http://lab:4200
+Environment=LAB_RUNTIME=/home/thovicheka/projects/lab-runtime
+# .env holds the R2 / W&B / Telegram keys the flow and lab.notify read
+EnvironmentFile=/home/thovicheka/projects/khmer-speaker-anonymization/.env
+# --limit 1: one evaluation at a time (one Modal container, one approval pause)
+ExecStart=/home/thovicheka/projects/lab-runtime/.venv/bin/prefect worker start --pool ksa --type process --name ksa-worker --limit 1 --install-policy never
+Restart=always
+RestartSec=10
+# Worker ~25 MB idle; a flow run is a ~90-100 MB subprocess that imports modal
+MemoryHigh=400M
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target
