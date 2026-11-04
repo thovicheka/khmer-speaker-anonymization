@@ -271,7 +271,7 @@ def test_auto_lanes_stop_and_order(mods, monkeypatch):
 
     def fake_step(con, name, *args, lane="auto", env=None):
         calls.append((lane, name, args, env))
-        if len(calls) > 12:
+        if (lane == "finder" and args[:1] == ("probe",)) or len(calls) > 2000:   # lanes race: wait for the finder
             auto.STOP.parent.mkdir(parents=True, exist_ok=True)
             auto.STOP.touch()
         return 0
@@ -282,6 +282,7 @@ def test_auto_lanes_stop_and_order(mods, monkeypatch):
     assert auto.lanes(no_asr=True, batch=10) == 0
     lanes = {c[0] for c in calls}
     assert {"finder", "downloader"} <= lanes
+    assert [c[1:3] for c in calls[:2]] == [("synthetic", ("build",)), ("synthetic", ("check", "--apply"))]
     probe = [c for c in calls if c[1] == "find_sources" and c[2][0] == "probe"]
     assert probe and probe[0][3] == {"SCRAPE_TORCH_THREADS": "2"}
 
