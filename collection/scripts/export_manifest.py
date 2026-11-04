@@ -21,11 +21,12 @@ def main():
     a = ap.parse_args()
     with db.connect() as con:
         spk = con.execute("""SELECT code AS speaker_code, gender, age_band, region, first_language, device, created_at AS date,
-                                    c_anon_demo, c_orig_demo, c_listening, c_open_release, consent_version, target_seconds
+                                    c_anon_demo, c_orig_demo, c_listening, c_open_release, consent_version, target_seconds, admin_note
                              FROM speakers WHERE withdrawn_at IS NULL ORDER BY code""").fetchall()
-        where = "AND c.auto_status='accepted' AND c.qc_status<>'flagged'" if a.only_accepted else ""
+        where = f"AND {db.COUNTS}=1" if a.only_accepted else ""
         clips = con.execute(f"""SELECT c.code AS speaker_code, c.sentence_id, s.text, s.block, c.take, c.path, c.sr, c.duration_s,
-                                       c.auto_status, c.auto_reasons, c.qc_status, c.qc_cer, c.client_sr, c.created_at
+                                       c.auto_status, c.auto_reasons, c.qc_status, c.qc_cer, c.human_status, c.human_note,
+                                       {db.COUNTS} AS counts, c.client_sr, c.created_at
                                 FROM clips c JOIN sentences s ON s.sentence_id=c.sentence_id
                                 JOIN speakers p ON p.code=c.code WHERE p.withdrawn_at IS NULL {where}
                                 ORDER BY c.code, c.sentence_id, c.take""").fetchall()
@@ -36,7 +37,7 @@ def main():
             if rows:
                 w.writerow(rows[0].keys())
                 w.writerows([tuple(r) for r in rows])
-    hours = sum(r["duration_s"] for r in clips if r["auto_status"] == "accepted" and r["qc_status"] != "flagged") / 3600
+    hours = sum(r["duration_s"] for r in clips if r["counts"]) / 3600
     g = {}
     for r in spk:
         g[r["gender"]] = g.get(r["gender"], 0) + 1
