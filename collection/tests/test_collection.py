@@ -310,6 +310,13 @@ def test_build_pool_rules_and_sentences_left(client, tmp_path):
     rows = list(csv.DictReader(out.open(encoding="utf-8")))
     assert [r["sentence_id"] for r in rows] == ["slr42-khm_1_1", "flores-dev-0001"]
     assert "​" not in rows[1]["text"] and rows[1]["license"] == "CC-BY-SA-4.0"
+    # long sentences are cut at spaces into pieces of at most max letters; no spaces -> dropped
+    long = "ពួកអភិរក្សព្រៃជាអ្នកទទួលបន្ទុកមើលការខុសត្រូវអ្នកបាញ់ថ្នាំ ក្នុងការពិសោធន៍កម្ចាត់សត្វល្អិត ដើម្បីឱ្យការពិសោធន៍សាកល្បងនេះមានការត្រួតពិនិត្យ និងការវាយតម្លៃពីប្រសិទ្ធភាពរបស់វា។"
+    pieces = build_pool.split_long(long, 80, 57)
+    assert len(pieces) >= 2 and all(15 <= build_pool.letters(x) <= 80 for x in pieces)
+    assert "".join(pieces).replace(" ", "") == long.replace(" ", "")
+    assert build_pool.split_long("ក" * 100, 80, 57) is None
+    assert build_pool.split_long("ខ្ញុំចង់រៀនភាសាខ្មែរឲ្យបានល្អ", 80, 57) == ["ខ្ញុំចង់រៀនភាសាខ្មែរឲ្យបានល្អ"]
     # imported into the pool, they count as sentences left for a speaker on the admin page
     ok, bad = import_sentences.load(rows, "pool", "x", "x")
     assert (ok, bad) == (2, 0)
