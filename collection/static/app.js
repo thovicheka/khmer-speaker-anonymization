@@ -4,8 +4,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   let lang = localStorage.getItem("ksa_lang") || "km";
-  let session = sessionStorage.getItem("ksa_session") || "";
-  let code = sessionStorage.getItem("ksa_code") || "";
+  let session = localStorage.getItem("ksa_session") || "";
+  let code = localStorage.getItem("ksa_code") || "";
   let current = null;           // sentence from /api/next
   let stream, ctx, source, proc, chunks = [], recording = false, lastWav = null, meterRAF = 0;
 
@@ -45,7 +45,7 @@
                    contact: p.contact || "", user_agent: navigator.userAgent };
     try {
       const j = await api("/api/speakers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      session = j.session; code = j.code; sessionStorage.setItem("ksa_session", session); sessionStorage.setItem("ksa_code", code);
+      session = j.session; code = j.code; localStorage.setItem("ksa_session", session); localStorage.setItem("ksa_code", code);
       $("show-code").textContent = j.code; $("show-pin").textContent = j.pin; $("who").textContent = code;
       show("s-code");
     } catch (err) { alert(err.message); }
@@ -55,7 +55,7 @@
     const p = formObj(e.target);
     try {
       const j = await api("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: p.code, pin: p.pin, user_agent: navigator.userAgent }) });
-      session = j.session; code = j.code; sessionStorage.setItem("ksa_session", session); sessionStorage.setItem("ksa_code", code);
+      session = j.session; code = j.code; localStorage.setItem("ksa_session", session); localStorage.setItem("ksa_code", code);
       $("who").textContent = code; $("login-err").textContent = ""; show("s-mic");
     } catch (err) { $("login-err").textContent = err.message; }
   };
@@ -133,7 +133,7 @@
     finally { $("btn-send").disabled = false; }
   };
   $("btn-skip").onclick = async () => { await loadNext(true); };
-  $("btn-pause").onclick = () => { sessionStorage.clear(); location.reload(); };
+  $("btn-pause").onclick = () => { localStorage.removeItem("ksa_session"); localStorage.removeItem("ksa_code"); location.reload(); };
 
   let skipped = new Set();
   async function loadNext(skip = false) {
@@ -159,5 +159,8 @@
 
   // ---------- boot
   applyLang();
-  if (session && code) { $("who").textContent = code; show("s-mic"); } else show("s-start");
+  if (session && code) {
+    api("/api/progress").then(() => { $("who").textContent = code; show("s-mic"); })
+      .catch(() => { localStorage.removeItem("ksa_session"); localStorage.removeItem("ksa_code"); session = code = ""; show("s-start"); });
+  } else show("s-start");
 })();
