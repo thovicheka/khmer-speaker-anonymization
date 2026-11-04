@@ -9,7 +9,8 @@ Writes (all under data/scraped_v1/, not in git):
                 channel, upload date, licence, start/end seconds inside the video)
   speakers.csv  one row per speaker: gender, hours, clips, videos, channels, who verified it
   videos.csv    one row per video used: URL, channel, upload date, licence, when we downloaded it
-`--cap-hours` (default SCRAPE_TARGET_HOURS) keeps at most that much per speaker, so no voice dominates.
+`--cap-hours` (default SCRAPE_KEPT_MAX_HOURS = 2.5) keeps at most that much per speaker, so no voice dominates; the
+pieces are taken in turn from every video (db.spread), so a speaker's clips cover as many sessions as possible.
 The audio stays private (R2 only); what may be published is clips.csv without the `path` column.
 """
 from __future__ import annotations
@@ -31,17 +32,6 @@ CLIP_COLUMNS = ["clip_id", "speaker_id", "gender", "path", "duration_s", "transc
                 "channel_url", "upload_date", "license", "start_s", "end_s"]
 
 
-def capped(segs, cap_s: float):
-    """Keep segments video by video (in source order) until cap_s; 0 = keep all."""
-    out, total = [], 0.0
-    for s in segs:
-        if cap_s and total + s["dur_s"] > cap_s:
-            break
-        out.append(s)
-        total += s["dur_s"]
-    return out
-
-
 def write_csv(path: Path, rows: list[dict], columns: list[str]) -> None:
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, columns, extrasaction="ignore")
@@ -52,7 +42,7 @@ def write_csv(path: Path, rows: list[dict], columns: list[str]) -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--include-unverified", action="store_true")
-    ap.add_argument("--cap-hours", type=float, default=config.TARGET_HOURS, help="0 = no cap")
+    ap.add_argument("--cap-hours", type=float, default=config.KEPT_MAX_HOURS, help="0 = no cap")
     ap.add_argument("--no-audio", action="store_true", help="tables only (fast; e.g. to check counts)")
     a = ap.parse_args()
     clips, speakers, videos = [], [], {}
@@ -67,7 +57,7 @@ def main():
                                   JOIN videos v ON v.video_key=s.video_key
                                   WHERE v.speaker_id=? AND s.status='accepted' ORDER BY v.position, s.video_key, s.idx""",
                                (sid,)).fetchall()
-            segs = capped(segs, a.cap_hours * 3600)
+            segs = db.spread(segs, a.cap_hours * 3600)
             cache = {}
             for s in segs:
                 rel = Path("clips") / sid / f"{s['clip_id']}.wav"

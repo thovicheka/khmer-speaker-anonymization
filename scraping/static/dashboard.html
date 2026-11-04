@@ -114,8 +114,8 @@ async function summary() {
   $("#cards").innerHTML =
     card("f", "Women complete", `${s.complete.f} / ${goal.f}`, `${s.speakers.f} being collected`, pct(s.complete.f, goal.f)) +
     card("m", "Men complete", `${s.complete.m} / ${goal.m}`, `${s.speakers.m} being collected`, pct(s.complete.m, goal.m)) +
-    card("", "Speech kept", `${s.accepted_hours.toFixed(1)} h`, `goal ${(goal.f + goal.m) * goal.hours_each} h · ${s.raw_hours.toFixed(1)} h downloaded`,
-         pct(s.accepted_hours, (goal.f + goal.m) * goal.hours_each)) +
+    card("", "Speech kept (used)", `${s.used_hours.toFixed(1)} h`, `${s.accepted_hours.toFixed(1)} h kept, at most ${goal.kept_max} h used per speaker · goal ${(goal.f + goal.m) * goal.hours_each} h · ${s.raw_hours.toFixed(1)} h downloaded (max ${goal.raw_max} h each)`,
+         pct(s.used_hours, (goal.f + goal.m) * goal.hours_each)) +
     card("", "Clips transcribed", `${s.transcribed.toLocaleString()}`, `of ${s.accepted_clips.toLocaleString()} kept clips`, pct(s.transcribed, s.accepted_clips)) +
     card("", "Videos", `${((v.downloaded || 0) + (v.segmented || 0)).toLocaleString()}`, `${v.new || 0} queued · ${v.error || 0} failed · ${v.skipped || 0} skipped`) +
     card("", "Channels decided", `${((c.accepted || 0) + (c.added || 0) + (c.rejected || 0) + (c.too_small || 0))}`,
@@ -134,7 +134,7 @@ async function speakers() {
     <td><b>${esc(r.speaker_id)}</b></td><td class="g ${r.gender}">${r.gender === "f" ? "F" : "M"}</td>
     <td>${r.source_url ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.channel || "channel")}</a>` : esc(r.channel)}</td>
     <td><span class="badge ${r.state}" title="${esc(r.note || "")}">${r.state}</span></td>
-    <td><div>${r.accepted_h.toFixed(2)} / ${goal ? goal.hours_each : 2} h</div><div class="bar ${r.gender}"><i style="width:${pct(r.accepted_h, goal ? goal.hours_each : 2)}%"></i></div></td>
+    <td><div>${r.accepted_h.toFixed(2)} / ${goal ? goal.hours_each : 2} h${r.accepted_h > r.used_h ? ` <span class="mute">(${r.used_h.toFixed(1)} h used)</span>` : ""}</div><div class="bar ${r.gender}"><i style="width:${pct(r.accepted_h, goal ? goal.hours_each : 2)}%"></i></div></td>
     <td>${r.raw_h.toFixed(1)} / ${r.budget_h} h</td>
     <td>${r.videos_done} · ${r.videos_waiting} · ${r.videos_left}</td></tr>`).join("") ||
     `<tr><td colspan=7 class="mute">No speakers yet. The pipeline finds them automatically (python -m scraping.auto).</td></tr>`;
