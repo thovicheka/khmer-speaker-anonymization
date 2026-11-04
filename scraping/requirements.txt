@@ -1,0 +1,26 @@
+# .venvs/scraping  (tested 2026-11-04, macOS Apple M3 Pro, Python 3.12.2; also needs ffmpeg and a JS runtime such as
+# deno for YouTube: `brew install ffmpeg deno`)
+#   python3 -m venv .venvs/scraping && .venvs/scraping/bin/pip install -r scraping/requirements.txt
+# Hetzner lab server (no models, rule 6): install only yt-dlp[default] and run discover + download there.
+# Kali box (12 CPU, no GPU): everything, models on CPU.
+yt-dlp[default]==2026.10.26   # YouTube breaks old releases: `pip install -U "yt-dlp[default]"` when downloads get 403
+torch==2.8.0
+torchaudio==2.8.0
+speechbrain==1.1.1
+qwen-asr==0.0.6               # pins transformers==4.57.6, accelerate==1.12.0
+transformers==4.57.6
+huggingface_hub==0.36.2
+silero-vad==6.2.3
+scikit-learn==1.9.1
+numpy==2.5.3
+scipy==1.18.1
+soundfile==0.14.0
+pyworld==0.3.5               # F0 for the gender check in find_sources
+setuptools==79.0.1          # pyworld 0.3.5 imports pkg_resources
+# dashboard
+fastapi==0.122.0
+uvicorn[standard]==0.38.0
+python-multipart==0.0.20
+# tests
+pytest==9.2.0
+httpx==0.28.1
