@@ -63,6 +63,10 @@ including changes, is kept in the `reviews` table. The admin page's own Accept/R
 `clips.csv` gains `human_reason, human_by, human_at` (teammate names, not speakers: drop these columns before any
 public release).
 
+**Light / dark switch.** Every page (recording, admin, review) has a ☾ / ☀ button in the header. The first visit
+follows the device's own setting; a click flips it and is remembered on that device (`static/theme.js`, `localStorage`
+key `ksa_theme`). The button has no text, so there is nothing to translate.
+
 ## 4. How a take is judged
 1. **Instant** (`app/audio_checks.py`): < 0.8 s or > 30 s, much shorter/longer than the text, peak < -30 dBFS or active RMS
    < -42 dBFS, > 0.2 % clipped samples, < 15 % speech frames, SNR < 8 dB → `retry` with a plain-language reason. Up to
