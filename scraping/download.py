@@ -5,7 +5,8 @@
     python -m scraping.download --dry-run            # show what would be downloaded
 
 Budget per speaker (db.progress): SCRAPE_TARGET_HOURS x SCRAPE_RAW_FACTOR of raw audio until `link` has measured how
-much of it is the speaker, then just enough raw audio for SCRAPE_TARGET_HOURS (never more than 8 x the target).
+much of it is the speaker, then just enough raw audio for SCRAPE_TARGET_HOURS; never more than SCRAPE_RAW_MAX_HOURS
+(3 h, a hard cap: a video that would go over it is skipped for a shorter one, and then the speaker gets no more).
 Speakers that are complete or rejected are skipped. After `link`, run this again: speakers who are short get more.
 Each video -> raw/<platform>/<key>.wav (16 kHz mono) + <key>.json (URL, channel, upload date, licence, ...).
 Light (yt-dlp + ffmpeg, no models): runs on the lab server. ~115 MB per hour of audio.
@@ -103,7 +104,8 @@ def main():
         for spk in a.speaker or speakers:
             p = db.progress(con, spk)
             have, acc = p["raw_h"] * 3600, p["accepted_h"]
-            budget_s = p["budget_h"] * 3600 if a.raw_factor == config.RAW_FACTOR else config.TARGET_HOURS * 3600 * a.raw_factor
+            budget_s = p["budget_h"] * 3600 if a.raw_factor == config.RAW_FACTOR else \
+                min(config.TARGET_HOURS * a.raw_factor, config.RAW_MAX_HOURS) * 3600
             if acc >= config.TARGET_HOURS or con.execute("SELECT verified FROM speakers WHERE speaker_id=?",
                                                          (spk,)).fetchone()[0] == 0:
                 continue
@@ -114,6 +116,8 @@ def main():
             for v in queue:
                 if have >= budget_s and v["position"] >= 0:
                     break
+                if have + (v["duration_s"] or 0) > budget_s and v["position"] >= 0:
+                    continue                       # would go over the cap: try a shorter video
                 if a.max_videos and n >= a.max_videos:
                     break
                 if a.dry_run:

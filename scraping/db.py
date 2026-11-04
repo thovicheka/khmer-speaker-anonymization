@@ -128,7 +128,8 @@ def accepted_hours(con, speaker_id: str) -> float:
 
 def progress(con, speaker_id: str) -> dict:
     """Where one speaker stands. `budget_h` = raw hours we are willing to download: TARGET x RAW_FACTOR until the
-    first videos are linked, then what the measured yield says is needed (+10 %), never more than TARGET x 8."""
+    first videos are linked, then what the measured yield says is needed (+10 %); never more than RAW_MAX_HOURS
+    (hard cap, 3 h). `fits` = videos still to download that fit in what is left of the budget."""
     acc = accepted_hours(con, speaker_id)
     r = con.execute("""SELECT
           COALESCE(SUM(CASE WHEN status IN ('downloaded','segmented') THEN duration_s END), 0) / 3600.0 AS raw_h,
@@ -139,17 +140,20 @@ def progress(con, speaker_id: str) -> dict:
     budget = config.TARGET_HOURS * config.RAW_FACTOR
     if r["seg_h"] > 0 and acc > 0:
         budget = config.TARGET_HOURS / (acc / r["seg_h"]) * 1.1
-    budget = min(budget, config.TARGET_HOURS * 8)
+    budget = min(budget, config.RAW_MAX_HOURS)
+    room_s = (budget - r["raw_h"]) * 3600
+    fits = con.execute("SELECT COUNT(*) FROM videos WHERE speaker_id=? AND status='new' AND COALESCE(duration_s, 0) <= ?",
+                       (speaker_id, room_s)).fetchone()[0] if room_s > 0 else 0
     return {"accepted_h": acc, "raw_h": r["raw_h"], "segmented_h": r["seg_h"], "segmented": r["seg_n"] or 0,
             "unsegmented": r["unseg_n"] or 0, "new": r["new_n"] or 0, "failed": r["bad_n"] or 0,
-            "videos": r["all_n"] or 0, "budget_h": budget}
+            "videos": r["all_n"] or 0, "budget_h": budget, "fits": fits}
 
 
 def speaker_state(p: dict) -> str:
     """complete | enough (1-2 h, nothing left to try) | collecting | dropped-worthy ('short')."""
     if p["accepted_h"] >= config.TARGET_HOURS:
         return "complete"
-    exhausted = p["unsegmented"] == 0 and (p["new"] == 0 or p["raw_h"] >= p["budget_h"])
+    exhausted = p["unsegmented"] == 0 and p.get("fits", 0) == 0    # budget used up, or no remaining video fits it
     if p["segmented"] >= 4 and p["accepted_h"] < 0.05 * p["segmented_h"]:
         return "short"            # 4+ videos and under 5 % is the speaker: wrong voice print or wrong channel
     if exhausted:

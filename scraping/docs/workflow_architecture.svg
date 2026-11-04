@@ -62,7 +62,7 @@
 
     <rect x="686" y="308" width="484" height="88" rx="8" fill="#fff" stroke="#1d4ed8" stroke-width="1.5"/>
     <text x="698" y="330" class="h">Download <tspan class="m" font-weight="400">download.py</tspan></text>
-    <text class="s"><tspan x="698" y="350">up to 4 more videos per speaker still under 2 h, one at a time</tspan><tspan x="698" y="366">+ 5 s pause · 16 kHz mono WAV + where it came from (URL, date, licence)</tspan><tspan x="698" y="382">budget: 6 h raw per speaker, then from the measured yield</tspan></text>
+    <text class="s"><tspan x="698" y="350">up to 4 more videos per speaker still under 2 h, one at a time</tspan><tspan x="698" y="366">+ 5 s pause · 16 kHz mono WAV + where it came from (URL, date, licence)</tspan><tspan x="698" y="382">hard cap: 3 h raw per speaker (a video that would go over is skipped)</tspan></text>
   </g>
   <g>
     <rect x="232" y="460" width="300" height="108" rx="8" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
@@ -75,7 +75,7 @@
 
     <rect x="888" y="460" width="282" height="108" rx="8" fill="#fff" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="5 3"/>
     <text x="900" y="482" class="h" fill="#b91c1c">Drop weak speakers</text>
-    <text class="s"><tspan x="900" y="502">cannot reach 1 h (voice not found,</tspan><tspan x="900" y="518">videos ran out) → dropped;</tspan><tspan x="900" y="534">the finder adds someone new</tspan><tspan x="900" y="550">in their place</tspan></text>
+    <text class="s"><tspan x="900" y="502">3 h raw used (or videos ran out)</tspan><tspan x="900" y="518">and under 1 h kept → dropped;</tspan><tspan x="900" y="534">the finder adds someone new</tspan><tspan x="900" y="550">in their place</tspan></text>
   </g>
   <rect x="232" y="632" width="638" height="76" rx="8" fill="#fff" stroke="#c2410c" stroke-width="1.5"/>
   <text x="244" y="654" class="h">Transcribe <tspan class="m" font-weight="400">transcribe.py</tspan></text>
@@ -177,7 +177,7 @@
     <rect x="856" y="1184" width="288" height="72" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
     <text x="866" y="1204" font-weight="700">scraped.sqlite (the hand-offs)</text><text x="866" y="1222">sources · candidates · videos</text><text x="866" y="1238">segments · speakers · events · snapshots</text>
     <text x="336" y="1282">sources.csv (found speakers) · clips.csv · speakers.csv · videos.csv · auto.log · dashboard_token</text>
-    <text x="336" y="1306">size [estimate]: ~115 MB raw per hour of video; 6 h raw per speaker → ~70 GB for 100 speakers before raw/ is cleaned</text>
+    <text x="336" y="1306">size [estimate]: ~115 MB raw per hour of video; 3 h raw per speaker (hard cap) → ~35 GB for 100 speakers before raw/ is cleaned</text>
     <text x="336" y="1330">pseudonymous IDs only (S0001 …), no real names; a person is removed on request</text>
     <text x="336" y="1354">SQLite in WAL mode: the lanes read and write it at the same time</text>
   </g>
