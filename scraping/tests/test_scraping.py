@@ -376,3 +376,45 @@ def test_processor_never_drops_before_link(mods, monkeypatch, stop_during_segmen
     auto._halt.clear()
     assert drops == [] and "synthetic" not in steps
     assert ("link" in steps) == (not stop_during_segment)
+
+
+def test_speaker_page_lists_every_judged_clip(mods, monkeypatch):
+    """The speaker page: counts per verdict, the 'used' mark is the same pick as transcribe.accepted (KEPT_MAX is
+    36 s in the fixture), filters, video filter, paging, and the page itself needs the token."""
+    config, db, transcribe = mods[0], mods[1], mods[6]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S0001','m')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('S0001-a','S0001','u')")
+        for pos, v in enumerate("ab"):
+            con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, title, position,
+                           duration_s, status) VALUES (?, 'S0001-a', 'S0001', ?, 'youtube', ?, ?, ?, 600, 'segmented')""",
+                        (f"youtube:{v}", f"https://www.youtube.com/watch?v={v}", v, f"video {v}", pos))
+            for i, stt in enumerate(["accepted"] * 3 + ["other_voice", "pending"]):
+                con.execute("""INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s, sim, status)
+                               VALUES (?, ?, ?, ?, ?, 10, ?, ?)""",
+                            (f"{v}{i}", f"youtube:{v}", i, 20 * i, 20 * i + 10, 0.9 - 0.2 * i, stt))
+        want_used = {s["clip_id"] for s in transcribe.accepted(con)}
+    c = TestClient(dashboard.app)
+    assert c.get("/api/speakers/S0001/detail").status_code == 401
+    assert c.get("/speaker/S0001", follow_redirects=False).status_code == 303          # no token: to the login
+    c.cookies.set(dashboard.COOKIE, "t0k")
+    assert "Speaker clips" in c.get("/speaker/S0001").text
+    d = c.get("/api/speakers/S0001/detail").json()
+    assert d["counts"]["accepted"]["n"] == 6 and d["counts"]["other_voice"]["n"] == 2 and d["counts"]["pending"]["n"] == 2
+    assert d["used"]["n"] == 3 and len(d["videos"]) == 2 and d["videos"][0]["kept"] == 3
+    used = c.get("/api/speakers/S0001/all_clips?status=used").json()
+    assert {r["clip_id"] for r in used["rows"]} == want_used == {"a0", "a1", "b0"}
+    assert c.get("/api/speakers/S0001/all_clips?status=all").json()["total"] == 10
+    one = c.get("/api/speakers/S0001/all_clips?status=accepted&video=youtube:b&per=2&page=2").json()
+    assert one["total"] == 3 and one["pages"] == 2 and [r["clip_id"] for r in one["rows"]] == ["b2"]
+    low = c.get("/api/speakers/S0001/all_clips?status=all&sort=sim_low").json()["rows"]
+    assert low[0]["sim"] <= low[-1]["sim"] and low[0]["source_url_at"].endswith("t=80s")
+    assert c.get("/api/speakers/S0001/all_clips?status=bogus").status_code == 400
+    assert c.get("/api/speakers/S9999/detail").status_code == 404
+    with db.connect() as con:
+        con.execute("UPDATE speakers SET verified=0 WHERE speaker_id='S0001'")
+    d = c.get("/api/speakers/S0001/detail").json()
+    assert d["state"] == "rejected" and d["used"]["n"] == 0 and d["counts"]["accepted"]["n"] == 6   # rejected: none used

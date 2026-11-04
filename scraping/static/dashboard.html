@@ -84,7 +84,7 @@ button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--li
       <thead><tr><th>ID</th><th></th><th>Channel</th><th>State</th><th style="width:28%">Speech kept</th><th>Raw / budget</th><th>Videos done · waiting · left</th></tr></thead>
       <tbody id="spk"></tbody>
     </table></div>
-    <div id="detail"></div>
+    <div class="mute" style="margin-top:8px">Click a speaker to open all of their clips in a new tab.</div>
   </section>
   <aside class="side">
     <section class="card sys"><h2>Machine</h2><div id="sys"></div></section>
@@ -99,7 +99,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const pct = (a, b) => Math.max(0, Math.min(100, b ? 100 * a / b : 0));
 const ago = t => { if (!t) return "never"; const s = Math.round((Date.now() - Date.parse(t)) / 1000);
   return s < 60 ? s + " s ago" : s < 3600 ? Math.round(s / 60) + " min ago" : Math.round(s / 3600) + " h ago"; };
-let goal = null, open = null, lastId = 0;
+let goal = null, lastId = 0;
 
 async function api(p) { const r = await fetch(p, {credentials: "same-origin"}); if (r.status === 401) location.reload(); return r.json(); }
 
@@ -131,27 +131,16 @@ async function speakers() {
   const rows = await api("api/speakers");
   $("#spkcount").textContent = `(${rows.length})`;
   $("#spk").innerHTML = rows.map(r => `<tr class="row" data-id="${esc(r.speaker_id)}">
-    <td><b>${esc(r.speaker_id)}</b></td><td class="g ${r.gender}">${r.gender === "f" ? "F" : "M"}</td>
+    <td><a href="speaker/${encodeURIComponent(r.speaker_id)}" target="_blank" rel="noopener"><b>${esc(r.speaker_id)}</b></a></td><td class="g ${r.gender}">${r.gender === "f" ? "F" : "M"}</td>
     <td>${r.source_url ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.channel || "channel")}</a>` : esc(r.channel)}</td>
     <td><span class="badge ${r.state}" title="${esc(r.note || "")}">${r.state}</span></td>
     <td><div>${r.accepted_h.toFixed(2)} / ${goal ? goal.hours_each : 2} h${r.accepted_h > r.used_h ? ` <span class="mute">(${r.used_h.toFixed(1)} h used)</span>` : ""}</div><div class="bar ${r.gender}"><i style="width:${pct(r.accepted_h, goal ? goal.hours_each : 2)}%"></i></div></td>
     <td>${r.raw_h.toFixed(1)} / ${r.budget_h} h</td>
     <td>${r.videos_done} · ${r.videos_waiting} · ${r.videos_left}</td></tr>`).join("") ||
     `<tr><td colspan=7 class="mute">No speakers yet. The pipeline finds them automatically (python -m scraping.auto).</td></tr>`;
-  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => showClips(tr.dataset.id));
-}
-
-async function showClips(id, which = "accepted") {
-  open = id;
-  const clips = await api(`api/speakers/${encodeURIComponent(id)}/clips?n=8&which=${which}`);
-  const other = which === "accepted" ? "other_voice" : "accepted";
-  $("#detail").innerHTML = `<h2 style="margin-top:16px">${esc(id)}: ${which === "accepted" ? "random clips kept as this speaker" : "clips thrown away (other voices)"}
-     <button onclick="showClips('${esc(id)}','${other}')">show ${other === "accepted" ? "kept" : "thrown away"}</button>
-     <button onclick="showClips('${esc(id)}','${which}')">8 more</button></h2>
-    <div class="clips">${clips.map(c => `<div class="clip"><audio controls preload="none" src="api/clip/${encodeURIComponent(c.clip_id)}.wav"></audio>
-      <div>similarity <b>${c.sim == null ? "-" : c.sim.toFixed(2)}</b> · ${c.dur_s.toFixed(1)} s ·
-        <a href="${esc(c.source_url_at)}" target="_blank" rel="noopener">source @ ${Math.floor(c.start_s)} s</a>
-        <div class="mute">${esc(c.transcript_asr || "(not transcribed yet)")}</div></div></div>`).join("") || '<span class="mute">no clips yet</span>'}</div>`;
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = e => {   // whole row opens the speaker's page in a new tab
+    if (!e.target.closest("a")) window.open(`speaker/${encodeURIComponent(tr.dataset.id)}`, "_blank", "noopener");
+  });
 }
 
 async function log() {

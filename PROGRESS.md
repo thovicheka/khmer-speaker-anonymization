@@ -1336,3 +1336,7 @@ FALLBACK_MIN=100000 nohup caffeinate -i systems/b_common/after_lock_of.sh "B4 ru
 - Also on this branch: the 2.5 h kept-cap commit (94a9962), which missed PR #14 because #14 was merged before it was pushed.
 
 - **Bug found at the restart (`task/d19-no-drop-before-link`):** when STOP arrived during `segment`, the processor skipped `link` but still ran `drop_short`. Freshly cut pieces were still 'pending' (not yet voice-matched), so S0024 and S0025 counted as 0.00 h and were dropped (2,165 pieces never matched). Fix: speakers are only judged after a link that finished with exit code 0 (also in `--once`). Both speakers un-dropped in the database (note kept in `review_note` and `events`); the next link run decides for them. S0017 (no speech pieces at all) stays dropped.
+
+## 2026-11-05 (day, later) — collection-scraper: a page per speaker (`task/d20-speaker-page`)
+- Asked by the team leader: clicking a speaker opens a new tab listing all of that speaker's judged audio. New `/speaker/<id>` page (`scraping/static/speaker.html`) + `/api/speakers/<id>/detail` and `/all_clips` (verdict / video filter, 4 sort orders, paging); "used" = the same 2.5 h pick as transcribe/export (none for a rejected speaker). Same token cookie as the dashboard; tailnet only. The old 8-random-clips panel is replaced.
+- Checked live: S0018 (29 videos) 1,105 judged clips, 992 used = 2.50 h; each API call ≈ 70 ms.

@@ -266,6 +266,101 @@ def clips(speaker_id: str, n: int = 8, which: str = "accepted"):
     return [{**dict(r), "source_url_at": url_at(r["url"], r["platform"], r["start_s"])} for r in rows]
 
 
+# ------------------------------------------------------------------ one speaker's page: every judged clip
+
+STATUSES = ("accepted", "other_voice", "distorted", "pending")
+
+
+def _speaker_or_404(con, speaker_id: str):
+    s = con.execute("SELECT * FROM speakers WHERE speaker_id=?", (speaker_id,)).fetchone()
+    if not s:
+        raise HTTPException(404, "no such speaker")
+    return s
+
+
+def _used(con, speaker_id: str) -> dict[str, float]:
+    """The kept clips that go into the dataset (at most SCRAPE_KEPT_MAX_HOURS), the same pick and order as
+    transcribe.accepted and export_manifest. A rejected speaker (verified=0) has none."""
+    if con.execute("SELECT verified FROM speakers WHERE speaker_id=?", (speaker_id,)).fetchone()["verified"] == 0:
+        return {}
+    rows = con.execute("""SELECT s.clip_id, s.video_key, s.dur_s FROM segments s JOIN videos v ON v.video_key=s.video_key
+                          WHERE v.speaker_id=? AND s.status='accepted' ORDER BY v.position, s.video_key, s.idx""",
+                       (speaker_id,)).fetchall()
+    return {r["clip_id"]: r["dur_s"] for r in db.spread(rows, config.KEPT_MAX_HOURS * 3600)}
+
+
+@app.get("/speaker/{speaker_id}", response_class=HTMLResponse)
+def speaker_page(request: Request, speaker_id: str):
+    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
+        return RedirectResponse("../", status_code=303)      # the main page asks for the token
+    return FileResponse(STATIC / "speaker.html")
+
+
+@app.get("/api/speakers/{speaker_id}/detail", dependencies=[Depends(authed)])
+def speaker_detail(speaker_id: str):
+    with db.connect() as con:
+        s = _speaker_or_404(con, speaker_id)
+        p = db.progress(con, speaker_id)
+        counts = {r["status"]: {"n": r["n"], "h": round(r["h"] / 3600, 3)} for r in con.execute(
+            """SELECT s.status, COUNT(*) n, SUM(s.dur_s) h FROM segments s JOIN videos v ON v.video_key=s.video_key
+               WHERE v.speaker_id=? GROUP BY s.status""", (speaker_id,))}
+        used = _used(con, speaker_id)
+        used_h = sum(used.values())
+        videos = [dict(r) for r in con.execute(
+            """SELECT v.video_key, v.title, v.url, v.upload_date, v.duration_s, v.status, v.main_share,
+                      SUM(s.status='accepted') kept, SUM(s.status='other_voice') other,
+                      SUM(s.status='distorted') distorted, SUM(s.status='pending') pending
+               FROM videos v LEFT JOIN segments s ON s.video_key=v.video_key
+               WHERE v.speaker_id=? AND v.status IN ('downloaded','segmented')
+               GROUP BY v.video_key ORDER BY v.position""", (speaker_id,))]
+        src = con.execute("SELECT url FROM sources WHERE speaker_id=? ORDER BY source_id LIMIT 1", (speaker_id,)).fetchone()
+        ch = con.execute("SELECT channel FROM videos WHERE speaker_id=? AND channel IS NOT NULL LIMIT 1",
+                         (speaker_id,)).fetchone()
+        state = "rejected" if s["verified"] == 0 else db.speaker_state(p)
+    return {"speaker_id": speaker_id, "gender": s["gender"], "state": state, "verified": s["verified"],
+            "verified_by": s["verified_by"], "note": s["review_note"], "voice_print": s["method"],
+            "sim_threshold": s["sim_threshold"] or config.SIM_THRESHOLD,
+            "channel": ch["channel"] if ch else None, "source_url": src["url"] if src else None,
+            "raw_h": round(p["raw_h"], 2), "accepted_h": round(p["accepted_h"], 3),
+            "used": {"n": len(used), "h": round(used_h / 3600, 3)}, "kept_max_h": config.KEPT_MAX_HOURS,
+            "counts": counts, "videos": videos}
+
+
+@app.get("/api/speakers/{speaker_id}/all_clips", dependencies=[Depends(authed)])
+def speaker_clips(speaker_id: str, status: str = "accepted", video: str = "", sort: str = "time",
+                  page: int = 1, per: int = 50):
+    """Every judged clip of one speaker, a page at a time. status: accepted | used | other_voice | distorted |
+    pending | all. sort: time (video order, then position in the video) | sim_low | sim_high | long."""
+    if status not in (*STATUSES, "used", "all"):
+        raise HTTPException(400, "status = accepted | used | other_voice | distorted | pending | all")
+    order = {"time": "v.position, s.video_key, s.idx", "sim_low": "s.sim IS NULL, s.sim, s.clip_id",
+             "sim_high": "s.sim DESC, s.clip_id", "long": "s.dur_s DESC, s.clip_id"}.get(sort)
+    if order is None:
+        raise HTTPException(400, "sort = time | sim_low | sim_high | long")
+    per, page = max(1, min(per, 200)), max(page, 1)
+    from scraping.transcribe import url_at
+    with db.connect() as con:
+        _speaker_or_404(con, speaker_id)
+        used = _used(con, speaker_id)
+        where, args = ["v.speaker_id=?"], [speaker_id]
+        if status in STATUSES:
+            where.append("s.status=?"); args.append(status)          # noqa: E702
+        elif status == "used":
+            where.append("s.status='accepted'")
+        if video:
+            where.append("s.video_key=?"); args.append(video)        # noqa: E702
+        q = f"""SELECT s.clip_id, s.video_key, s.idx, s.start_s, s.end_s, s.dur_s, s.sim, s.status, s.rms_dbfs,
+                       s.clip_ratio, s.transcript_asr, s.transcript_human, v.url, v.platform, v.title
+                FROM segments s JOIN videos v ON v.video_key=s.video_key WHERE {' AND '.join(where)} ORDER BY {order}"""
+        rows = con.execute(q, args).fetchall()
+    if status == "used":
+        rows = [r for r in rows if r["clip_id"] in used]
+    chunk = rows[(page - 1) * per: page * per]
+    return {"total": len(rows), "page": page, "per": per, "pages": max(1, -(-len(rows) // per)),
+            "rows": [{**{k: r[k] for k in r.keys() if k not in ("url", "platform")}, "used": r["clip_id"] in used,
+                      "source_url_at": url_at(r["url"], r["platform"], r["start_s"])} for r in chunk]}
+
+
 @app.get("/api/clip/{clip_id}.wav", dependencies=[Depends(authed)])
 def clip_audio(clip_id: str):
     with db.connect() as con:
