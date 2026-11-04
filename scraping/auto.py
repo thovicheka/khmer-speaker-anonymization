@@ -147,9 +147,11 @@ def processor(workers_env: dict) -> None:
                 nap(60)
                 continue
             step(con, "segment", lane=lane, env=workers_env)
-            if not stopped():
-                step(con, "link", lane=lane)
-                step(con, "synthetic", "check", "--apply", lane=lane)   # a voice print that sounds like TTS -> out
+            # only judge speakers after a link that finished: freshly cut pieces are still 'pending' and count as 0 h
+            # (2026-11-05: S0024/S0025 were dropped at 0.00 h when STOP skipped link)
+            if stopped() or step(con, "link", lane=lane) != 0:
+                continue
+            step(con, "synthetic", "check", "--apply", lane=lane)       # a voice print that sounds like TTS -> out
             drop_short(con, counts(con)["states"])
 
 
@@ -216,11 +218,13 @@ def one_round(no_asr: bool, batch: int) -> None:
                 step(con, "find_sources", "search", "--per-query", str(SEARCH_SIZES[0]))
             for args in (("size", "--limit", "40"), ("probe", "--limit", "15"), ("add",)):
                 step(con, "find_sources", *args)
-        for name, args in (("discover", []), ("download", ["--max-videos", "4"]), ("segment", []), ("link", [])):
+        for name, args in (("discover", []), ("download", ["--max-videos", "4"]), ("segment", [])):
             step(con, name, *args)
+        linked = step(con, "link") == 0
         if not no_asr and counts(con)["untranscribed"]:
             step(con, "transcribe", "--limit", str(batch))
-        drop_short(con, counts(con)["states"])
+        if linked:
+            drop_short(con, counts(con)["states"])
         db.snapshot(con)
 
 
