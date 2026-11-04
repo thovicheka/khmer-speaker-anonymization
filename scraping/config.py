@@ -9,7 +9,10 @@ SCRAPE_RAW_FACTOR      download at most TARGET_HOURS x this of raw audio per spe
 SCRAPE_RAW_MAX_HOURS   hard cap on raw audio downloaded per speaker (default 3.0, team leader 2026-11-05): when it is
                        reached the speaker gets no more videos; what was downloaded is processed, and the speaker
                        counts as done with >= SCRAPE_MIN_HOURS kept, or is dropped and replaced with less
+SCRAPE_KEPT_MAX_HOURS  at most this much kept speech per speaker goes into the dataset (default 2.5, team leader
+                       2026-11-05); pieces are taken in turn from every video (db.spread) and only those are transcribed
 SCRAPE_SIM_THRESHOLD   ECAPA cosine to the speaker's voice print needed to keep a segment (default 0.55)
+SCRAPE_AI_VOICE_SIM    cosine to a known TTS voice at which a channel counts as an AI voice (default 0.80, synthetic.py)
 SCRAPE_SLEEP           seconds yt-dlp waits between downloads, to be polite to the site (default 5)
 SCRAPE_WOMEN, SCRAPE_MEN  speakers wanted per gender (default 50 / 50; the team leader's first goal, 2026-11-04)
 SCRAPE_DASHBOARD_TOKEN    password for the progress website (dashboard.py); generated into DATA_DIR if unset
@@ -62,6 +65,7 @@ TARGET_HOURS = float(os.environ.get("SCRAPE_TARGET_HOURS", "2.0"))
 MIN_HOURS = float(os.environ.get("SCRAPE_MIN_HOURS", "1.0"))
 RAW_FACTOR = float(os.environ.get("SCRAPE_RAW_FACTOR", "3.0"))
 RAW_MAX_HOURS = float(os.environ.get("SCRAPE_RAW_MAX_HOURS", "3.0"))   # hard cap per speaker (team leader, 2026-11-05)
+KEPT_MAX_HOURS = float(os.environ.get("SCRAPE_KEPT_MAX_HOURS", "2.5"))  # speech used per speaker (team leader, 2026-11-05)
 SIM_THRESHOLD = float(os.environ.get("SCRAPE_SIM_THRESHOLD", "0.55"))
 SLEEP_S = int(os.environ.get("SCRAPE_SLEEP", "5"))
 WOMEN = int(os.environ.get("SCRAPE_WOMEN", "50"))
@@ -78,6 +82,7 @@ SEG_MAX_S = 15.0
 CLUSTER_DIST = 0.6
 DOMINANT_MIN_SHARE = 0.4    # main voice must hold >= 40 % of the speech, else the video is a group talk and gets no vote
 CLIP_RATIO_MAX = 0.01       # share of samples at full scale above which a segment counts as distorted
+AI_VOICE_SIM = float(os.environ.get("SCRAPE_AI_VOICE_SIM", "0.80"))   # synthetic.py: cosine to a TTS voice
 DUP_THRESHOLD = 0.75        # two speakers whose voice prints are this close may be the same person
 
 

@@ -79,7 +79,7 @@
   </g>
   <rect x="232" y="632" width="638" height="76" rx="8" fill="#fff" stroke="#c2410c" stroke-width="1.5"/>
   <text x="244" y="654" class="h">Transcribe <tspan class="m" font-weight="400">transcribe.py</tspan></text>
-  <text class="s"><tspan x="244" y="674">Qwen3-ASR-0.6B-Khmer, 200 kept pieces per turn, 9 threads when the processor is idle</tspan><tspan x="244" y="690">teammates correct a sample; CER only on human-checked text (the ASR would grade itself)</tspan></text>
+  <text class="s"><tspan x="244" y="674">Qwen3-ASR-0.6B-Khmer on the pieces that will be used (≤ 2.5 h per speaker), 200 per turn, 9 threads</tspan><tspan x="244" y="690">teammates correct a sample; CER only on human-checked text (the ASR would grade itself)</tspan></text>
   <rect x="888" y="632" width="282" height="76" rx="8" fill="#fff" stroke="#be185d" stroke-width="1.5"/>
   <text x="900" y="654" class="h">Team listens (optional)</text>
   <text class="s"><tspan x="900" y="674">review.py: one person? right</tspan><tspan x="900" y="690">gender? adult? remove on request</tspan></text>
@@ -112,7 +112,7 @@
 
   <rect x="1204" y="324" width="372" height="96" rx="12" fill="#f5f5f4" stroke="#57534e" stroke-width="1.5"/>
   <text x="1220" y="350" class="h">Finish: Export <tspan class="m" font-weight="400">export_manifest.py</tspan></text>
-  <text class="s"><tspan x="1220" y="372">when 50 women + 50 men are done: clips</tspan><tspan x="1220" y="388">(≤ 2 h per speaker), clips.csv, speakers.csv,</tspan><tspan x="1220" y="404">videos.csv; then all lanes stop</tspan></text>
+  <text class="s"><tspan x="1220" y="372">when 50 women + 50 men are done: clips</tspan><tspan x="1220" y="388">(≤ 2.5 h per speaker, spread over videos), clips.csv,</tspan><tspan x="1220" y="404">speakers.csv, videos.csv; then all lanes stop</tspan></text>
 
   <rect x="1204" y="438" width="372" height="282" rx="12" fill="#fff" stroke="#44403c" stroke-width="1.5"/>
   <text x="1220" y="464" class="h">CPU budget: 12 threads (i5-13420H)</text>

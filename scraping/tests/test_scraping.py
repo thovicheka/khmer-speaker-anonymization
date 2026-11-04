@@ -16,6 +16,7 @@ def mods(tmp_path, monkeypatch):
     monkeypatch.setenv("SCRAPE_DATA_DIR", str(tmp_path / "scraped"))
     monkeypatch.setenv("SCRAPE_TARGET_HOURS", "0.01")
     monkeypatch.setenv("SCRAPE_MIN_HOURS", "0")
+    monkeypatch.setenv("SCRAPE_KEPT_MAX_HOURS", "0.01")
     for m in [k for k in sys.modules if k.startswith("scraping")]:
         del sys.modules[m]
     from scraping import config, db, discover, download, export_manifest, link, transcribe
@@ -270,7 +271,7 @@ def test_auto_lanes_stop_and_order(mods, monkeypatch):
 
     def fake_step(con, name, *args, lane="auto", env=None):
         calls.append((lane, name, args, env))
-        if len(calls) > 12:
+        if (lane == "finder" and args[:1] == ("probe",)) or len(calls) > 2000:   # lanes race: wait for the finder
             auto.STOP.parent.mkdir(parents=True, exist_ok=True)
             auto.STOP.touch()
         return 0
@@ -281,6 +282,7 @@ def test_auto_lanes_stop_and_order(mods, monkeypatch):
     assert auto.lanes(no_asr=True, batch=10) == 0
     lanes = {c[0] for c in calls}
     assert {"finder", "downloader"} <= lanes
+    assert [c[1:3] for c in calls[:2]] == [("synthetic", ("build",)), ("synthetic", ("check", "--apply"))]
     probe = [c for c in calls if c[1] == "find_sources" and c[2][0] == "probe"]
     assert probe and probe[0][3] == {"SCRAPE_TORCH_THREADS": "2"}
 
@@ -307,3 +309,43 @@ def test_raw_cap_three_hours(mods, monkeypatch):
         con.execute("UPDATE videos SET status='segmented' WHERE video_key='youtube:c'")  # now 2.5 h raw
         p = db.progress(con, "S1")
         assert p["fits"] == 0 and db.speaker_state(p) == "enough"                     # 1.5-h video would exceed 3 h
+
+
+def test_kept_cap_spreads_over_videos(mods):
+    db = mods[1]
+    segs = [{"video_key": v, "idx": i, "dur_s": 10.0} for v in ("a", "b", "c") for i in range(5)]
+    pick = db.spread(segs, 60)                                   # 6 pieces of 10 s
+    assert [(s["video_key"], s["idx"]) for s in pick] == [("a", 0), ("a", 1), ("b", 0), ("b", 1), ("c", 0), ("c", 1)]
+    assert len(db.spread(segs, 0)) == 15 and db.spread([], 60) == []
+    assert len(db.spread(segs[:2], 60)) == 2                     # fewer than the cap: all of them
+
+
+def test_ai_voice_check(mods):
+    """A voice print close to a known TTS voice is rejected (speaker and waiting channel); a far one is kept;
+    a channel name with AI/TTS as its own word counts, 'Thai' does not. Fake reference voices, no network."""
+    config, db = mods[0], mods[1]
+    from scraping import synthetic
+    rng = np.random.default_rng(3)
+    tts, real = voices(rng, 2, rng.normal(size=192), spread=0.0)[0], fs_unit(rng.normal(size=192))
+    synthetic.REF_DIR.mkdir(parents=True, exist_ok=True)
+    np.savez(synthetic.REF_FILE, names=np.array(["edge-Fake"]), vecs=tts[None])
+    synthetic.refs.cache_clear()
+    near = fs_unit(tts + 0.05 * rng.normal(size=192))
+    assert synthetic.is_ai(near) and synthetic.is_ai(real) is None
+    assert synthetic.ai_name("រឿងភាគចិន AI") and synthetic.ai_name("Khmer TTS story")
+    assert not synthetic.ai_name("Thai food Khmer") and not synthetic.ai_name(None)
+    with db.connect() as con:
+        for sid, c in (("S1", near), ("S2", real)):
+            con.execute("INSERT INTO speakers (speaker_id, gender, centroid) VALUES (?, 'f', ?)", (sid, c.tobytes()))
+        for cid, name, c in (("c1", "Drama", near), ("c2", "Teacher", real), ("c3", "Story AI", real)):
+            con.execute("INSERT INTO candidates (channel_id, channel, channel_url, status, centroid) "
+                        "VALUES (?, ?, 'u', 'accepted', ?)", (cid, name, c.tobytes()))
+        assert {w for w, _ in synthetic.check(con, apply=False)} == {"S1", "Drama", "Story AI"}
+        assert con.execute("SELECT COUNT(*) FROM speakers WHERE verified=0").fetchone()[0] == 0   # dry run
+        synthetic.check(con, apply=True)
+        assert [r[0] for r in con.execute("SELECT speaker_id FROM speakers WHERE verified=0")] == ["S1"]
+        st = dict(con.execute("SELECT channel_id, status FROM candidates").fetchall())
+        assert st == {"c1": "rejected", "c2": "accepted", "c3": "rejected"}
+        n = con.execute("SELECT COUNT(*) FROM events WHERE speaker_id='S1'").fetchone()[0]
+        synthetic.check(con, apply=True)                     # second run: S1 is already marked, no new event
+        assert con.execute("SELECT COUNT(*) FROM events WHERE speaker_id='S1'").fetchone()[0] == n == 1

@@ -13,7 +13,8 @@ finding and downloading wait on the internet, and the internet sat idle while th
   downloader  list new sources' videos, download up to 4 more videos per speaker who is still short. Network only,
               one video at a time with the polite pause (SCRAPE_SLEEP).
   processor   as soon as videos are downloaded: segment (several videos at once, config.worker_count) -> link ->
-              drop speakers who cannot reach SCRAPE_MIN_HOURS (they are replaced by the finder).
+              reject AI (TTS) voices (synthetic.py) -> drop speakers who cannot reach SCRAPE_MIN_HOURS (they are
+              replaced by the finder).
   transcriber Qwen3-ASR on new kept pieces, only while the processor has nothing waiting (the CPU goes to finding
               voices first).
 
@@ -148,6 +149,7 @@ def processor(workers_env: dict) -> None:
             step(con, "segment", lane=lane, env=workers_env)
             if not stopped():
                 step(con, "link", lane=lane)
+                step(con, "synthetic", "check", "--apply", lane=lane)   # a voice print that sounds like TTS -> out
             drop_short(con, counts(con)["states"])
 
 
@@ -173,6 +175,9 @@ def lanes(no_asr: bool, batch: int) -> int:
     with db.connect() as con:
         db.say(con, "auto", f"started: goal {config.WOMEN} women + {config.MEN} men, {config.TARGET_HOURS} h each; "
                             f"lanes: {', '.join(t.name for t in threads)} (side by side)")
+        if not (config.DATA_DIR / "tts_refs" / "refs.npz").exists():
+            step(con, "synthetic", "build")    # once, before the lanes, so two lanes never build it together
+        step(con, "synthetic", "check", "--apply")
         for t in threads:
             t.start()
         last = 0.0

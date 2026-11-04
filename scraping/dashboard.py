@@ -79,10 +79,12 @@ def summary():
         last = con.execute("SELECT at, message FROM events WHERE step='auto' ORDER BY id DESC LIMIT 1").fetchone()
         latest = con.execute("SELECT at FROM events ORDER BY id DESC LIMIT 1").fetchone()
         return {
-            "goal": {"f": config.WOMEN, "m": config.MEN, "hours_each": config.TARGET_HOURS, "min_hours": config.MIN_HOURS},
+            "goal": {"f": config.WOMEN, "m": config.MEN, "hours_each": config.TARGET_HOURS, "min_hours": config.MIN_HOURS,
+                     "kept_max": config.KEPT_MAX_HOURS, "raw_max": config.RAW_MAX_HOURS},
             "speakers": {g: sum(1 for s in active if s["gender"] == g) for g in "fm"},
             "complete": done, "dropped": sum(1 for s in spk if s["verified"] == 0),
             "accepted_hours": round(sum(db.accepted_hours(con, s["speaker_id"]) for s in active), 2),
+            "used_hours": round(sum(db.used_hours(db.accepted_hours(con, s["speaker_id"])) for s in active), 2),
             "transcribed": con.execute("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NOT NULL"
                                        ).fetchone()[0],
             "accepted_clips": con.execute("SELECT COUNT(*) FROM segments WHERE status='accepted'").fetchone()[0],
@@ -227,7 +229,8 @@ def speakers():
             out.append({"speaker_id": s["speaker_id"], "gender": s["gender"], "state": state,
                         "verified": s["verified"], "note": s["review_note"], "voice_print": s["method"],
                         "channel": ch["channel"] if ch else None, "source_url": src["url"] if src else None,
-                        "accepted_h": round(p["accepted_h"], 3), "raw_h": round(p["raw_h"], 2),
+                        "accepted_h": round(p["accepted_h"], 3), "used_h": round(db.used_hours(p["accepted_h"]), 3),
+                        "raw_h": round(p["raw_h"], 2),
                         "budget_h": round(p["budget_h"], 1), "videos_done": p["segmented"],
                         "videos_waiting": p["unsegmented"], "videos_left": p["new"],
                         "last": dict(last) if last else None})
