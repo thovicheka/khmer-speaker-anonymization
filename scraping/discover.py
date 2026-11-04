@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -22,7 +23,20 @@ sys.path.insert(0, str(REPO))
 from scraping import config, db  # noqa: E402
 
 # the venv's yt-dlp (pinned in requirements.txt): YouTube breaks old releases every few months, `pip install -U yt-dlp`
-YTDLP = [sys.executable, "-m", "yt_dlp"]
+def _js_runtime_args() -> list[str]:
+    """YouTube needs a JavaScript runtime. yt-dlp looks only for deno by default; on the Kali box there is node
+    (under nvm, not on systemd's PATH), so pass its full path. Override with SCRAPE_JS_RUNTIMES, e.g. 'node:/usr/bin/node'."""
+    import shutil
+    v = os.environ.get("SCRAPE_JS_RUNTIMES")
+    if v:
+        return ["--js-runtimes", v]
+    if shutil.which("deno"):
+        return []
+    node = shutil.which("node")
+    return ["--js-runtimes", f"node:{node}"] if node else []
+
+
+YTDLP = [sys.executable, "-m", "yt_dlp", *_js_runtime_args()]
 COLUMNS = ["source_id", "speaker_id", "gender", "url", "cc_only", "max_videos",
            "enroll_url", "enroll_start_s", "enroll_end_s", "notes"]
 

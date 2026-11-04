@@ -166,3 +166,29 @@ def test_find_sources_add_respects_quota(mods):
     rows = list(csv.DictReader(config.SOURCES_CSV.open(encoding="utf-8")))
     assert [r["speaker_id"] for r in rows] == ["S0001", "S0002", "S0003"]
     assert rows[1]["url"] == "https://www.youtube.com/channel/UC0/videos"
+
+
+def test_dashboard_snapshot_funnel_system(mods, monkeypatch):
+    config, db = mods[0], mods[1]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    monkeypatch.setattr(dashboard, "_procs", lambda: ["scraping.auto", "scraping.download --max-videos 4"])
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S0001','f')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('S0001-a','S0001','u')")
+        con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, duration_s, status)
+                       VALUES ('youtube:a','S0001-a','S0001','u','youtube','a',3600,'segmented')""")
+        con.execute("""INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s, status)
+                       VALUES ('c1','youtube:a',0,0,36,36,'accepted')""")
+        db.snapshot(con)
+        snap = dict(con.execute("SELECT * FROM snapshots").fetchone())
+    assert snap["f"] == 1 and snap["m"] == 0 and abs(snap["accepted_h"] - 0.01) < 1e-6 and snap["raw_h"] == 1.0
+    c = TestClient(dashboard.app)
+    assert c.get("/api/funnel").status_code == 401
+    c.cookies.set(dashboard.COOKIE, "t0k")
+    f = c.get("/api/funnel").json()
+    assert f["link"]["kept"] == 1 and f["download"]["raw h"] == 1.0
+    s = c.get("/api/system").json()
+    assert s["loop_running"] is True and s["current_step"] == "download" and s["steps"][0] == "find_sources" and s["cpus"] >= 1
+    assert len(c.get("/api/history").json()) == 1

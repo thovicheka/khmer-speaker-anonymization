@@ -79,6 +79,11 @@ CREATE TABLE IF NOT EXISTS events (       -- what the pipeline is doing, shown l
   at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
   step TEXT NOT NULL, speaker_id TEXT, message TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS snapshots (    -- totals after each step of auto.py, for the dashboard's chart
+  at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  f INTEGER, m INTEGER, f_done INTEGER, m_done INTEGER,
+  accepted_h REAL, raw_h REAL, videos INTEGER, channels_checked INTEGER
+);
 CREATE INDEX IF NOT EXISTS videos_speaker ON videos(speaker_id, status, position);
 CREATE INDEX IF NOT EXISTS segments_video ON segments(video_key, idx);
 CREATE INDEX IF NOT EXISTS segments_status ON segments(status);
@@ -150,3 +155,22 @@ def speaker_state(p: dict) -> str:
     if exhausted:
         return "enough" if p["accepted_h"] >= config.MIN_HOURS else "short"
     return "collecting"
+
+
+def snapshot(con) -> None:
+    """Write today's totals (active speakers only) into `snapshots`; auto.py calls it after every step."""
+    spk = con.execute("SELECT speaker_id, gender FROM speakers WHERE COALESCE(verified, 1)=1").fetchall()
+    done = {"f": 0, "m": 0}
+    acc = 0.0
+    for r in spk:
+        p = progress(con, r["speaker_id"])
+        acc += p["accepted_h"]
+        if speaker_state(p) in ("complete", "enough"):
+            done[r["gender"]] += 1
+    raw = con.execute("SELECT COALESCE(SUM(duration_s),0)/3600.0 FROM videos WHERE status IN ('downloaded','segmented')"
+                      ).fetchone()[0]
+    vids = con.execute("SELECT COUNT(*) FROM videos WHERE status IN ('downloaded','segmented')").fetchone()[0]
+    ch = con.execute("SELECT COUNT(*) FROM candidates WHERE checked_at IS NOT NULL").fetchone()[0]
+    con.execute("INSERT INTO snapshots (f, m, f_done, m_done, accepted_h, raw_h, videos, channels_checked) "
+                "VALUES (?,?,?,?,?,?,?,?)", (sum(r["gender"] == "f" for r in spk), sum(r["gender"] == "m" for r in spk),
+                                             done["f"], done["m"], round(acc, 4), round(raw, 4), vids, ch))
