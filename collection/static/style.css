@@ -1,5 +1,12 @@
 :root { --bg:#fafaf7; --fg:#1b1b1b; --muted:#666; --card:#fff; --line:#ddd; --accent:#1f6f8b; --ok:#2e7d32; --warn:#b26a00; --bad:#c62828; }
-@media (prefers-color-scheme: dark) { :root { --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; } }
+/* Light by default; dark follows the device setting unless the person picked a theme with the header button
+   (theme.js sets <html data-theme="light|dark"> and remembers it on this device). */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; }
+.theme-btn { padding:6px 10px; font-size:1.05em; line-height:1; margin-left:8px; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans Khmer","Noto Sans",system-ui,sans-serif; line-height:1.5; }
 header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); }

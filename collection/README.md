@@ -63,6 +63,10 @@ including changes, is kept in the `reviews` table. The admin page's own Accept/R
 `clips.csv` gains `human_reason, human_by, human_at` (teammate names, not speakers: drop these columns before any
 public release).
 
+**Light / dark switch.** Every page (recording, admin, review) has a ☾ / ☀ button in the header. The first visit
+follows the device's own setting; a click flips it and is remembered on that device (`static/theme.js`, `localStorage`
+key `ksa_theme`). The button has no text, so there is nothing to translate.
+
 ## 4. How a take is judged
 1. **Instant** (`app/audio_checks.py`): < 0.8 s or > 30 s, much shorter/longer than the text, peak < -30 dBFS or active RMS
    < -42 dBFS, > 0.2 % clipped samples, < 15 % speech frames, SNR < 8 dB → `retry` with a plain-language reason. Up to
@@ -79,15 +83,17 @@ At ~4 s per sentence, 2 h ≈ 1,800 sentences per speaker. **Different text for 
 sentences, which nobody can write or check.** A pool of ~20,000 checked sentences (each read by ~18 people) is the
 realistic design; load it with `import_sentences.py` (CSV `sentence_id,text`, ≤ 200 characters, must contain Khmer).
 
-**Pool v1 (loaded 2026-11-04): 3,720 sentences, about 6.4 h of reading per person**, built by `scripts/build_pool.py`
-from OpenSLR 42 prompts (2,794, CC BY-SA 4.0) and FLORES-200 Khmer dev + devtest (926, CC BY-SA 4.0). Left out:
-lines with Latin letters, digits or symbols (no single way to read them, and they break the CER check), > 200 or < 15
-letters, duplicates. Source files and the CSV are on Kali in `/srv/storage/ksa-data/text_sources/` (not in git). Enough
-for every speaker to reach the target, but each sentence will be read by ~100 people, not ~18: the larger pool
-(e.g. cleaned Khmer Wikipedia) is still to do. OpenSLR 42 text keeps its word-by-word spaces (CER ignores spaces);
-**a native speaker should read a sample of both sources** for odd or hard sentences, and odd ones can be switched off
-(`active=0`) without losing takes. The admin page shows *sentences_left* per speaker (red below 100). When a speaker
-runs out, the end screen now says "come back in a few days" instead of "you reached the target".
+**Pool v2 (loaded 2026-11-04): 4,265 sentences, at most 80 letters (mean 45), about 5.3 h of reading per person**,
+built by `scripts/build_pool.py` from OpenSLR 42 prompts (CC BY-SA 4.0) and FLORES-200 Khmer dev + devtest (CC BY-SA 4.0).
+Sentences longer than 80 letters (letters = characters without spaces) are cut at their spaces into pieces of about
+57 letters (the length the team leader asked for), IDs `<id>-p1`, `-p2`, …; one that cannot be cut is dropped. Also left
+out: Latin letters, digits or symbols (no single way to read them; they break the CER check), < 15 letters, duplicates.
+The long v1 sentences are switched off (`active=0`), not deleted. Source files and both CSVs are on Kali in
+`/srv/storage/ksa-data/text_sources/` (not in git). Each sentence will be read by ~85 people, not ~18: a larger pool
+(e.g. cleaned Khmer Wikipedia) is still to do. **A native speaker should read a sample**, especially the cut pieces
+(`-p` IDs), which can end mid-phrase; bad ones can be switched off without losing takes. The admin page shows
+*sentences_left* per speaker (red below 100). When a speaker runs out, the end screen now says "come back in a few
+days" instead of "you reached the target".
 
 ## 6. Sizes
 | | per speaker (2 h) | 200 speakers |
@@ -101,4 +107,4 @@ runs out, the end screen now says "come back in a few days" instead of "you reac
 - [ ] Put the team contact in `index.html` (`#contact-line`).
 - [ ] Advisor's written OK on the consent form as shown on the site (the draft protocol is dated 2026-10-07).
 - [ ] HTTPS tunnel up; test on an iPhone (Safari) and an Android phone; check a take in `/admin.html` and listen to it.
-- [x] Sentence pool v1 loaded (3,720); [ ] native sample check of pool v1; [ ] larger pool; `.env` set; systemd units installed; `backup.sh` in crontab; `rclone` configured.
+- [x] Sentence pool v2 loaded (4,265, ≤ 80 letters); [ ] native sample check of pool v1; [ ] larger pool; `.env` set; systemd units installed; `backup.sh` in crontab; `rclone` configured.
