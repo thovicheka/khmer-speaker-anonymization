@@ -95,6 +95,118 @@ def summary():
         }
 
 
+STEPS = ["find_sources", "discover", "download", "segment", "link", "transcribe", "review", "export_manifest"]
+
+
+def _procs() -> list[str]:
+    """Command lines of this user's running `python -m scraping.*` processes (read from /proc; Linux only)."""
+    out = []
+    for d in Path("/proc").glob("[0-9]*"):
+        try:
+            cmd = (d / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        args = [a.decode(errors="replace") for a in cmd if a]
+        if "-m" in args:
+            i = args.index("-m")
+            if i + 1 < len(args) and args[i + 1].startswith("scraping."):
+                out.append(" ".join(args[i + 1:]))
+    return out
+
+
+def _dir_gb(path: Path) -> float:
+    total = 0
+    if path.exists():
+        for f in path.rglob("*"):
+            try:
+                if f.is_file():
+                    total += f.stat().st_size
+            except OSError:
+                pass
+    return round(total / 1e9, 2)
+
+
+_size_cache: dict = {"at": 0.0, "val": {}}
+
+
+@app.get("/api/system", dependencies=[Depends(authed)])
+def system():
+    """Is the loop alive, which step runs now, and how busy is the machine."""
+    import shutil
+    import time
+    procs = _procs()
+    loop = any(p.startswith("scraping.auto") for p in procs)
+    now = next((p for p in procs if not p.startswith("scraping.auto") and not p.startswith("scraping.dashboard")), None)
+    mem = {}
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            k, v = line.split(":", 1)
+            mem[k] = int(v.split()[0]) / 1e6          # kB -> GB
+    except OSError:
+        pass
+    du = shutil.disk_usage(config.DATA_DIR if config.DATA_DIR.exists() else REPO)
+    if time.time() - _size_cache["at"] > 120:          # walking raw/ is slow: at most every 2 min
+        _size_cache["val"] = {d: _dir_gb(config.DATA_DIR / d) for d in ("raw", "emb", "clips")}
+        _size_cache["at"] = time.time()
+    with db.connect() as con:
+        r = con.execute("SELECT at, message FROM events WHERE step='auto' AND message LIKE 'running:%' "
+                        "ORDER BY id DESC LIMIT 1").fetchone()
+    return {"loop_running": loop, "current": now, "current_step": now.split()[0].split(".")[1] if now else None,
+            "step_started": dict(r) if r else None, "steps": STEPS,
+            "load": [round(x, 2) for x in os.getloadavg()], "cpus": os.cpu_count(),
+            "mem_used_gb": round(mem.get("MemTotal", 0) - mem.get("MemAvailable", 0), 1),
+            "mem_total_gb": round(mem.get("MemTotal", 0), 1),
+            "disk_free_gb": round(du.free / 1e9, 1), "disk_total_gb": round(du.total / 1e9, 1),
+            "data_gb": _size_cache["val"]}
+
+
+@app.get("/api/history", dependencies=[Depends(authed)])
+def history(points: int = 300):
+    """Snapshots written by auto.py after each step, thinned to at most `points` rows for the chart."""
+    with db.connect() as con:
+        rows = [dict(r) for r in con.execute("SELECT * FROM snapshots ORDER BY at").fetchall()]
+    if len(rows) > points:
+        k = len(rows) / points
+        rows = [rows[int(i * k)] for i in range(points)] + [rows[-1]]
+    return rows
+
+
+@app.get("/api/funnel", dependencies=[Depends(authed)])
+def funnel():
+    """How much has passed each step, from channels found to transcribed clips."""
+    with db.connect() as con:
+        one = lambda q: con.execute(q).fetchone()[0] or 0  # noqa: E731
+        return {
+            "find_sources": {"found": one("SELECT COUNT(*) FROM candidates"),
+                             "checked": one("SELECT COUNT(*) FROM candidates WHERE checked_at IS NOT NULL"),
+                             "good": one("SELECT COUNT(*) FROM candidates WHERE status IN ('accepted','added')")},
+            "discover": {"videos listed": one("SELECT COUNT(*) FROM videos"),
+                         "skipped": one("SELECT COUNT(*) FROM videos WHERE status='skipped'")},
+            "download": {"downloaded": one("SELECT COUNT(*) FROM videos WHERE status IN ('downloaded','segmented')"),
+                         "raw h": round(one("SELECT SUM(duration_s) FROM videos WHERE status IN ('downloaded','segmented')")
+                                        / 3600, 1),
+                         "failed": one("SELECT COUNT(*) FROM videos WHERE status='error'")},
+            "segment": {"videos cut": one("SELECT COUNT(*) FROM videos WHERE status='segmented'"),
+                        "pieces": one("SELECT COUNT(*) FROM segments")},
+            "link": {"kept": one("SELECT COUNT(*) FROM segments WHERE status='accepted'"),
+                     "other voice": one("SELECT COUNT(*) FROM segments WHERE status='other_voice'"),
+                     "waiting": one("SELECT COUNT(*) FROM segments WHERE status='pending'")},
+            "transcribe": {"done": one("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NOT NULL"),
+                           "human": one("SELECT COUNT(*) FROM segments WHERE transcript_human IS NOT NULL")},
+            "review": {"verified": one("SELECT COUNT(*) FROM speakers WHERE verified=1 AND verified_by<>'auto'"),
+                       "dropped": one("SELECT COUNT(*) FROM speakers WHERE verified=0")},
+            "export_manifest": {"exported clips": _count_csv(config.DATA_DIR / "clips.csv")},
+        }
+
+
+def _count_csv(p: Path) -> int:
+    try:
+        with p.open(encoding="utf-8") as f:
+            return max(sum(1 for _ in f) - 1, 0)
+    except OSError:
+        return 0
+
+
 @app.get("/api/speakers", dependencies=[Depends(authed)])
 def speakers():
     out = []

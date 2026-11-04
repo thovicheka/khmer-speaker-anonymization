@@ -40,6 +40,7 @@ def step(con, name: str, *args: str) -> int:
     p = subprocess.run([sys.executable, "-m", f"scraping.{name}", *args], cwd=REPO)
     if p.returncode != 0:
         db.say(con, "auto", f"{name} exited with code {p.returncode}; continuing")
+    db.snapshot(con)
     return p.returncode
 
 
@@ -83,6 +84,7 @@ def main():
     level = 0
     with db.connect() as con:
         db.say(con, "auto", f"started: goal {config.WOMEN} women + {config.MEN} men, {config.TARGET_HOURS} h each")
+        db.snapshot(con)
         rnd = 0
         while not stopped():
             rnd += 1

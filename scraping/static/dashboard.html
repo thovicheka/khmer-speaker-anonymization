@@ -8,7 +8,7 @@
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--f:#c2410c;--m:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#ecebe6}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--f:#fb923c;--m:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}
 header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 h1{font-size:18px;margin:0}
 h2{font-size:15px;margin:0 0 10px}
@@ -42,16 +42,41 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--line) 4
 a{color:var(--m)}
 button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .side{display:grid;gap:16px;align-content:start}
+.pill{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid currentColor;font-weight:600}
+.pill.on{color:var(--ok)}.pill.off{color:var(--bad)}
+.pipe{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+@media (max-width:1000px){.pipe{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative;min-width:0}
+.st .n{font-size:11px;color:var(--mute)}.st b{display:block;font-size:13px;margin-bottom:4px}
+.st .kv{font-size:12px;font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;gap:6px}
+.st .kv span:first-child{color:var(--mute)}
+.st.run{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 30%,transparent)}
+.st.run b::after{content:" · running";font-size:11px;color:var(--ok);animation:p 1.4s infinite}
+.chart{grid-column:1/-1}
+.chart svg{width:100%;height:auto;display:block}
+.chart .axis{stroke:var(--line)}.chart text{fill:var(--mute);font-size:11px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.sys .kv{display:flex;justify-content:space-between;padding:3px 0;font-variant-numeric:tabular-nums}
+.sys .kv span:first-child{color:var(--mute)}
 </style>
 </head>
 <body>
 <header>
   <h1>Khmer scraping: live progress</h1>
   <div class="live"><span class="dot" id="dot"></span><span id="activity" class="mute">loading…</span></div>
+  <span class="pill" id="loop">…</span>
   <span class="mute" id="updated"></span>
 </header>
 <main>
   <section class="cards" id="cards"></section>
+  <section class="pipe" id="pipe"></section>
+  <section class="card chart"><h2>Progress over time</h2>
+    <div class="legend"><span><i style="background:var(--ok)"></i>speech kept (h)</span>
+      <span><i style="background:var(--mute)"></i>audio downloaded (h)</span>
+      <span><i style="background:var(--f)"></i>women done</span><span><i style="background:var(--m)"></i>men done</span></div>
+    <div id="chart"><span class="mute">no history yet: the loop writes a point after every step</span></div></section>
   <section class="card">
     <h2>Speakers <span class="mute" id="spkcount"></span></h2>
     <div class="wrap"><table>
@@ -61,6 +86,7 @@ button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--li
     <div id="detail"></div>
   </section>
   <aside class="side">
+    <section class="card sys"><h2>Machine</h2><div id="sys"></div></section>
     <section class="card"><h2>Live log</h2><div id="log"></div></section>
     <section class="card"><h2>Channels checked</h2><div class="wrap"><table>
       <thead><tr><th>Channel</th><th>Result</th></tr></thead><tbody id="cand"></tbody></table></div></section>
@@ -131,7 +157,7 @@ async function log() {
   const ev = await api("api/events?limit=150");
   if (ev.length && ev[0].id === lastId) return;
   lastId = ev.length ? ev[0].id : 0;
-  $("#log").innerHTML = ev.map(e => `<div><span class="t">${esc(e.at.slice(11, 19))}</span> <span class="s">${esc(e.step)}</span>
+  $("#log").innerHTML = ev.map(e => `<div><span class="t">${esc(new Date(e.at).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false}))}</span> <span class="s">${esc(e.step)}</span>
     ${e.speaker_id ? `<b>${esc(e.speaker_id)}</b> ` : ""}${esc(e.message)}</div>`).join("") || '<span class="mute">nothing yet</span>';
 }
 
@@ -144,7 +170,50 @@ async function cands() {
     '<tr><td colspan=2 class="mute">none yet</td></tr>';
 }
 
-async function tick() { try { await summary(); await Promise.all([speakers(), log(), cands()]); } catch (e) { $("#activity").textContent = "cannot reach the server: " + e; } }
+const LABEL = {find_sources: "1 Find speakers", discover: "2 List videos", download: "3 Download", segment: "4 Cut speech",
+  link: "5 Find the voice", transcribe: "6 Transcribe", review: "7 Listen (team)", export_manifest: "8 Export"};
+async function pipe() {
+  const [f, sys] = await Promise.all([api("api/funnel"), api("api/system")]);
+  $("#pipe").innerHTML = sys.steps.map(k => `<div class="st ${sys.current_step === k ? "run" : ""}"><b>${LABEL[k]}</b>
+    ${Object.entries(f[k] || {}).map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><span>${Number(b).toLocaleString()}</span></div>`).join("")}</div>`).join("");
+  const L = $("#loop");
+  L.className = "pill " + (sys.loop_running ? "on" : "off");
+  L.textContent = sys.loop_running ? (sys.current ? "loop running: " + sys.current_step : "loop running: waiting") : "loop not running";
+  L.title = sys.current || "";
+  const d = sys.data_gb || {};
+  const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
+  $("#sys").innerHTML =
+    kv("now running", esc(sys.current || "nothing")) +
+    kv("step started", sys.step_started ? ago(sys.step_started.at) : "-") +
+    kv("CPU load (1/5/15 min)", `${sys.load.join(" / ")} of ${sys.cpus}`) +
+    kv("memory", `${sys.mem_used_gb} / ${sys.mem_total_gb} GB`) +
+    kv("disk free", `${sys.disk_free_gb} of ${sys.disk_total_gb} GB`) +
+    kv("raw · voice prints · clips", `${d.raw ?? "-"} · ${d.emb ?? "-"} · ${d.clips ?? "-"} GB`);
+}
+
+async function chart() {
+  const h = await api("api/history");
+  if (h.length < 2) return;
+  const W = 900, H = 220, P = {l: 40, r: 40, t: 10, b: 24};
+  const t = h.map(r => Date.parse(r.at)), t0 = t[0], t1 = Math.max(t[t.length - 1], t0 + 1);
+  const yh = Math.max(1, ...h.map(r => r.raw_h), ...h.map(r => r.accepted_h));
+  const ys = Math.max(1, ...h.map(r => Math.max(r.f_done, r.m_done)), goal ? Math.max(goal.f, goal.m) / 5 : 1);
+  const X = v => P.l + (W - P.l - P.r) * (v - t0) / (t1 - t0);
+  const Yh = v => H - P.b - (H - P.t - P.b) * v / yh, Ys = v => H - P.b - (H - P.t - P.b) * v / ys;
+  const line = (k, Y, c, w = 2) => `<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"
+     points="${h.map((r, i) => X(t[i]).toFixed(1) + "," + Y(r[k]).toFixed(1)).join(" ")}"/>`;
+  const fmt = v => new Date(v).toLocaleString([], {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"});
+  $("#chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+    <line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${H - P.b}" y2="${H - P.b}"/>
+    <line class="axis" x1="${P.l}" x2="${W - P.r}" y1="${P.t}" y2="${P.t}" stroke-dasharray="3 4"/>
+    <text x="${P.l - 6}" y="${P.t + 10}" text-anchor="end">${yh.toFixed(1)} h</text>
+    <text x="${W - P.r + 6}" y="${P.t + 10}">${ys} spk</text>
+    <text x="${P.l}" y="${H - 6}">${fmt(t0)}</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end">${fmt(t1)}</text>
+    ${line("raw_h", Yh, "var(--mute)", 1.5)}${line("accepted_h", Yh, "var(--ok)", 2.5)}
+    ${line("f_done", Ys, "var(--f)")}${line("m_done", Ys, "var(--m)")}</svg>`;
+}
+
+async function tick() { try { await summary(); await Promise.all([speakers(), log(), cands(), pipe(), chart()]); } catch (e) { $("#activity").textContent = "cannot reach the server: " + e; } }
 tick(); setInterval(tick, 5000);
 </script>
 </body>
