@@ -111,6 +111,7 @@ def main():
         elif a.sheet_in:
             print(f"{sheet_in(con, a.sheet_in, a.by)} human transcripts saved")
         else:
+            config.use_cpus()
             todo = [s for s in accepted(con, a.speaker) if s["transcript_asr"] is None]
             print(f"{run_asr(con, todo[: a.limit or None])} segments transcribed")
 

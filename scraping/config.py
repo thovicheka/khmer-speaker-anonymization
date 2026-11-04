@@ -10,6 +10,9 @@ SCRAPE_SIM_THRESHOLD   ECAPA cosine to the speaker's voice print needed to keep 
 SCRAPE_SLEEP           seconds yt-dlp waits between downloads, to be polite to the site (default 5)
 SCRAPE_WOMEN, SCRAPE_MEN  speakers wanted per gender (default 50 / 50; the team leader's first goal, 2026-11-04)
 SCRAPE_DASHBOARD_TOKEN    password for the progress website (dashboard.py); generated into DATA_DIR if unset
+SCRAPE_WORKERS         videos processed at the same time by segment.py (default 0 = automatic from free cores and RAM)
+SCRAPE_KEEP_CPUS       cores always left free for the recording site and the system (default 3)
+SCRAPE_KEEP_RAM_GB     RAM always left free; no new video starts below it (default 3)
 """
 from __future__ import annotations
 
@@ -69,3 +72,41 @@ CLUSTER_DIST = 0.6
 DOMINANT_MIN_SHARE = 0.4    # main voice must hold >= 40 % of the speech, else the video is a group talk and gets no vote
 CLIP_RATIO_MAX = 0.01       # share of samples at full scale above which a segment counts as distorted
 DUP_THRESHOLD = 0.75        # two speakers whose voice prints are this close may be the same person
+
+
+# ---- how much of the machine the pipeline may use (the Kali box is shared with the recording site) ----
+WORKERS = int(os.environ.get("SCRAPE_WORKERS", "0"))
+KEEP_CPUS = int(os.environ.get("SCRAPE_KEEP_CPUS", "3"))
+KEEP_RAM_GB = float(os.environ.get("SCRAPE_KEEP_RAM_GB", "3"))
+WORKER_RAM_GB = 1.5        # measured ~1 GB per segment worker on a 95-min video; 3-h videos need more [estimate]
+
+
+def mem_available_gb() -> float:
+    """MemAvailable from /proc/meminfo (Linux); a large number elsewhere so nothing blocks on the Mac."""
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) / 1e6
+    except OSError:
+        pass
+    return 1e9
+
+
+def worker_count() -> int:
+    """SCRAPE_WORKERS if set, else as many as the free cores and free RAM allow, keeping the reserve."""
+    if WORKERS > 0:
+        return WORKERS
+    by_cpu = (os.cpu_count() or 1) - KEEP_CPUS
+    by_ram = int((mem_available_gb() - KEEP_RAM_GB) // WORKER_RAM_GB)
+    return max(1, min(by_cpu, by_ram, 8))
+
+
+def use_cpus() -> int:
+    """Cap torch's threads for one big model (ASR, language ID) at all cores minus SCRAPE_KEEP_CPUS."""
+    n = max(1, (os.cpu_count() or 1) - KEEP_CPUS)
+    try:
+        import torch
+        torch.set_num_threads(n)
+    except ImportError:
+        pass
+    return n

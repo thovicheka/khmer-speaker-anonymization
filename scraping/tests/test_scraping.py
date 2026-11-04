@@ -192,3 +192,39 @@ def test_dashboard_snapshot_funnel_system(mods, monkeypatch):
     s = c.get("/api/system").json()
     assert s["loop_running"] is True and s["current_step"] == "download" and s["steps"][0] == "find_sources" and s["cpus"] >= 1
     assert len(c.get("/api/history").json()) == 1
+
+
+def test_worker_count_respects_reserve(mods, monkeypatch):
+    config = mods[0]
+    monkeypatch.setattr(config, "WORKERS", 0)
+    monkeypatch.setattr(config.os, "cpu_count", lambda: 12)
+    monkeypatch.setattr(config, "mem_available_gb", lambda: 12.0)
+    assert config.worker_count() == 6                       # RAM: (12 - 3) // 1.5 = 6; CPU would allow 9
+    monkeypatch.setattr(config, "mem_available_gb", lambda: 3.5)
+    assert config.worker_count() == 1                       # never below one
+    monkeypatch.setattr(config, "WORKERS", 4)
+    assert config.worker_count() == 4                       # SCRAPE_WORKERS wins
+
+
+def test_segment_compute_then_store(mods, monkeypatch, tmp_path):
+    """Workers compute, the main process stores: rows, speech seconds and the voice-print file (fake VAD and ECAPA)."""
+    config, db = mods[0], mods[1]
+    from scraping import segment
+    from shared.io import save_audio
+    rng = np.random.default_rng(0)
+    fake = lambda wav: [(0, 16000 * 3), (16000 * 4, 16000 * 9)]  # noqa: E731
+    monkeypatch.setattr(segment, "speech_regions", fake)
+    monkeypatch.setattr(segment, "embed", lambda p: voices(rng, len(p), np.zeros(192)))
+    with db.connect() as con:
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('S1-a','S1','u')")
+        for k in ("a", "b"):
+            (config.DATA_DIR / "raw").mkdir(parents=True, exist_ok=True)
+            save_audio(config.DATA_DIR / "raw" / f"{k}.wav", 0.1 * rng.normal(size=16000 * 10).astype(np.float32))
+            con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, duration_s,
+                           status, wav_path) VALUES (?,?,?,?,?,?,?,?,?)""",
+                        (f"youtube:{k}", "S1-a", "S1", "u", "youtube", k, 10, "downloaded", f"raw/{k}.wav"))
+        v = con.execute("SELECT * FROM videos WHERE video_key='youtube:a'").fetchone()
+        n, speech = segment.store(con, v, *segment.compute(v["wav_path"]))
+        assert n == 2 and abs(speech - 8.0) < 1e-6
+        assert con.execute("SELECT COUNT(*) FROM segments").fetchone()[0] == 2
+        assert (config.EMB_DIR / "youtube_a.npy").exists()
