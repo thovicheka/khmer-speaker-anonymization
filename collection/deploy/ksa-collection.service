@@ -7,7 +7,6 @@ After=network.target
 [Service]
 User=ksa
 WorkingDirectory=/home/ksa/khmer-speaker-anonymization
-EnvironmentFile=/home/ksa/khmer-speaker-anonymization/.env
 ExecStart=/home/ksa/khmer-speaker-anonymization/.venvs/collection/bin/uvicorn collection.app.main:app --host 127.0.0.1 --port 8765 --proxy-headers --forwarded-allow-ips=127.0.0.1
 Restart=always
 RestartSec=3

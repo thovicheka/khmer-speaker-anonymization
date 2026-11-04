@@ -6,7 +6,6 @@ After=network.target
 [Service]
 User=ksa
 WorkingDirectory=/home/ksa/khmer-speaker-anonymization
-EnvironmentFile=/home/ksa/khmer-speaker-anonymization/.env
 ExecStart=/home/ksa/khmer-speaker-anonymization/.venvs/eval/bin/python -m collection.worker.qc_worker --sleep 15
 Restart=always
 RestartSec=10

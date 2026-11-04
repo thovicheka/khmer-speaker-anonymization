@@ -1,0 +1,4 @@
+source_id,speaker_id,gender,url,cc_only,max_videos,enroll_url,enroll_start_s,enroll_end_s,notes
+S0001-a,S0001,f,https://www.youtube.com/@SOME_CHANNEL/videos,0,40,,,,one-host vlog; replace with a real channel
+S0002-a,S0002,m,https://www.youtube.com/playlist?list=SOME_PLAYLIST,0,,https://www.youtube.com/watch?v=SOME_VIDEO,65,140,two hosts: enrolment = 65-140 s where only he talks
+S0002-b,S0002,m,https://www.tiktok.com/@SOME_ACCOUNT,0,60,,,,same man on TikTok: same speaker_id

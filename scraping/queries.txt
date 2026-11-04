@@ -1,0 +1,60 @@
+# YouTube searches used by find_sources.py to find Khmer channels where one person talks a lot.
+# One query per line; lines starting with # are ignored. Add topics freely: more topics = more different people.
+# Topics are chosen for long, talk-heavy videos (podcasts, lessons, stories, talks), with some aimed at women speakers.
+ផតខាស
+ផតខាសខ្មែរ
+Khmer podcast
+វ្លុក
+វ្លុកខ្មែរ
+Cambodian vlog
+មេរៀន
+មេរៀនគណិតវិទ្យា
+មេរៀនរូបវិទ្យា
+មេរៀនគីមីវិទ្យា
+មេរៀនជីវវិទ្យា
+មេរៀនប្រវត្តិវិទ្យា
+មេរៀនភាសាខ្មែរ
+រៀនភាសាអង់គ្លេស
+រៀនភាសាចិន
+វគ្គសិក្សា
+ការបង្រៀន
+គ្រូបង្រៀន
+ការអភិវឌ្ឍខ្លួនឯង
+ចិត្តវិទ្យា
+សៀវភៅជាសំឡេង
+អានសៀវភៅ
+Khmer audiobook
+រឿងនិទាន
+និទានរឿង
+រឿងខ្មោច
+រឿងពិត
+ធម្មទេសនា
+ព្រះធម៌
+ធ្វើម្ហូប
+របៀបធ្វើម្ហូប
+ព័ត៌មាន
+វិភាគព័ត៌មាន
+ប្រវត្តិសាស្ត្រខ្មែរ
+ដំណើរកម្សាន្ត
+កសិកម្ម
+គន្លឹះសុខភាព
+សុខភាព
+អាជីវកម្ម
+ហិរញ្ញវត្ថុ
+ការរកលុយ
+ទីផ្សារអនឡាញ
+បច្ចេកវិទ្យា
+រៀនកូដ
+ការណែនាំទូរស័ព្ទ
+កីឡា
+បាល់ទាត់
+ហ្គេម
+ស្នេហា
+ជីវិត
+សម្ភាសន៍
+ច្បាប់
+គ្រូស្រី
+ផតខាស ស្ត្រី
+វ្លុកនារី
+ការថែរក្សាសម្ផស្ស
+ម្តាយ និង កូន

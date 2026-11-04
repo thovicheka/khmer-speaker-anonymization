@@ -1,0 +1,168 @@
+"""Tests for the scraping pipeline without network, models or real voices (fake listings, random embeddings)."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+
+
+@pytest.fixture()
+def mods(tmp_path, monkeypatch):
+    monkeypatch.setenv("SCRAPE_DATA_DIR", str(tmp_path / "scraped"))
+    monkeypatch.setenv("SCRAPE_TARGET_HOURS", "0.01")
+    monkeypatch.setenv("SCRAPE_MIN_HOURS", "0")
+    for m in [k for k in sys.modules if k.startswith("scraping")]:
+        del sys.modules[m]
+    from scraping import config, db, discover, download, export_manifest, link, transcribe
+    return config, db, discover, download, export_manifest, link, transcribe
+
+
+def voices(rng, n, center, spread=0.15):
+    x = center + spread * rng.normal(size=(n, 192))
+    return (x / np.linalg.norm(x, axis=1, keepdims=True)).astype(np.float32)
+
+
+def test_read_sources(mods):
+    discover = mods[2]
+    rows = [
+        {"source_id": "a", "speaker_id": "S1", "gender": "F", "url": "u1", "max_videos": "5"},
+        {"source_id": "b", "speaker_id": "S1", "gender": "m", "url": "u2"},                     # gender clash
+        {"source_id": "a", "speaker_id": "S2", "gender": "m", "url": "u3"},                     # duplicate id
+        {"source_id": "c", "speaker_id": "S3", "gender": "x", "url": "u4"},                     # bad gender
+        {"source_id": "d", "speaker_id": "S4", "gender": "m", "url": "u5", "enroll_url": "v", "enroll_start_s": "3",
+         "enroll_end_s": "8"},                                                                  # enrolment < 10 s
+        {"source_id": "e", "speaker_id": "S5", "gender": "m", "url": "u6", "cc_only": "yes"},
+        {"source_id": "", "url": ""},                                                           # blank line
+    ]
+    ok, errors = discover.read_sources(rows)
+    assert [r["source_id"] for r in ok] == ["a", "e"]
+    assert ok[0]["gender"] == "f" and ok[0]["max_videos"] == 5 and ok[1]["cc_only"] == 1
+    assert len(errors) == 4
+
+
+def test_flatten_channel_tabs_and_shorts(mods):
+    discover = mods[2]
+    tabs = {"https://yt/@c/videos": {"entries": [{"id": "v1", "ie_key": "Youtube", "url": "https://yt/watch?v=v1"},
+                                                 {"id": "v2", "ie_key": "Youtube", "url": "https://yt/watch?v=v2"}]}}
+    root = {"entries": [{"_type": "url", "ie_key": "YoutubeTab", "url": "https://yt/@c/videos"},
+                        {"_type": "url", "ie_key": "YoutubeTab", "url": "https://yt/@c/shorts"}, None]}
+    got = discover.flatten(root, fetch=tabs.__getitem__)
+    assert [e["id"] for e in got] == ["v1", "v2"]
+    assert discover.flatten({"id": "solo", "extractor_key": "TikTok"}) == [{"id": "solo", "extractor_key": "TikTok"}]
+    row = discover.video_row({"id": "abc", "ie_key": "Youtube", "url": "abc", "duration": 90})
+    assert row["video_key"] == "youtube:abc" and row["url"] == "https://www.youtube.com/watch?v=abc"
+    assert discover.skip_reason(row).startswith("too short")
+
+
+def test_match_filter_and_url_at(mods):
+    download, transcribe = mods[3], mods[6]
+    assert "creative commons" in download.match_filter(True) and "license" not in download.match_filter(False)
+    assert transcribe.url_at("https://www.youtube.com/watch?v=x", "youtube", 61.9) == "https://www.youtube.com/watch?v=x&t=61s"
+    assert transcribe.url_at("https://tiktok.com/v/1", "tiktok", 5) == "https://tiktok.com/v/1"
+
+
+def test_main_voice_and_centroids(mods):
+    link = mods[5]
+    rng = np.random.default_rng(0)
+    host, guest = rng.normal(size=192), rng.normal(size=192)
+    emb = np.concatenate([voices(rng, 30, host), voices(rng, 10, guest)])
+    labels, main, share = link.main_voice(emb, np.full(40, 5.0))
+    assert share == pytest.approx(0.75) and (labels[:30] == main).all() and (labels[30:] != main).all()
+    host_u = host / np.linalg.norm(host)
+    c, n = link.auto_centroid([link.unit(voices(rng, 5, host).mean(0)) for _ in range(4)]
+                              + [link.unit(voices(rng, 5, guest).mean(0))])
+    assert n == 4 and c @ host_u > 0.9
+    st = link.assign(emb @ c, np.zeros(40, bool), 0.55)
+    assert (st[:30] == "accepted").all() and (st[30:] == "other_voice").all()
+    e = link.enroll_centroid(emb, np.arange(40) * 5.0, np.arange(40) * 5.0 + 4, (150.0, 200.0))
+    assert e @ (guest / np.linalg.norm(guest)) > 0.9
+
+
+def test_link_and_export_end_to_end(mods, tmp_path):
+    config, db, _, _, export_manifest, link, _ = mods
+    rng = np.random.default_rng(1)
+    host, other = rng.normal(size=192), rng.normal(size=192)
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S1','f'), ('S2','f')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('a','S1','u'), ('b','S2','u2')")
+        config.EMB_DIR.mkdir(parents=True)
+        for k in range(3):
+            key = f"youtube:v{k}"
+            con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, position, status,
+                           channel, license) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                        (key, "a", "S1", f"https://www.youtube.com/watch?v=v{k}", "youtube", f"v{k}", k, "segmented",
+                         "chan", None))
+            emb = np.concatenate([voices(rng, 8, host), voices(rng, 2, other)])
+            np.save(config.EMB_DIR / f"{db.safe_key(key)}.npy", emb)
+            con.executemany("INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s, status) VALUES (?,?,?,?,?,?,?)",
+                            [(f"{db.safe_key(key)}_{i:05d}", key, i, 5.0 * i, 5.0 * i + 4, 4.0,
+                              "distorted" if i == 0 else "pending") for i in range(10)])
+        # S2 = the same voice under a second ID: must be reported as a duplicate
+        con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, position, status)
+                       VALUES ('youtube:w','b','S2','https://www.youtube.com/watch?v=w','youtube','w',0,'segmented')""")
+        np.save(config.EMB_DIR / "youtube_w.npy", voices(rng, 4, host))
+        con.executemany("INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s) VALUES (?,?,?,?,?,?)",
+                        [(f"youtube_w_{i:05d}", "youtube:w", i, 5.0 * i, 5.0 * i + 4, 4.0) for i in range(4)])
+        for spk in con.execute("SELECT * FROM speakers").fetchall():
+            link.link_speaker(con, spk)
+        counts = dict(con.execute("""SELECT status, COUNT(*) FROM segments WHERE video_key LIKE 'youtube:v%'
+                                     GROUP BY status""").fetchall())
+        assert counts == {"accepted": 21, "other_voice": 6, "distorted": 3}
+        assert [p[:2] for p in link.duplicate_pairs(con)] == [("S1", "S2")]
+        con.execute("UPDATE speakers SET verified=1, verified_by='t' WHERE speaker_id='S1'")
+    sys.argv = ["x", "--no-audio"]
+    export_manifest.main()
+    import csv
+    rows = list(csv.DictReader((config.DATA_DIR / "clips.csv").open(encoding="utf-8")))
+    assert len(rows) == 9          # cap 0.01 h = 36 s = 9 clips of 4 s; unverified S2 left out
+    assert rows[0]["source_url_at"].startswith("https://www.youtube.com/watch?v=v0&t=")
+    assert {r["speaker_id"] for r in rows} == {"S1"} and rows[0]["gender"] == "f"
+
+
+def test_find_sources_rules(mods, tmp_path):
+    config, db = mods[0], mods[1]
+    from scraping import find_sources as fs
+    assert fs.khmer_share(["ផតខាស EP1", "Math lesson", "មេរៀន 2 | Grade 12"]) == pytest.approx(2 / 3)
+    assert fs.sample_videos(list("abcdefg")) == ["a", "d", "g"]
+    assert fs.next_ids({"S0002", "S0010", "X"}, 2) == ["S0011", "S0012"]
+    rng = np.random.default_rng(2)
+    host = rng.normal(size=192)
+    c = lambda: fs_unit(voices(rng, 6, host).mean(0))  # noqa: E731
+    good = [{"share": 0.8, "centroid": c(), "km": [True] * 6, "f0": 210.0} for _ in range(3)]
+    assert fs.judge(good, [])["gender"] == "f"
+    assert fs.judge([{**v, "f0": 120.0} for v in good], [])["gender"] == "m"
+    assert "unclear" in fs.judge([{**v, "f0": 178.0} for v in good], [])["reason"]
+    assert "child" in fs.judge([{**v, "f0": 320.0} for v in good], [])["reason"]
+    assert "Khmer" in fs.judge([{**v, "km": [False] * 6} for v in good], [])["reason"]
+    assert "main voice" in fs.judge([{**v, "share": 0.3} for v in good], [])["reason"]
+    assert "same voice" in fs.judge(good, [("S0001", fs_unit(host))])["reason"]
+
+
+def fs_unit(x):
+    return (x / np.linalg.norm(x)).astype(np.float32)
+
+
+def test_find_sources_add_respects_quota(mods):
+    config, db = mods[0], mods[1]
+    from scraping import find_sources as fs
+    config.SOURCES_CSV.parent.mkdir(parents=True, exist_ok=True)
+    config.SOURCES_CSV.write_text(",".join(fs.COLUMNS) + "\nS0001-a,S0001,f,https://www.youtube.com/@x/videos,0,,,,,\n",
+                                  encoding="utf-8")
+    with db.connect() as con:
+        for i, g in enumerate("ffm"):
+            con.execute("""INSERT INTO candidates (channel_id, channel, channel_url, found_by, status, gender, f0_median,
+                           khmer_lid, main_share, eligible_hours) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                        (f"UC{i}", f"c{i}", f"https://www.youtube.com/channel/UC{i}", "q", "accepted", g, 200.0, 1.0,
+                         0.8, 10.0 - i))
+        fs.add(con, women=2, men=5)
+        added = con.execute("SELECT channel_id, speaker_id FROM candidates WHERE status='added' ORDER BY channel_id").fetchall()
+    assert [tuple(r) for r in added] == [("UC0", "S0002"), ("UC2", "S0003")]   # only 1 more woman was needed
+    import csv
+    rows = list(csv.DictReader(config.SOURCES_CSV.open(encoding="utf-8")))
+    assert [r["speaker_id"] for r in rows] == ["S0001", "S0002", "S0003"]
+    assert rows[1]["url"] == "https://www.youtube.com/channel/UC0/videos"

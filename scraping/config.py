@@ -1,0 +1,53 @@
+"""Settings for the scraping pipeline. Everything comes from environment variables (or `.env`, lab rule 4).
+
+SCRAPE_DATA_DIR        where raw audio, embeddings, clips and the DB live      (default <repo>/data/scraped_v1)
+SCRAPE_SOURCES         the team's source list (CSV, see sources.example.csv)    (default <DATA_DIR>/sources.csv)
+SCRAPE_TARGET_HOURS    accepted audio wanted per speaker                        (default 2.0)
+SCRAPE_MIN_HOURS       a speaker below this is left out of the export           (default 1.0)
+SCRAPE_RAW_FACTOR      download at most TARGET_HOURS x this of raw audio per speaker before `link` measures the yield
+                       (default 3.0: vlogs with music and guests keep roughly a third to two thirds)
+SCRAPE_SIM_THRESHOLD   ECAPA cosine to the speaker's voice print needed to keep a segment (default 0.55)
+SCRAPE_SLEEP           seconds yt-dlp waits between downloads, to be polite to the site (default 5)
+SCRAPE_WOMEN, SCRAPE_MEN  speakers wanted per gender (default 50 / 50; the team leader's first goal, 2026-11-04)
+SCRAPE_DASHBOARD_TOKEN    password for the progress website (dashboard.py); generated into DATA_DIR if unset
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+
+
+def _env_path(name: str, default: Path) -> Path:
+    v = os.environ.get(name)
+    return Path(v).expanduser().resolve() if v else default
+
+
+DATA_DIR = _env_path("SCRAPE_DATA_DIR", REPO / "data" / "scraped_v1")
+SOURCES_CSV = _env_path("SCRAPE_SOURCES", DATA_DIR / "sources.csv")   # next to the data: auto mode edits it
+RAW_DIR = DATA_DIR / "raw"          # <platform>/<id>.wav + <id>.info.json (yt-dlp's metadata = the provenance)
+EMB_DIR = DATA_DIR / "emb"          # <video_key>.npy, one ECAPA row per segment
+CLIPS_DIR = DATA_DIR / "clips"      # written by export_manifest: <speaker_id>/<clip_id>.wav
+REVIEW_DIR = DATA_DIR / "review"    # listening pages for teammates
+DB_PATH = DATA_DIR / "scraped.sqlite"
+
+TARGET_HOURS = float(os.environ.get("SCRAPE_TARGET_HOURS", "2.0"))
+MIN_HOURS = float(os.environ.get("SCRAPE_MIN_HOURS", "1.0"))
+RAW_FACTOR = float(os.environ.get("SCRAPE_RAW_FACTOR", "3.0"))
+SIM_THRESHOLD = float(os.environ.get("SCRAPE_SIM_THRESHOLD", "0.55"))
+SLEEP_S = int(os.environ.get("SCRAPE_SLEEP", "5"))
+WOMEN = int(os.environ.get("SCRAPE_WOMEN", "50"))
+MEN = int(os.environ.get("SCRAPE_MEN", "50"))
+
+# videos outside this length are skipped at discovery (Shorts are too short to cluster; 3 h+ streams are mostly chat)
+MIN_VIDEO_S = 120
+MAX_VIDEO_S = 3 * 3600
+# segments: Silero VAD regions cut to this range (a typical corpus utterance)
+SEG_MIN_S = 2.0
+SEG_MAX_S = 15.0
+# per-video clustering (cosine distance, average linkage); the biggest cluster by speech time is the video's main voice
+CLUSTER_DIST = 0.6
+DOMINANT_MIN_SHARE = 0.4    # main voice must hold >= 40 % of the speech, else the video is a group talk and gets no vote
+CLIP_RATIO_MAX = 0.01       # share of samples at full scale above which a segment counts as distorted
+DUP_THRESHOLD = 0.75        # two speakers whose voice prints are this close may be the same person

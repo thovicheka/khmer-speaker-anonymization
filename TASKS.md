@@ -115,7 +115,7 @@ Higher EER = more privacy (50% = attacker guessing). Lower CER = content kept. H
 ## 2a. AGENT-D: Data (role 1)
 
 **Read first:** `research/04` (inventory + role map §F), `shared/sets/README.md`, `shared/sets/roles.csv`, `research/02` §§ data/ethics, `research/03` (Khmer-specific problems).
-**Rule:** only openly licensed data (CC-BY, CC-BY-SA, CC0, or a licence that allows research use + redistribution of derived audio) or recordings with written consent. **No scraping** of YouTube/Facebook/TikTok voices: this is a voice-privacy thesis. Never edit a frozen set (§0.10); build a new version instead.
+**Rule:** only openly licensed data (CC-BY, CC-BY-SA, CC0, or a licence that allows research use + redistribution of derived audio) or recordings with written consent. **Scraping** of public videos is allowed only through `scraping/` and its rules (advisor approval reported by the team leader, 2026-11-04; `scraping/README.md`): audio private, publish only URLs + timestamps + pseudonymous IDs, removal on request, keep `scraped_v1` apart from consented recordings in every table. Never edit a frozen set (§0.10); build a new version instead.
 **Deliverable:** `research/07_data_chapter.md`: a thesis-ready data chapter (datasets, licences, speaker counts, roles, splits, leakage checks, known label problems, ethics), with links and **[verify]** tags.
 
 | ID | Task | Pri | Status | Result |
