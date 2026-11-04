@@ -178,7 +178,8 @@ def funnel():
         one = lambda q: con.execute(q).fetchone()[0] or 0  # noqa: E731
         return {
             "find_sources": {"found": one("SELECT COUNT(*) FROM candidates"),
-                             "checked": one("SELECT COUNT(*) FROM candidates WHERE checked_at IS NOT NULL"),
+                             "sized": one("SELECT COUNT(*) FROM candidates WHERE status<>'new'"),
+                             "listened": one("SELECT COUNT(*) FROM candidates WHERE khmer_lid IS NOT NULL OR status IN ('accepted','added')"),
                              "good": one("SELECT COUNT(*) FROM candidates WHERE status IN ('accepted','added')")},
             "discover": {"videos listed": one("SELECT COUNT(*) FROM videos"),
                          "skipped": one("SELECT COUNT(*) FROM videos WHERE status='skipped'")},
