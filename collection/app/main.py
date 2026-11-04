@@ -52,6 +52,24 @@ def require_admin(request: Request, x_admin_token: str = Header(default="")):
         raise HTTPException(403, "admin token required")
 
 
+def _token_hash(tok: str) -> str:
+    return hashlib.sha256(tok.encode()).hexdigest()
+
+
+def current_reviewer(request: Request, x_reviewer_token: str = Header(default="")) -> str:
+    """A teammate's own review key -> their name. The admin token also works and reviews as "admin"."""
+    tok = x_reviewer_token or request.query_params.get("token", "")
+    if not tok:
+        raise HTTPException(401, "review key required")
+    if secrets.compare_digest(tok, config.admin_token()):
+        return "admin"
+    with db.connect() as con:
+        r = con.execute("SELECT name FROM reviewers WHERE token_hash=? AND active=1", (_token_hash(tok),)).fetchone()
+    if r is None:
+        raise HTTPException(401, "unknown or disabled review key")
+    return r["name"]
+
+
 # ------------------------------------------------------------------ models
 
 class Consent(BaseModel):
@@ -89,11 +107,27 @@ class SpeakerEdit(BaseModel):
     target_minutes: float | None = Field(default=None, ge=1, le=600)
     admin_note: str | None = Field(default=None, max_length=1000)
     withdrawn: bool | None = None          # true = withdraw (hide), false = restore
+    review_assignee: str | None = Field(default=None, max_length=40)   # reviewer name; "" = nobody
 
 
 class ClipReview(BaseModel):
     human_status: str | None = Field(default=None, pattern="^(accepted|rejected)$")   # null clears the human verdict
     human_note: str | None = Field(default=None, max_length=500)
+
+
+class NewReviewer(BaseModel):
+    name: str = Field(min_length=1, max_length=40, pattern="^[A-Za-z0-9 ._-]+$")
+
+
+class ReviewerEdit(BaseModel):
+    active: bool | None = None
+    new_key: bool = False                   # true = issue a new key (the old one stops working)
+
+
+class Verdict(BaseModel):
+    verdict: str | None = Field(default=None, pattern="^(accepted|rejected)$")   # null = back to automatic
+    reason: str | None = Field(default=None, max_length=40)
+    note: str | None = Field(default=None, max_length=500)
 
 
 class Login(BaseModel):
@@ -202,6 +236,13 @@ async def upload_clip(code: str = Depends(current_speaker), file: UploadFile = F
 
 # ------------------------------------------------------------------ routes: admin
 
+def _wav(row):
+    f = config.DATA_DIR / row["path"] if row is not None else None
+    if f is None or not f.is_file():
+        raise HTTPException(404, "audio file not found")
+    return FileResponse(f, media_type="audio/wav")
+
+
 @app.get("/admin/stats", dependencies=[Depends(require_admin)])
 def stats():
     with db.connect() as con:
@@ -212,16 +253,14 @@ def stats():
 def clip_audio(clip_id: int):
     with db.connect() as con:
         r = con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()
-    if r is None:
-        raise HTTPException(404)
-    return FileResponse(config.DATA_DIR / r["path"], media_type="audio/wav")
+    return _wav(r)
 
 
 @app.get("/admin/speakers/{code}", dependencies=[Depends(require_admin)])
 def speaker_detail(code: str):
     with db.connect() as con:
         row = con.execute("""SELECT code,gender,age_band,region,first_language,device,target_seconds,admin_note,withdrawn_at,
-                                    created_at,consent_version,consent_at,c_anon_demo,c_orig_demo,c_listening,c_open_release
+                                    review_assignee,created_at,consent_version,consent_at,c_anon_demo,c_orig_demo,c_listening,c_open_release
                              FROM speakers WHERE code=?""", (code,)).fetchone()
         if row is None:
             raise HTTPException(404, "unknown speaker")
@@ -232,7 +271,7 @@ def speaker_detail(code: str):
 def speaker_clips(code: str):
     with db.connect() as con:
         rows = con.execute(f"""SELECT c.id,c.sentence_id,s.text,c.take,c.duration_s,c.auto_status,c.auto_reasons,
-                                     c.qc_status,c.qc_cer,c.qc_hyp,c.human_status,c.human_note,{db.COUNTS} AS counts,c.created_at
+                                     c.qc_status,c.qc_cer,c.qc_hyp,c.human_status,c.human_reason,c.human_by,c.human_at,c.human_note,{db.COUNTS} AS counts,c.created_at
                               FROM clips c JOIN sentences s ON s.sentence_id=c.sentence_id
                               WHERE c.code=? ORDER BY c.id DESC""", (code,)).fetchall()
     return [dict(r) for r in rows]
@@ -248,6 +287,8 @@ def edit_speaker(code: str, body: SpeakerEdit):
     for k, v in changes.items():
         if k == "target_minutes":
             sets.append("target_seconds=?"); vals.append(float(v) * 60)
+        elif k == "review_assignee":
+            sets.append("review_assignee=?"); vals.append(v.strip() or None)
         elif k == "withdrawn":
             sets.append("withdrawn_at=" + ("strftime('%Y-%m-%dT%H:%M:%SZ','now')" if v else "NULL"))
         else:
@@ -282,7 +323,7 @@ def review_clip(clip_id: int, body: ClipReview):
     with db.connect() as con:
         if con.execute("SELECT 1 FROM clips WHERE id=?", (clip_id,)).fetchone() is None:
             raise HTTPException(404, "unknown clip")
-        con.execute("UPDATE clips SET human_status=?, human_note=? WHERE id=?", (body.human_status, body.human_note, clip_id))
+        db.set_verdict(con, clip_id, "admin", body.human_status, None, body.human_note)
         code = con.execute("SELECT code FROM clips WHERE id=?", (clip_id,)).fetchone()["code"]
         db.log_admin(con, "review_clip", str(clip_id), body.model_dump())
         return {"clip_id": clip_id, "human_status": body.human_status, "progress": db.speaker_progress(con, code)}
@@ -301,6 +342,130 @@ def withdraw(code: str):
         con.execute("UPDATE speakers SET withdrawn_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE code=?", (code,))
         con.execute("DELETE FROM sessions WHERE code=?", (code,))
     return {"ok": True}
+
+
+# ------------------------------------------------------------------ routes: reviewer logins (admin only)
+
+@app.get("/admin/reviewers", dependencies=[Depends(require_admin)])
+def list_reviewers():
+    with db.connect() as con:
+        return db.review_overview(con)["reviewers"]
+
+
+@app.post("/admin/reviewers", dependencies=[Depends(require_admin)])
+def add_reviewer(body: NewReviewer):
+    """Make a review key for one teammate. The key is returned once; only its hash is stored."""
+    name, key = body.name.strip(), secrets.token_urlsafe(18)
+    if name.lower() == "admin":
+        raise HTTPException(400, "that name is reserved")
+    with db.connect() as con:
+        if con.execute("SELECT 1 FROM reviewers WHERE name=?", (name,)).fetchone():
+            raise HTTPException(409, "a reviewer with that name exists")
+        con.execute("INSERT INTO reviewers(name, token_hash) VALUES (?,?)", (name, _token_hash(key)))
+        db.log_admin(con, "add_reviewer", name, {})
+    return {"name": name, "key": key}
+
+
+@app.patch("/admin/reviewers/{name}", dependencies=[Depends(require_admin)])
+def edit_reviewer(name: str, body: ReviewerEdit):
+    """Disable / enable a reviewer, or give them a new key. Their past verdicts are kept either way."""
+    out = {"name": name}
+    with db.connect() as con:
+        if con.execute("SELECT 1 FROM reviewers WHERE name=?", (name,)).fetchone() is None:
+            raise HTTPException(404, "unknown reviewer")
+        if body.active is not None:
+            con.execute("UPDATE reviewers SET active=? WHERE name=?", (int(body.active), name))
+            out["active"] = body.active
+        if body.new_key:
+            key = secrets.token_urlsafe(18)
+            con.execute("UPDATE reviewers SET token_hash=? WHERE name=?", (_token_hash(key), name))
+            out["key"] = key
+        db.log_admin(con, "edit_reviewer", name, body.model_dump())
+    return out
+
+
+# ------------------------------------------------------------------ routes: review (teammates)
+
+REVIEW_COLS = """c.id, c.sentence_id, s.text, c.take, c.duration_s, c.auto_status, c.auto_reasons, c.qc_status, c.qc_cer,
+                 c.qc_hyp, c.human_status, c.human_reason, c.human_note, c.human_by, c.human_at, c.created_at"""
+
+
+@app.get("/review/me")
+def review_me(who: str = Depends(current_reviewer)):
+    return {"name": who, "reasons": db.REJECT_REASONS}
+
+
+@app.get("/review/overview")
+def review_overview(who: str = Depends(current_reviewer)):
+    with db.connect() as con:
+        out = db.review_overview(con)
+    out["me"] = who
+    return out
+
+
+@app.post("/review/speakers/{code}/claim")
+def claim_speaker(code: str, release: bool = False, who: str = Depends(current_reviewer)):
+    """Put your name on a speaker so teammates don't review the same person twice. `release=true` removes it
+    (only your own claim, unless you are admin)."""
+    with db.connect() as con:
+        r = con.execute("SELECT review_assignee FROM speakers WHERE code=? AND withdrawn_at IS NULL", (code,)).fetchone()
+        if r is None:
+            raise HTTPException(404, "unknown speaker")
+        if release:
+            if r["review_assignee"] not in (who, None) and who != "admin":
+                raise HTTPException(409, f"claimed by {r['review_assignee']}")
+            con.execute("UPDATE speakers SET review_assignee=NULL WHERE code=?", (code,))
+        else:
+            if r["review_assignee"] not in (who, None) and who != "admin":
+                raise HTTPException(409, f"already claimed by {r['review_assignee']}")
+            con.execute("UPDATE speakers SET review_assignee=? WHERE code=?", (who, code))
+        db.log_admin(con, "release_speaker" if release else "claim_speaker", code, {"by": who})
+    return {"code": code, "assignee": None if release else who}
+
+
+@app.get("/review/speakers/{code}/clips")
+def review_clips(code: str, who: str = Depends(current_reviewer)):
+    """All takes of one speaker, oldest first. No consent or contact details: reviewers only need the audio."""
+    with db.connect() as con:
+        if con.execute("SELECT 1 FROM speakers WHERE code=? AND withdrawn_at IS NULL", (code,)).fetchone() is None:
+            raise HTTPException(404, "unknown speaker")
+        rows = con.execute(f"""SELECT {REVIEW_COLS}, {db.COUNTS} AS counts FROM clips c
+                               JOIN sentences s ON s.sentence_id=c.sentence_id WHERE c.code=? ORDER BY c.id""",
+                           (code,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+@app.get("/review/clips/{clip_id}/audio")
+def review_audio(clip_id: int, who: str = Depends(current_reviewer)):
+    with db.connect() as con:
+        r = con.execute("""SELECT c.path FROM clips c JOIN speakers s ON s.code=c.code
+                           WHERE c.id=? AND s.withdrawn_at IS NULL""", (clip_id,)).fetchone()
+    return _wav(r)
+
+
+@app.get("/review/clips/{clip_id}/history")
+def review_history(clip_id: int, who: str = Depends(current_reviewer)):
+    with db.connect() as con:
+        return [dict(r) for r in con.execute("SELECT reviewer, verdict, reason, note, at FROM reviews WHERE clip_id=? ORDER BY id",
+                                             (clip_id,))]
+
+
+@app.post("/review/clips/{clip_id}")
+def give_verdict(clip_id: int, body: Verdict, who: str = Depends(current_reviewer)):
+    """Accept or reject one take as `who`. A rejected take stops counting toward the speaker's minutes and the
+    sentence is offered to them again; nothing is deleted. A later verdict replaces the earlier one (both kept in
+    `reviews`)."""
+    if body.verdict == "rejected" and body.reason not in db.REJECT_REASONS:
+        raise HTTPException(400, "pick a reason for rejecting")
+    with db.connect() as con:
+        r = con.execute("""SELECT c.code FROM clips c JOIN speakers s ON s.code=c.code
+                           WHERE c.id=? AND s.withdrawn_at IS NULL""", (clip_id,)).fetchone()
+        if r is None:
+            raise HTTPException(404, "unknown clip")
+        db.set_verdict(con, clip_id, who, body.verdict, body.reason, (body.note or "").strip() or None)
+        row = con.execute(f"SELECT {REVIEW_COLS}, {db.COUNTS} AS counts FROM clips c "
+                          "JOIN sentences s ON s.sentence_id=c.sentence_id WHERE c.id=?", (clip_id,)).fetchone()
+        return {"clip": dict(row), "progress": db.speaker_progress(con, r["code"])}
 
 
 @app.get("/healthz")

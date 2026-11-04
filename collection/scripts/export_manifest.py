@@ -21,11 +21,11 @@ def main():
     a = ap.parse_args()
     with db.connect() as con:
         spk = con.execute("""SELECT code AS speaker_code, gender, age_band, region, first_language, device, created_at AS date,
-                                    c_anon_demo, c_orig_demo, c_listening, c_open_release, consent_version, target_seconds, admin_note
+                                    c_anon_demo, c_orig_demo, c_listening, c_open_release, consent_version, target_seconds, admin_note, review_assignee
                              FROM speakers WHERE withdrawn_at IS NULL ORDER BY code""").fetchall()
         where = f"AND {db.COUNTS}=1" if a.only_accepted else ""
         clips = con.execute(f"""SELECT c.code AS speaker_code, c.sentence_id, s.text, s.block, c.take, c.path, c.sr, c.duration_s,
-                                       c.auto_status, c.auto_reasons, c.qc_status, c.qc_cer, c.human_status, c.human_note,
+                                       c.auto_status, c.auto_reasons, c.qc_status, c.qc_cer, c.human_status, c.human_reason, c.human_note, c.human_by, c.human_at,
                                        {db.COUNTS} AS counts, c.client_sr, c.created_at
                                 FROM clips c JOIN sentences s ON s.sentence_id=c.sentence_id
                                 JOIN speakers p ON p.code=c.code WHERE p.withdrawn_at IS NULL {where}

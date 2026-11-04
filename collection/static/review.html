@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take review</title><link rel="stylesheet" href="style.css">
+<style>
+main{max-width:1200px}
+table{width:100%;border-collapse:collapse;font-size:.85em}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:var(--bg)}
+.scroll{overflow-x:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.tile b{font-size:1.5em;display:block}
+.panel{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:16px;margin:16px 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8em;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)}.pill.bad{color:var(--bad);border-color:var(--bad)}.pill.wait{color:var(--warn);border-color:var(--warn)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--accent)}
+td button{padding:3px 8px;font-size:.85em}
+.card-sentence{font-size:1.8em;line-height:1.9;text-align:center;margin:12px 0}
+.hint{font-size:.85em;color:var(--muted)}
+.big{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.big button{font-size:1.1em;padding:12px 22px}
+button.accept{background:var(--ok);color:#fff;border-color:var(--ok)} button.reject{background:var(--bad);color:#fff;border-color:var(--bad)}
+.reasons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.8em;background:var(--bg)}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0}.toolbar select,.toolbar input[type=text]{width:auto}
+label.inline{display:inline-flex;gap:6px;align-items:center;font-weight:normal;margin:0}label.inline input{width:auto;margin:0}
+.wrap{white-space:normal;max-width:340px}
+#msg{min-height:1.4em}
+details{margin:12px 0}
+</style></head>
+<body><header><div class="brand">Take review <span class="who" id="who"></span></div>
+<div><input id="key" type="password" placeholder="your review key" style="width:220px" autocomplete="off"> <button id="go">Sign in</button> <button id="out" class="ghost small hidden">Sign out</button></div></header>
+<main>
+<p id="msg" class="muted small">Paste the review key the team leader gave you. It is personal: every verdict is saved under your name.</p>
+
+<details><summary><b>How to judge a take (read once)</b></summary>
+<ul class="small">
+<li><b>Accept</b> if the person reads the sentence shown, all of it, clearly enough that you understand every word. Accents, a slow pace, a short pause or one small hesitation are fine. We want natural voices, not perfect ones.</li>
+<li><b>Reject</b> if: words are wrong, missing or added (<i>misread</i>); loud noise, music, TV or another voice in the background (<i>noise</i>); the start or end is cut off (<i>cut off</i>); it is clearly not the same person as the speaker's other takes (<i>other speaker</i>); it is mumbled or far too fast (<i>unclear</i>); the sound crackles, distorts or is almost silent (<i>technical</i>).</li>
+<li>Not sure? Press <b>Skip</b> and leave it for someone else, or write a note.</li>
+<li>The grey "ASR heard" line is what the speech-recognition model understood, and CER is how different that is from the sentence (0 % = identical). It is a hint, not the answer: the model makes mistakes too. Trust your ears.</li>
+<li>Nothing you do deletes audio. A rejected take just stops counting and the speaker is asked to read the sentence again. You can change any verdict later.</li>
+<li>Shortcuts in the one-by-one view: <kbd>A</kbd> accept, <kbd>R</kbd> reject (then <kbd>1</kbd>–<kbd>7</kbd> for the reason), <kbd>S</kbd> skip, <kbd>Space</kbd> play again, <kbd>B</kbd> back.</li>
+</ul></details>
+
+<div id="app" class="hidden">
+<div class="tiles" id="tiles"></div>
+
+<h3>Speakers</h3>
+<p class="hint">"Reviewed" = takes a person has listened to and judged, out of all takes. "Waiting" = takes that passed the automatic checks and nobody has judged yet. Claim a speaker before you start so two teammates don't review the same person.</p>
+<div class="toolbar">Show <select id="filter"><option value="all">all speakers</option><option value="mine">claimed by me</option><option value="free">not claimed</option><option value="waiting">with takes waiting</option></select></div>
+<div class="scroll"><table id="speakers"></table></div>
+
+<div id="detail"></div>
+
+<h3>Reviewers</h3>
+<p class="hint">Verdicts given by each teammate (a changed verdict counts again). "Current" = takes whose latest verdict is theirs.</p>
+<div class="scroll"><table id="reviewers"></table></div>
+
+<h3>Why takes were rejected</h3>
+<div class="scroll"><table id="reasons"></table></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let KEY=""; try{KEY=localStorage.getItem("ksa_review_key")||"";}catch(_){}
+let ME="", REASONS={}, OV=null, CUR=null;   // CUR = {code, clips, queue, i, includeFailed}
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").className="small "+(bad?"err":"muted");};
+async function call(method,path,body){ const r=await fetch(path,{method,headers:{"X-Reviewer-Token":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||r.statusText); return j; }
+function table(el,rows,cols,fmt={},heads={}){ if(!rows||!rows.length){el.innerHTML="<tr><td class=muted>none yet</td></tr>";return;}
+  el.innerHTML="<tr>"+cols.map(c=>`<th>${esc(heads[c]||c)}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${fmt[c]?fmt[c](r[c],r):esc(r[c]??"")}</td>`).join("")+"</tr>").join(""); }
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+const audioURL=id=>`/review/clips/${id}/audio?token=${encodeURIComponent(KEY)}`;
+
+async function signIn(){ KEY=$("key").value.trim()||KEY; if(!KEY) return;
+  try{ const me=await call("GET","/review/me"); ME=me.name; REASONS=me.reasons; }catch(e){ say("That review key was not accepted ("+e.message+").",true); return; }
+  try{localStorage.setItem("ksa_review_key",KEY);}catch(_){}
+  $("key").classList.add("hidden"); $("go").classList.add("hidden"); $("out").classList.remove("hidden");
+  $("who").textContent="· signed in as "+ME; $("app").classList.remove("hidden"); await loadOverview(); }
+$("out").onclick=()=>{ try{localStorage.removeItem("ksa_review_key");}catch(_){} location.reload(); };
+
+async function loadOverview(){
+  try{ OV=await call("GET","/review/overview"); }catch(e){ say(e.message,true); return; }
+  say("updated "+new Date().toLocaleTimeString());
+  const t=OV.totals;
+  $("tiles").innerHTML=[["takes recorded",t.takes||0],["reviewed by a person",`${t.reviewed||0} (${pct(t.reviewed,t.takes)}%)`],["accepted",t.human_accepted||0],["rejected",t.human_rejected||0],["waiting for review",t.to_review||0],["hours accepted by a person",t.human_accepted_hours||0]]
+    .map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
+  renderSpeakers();
+  table($("reviewers"),OV.reviewers,["name","verdicts","accepted","rejected","today","speakers","current_verdicts","last_review","active"],
+    {name:(v)=>v===ME?`<b>${esc(v)}</b> (you)`:esc(v), active:v=>v?"":'<span class="pill bad">disabled</span>'},
+    {speakers:"speakers touched",current_verdicts:"current",last_review:"last review (UTC)"});
+  table($("reasons"),OV.reasons.map(r=>({...r,meaning:REASONS[r.reason]||""})),["reason","meaning","n"],{},{n:"takes"});
+}
+function renderSpeakers(){
+  const f=$("filter").value;
+  const rows=OV.speakers.filter(s=>f==="all"||(f==="mine"&&s.assignee===ME)||(f==="free"&&!s.assignee)||(f==="waiting"&&s.to_review>0));
+  table($("speakers"),rows,["code","gender","assignee","takes","reviewed","human_accepted","human_rejected","to_review","human_accepted_min","counting_min","last_review","act"],{
+    code:v=>`<b>${esc(v)}</b>`,
+    assignee:v=>v?(v===ME?`<span class="pill ok">${esc(v)} (you)</span>`:`<span class="pill">${esc(v)}</span>`):'<span class="muted">nobody</span>',
+    reviewed:(v,r)=>`${v||0} / ${r.takes} <div class="bar"><i style="width:${pct(v,r.takes)}%"></i></div>`,
+    human_accepted:(v,r)=>`<span class="pill ok">${v||0} of ${r.takes}</span>`,
+    human_rejected:(v)=>v?`<span class="pill bad">${v}</span>`:"0",
+    to_review:v=>v?`<span class="pill wait">${v}</span>`:"0",
+    counting_min:(v,r)=>`${v} / ${r.target_min}`,
+    act:(v,r)=>`<button data-open="${esc(r.code)}">Review</button> `+
+      (r.assignee===ME?`<button class="ghost" data-release="${esc(r.code)}">Release</button>`:(!r.assignee||ME==="admin")?`<button class="ghost" data-claim="${esc(r.code)}">Claim</button>`:"")
+  },{assignee:"claimed by",human_accepted:"accepted",human_rejected:"rejected",to_review:"waiting",human_accepted_min:"accepted min",counting_min:"counting min / target",last_review:"last review",act:""});
+  $("speakers").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openSpeaker(b.dataset.open));
+  $("speakers").querySelectorAll("[data-claim]").forEach(b=>b.onclick=async()=>{ try{await call("POST",`/review/speakers/${b.dataset.claim}/claim`); await loadOverview();}catch(e){say(e.message,true);} });
+  $("speakers").querySelectorAll("[data-release]").forEach(b=>b.onclick=async()=>{ try{await call("POST",`/review/speakers/${b.dataset.release}/claim?release=true`); await loadOverview();}catch(e){say(e.message,true);} });
+}
+$("filter").onchange=renderSpeakers;
+
+async function openSpeaker(code){
+  const clips=await call("GET",`/review/speakers/${code}/clips`);
+  CUR={code,clips,i:0,includeFailed:CUR&&CUR.code===code?CUR.includeFailed:false,skipped:new Set()};
+  buildQueue(); renderDetail(); $("detail").scrollIntoView({behavior:"smooth"});
+}
+function buildQueue(){ CUR.queue=CUR.clips.filter(c=>!c.human_status&&!CUR.skipped.has(c.id)&&(CUR.includeFailed||c.auto_status==="accepted")); CUR.i=0; }
+function verdictPill(c){
+  if(c.human_status==="accepted") return `<span class="pill ok">accepted by ${esc(c.human_by)}</span>`;
+  if(c.human_status==="rejected") return `<span class="pill bad">rejected by ${esc(c.human_by)}: ${esc(c.human_reason||"")}</span>`;
+  return c.auto_status!=="accepted"?`<span class="pill">failed auto check</span>`:c.qc_status==="flagged"?`<span class="pill wait">not reviewed · ASR flagged</span>`:`<span class="pill wait">not reviewed</span>`;
+}
+function renderDetail(){
+  const c=CUR.clips, n=c.length, rev=c.filter(x=>x.human_status).length, acc=c.filter(x=>x.human_status==="accepted").length, rej=c.filter(x=>x.human_status==="rejected").length;
+  $("detail").innerHTML=`<div class="panel"><h3>${esc(CUR.code)} <button class="ghost small" id="d-close">Close</button></h3>
+   <p class="small">${rev} of ${n} takes reviewed · <span class="pill ok">${acc} accepted</span> <span class="pill bad">${rej} rejected</span> · ${n-rev} not reviewed</p>
+   <label class="inline small"><input type="checkbox" id="d-failed" ${CUR.includeFailed?"checked":""}> also show takes the automatic check already failed (too quiet, too short, …)</label>
+   <div id="card"></div>
+   <h4>All takes of ${esc(CUR.code)}</h4><p class="hint">Change any verdict here. "Auto" removes the person's verdict so the automatic checks decide again.</p>
+   <div class="scroll"><table id="all"></table></div></div>`;
+  $("d-close").onclick=()=>{ CUR=null; $("detail").innerHTML=""; };
+  $("d-failed").onchange=e=>{ CUR.includeFailed=e.target.checked; buildQueue(); renderDetail(); };
+  renderCard();
+  table($("all"),c,["id","text","take","duration_s","auto_status","qc_cer","verdict","human_note","play","change"],{
+    text:v=>`<div class="wrap">${esc(v)}</div>`, duration_s:v=>(+v).toFixed(1)+" s", qc_cer:v=>v==null?"":v+" %",
+    verdict:(v,r)=>verdictPill(r), play:(v,r)=>`<audio controls preload="none" src="${audioURL(r.id)}" style="width:220px;margin:0"></audio>`,
+    change:(v,r)=>`<button data-v="accepted" data-id="${r.id}">Accept</button> <button data-v="rejected" data-id="${r.id}">Reject</button> <button class="ghost" data-v="" data-id="${r.id}">Auto</button>`
+  },{duration_s:"length",qc_cer:"ASR CER",human_note:"note"});
+  $("all").querySelectorAll("button[data-v]").forEach(b=>b.onclick=async()=>{ const v=b.dataset.v||null; let reason=null,note=null;
+    if(v==="rejected"){ reason=askReason(); if(!reason) return; if(reason==="other") note=prompt("Note (what is wrong?)")||""; }
+    await send(+b.dataset.id,v,reason,note,false); });
+}
+function askReason(){ const keys=Object.keys(REASONS); const a=prompt("Reason number:\n"+keys.map((k,i)=>`${i+1}  ${k}: ${REASONS[k]}`).join("\n")); const k=keys[(+a)-1]; return k||null; }
+function renderCard(){
+  const el=$("card");
+  if(!CUR.queue.length||CUR.i>=CUR.queue.length){ el.innerHTML=`<div class="box" style="margin-top:12px;text-align:center"><b>Nothing left to review for ${esc(CUR.code)}.</b><p class="hint">${CUR.skipped.size?CUR.skipped.size+" skipped this time. ":""}Pick another speaker above.</p></div>`; return; }
+  const c=CUR.queue[CUR.i], reasons=JSON.parse(c.auto_reasons||"[]");
+  el.innerHTML=`<div class="box" style="margin-top:12px">
+    <div class="hint">take ${CUR.i+1} of ${CUR.queue.length} waiting · clip ${c.id} · sentence ${esc(c.sentence_id)} · take ${c.take} · ${(+c.duration_s).toFixed(1)} s · ${verdictPill(c)}${reasons.length?" · auto: "+esc(reasons.join(", ")):""}</div>
+    <div class="card-sentence">${esc(c.text)}</div>
+    <audio id="player" controls autoplay src="${audioURL(c.id)}"></audio>
+    <p class="hint">ASR heard: ${esc(c.qc_hyp||"(not transcribed yet)")}${c.qc_cer!=null?" · CER "+c.qc_cer+" %":""}</p>
+    <input id="note" type="text" placeholder="note (optional)" maxlength="500">
+    <div class="big"><button class="accept" id="b-acc">Accept <kbd>A</kbd></button><button class="reject" id="b-rej">Reject <kbd>R</kbd></button>
+      <button id="b-skip">Skip <kbd>S</kbd></button><button class="ghost" id="b-back" ${CUR.i?"":"disabled"}>Back <kbd>B</kbd></button></div>
+    <div class="reasons hidden" id="reasons-row">${Object.keys(REASONS).map((k,i)=>`<button data-reason="${k}" title="${esc(REASONS[k])}"><kbd>${i+1}</kbd> ${esc(k.replace("_"," "))}</button>`).join("")}</div>
+  </div>`;
+  $("b-acc").onclick=()=>decide("accepted");
+  $("b-rej").onclick=()=>$("reasons-row").classList.toggle("hidden");
+  $("b-skip").onclick=()=>{ CUR.skipped.add(c.id); CUR.i++; renderCard(); };
+  $("b-back").onclick=()=>{ if(CUR.i>0){CUR.i--; renderCard();} };
+  el.querySelectorAll("[data-reason]").forEach(b=>b.onclick=()=>decide("rejected",b.dataset.reason));
+}
+async function decide(v,reason){
+  const c=CUR.queue[CUR.i], note=$("note").value.trim()||null;
+  if(v==="rejected"&&reason==="other"&&!note){ say("Write a short note for 'other', then pick it again.",true); $("note").focus(); return; }
+  await send(c.id,v,reason||null,note,true);
+}
+async function send(id,v,reason,note,advance){
+  try{ const j=await call("POST",`/review/clips/${id}`,{verdict:v,reason,note});
+    const k=CUR.clips.findIndex(x=>x.id===id); if(k>=0) CUR.clips[k]=j.clip;
+    say(`clip ${id} → ${v||"automatic"}${reason?" ("+reason+")":""} · ${CUR.code} now ${(j.progress.accepted_seconds/60).toFixed(1)} counting min`);
+    if(advance){ CUR.queue.splice(CUR.i,1); CUR.i=Math.min(CUR.i,CUR.queue.length); renderDetail(); }
+    else { buildQueue(); renderDetail(); }
+    loadOverview();
+  }catch(e){ say(e.message,true); } }
+
+document.addEventListener("keydown",e=>{
+  if(!CUR||!$("b-acc")||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey) return;
+  const k=e.key.toLowerCase(), row=$("reasons-row");
+  if(k==="a") decide("accepted");
+  else if(k==="r") row.classList.toggle("hidden");
+  else if(k==="s") $("b-skip").click();
+  else if(k==="b") $("b-back").click();
+  else if(k===" "){ e.preventDefault(); const p=$("player"); p.currentTime=0; p.play(); }
+  else if(/^[1-9]$/.test(k)&&!row.classList.contains("hidden")){ const r=Object.keys(REASONS)[+k-1]; if(r) decide("rejected",r); }
+});
+$("go").onclick=signIn; $("key").onkeydown=e=>{ if(e.key==="Enter") signIn(); };
+if(KEY) signIn();
+</script></body></html>

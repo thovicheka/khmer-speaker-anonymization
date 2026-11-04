@@ -39,6 +39,9 @@ then `-r scraping/requirements.txt`; `sudo apt install ffmpeg` and a JS runtime 
 
 ## How it works (7 steps, each one a command)
 
+![Workflow and architecture](docs/workflow_architecture.png)
+(editable source: `docs/workflow_architecture.svg`)
+
 ```
 sources.csv ──1 discover──► list of videos ──2 download──► raw/*.wav + where it came from (*.json)
    ──3 segment──► 2–15 s speech pieces + a voice print for each ──4 link──► "is this our speaker?" per piece
