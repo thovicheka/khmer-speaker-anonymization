@@ -145,7 +145,12 @@
     let tries = 0;
     while (j.sentence && skipped.has(j.sentence.sentence_id) && tries++ < 5) j = await api("/api/next");
     current = j.sentence;
-    if (!current || j.progress.percent >= 100) { if (!current) { show("s-done"); return; } }
+    if (!current) {   // goal reached, or every loaded sentence already read (the team must add more)
+      const goal = j.progress.percent >= 100;
+      $("done-p").dataset.i18n = goal ? "done_p" : "done_empty_p";
+      $("done-p").textContent = T()[$("done-p").dataset.i18n];
+      show("s-done"); return;
+    }
     $("sentence").textContent = current.text; $("sent-id").textContent = current.sentence_id;
     $("sent-block").textContent = current.block === "fixed" ? T().block_fixed : T().block_pool;
     $("sent-take").textContent = T().take(current.take, 3);
