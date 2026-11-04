@@ -228,3 +228,58 @@ def test_segment_compute_then_store(mods, monkeypatch, tmp_path):
         assert n == 2 and abs(speech - 8.0) < 1e-6
         assert con.execute("SELECT COUNT(*) FROM segments").fetchone()[0] == 2
         assert (config.EMB_DIR / "youtube_a.npy").exists()
+
+
+def test_women_rules_gap_and_tags(mods, monkeypatch):
+    config, db = mods[0], mods[1]
+    from scraping import find_sources as fs
+    rng = np.random.default_rng(5)
+    host, other = rng.normal(size=192), rng.normal(size=192)
+    c = lambda h: fs_unit(voices(rng, 6, h).mean(0))  # noqa: E731
+    two_of_three = [{"share": 0.9, "centroid": c(host), "km": [True] * 6, "f0": f0} for f0 in (210.0, 212.0)]
+    two_of_three.append({"share": 0.9, "centroid": c(other), "km": [True] * 6, "f0": 215.0})
+    assert fs.judge(two_of_three, [])["gender"] == "f"                          # women: 2 of 3 is enough
+    men = [{**v, "f0": 120.0} for v in two_of_three]
+    assert "main voice" in fs.judge(men, [])["reason"]                          # men: every sample
+    # gender gap: 12 men, 0 women -> no more men until women catch up
+    config.SOURCES_CSV.parent.mkdir(parents=True, exist_ok=True)
+    rows = "".join(f"S{i:04d}-a,S{i:04d},m,https://www.youtube.com/@m{i}/videos,0,,,,,\n" for i in range(1, 13))
+    config.SOURCES_CSV.write_text(",".join(fs.COLUMNS) + "\n" + rows, encoding="utf-8")
+    with db.connect() as con:
+        for i, g in enumerate("mmf"):
+            con.execute("""INSERT INTO candidates (channel_id, channel, channel_url, found_by, status, gender, f0_median,
+                           khmer_lid, main_share, eligible_hours) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                        (f"UC{i}", f"c{i}", f"https://www.youtube.com/channel/UC{i}", "q", "accepted", g, 150.0, 1.0,
+                         0.9, 10.0))
+        fs.add(con, women=50, men=50)
+        st = dict(con.execute("SELECT channel_id, status FROM candidates").fetchall())
+        assert st == {"UC0": "accepted", "UC1": "accepted", "UC2": "added"}      # men wait, the woman is added
+        for i in range(1, 13):
+            con.execute("INSERT INTO speakers (speaker_id, gender) VALUES (?, 'm')", (f"S{i:04d}",))
+        assert fs.women_behind(con)
+    monkeypatch.setattr(fs, "QUERIES", config.DATA_DIR / "q.txt")
+    fs.QUERIES.write_text("# c\nKhmer podcast\nf: វ្លុកនារី\nm: x\n", encoding="utf-8")
+    assert fs.queries() == ["Khmer podcast", "វ្លុកនារី", "x"] and fs.queries("f") == ["វ្លុកនារី"]
+
+
+def test_auto_lanes_stop_and_order(mods, monkeypatch):
+    """The lanes start, call the right steps, and all stop at the STOP file (steps are faked, no subprocesses)."""
+    config, db = mods[0], mods[1]
+    from scraping import auto
+    calls = []
+
+    def fake_step(con, name, *args, lane="auto", env=None):
+        calls.append((lane, name, args, env))
+        if len(calls) > 12:
+            auto.STOP.parent.mkdir(parents=True, exist_ok=True)
+            auto.STOP.touch()
+        return 0
+    monkeypatch.setattr(auto, "step", fake_step)
+    monkeypatch.setattr(auto, "nap", lambda s: None)
+    monkeypatch.setattr(auto.time, "sleep", lambda s: None)
+    auto._halt.clear()
+    assert auto.lanes(no_asr=True, batch=10) == 0
+    lanes = {c[0] for c in calls}
+    assert {"finder", "downloader"} <= lanes
+    probe = [c for c in calls if c[1] == "find_sources" and c[2][0] == "probe"]
+    assert probe and probe[0][3] == {"SCRAPE_TORCH_THREADS": "2"}

@@ -13,6 +13,8 @@ SCRAPE_DASHBOARD_TOKEN    password for the progress website (dashboard.py); gene
 SCRAPE_WORKERS         videos processed at the same time by segment.py (default 0 = automatic from free cores and RAM)
 SCRAPE_KEEP_CPUS       cores always left free for the recording site and the system (default 3)
 SCRAPE_KEEP_RAM_GB     RAM always left free; no new video starts below it (default 3)
+SCRAPE_MAX_GENDER_GAP  a gender may be at most this many speakers ahead while the other is still needed (default 10)
+SCRAPE_TORCH_THREADS   threads for one big model (probe, ASR); default all cores minus SCRAPE_KEEP_CPUS
 """
 from __future__ import annotations
 
@@ -59,6 +61,7 @@ RAW_FACTOR = float(os.environ.get("SCRAPE_RAW_FACTOR", "3.0"))
 SIM_THRESHOLD = float(os.environ.get("SCRAPE_SIM_THRESHOLD", "0.55"))
 SLEEP_S = int(os.environ.get("SCRAPE_SLEEP", "5"))
 WOMEN = int(os.environ.get("SCRAPE_WOMEN", "50"))
+MAX_GENDER_GAP = int(os.environ.get("SCRAPE_MAX_GENDER_GAP", "10"))
 MEN = int(os.environ.get("SCRAPE_MEN", "50"))
 
 # videos outside this length are skipped at discovery (Shorts are too short to cluster; 3 h+ streams are mostly chat)
@@ -103,10 +106,21 @@ def worker_count() -> int:
 
 def use_cpus() -> int:
     """Cap torch's threads for one big model (ASR, language ID) at all cores minus SCRAPE_KEEP_CPUS."""
-    n = max(1, (os.cpu_count() or 1) - KEEP_CPUS)
+    n = int(os.environ.get("SCRAPE_TORCH_THREADS", "0")) or max(1, (os.cpu_count() or 1) - KEEP_CPUS)
     try:
         import torch
         torch.set_num_threads(n)
     except ImportError:
         pass
     return n
+
+
+def die_with_parent() -> None:
+    """Linux: ask the kernel to stop this process when its parent dies, so killing auto.py (or segment.py) never
+    leaves orphan steps or workers running. Used as subprocess preexec_fn and as the segment worker initializer."""
+    try:
+        import ctypes
+        import signal
+        ctypes.CDLL("libc.so.6", use_errno=True).prctl(1, signal.SIGTERM)    # 1 = PR_SET_PDEATHSIG
+    except (OSError, AttributeError):
+        pass                                                                 # not Linux (the Mac): nothing to do

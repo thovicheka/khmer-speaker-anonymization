@@ -1,6 +1,8 @@
 # YouTube searches used by find_sources.py to find Khmer channels where one person talks a lot.
 # One query per line; lines starting with # are ignored. Add topics freely: more topics = more different people.
 # Topics are chosen for long, talk-heavy videos (podcasts, lessons, stories, talks), with some aimed at women speakers.
+# 'f: topic' = aimed at women: searched and listened to first while women are behind men (find_sources.women_behind).
+# [verify] the f: topics added on 2026-11-05 were written by Claude, not a native speaker: please check and fix them.
 ផតខាស
 ផតខាសខ្មែរ
 Khmer podcast
@@ -53,8 +55,24 @@ Khmer audiobook
 ជីវិត
 សម្ភាសន៍
 ច្បាប់
-គ្រូស្រី
-ផតខាស ស្ត្រី
-វ្លុកនារី
-ការថែរក្សាសម្ផស្ស
-ម្តាយ និង កូន
+f: គ្រូស្រី
+f: ផតខាស ស្ត្រី
+f: វ្លុកនារី
+f: ការថែរក្សាសម្ផស្ស
+f: ម្តាយ និង កូន
+f: ផតខាសនារី
+f: វ្លុកស្រី
+f: បងស្រី វ្លុក
+f: Khmer girl vlog
+f: Cambodian woman vlog
+f: Khmer women podcast
+f: Khmer makeup tutorial
+f: របៀបតុបតែងមុខ
+f: ការថែរក្សាស្បែកមុខ
+f: សុខភាពស្ត្រី
+f: ស្ត្រីមានផ្ទៃពោះ
+f: ការចិញ្ចឹមកូន
+f: ធ្វើម្ហូបជាមួយម៉ាក់
+f: ម៉ូដសម្លៀកបំពាក់
+f: លក់អនឡាញ ផ្សាយផ្ទាល់
+f: អ្នកនាំព័ត៌មាននារី

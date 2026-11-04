@@ -1,28 +1,34 @@
-"""Run the whole scraping pipeline by itself, round after round, until the goal is reached.
+"""Run the whole scraping pipeline by itself until the goal is reached: four lanes that work AT THE SAME TIME.
 
     python -m scraping.auto                    # goal: SCRAPE_WOMEN + SCRAPE_MEN speakers with SCRAPE_TARGET_HOURS each
-    python -m scraping.auto --once             # one round, then stop (for testing)
+    python -m scraping.auto --once             # old behaviour: every step one after another, one round, then stop
     python -m scraping.auto --no-asr           # skip transcription (do it later on a faster machine)
-    touch data/scraped_v1/STOP                 # stop cleanly after the current step (the file is removed on start)
+    touch data/scraped_v1/STOP                 # stop cleanly: every lane finishes its current step (file removed on start)
 
-One round:
-  1. find:       while sources.csv has fewer speakers than the goal, search YouTube, size and listen to channels
-                 (find_sources.py) and add the good ones;
-  2. discover:   list the videos of new sources;
-  3. download:   up to 4 more videos per speaker who is still short of the target;
-  4. segment + link: cut, voice-print and keep the speaker's own speech;
-  5. transcribe: Qwen3-ASR on up to 400 new accepted pieces;
-  6. drop:       a speaker who cannot reach SCRAPE_MIN_HOURS (voice not found, or videos ran out) is rejected and
-                 replaced by a new one in the next round;
-  7. export:     when every speaker is done (TARGET_HOURS, or MIN_HOURS when nothing is left), write clips and stop.
-Each step is a separate process (a crash in one video does not stop the loop) and writes what it does to the
-`events` table, which the dashboard (dashboard.py) shows live. A round that changes nothing waits 10 min.
+Why lanes (2026-11-05): run one after another, the CPU sat idle (load ~0.5 of 12) for the ~25 min per round that
+finding and downloading wait on the internet, and the internet sat idle while the CPU cut speech. Now:
+
+  finder      search YouTube (women-aimed topics first while women are behind), size channels, listen to 5 channels,
+              add the good ones (gender-gap rule in find_sources.add). Mostly network; models with 2 threads.
+  downloader  list new sources' videos, download up to 4 more videos per speaker who is still short. Network only,
+              one video at a time with the polite pause (SCRAPE_SLEEP).
+  processor   as soon as videos are downloaded: segment (several videos at once, config.worker_count) -> link ->
+              drop speakers who cannot reach SCRAPE_MIN_HOURS (they are replaced by the finder).
+  transcriber Qwen3-ASR on new kept pieces, only while the processor has nothing waiting (the CPU goes to finding
+              voices first).
+
+CPU budget on the 12-thread Kali box: finder 2 threads, processor (12 - SCRAPE_KEEP_CPUS - 2) workers, transcriber all
+but SCRAPE_KEEP_CPUS when the processor is idle; segment.py also refuses to start a video below the RAM reserve.
+Each step is still a separate process (a crash in one video does not stop the loop) and writes to the `events` table;
+the main thread writes a `snapshots` row every minute for the dashboard's chart and stops everything at the goal.
 """
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -33,14 +39,27 @@ from scraping import config, db  # noqa: E402
 STOP = config.DATA_DIR / "STOP"
 IDLE_S = 600
 SEARCH_SIZES = [40, 100, 200, 400]     # results per query; each new search level reaches deeper into YouTube
+FINDER_THREADS = 2
+_halt = threading.Event()              # set at the goal, when a lane dies, or by the STOP file
 
 
-def step(con, name: str, *args: str) -> int:
-    db.say(con, "auto", f"running: {name} {' '.join(args)}".strip())
-    p = subprocess.run([sys.executable, "-m", f"scraping.{name}", *args], cwd=REPO)
+def stopped() -> bool:
+    return _halt.is_set() or STOP.exists()
+
+
+def nap(seconds: float) -> None:
+    """Sleep, but wake up at once when the loop is stopping."""
+    end = time.time() + seconds
+    while time.time() < end and not stopped():
+        time.sleep(min(5, max(end - time.time(), 0)))
+
+
+def step(con, name: str, *args: str, lane: str = "auto", env: dict | None = None) -> int:
+    db.say(con, "auto", f"[{lane}] running: {name} {' '.join(args)}".strip())
+    p = subprocess.run([sys.executable, "-m", f"scraping.{name}", *args], cwd=REPO,
+                       env={**os.environ, **(env or {})}, preexec_fn=config.die_with_parent)
     if p.returncode != 0:
-        db.say(con, "auto", f"{name} exited with code {p.returncode}; continuing")
-    db.snapshot(con)
+        db.say(con, "auto", f"[{lane}] {name} exited with code {p.returncode}; continuing")
     return p.returncode
 
 
@@ -48,18 +67,21 @@ def counts(con) -> dict:
     """Totals over active speakers (rejected ones, verified=0, are left out and replaced by find_sources)."""
     spk = con.execute("SELECT speaker_id, gender FROM speakers WHERE COALESCE(verified, 1)=1").fetchall()
     states = {s["speaker_id"]: db.speaker_state(db.progress(con, s["speaker_id"])) for s in spk}
+    one = lambda q: con.execute(q).fetchone()[0]  # noqa: E731
     return {"f": sum(s["gender"] == "f" for s in spk), "m": sum(s["gender"] == "m" for s in spk),
             "done": sum(st in ("complete", "enough") for st in states.values()), "speakers": len(spk),
             "states": states,
             "hours": sum(db.accepted_hours(con, s["speaker_id"]) for s in spk),
-            "videos": con.execute("SELECT COUNT(*) FROM videos WHERE status IN ('downloaded','segmented')").fetchone()[0],
-            "pending_candidates": con.execute("SELECT COUNT(*) FROM candidates WHERE status IN ('new','sized')").fetchone()[0],
-            "untranscribed": con.execute("""SELECT COUNT(*) FROM segments WHERE status='accepted'
-                                            AND transcript_asr IS NULL""").fetchone()[0]}
+            "videos": one("SELECT COUNT(*) FROM videos WHERE status IN ('downloaded','segmented')"),
+            "waiting": one("SELECT COUNT(*) FROM videos WHERE status='downloaded'"),
+            "candidates": one("SELECT COUNT(*) FROM candidates"),
+            "pending_candidates": one("SELECT COUNT(*) FROM candidates WHERE status IN ('new','sized')"),
+            "untranscribed": one("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NULL")}
 
 
 def drop_short(con, states: dict) -> None:
-    """A speaker who cannot reach SCRAPE_MIN_HOURS is rejected (verified=0), so find_sources adds someone else."""
+    """A speaker who cannot reach SCRAPE_MIN_HOURS is rejected (verified=0), so find_sources adds someone else.
+    Called by the processor right after link, so a freshly segmented but not yet linked video never counts as 0 h."""
     for sid, st in states.items():
         if st == "short":
             p = db.progress(con, sid)
@@ -70,68 +92,144 @@ def drop_short(con, states: dict) -> None:
             db.say(con, "auto", f"dropped: {note}; a new speaker will be found", sid)
 
 
-def stopped() -> bool:
-    return STOP.exists()
+def goal_reached(c: dict) -> bool:
+    return c["done"] >= config.WOMEN + config.MEN and c["f"] >= config.WOMEN and c["m"] >= config.MEN
+
+
+# ------------------------------------------------------------------ lanes
+
+def finder() -> None:
+    from scraping.find_sources import pending_women_topics, women_behind
+    lane, level, f_level = "finder", 0, 0
+    env = {"SCRAPE_TORCH_THREADS": str(FINDER_THREADS)}
+    with db.connect() as con:
+        while not stopped():
+            c = counts(con)
+            if c["f"] >= config.WOMEN and c["m"] >= config.MEN:
+                nap(IDLE_S)                    # enough speakers in the list: the other lanes work on them
+                continue
+            before = (c["candidates"], c["speakers"])
+            if women_behind(con) and f_level < len(SEARCH_SIZES) and pending_women_topics(con) < 20:
+                step(con, "find_sources", "search", "--tag", "f", "--per-query", str(SEARCH_SIZES[f_level]), lane=lane)
+                f_level += 1
+            elif c["pending_candidates"] == 0 and level < len(SEARCH_SIZES):
+                step(con, "find_sources", "search", "--per-query", str(SEARCH_SIZES[level]), lane=lane)
+                level += 1
+            for args in (("size", "--limit", "20"), ("probe", "--limit", "5"), ("add",)):
+                if stopped():
+                    break
+                step(con, "find_sources", *args, lane=lane, env=env)
+            c = counts(con)
+            if (c["candidates"], c["speakers"]) == before and c["pending_candidates"] == 0:
+                if level >= len(SEARCH_SIZES):
+                    db.say(con, "auto", "[finder] no channels left to try: add topics to scraping/queries.txt")
+                nap(IDLE_S)
+
+
+def downloader() -> None:
+    lane = "downloader"
+    with db.connect() as con:
+        while not stopped():
+            before = counts(con)["videos"]
+            step(con, "discover", lane=lane)
+            if not stopped():
+                step(con, "download", "--max-videos", "4", lane=lane)
+            if counts(con)["videos"] == before:
+                nap(120)                       # nothing to download right now: wait for the finder
+
+
+def processor(workers_env: dict) -> None:
+    lane = "processor"
+    with db.connect() as con:
+        while not stopped():
+            if counts(con)["waiting"] == 0:
+                nap(60)
+                continue
+            step(con, "segment", lane=lane, env=workers_env)
+            if not stopped():
+                step(con, "link", lane=lane)
+            drop_short(con, counts(con)["states"])
+
+
+def transcriber(batch: int) -> None:
+    lane = "transcriber"
+    with db.connect() as con:
+        while not stopped():
+            c = counts(con)
+            if c["waiting"] or not c["untranscribed"]:
+                nap(120)                       # the processor has work (the CPU goes there first), or nothing new
+                continue
+            step(con, "transcribe", "--limit", str(batch), lane=lane)
+
+
+def lanes(no_asr: bool, batch: int) -> int:
+    workers_env = {"SCRAPE_KEEP_CPUS": str(config.KEEP_CPUS + FINDER_THREADS)}   # leave room for the finder
+    threads = [threading.Thread(target=finder, name="finder", daemon=True),
+               threading.Thread(target=downloader, name="downloader", daemon=True),
+               threading.Thread(target=processor, args=(workers_env,), name="processor", daemon=True)]
+    if not no_asr:
+        threads.append(threading.Thread(target=transcriber, args=(batch,), name="transcriber", daemon=True))
+    died = []
+    with db.connect() as con:
+        db.say(con, "auto", f"started: goal {config.WOMEN} women + {config.MEN} men, {config.TARGET_HOURS} h each; "
+                            f"lanes: {', '.join(t.name for t in threads)} (side by side)")
+        for t in threads:
+            t.start()
+        last = 0.0
+        while not stopped():
+            if time.time() - last >= 60:
+                last = time.time()
+                db.snapshot(con)
+                if goal_reached(counts(con)):
+                    _halt.set()
+                    break
+                died = [t.name for t in threads if not t.is_alive()]
+                if died:
+                    db.say(con, "auto", f"lane stopped unexpectedly: {', '.join(died)}; stopping so it can restart")
+                    _halt.set()
+                    break
+            time.sleep(5)
+        db.say(con, "auto", "stopping: every lane finishes its current step")
+        for t in threads:
+            t.join()
+        db.snapshot(con)
+        c = counts(con)
+        if goal_reached(c):
+            step(con, "export_manifest", "--include-unverified")
+            db.say(con, "auto", f"goal reached: {c['done']} speakers complete, {c['hours']:.1f} h. Stopped.")
+        elif STOP.exists():
+            db.say(con, "auto", "stopped by the STOP file")
+    return 1 if died else 0                   # a lane died: exit 1 so systemd (Restart=on-failure) starts us again
+
+
+def one_round(no_asr: bool, batch: int) -> None:
+    """The old sequential round (for testing): find -> discover -> download -> segment -> link -> transcribe."""
+    with db.connect() as con:
+        c = counts(con)
+        if c["f"] < config.WOMEN or c["m"] < config.MEN:
+            if c["pending_candidates"] == 0:
+                step(con, "find_sources", "search", "--per-query", str(SEARCH_SIZES[0]))
+            for args in (("size", "--limit", "40"), ("probe", "--limit", "15"), ("add",)):
+                step(con, "find_sources", *args)
+        for name, args in (("discover", []), ("download", ["--max-videos", "4"]), ("segment", []), ("link", [])):
+            step(con, name, *args)
+        if not no_asr and counts(con)["untranscribed"]:
+            step(con, "transcribe", "--limit", str(batch))
+        drop_short(con, counts(con)["states"])
+        db.snapshot(con)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--once", action="store_true")
+    ap.add_argument("--once", action="store_true", help="one sequential round, then stop")
     ap.add_argument("--no-asr", action="store_true")
-    ap.add_argument("--asr-batch", type=int, default=400)
+    ap.add_argument("--asr-batch", type=int, default=200)
     a = ap.parse_args()
     STOP.unlink(missing_ok=True)
-    level = 0
-    with db.connect() as con:
-        db.say(con, "auto", f"started: goal {config.WOMEN} women + {config.MEN} men, {config.TARGET_HOURS} h each")
-        db.snapshot(con)
-        rnd = 0
-        while not stopped():
-            rnd += 1
-            before = counts(con)
-            db.say(con, "auto", f"round {rnd}: {before['speakers']} speakers (f {before['f']}, m {before['m']}), "
-                                f"{before['done']} complete, {before['hours']:.1f} h accepted")
-            # 1. find new speakers while below the goal
-            if before["f"] < config.WOMEN or before["m"] < config.MEN:
-                if before["pending_candidates"] == 0 and level < len(SEARCH_SIZES):
-                    step(con, "find_sources", "search", "--per-query", str(SEARCH_SIZES[level]))
-                    level += 1
-                if not stopped():
-                    step(con, "find_sources", "size", "--limit", "40")
-                if not stopped():
-                    step(con, "find_sources", "probe", "--limit", "15")
-                if not stopped():
-                    step(con, "find_sources", "add")
-            # 2-4. collect audio for the speakers we have
-            for name, args in (("discover", []), ("download", ["--max-videos", "4"]), ("segment", []), ("link", [])):
-                if stopped():
-                    break
-                step(con, name, *args)
-            # 5. transcripts
-            if not a.no_asr and not stopped() and counts(con)["untranscribed"]:
-                step(con, "transcribe", "--limit", str(a.asr_batch))
-            after = counts(con)
-            drop_short(con, after["states"])
-            goal = config.WOMEN + config.MEN
-            if after["done"] >= goal and after["f"] >= config.WOMEN and after["m"] >= config.MEN:
-                step(con, "export_manifest", "--include-unverified")
-                db.say(con, "auto", f"goal reached: {after['done']} speakers complete, {after['hours']:.1f} h. Stopped.")
-                break
-            if a.once:
-                break
-            progressed = (after["hours"] > before["hours"] + 0.01 or after["speakers"] > before["speakers"]
-                          or after["videos"] > before["videos"])
-            if not progressed:
-                if level >= len(SEARCH_SIZES) and after["pending_candidates"] == 0:
-                    db.say(con, "auto", "no progress and no channels left to try: add queries to scraping/queries.txt "
-                                        "or sources to sources.csv")
-                db.say(con, "auto", f"nothing changed this round; waiting {IDLE_S // 60} min")
-                for _ in range(IDLE_S // 5):
-                    if stopped():
-                        break
-                    time.sleep(5)
-        if stopped():
-            db.say(con, "auto", "stopped by the STOP file")
+    if a.once:
+        one_round(a.no_asr, a.asr_batch)
+    else:
+        sys.exit(lanes(a.no_asr, a.asr_batch))
 
 
 if __name__ == "__main__":

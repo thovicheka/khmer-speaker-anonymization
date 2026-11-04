@@ -62,6 +62,7 @@ def embed(pieces: list[np.ndarray]) -> np.ndarray:
 
 
 def _init_worker() -> None:
+    config.die_with_parent()           # a killed segment.py must not leave its workers running
     import torch
     torch.set_num_threads(1)           # one core per worker; parallelism comes from several workers
     os.nice(5)                         # politer than the recording site

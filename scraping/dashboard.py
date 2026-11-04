@@ -136,7 +136,8 @@ def system():
     import time
     procs = _procs()
     loop = any(p.startswith("scraping.auto") for p in procs)
-    now = next((p for p in procs if not p.startswith("scraping.auto") and not p.startswith("scraping.dashboard")), None)
+    steps_now = [p for p in procs if not p.startswith("scraping.auto") and not p.startswith("scraping.dashboard")]
+    now = steps_now[0] if steps_now else None
     mem = {}
     try:
         for line in Path("/proc/meminfo").read_text().splitlines():
@@ -149,9 +150,11 @@ def system():
         _size_cache["val"] = {d: _dir_gb(config.DATA_DIR / d) for d in ("raw", "emb", "clips")}
         _size_cache["at"] = time.time()
     with db.connect() as con:
-        r = con.execute("SELECT at, message FROM events WHERE step='auto' AND message LIKE 'running:%' "
+        r = con.execute("SELECT at, message FROM events WHERE step='auto' AND message LIKE '%running:%' "
                         "ORDER BY id DESC LIMIT 1").fetchone()
-    return {"loop_running": loop, "current": now, "current_step": now.split()[0].split(".")[1] if now else None,
+    running = sorted({p.split()[0].split(".")[1] for p in steps_now})
+    return {"loop_running": loop, "current": now, "current_step": running[0] if running else None,
+            "running": running, "running_cmds": steps_now,
             "step_started": dict(r) if r else None, "steps": STEPS,
             "load": [round(x, 2) for x in os.getloadavg()], "cpus": os.cpu_count(),
             "mem_used_gb": round(mem.get("MemTotal", 0) - mem.get("MemAvailable", 0), 1),

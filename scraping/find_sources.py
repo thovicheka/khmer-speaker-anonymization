@@ -10,7 +10,9 @@
 A channel is accepted when, in 3 samples of 3 min taken from its newest, middle and oldest long videos:
   * the speech is Khmer (VoxLingua107 language ID on the main voice, >= 60 % of the pieces);
   * in every sample one voice holds >= 50 % of the speech, and it is the SAME voice in every sample
-    (ECAPA cosine >= 0.6), i.e. one host, not a ministry or news desk with changing presenters;
+    (ECAPA cosine >= 0.6), i.e. one host, not a ministry or news desk with changing presenters. For women the same
+    voice in 2 of 3 samples is enough (2026-11-05: 0 women in the first 31 channels; link.py still keeps only that
+    voice and a channel that gives < 1 h is dropped, so the looser rule costs time, not label quality);
   * its median F0 is clearly male (< 165 Hz) or clearly female (> 190 Hz). The project's calibration on iAny + DDD
     put the boundary at 177 Hz (shared/sets/SLR42_GENDER.md); voices in between are skipped as unclear, and voices
     above 300 Hz are skipped because they may be children;
@@ -59,14 +61,39 @@ def khmer_share(titles: list[str]) -> float:
     return sum(map(is_km, titles)) / len(titles) if titles else 0.0
 
 
-def queries() -> list[str]:
-    return [q.strip() for q in QUERIES.read_text(encoding="utf-8").splitlines() if q.strip() and not q.startswith("#")]
+def queries(tag: str | None = None) -> list[str]:
+    """Search topics from queries.txt. A line 'f: topic' is aimed at women speakers; tag='f' returns only those."""
+    out = []
+    for line in QUERIES.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        t, q = (line[:1], line[2:].strip()) if line[1:2] == ":" and line[:1] in "fm" else (None, line)
+        if tag is None or t == tag:
+            out.append(q)
+    return out
+
+
+def pending_women_topics(con) -> int:
+    """Channels found by 'f:' topics that are still waiting to be sized or listened to."""
+    fq = list(queries("f"))
+    if not fq:
+        return 0
+    return con.execute(f"SELECT COUNT(*) FROM candidates WHERE status IN ('new','sized') AND found_by IN "
+                       f"({','.join('?' * len(fq))})", fq).fetchone()[0]
+
+
+def women_behind(con) -> bool:
+    """True while women are more than SCRAPE_MAX_GENDER_GAP behind men, or zero while men exist."""
+    g = dict(con.execute("SELECT gender, COUNT(*) FROM speakers WHERE COALESCE(verified, 1)=1 GROUP BY gender").fetchall())
+    f, m = g.get("f", 0), g.get("m", 0)
+    return f < config.WOMEN and (m - f >= config.MAX_GENDER_GAP or (f == 0 and m > 0))
 
 
 # ------------------------------------------------------------------ search / size (no models)
 
-def search(con, per_query: int) -> None:
-    for q in queries():
+def search(con, per_query: int, tag: str | None = None) -> None:
+    for q in queries(tag):
         try:
             entries = ytdlp_json(f"ytsearch{per_query}:{q}").get("entries") or []
         except Exception as e:  # noqa: BLE001
@@ -92,6 +119,9 @@ def eligible(entries: list[dict]) -> list[dict]:
 
 def size(con, limit: int) -> None:
     todo = con.execute("SELECT * FROM candidates WHERE status='new' ORDER BY hits DESC").fetchall()
+    if women_behind(con):                         # channels found by women-aimed topics are sized first
+        fq = set(queries("f"))
+        todo = sorted(todo, key=lambda c: c["found_by"] not in fq)
     for c in todo[: limit or None]:
         try:
             p = subprocess.run([*YTDLP, "--flat-playlist", "-J", "--no-warnings", "--playlist-end", str(LIST_MAX),
@@ -189,7 +219,9 @@ def judge(videos: list[dict], known: list[tuple[str, np.ndarray]]) -> dict:
            "centroid": centroid}
     if km_share < MIN_KM:
         return {**out, "status": "rejected", "reason": f"speech not Khmer ({km_share:.0%})"}
-    if centroid is None or consistent < max(2, len(usable)):   # every sample: rotating presenters fail here
+    female = f0 > F0_FEMALE_MIN
+    need = 2 if female else max(2, len(usable))                 # men: every sample; women: 2 of 3 (see top)
+    if centroid is None or consistent < need:                   # rotating presenters fail here
         return {**out, "status": "rejected", "reason": "no single main voice across videos"}
     if f0 > F0_CHILD:
         return {**out, "status": "rejected", "reason": f"very high voice ({f0:.0f} Hz): may be a child"}
@@ -213,6 +245,9 @@ def probe(con, limit: int) -> None:
     from scraping.segment import embed, speech_regions
     from shared.io import load_audio
     todo = con.execute("SELECT * FROM candidates WHERE status='sized' ORDER BY eligible_hours DESC").fetchall()
+    if women_behind(con):                         # channels found by women-aimed topics are listened to first
+        fq = set(queries("f"))
+        todo = sorted(todo, key=lambda c: c["found_by"] not in fq)
     for c in todo[: limit or None]:
         work = PROBE_DIR / c["channel_id"]
         samples = []
@@ -267,6 +302,11 @@ def add(con, women: int, men: int) -> None:
     for spk, g in {(r["speaker_id"], r["gender"]) for r in rows}:
         have[g] += spk not in dropped      # a rejected speaker's place is filled again
     need = {"f": max(women - have["f"], 0), "m": max(men - have["m"], 0)}
+    # gender gap: no gender may run more than MAX_GENDER_GAP ahead while the other is still needed; accepted channels
+    # of the leading gender wait (status stays 'accepted') and are added once the other catches up
+    for g, o in (("m", "f"), ("f", "m")):
+        if need[o] > 0:
+            need[g] = min(need[g], max(have[o] + config.MAX_GENDER_GAP - have[g], 0))
     taken = {r["url"].rstrip("/") for r in rows}
     ids = iter(next_ids({r["speaker_id"] for r in rows}, 10_000))
     new = []
@@ -311,10 +351,11 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="at most this many channels in size/probe")
     ap.add_argument("--women", type=int, default=config.WOMEN)
     ap.add_argument("--men", type=int, default=config.MEN)
+    ap.add_argument("--tag", choices=["f", "m"], help="search only the topics tagged 'f:' or 'm:' in queries.txt")
     a = ap.parse_args()
     with db.connect() as con:
         if a.step in ("all", "search"):
-            search(con, a.per_query)
+            search(con, a.per_query, a.tag)
         if a.step in ("all", "size"):
             size(con, a.limit)
         if a.step in ("all", "probe"):

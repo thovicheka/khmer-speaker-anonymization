@@ -175,16 +175,17 @@ const LABEL = {find_sources: "1 Find speakers", discover: "2 List videos", downl
   link: "5 Find the voice", transcribe: "6 Transcribe", review: "7 Listen (team)", export_manifest: "8 Export"};
 async function pipe() {
   const [f, sys] = await Promise.all([api("api/funnel"), api("api/system")]);
-  $("#pipe").innerHTML = sys.steps.map(k => `<div class="st ${sys.current_step === k ? "run" : ""}"><b>${LABEL[k]}</b>
+  $("#pipe").innerHTML = sys.steps.map(k => `<div class="st ${(sys.running || []).includes(k) ? "run" : ""}"><b>${LABEL[k]}</b>
     ${Object.entries(f[k] || {}).map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><span>${Number(b).toLocaleString()}</span></div>`).join("")}</div>`).join("");
   const L = $("#loop");
   L.className = "pill " + (sys.loop_running ? "on" : "off");
-  L.textContent = sys.loop_running ? (sys.current ? "loop running: " + sys.current_step : "loop running: waiting") : "loop not running";
-  L.title = sys.current || "";
+  const R = sys.running || [];
+  L.textContent = sys.loop_running ? (R.length ? `loop running: ${R.length} step${R.length > 1 ? "s" : ""} at once` : "loop running: waiting") : "loop not running";
+  L.title = (sys.running_cmds || []).join("\n");
   const d = sys.data_gb || {};
   const kv = (a, b) => `<div class="kv"><span>${a}</span><span>${b}</span></div>`;
   $("#sys").innerHTML =
-    kv("now running", esc(sys.current || "nothing")) +
+    kv("now running", (sys.running_cmds || []).length ? (sys.running_cmds).map(c => esc(c.replace("scraping.", ""))).join("<br>") : "nothing") +
     kv("step started", sys.step_started ? ago(sys.step_started.at) : "-") +
     kv("CPU load (1/5/15 min)", `${sys.load.join(" / ")} of ${sys.cpus}`) +
     kv("memory", `${sys.mem_used_gb} / ${sys.mem_total_gb} GB`) +
