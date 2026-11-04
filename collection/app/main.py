@@ -79,6 +79,23 @@ class Register(BaseModel):
     user_agent: str = Field(default="", max_length=400)
 
 
+class SpeakerEdit(BaseModel):
+    """Admin edit of a speaker's record. Only the fields given are changed."""
+    gender: str | None = Field(default=None, pattern="^(female|male|other|na)$")
+    age_band: str | None = Field(default=None, pattern="^(18-25|26-45|46-59|60\\+)$")
+    region: str | None = Field(default=None, max_length=80)
+    first_language: str | None = Field(default=None, pattern="^(khmer|other)$")
+    device: str | None = Field(default=None, max_length=120)
+    target_minutes: float | None = Field(default=None, ge=1, le=600)
+    admin_note: str | None = Field(default=None, max_length=1000)
+    withdrawn: bool | None = None          # true = withdraw (hide), false = restore
+
+
+class ClipReview(BaseModel):
+    human_status: str | None = Field(default=None, pattern="^(accepted|rejected)$")   # null clears the human verdict
+    human_note: str | None = Field(default=None, max_length=500)
+
+
 class Login(BaseModel):
     code: str
     pin: str
@@ -200,14 +217,81 @@ def clip_audio(clip_id: int):
     return FileResponse(config.DATA_DIR / r["path"], media_type="audio/wav")
 
 
+@app.get("/admin/speakers/{code}", dependencies=[Depends(require_admin)])
+def speaker_detail(code: str):
+    with db.connect() as con:
+        row = con.execute("""SELECT code,gender,age_band,region,first_language,device,target_seconds,admin_note,withdrawn_at,
+                                    created_at,consent_version,consent_at,c_anon_demo,c_orig_demo,c_listening,c_open_release
+                             FROM speakers WHERE code=?""", (code,)).fetchone()
+        if row is None:
+            raise HTTPException(404, "unknown speaker")
+        return {"speaker": dict(row), "progress": db.speaker_progress(con, code)}
+
+
 @app.get("/admin/speakers/{code}/clips", dependencies=[Depends(require_admin)])
 def speaker_clips(code: str):
     with db.connect() as con:
-        rows = con.execute("""SELECT c.id,c.sentence_id,s.text,c.take,c.duration_s,c.auto_status,c.auto_reasons,
-                                     c.qc_status,c.qc_cer,c.qc_hyp,c.created_at
+        rows = con.execute(f"""SELECT c.id,c.sentence_id,s.text,c.take,c.duration_s,c.auto_status,c.auto_reasons,
+                                     c.qc_status,c.qc_cer,c.qc_hyp,c.human_status,c.human_note,{db.COUNTS} AS counts,c.created_at
                               FROM clips c JOIN sentences s ON s.sentence_id=c.sentence_id
                               WHERE c.code=? ORDER BY c.id DESC""", (code,)).fetchall()
     return [dict(r) for r in rows]
+
+
+@app.patch("/admin/speakers/{code}", dependencies=[Depends(require_admin)])
+def edit_speaker(code: str, body: SpeakerEdit):
+    """Edit one speaker's profile, target, note, or withdrawn state. Every change is written to admin_log."""
+    changes = body.model_dump(exclude_none=True)
+    if not changes:
+        raise HTTPException(400, "nothing to change")
+    sets, vals = [], []
+    for k, v in changes.items():
+        if k == "target_minutes":
+            sets.append("target_seconds=?"); vals.append(float(v) * 60)
+        elif k == "withdrawn":
+            sets.append("withdrawn_at=" + ("strftime('%Y-%m-%dT%H:%M:%SZ','now')" if v else "NULL"))
+        else:
+            sets.append(f"{k}=?"); vals.append(v.strip() if isinstance(v, str) else v)
+    with db.connect() as con:
+        if con.execute("SELECT 1 FROM speakers WHERE code=?", (code,)).fetchone() is None:
+            raise HTTPException(404, "unknown speaker")
+        con.execute(f"UPDATE speakers SET {', '.join(sets)} WHERE code=?", (*vals, code))
+        if changes.get("withdrawn"):
+            con.execute("DELETE FROM sessions WHERE code=?", (code,))
+        db.log_admin(con, "edit_speaker", code, changes)
+        row = con.execute("""SELECT code,gender,age_band,region,first_language,device,target_seconds,admin_note,withdrawn_at,
+                                    created_at FROM speakers WHERE code=?""", (code,)).fetchone()
+        return {"speaker": dict(row), "progress": db.speaker_progress(con, code)}
+
+
+@app.post("/admin/speakers/{code}/reset-pin", dependencies=[Depends(require_admin)])
+def reset_pin(code: str):
+    """New random PIN for a speaker who lost theirs (they still need their code). Old sessions are kept."""
+    pin = f"{secrets.randbelow(10**6):06d}"
+    salt = secrets.token_hex(8)
+    with db.connect() as con:
+        if con.execute("UPDATE speakers SET pin_salt=?, pin_hash=? WHERE code=?", (salt, _hash_pin(pin, salt), code)).rowcount == 0:
+            raise HTTPException(404, "unknown speaker")
+        db.log_admin(con, "reset_pin", code, {})
+    return {"code": code, "pin": pin}
+
+
+@app.patch("/admin/clips/{clip_id}", dependencies=[Depends(require_admin)])
+def review_clip(clip_id: int, body: ClipReview):
+    """Human verdict on a take: accepted / rejected overrides the automatic checks; null returns to automatic."""
+    with db.connect() as con:
+        if con.execute("SELECT 1 FROM clips WHERE id=?", (clip_id,)).fetchone() is None:
+            raise HTTPException(404, "unknown clip")
+        con.execute("UPDATE clips SET human_status=?, human_note=? WHERE id=?", (body.human_status, body.human_note, clip_id))
+        code = con.execute("SELECT code FROM clips WHERE id=?", (clip_id,)).fetchone()["code"]
+        db.log_admin(con, "review_clip", str(clip_id), body.model_dump())
+        return {"clip_id": clip_id, "human_status": body.human_status, "progress": db.speaker_progress(con, code)}
+
+
+@app.get("/admin/log", dependencies=[Depends(require_admin)])
+def admin_log(limit: int = 200):
+    with db.connect() as con:
+        return [dict(r) for r in con.execute("SELECT * FROM admin_log ORDER BY id DESC LIMIT ?", (min(limit, 2000),))]
 
 
 @app.post("/admin/speakers/{code}/withdraw", dependencies=[Depends(require_admin)])

@@ -49,6 +49,11 @@ CREATE TABLE IF NOT EXISTS clips (
   session_token TEXT, user_agent TEXT, client_sr INTEGER,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
+CREATE TABLE IF NOT EXISTS admin_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  action TEXT NOT NULL, target TEXT NOT NULL, payload TEXT NOT NULL DEFAULT '{}'
+);
 CREATE INDEX IF NOT EXISTS clips_code ON clips(code, sentence_id);
 CREATE INDEX IF NOT EXISTS clips_qc ON clips(qc_status, auto_status);
 """
@@ -61,6 +66,26 @@ CREATE TABLE IF NOT EXISTS contacts (
 """
 
 
+# Columns added after the first release: (table, column, type). Applied to existing databases on connect.
+MIGRATIONS = [
+    ("speakers", "admin_note", "TEXT"),
+    ("clips", "human_status", "TEXT CHECK (human_status IN ('accepted','rejected'))"),
+    ("clips", "human_note", "TEXT"),
+]
+
+# A take counts toward the speaker's minutes if a human said so, or (no human verdict) if the instant checks
+# passed and the ASR check did not flag it. `c` is the clips alias.
+COUNTS = ("(CASE WHEN c.human_status='accepted' THEN 1 WHEN c.human_status='rejected' THEN 0 "
+          "WHEN c.auto_status='accepted' AND c.qc_status<>'flagged' THEN 1 ELSE 0 END)")
+
+
+def _migrate(con: sqlite3.Connection) -> None:
+    for table, col, typ in MIGRATIONS:
+        have = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        if col not in have:
+            con.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+
+
 def _connect(path: Path, schema: str) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path, timeout=30, isolation_level=None)
@@ -68,7 +93,14 @@ def _connect(path: Path, schema: str) -> sqlite3.Connection:
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA foreign_keys=ON")
     con.executescript(schema)
+    if schema is SCHEMA:
+        _migrate(con)
     return con
+
+
+def log_admin(con: sqlite3.Connection, action: str, target: str, payload: dict) -> None:
+    import json
+    con.execute("INSERT INTO admin_log(action,target,payload) VALUES (?,?,?)", (action, target, json.dumps(payload, ensure_ascii=False)))
 
 
 @contextmanager
@@ -97,19 +129,17 @@ def connect_private():
 
 def speaker_progress(con: sqlite3.Connection, code: str) -> dict:
     row = con.execute(
-        """SELECT
-             COALESCE(SUM(CASE WHEN auto_status='accepted' AND qc_status IN ('pending','accepted','skipped')
-                               THEN duration_s END), 0) AS accepted_s,
+        f"""SELECT
+             COALESCE(SUM({COUNTS} * c.duration_s), 0) AS accepted_s,
              COUNT(*) AS takes,
-             SUM(CASE WHEN auto_status='accepted' THEN 1 ELSE 0 END) AS auto_ok,
-             SUM(CASE WHEN qc_status='flagged' THEN 1 ELSE 0 END) AS flagged
-           FROM clips WHERE code=?""", (code,)).fetchone()
+             SUM({COUNTS}) AS auto_ok,
+             SUM(CASE WHEN c.qc_status='flagged' AND c.human_status IS NULL THEN 1 ELSE 0 END) AS flagged
+           FROM clips c WHERE c.code=?""", (code,)).fetchone()
     tgt = con.execute("SELECT target_seconds FROM speakers WHERE code=?", (code,)).fetchone()["target_seconds"]
     fixed_total = con.execute("SELECT COUNT(*) FROM sentences WHERE block='fixed' AND active=1").fetchone()[0]
     fixed_done = con.execute(
-        """SELECT COUNT(DISTINCT s.sentence_id) FROM sentences s JOIN clips c ON c.sentence_id=s.sentence_id
-           WHERE s.block='fixed' AND c.code=? AND c.auto_status='accepted' AND c.qc_status<>'flagged'""",
-        (code,)).fetchone()[0]
+        f"""SELECT COUNT(DISTINCT s.sentence_id) FROM sentences s JOIN clips c ON c.sentence_id=s.sentence_id
+           WHERE s.block='fixed' AND c.code=? AND {COUNTS}=1""", (code,)).fetchone()[0]
     return {"accepted_seconds": round(row["accepted_s"], 1), "target_seconds": tgt,
             "percent": round(100 * min(1.0, row["accepted_s"] / tgt), 1) if tgt else 0,
             "takes": row["takes"], "auto_ok": row["auto_ok"] or 0, "flagged": row["flagged"] or 0,
@@ -121,9 +151,8 @@ def next_sentence(con: sqlite3.Connection, code: str, max_takes: int) -> sqlite3
     flagged for a re-read, then a random pool sentence this speaker has not read yet."""
     # takes per sentence for this speaker, and whether one take already counts
     done = {r["sentence_id"]: r for r in con.execute(
-        """SELECT sentence_id, COUNT(*) AS takes,
-                  SUM(CASE WHEN auto_status='accepted' AND qc_status<>'flagged' THEN 1 ELSE 0 END) AS ok
-           FROM clips WHERE code=? GROUP BY sentence_id""", (code,))}
+        f"""SELECT c.sentence_id, COUNT(*) AS takes, SUM({COUNTS}) AS ok
+           FROM clips c WHERE c.code=? GROUP BY c.sentence_id""", (code,))}
     fixed = con.execute("SELECT * FROM sentences WHERE block='fixed' AND active=1 ORDER BY sentence_id").fetchall()
     import hashlib, random
     rnd = random.Random(int(hashlib.sha256(code.encode()).hexdigest()[:8], 16))
@@ -148,17 +177,17 @@ def next_sentence(con: sqlite3.Connection, code: str, max_takes: int) -> sqlite3
 def admin_stats(con: sqlite3.Connection) -> dict:
     def q(sql, *a):
         return [dict(r) for r in con.execute(sql, a).fetchall()]
-    by_gender = q("""SELECT s.gender, COUNT(DISTINCT s.code) AS speakers,
-                            ROUND(COALESCE(SUM(CASE WHEN c.auto_status='accepted' AND c.qc_status<>'flagged'
-                                                    THEN c.duration_s END),0)/3600.0, 2) AS hours
+    by_gender = q(f"""SELECT s.gender, COUNT(DISTINCT s.code) AS speakers,
+                            ROUND(COALESCE(SUM({COUNTS} * c.duration_s),0)/3600.0, 2) AS hours
                      FROM speakers s LEFT JOIN clips c ON c.code=s.code
                      WHERE s.withdrawn_at IS NULL GROUP BY s.gender""")
-    speakers = q("""SELECT s.code, s.gender, s.age_band, s.region, s.device, s.created_at, s.target_seconds,
+    speakers = q(f"""SELECT s.code, s.gender, s.age_band, s.region, s.first_language, s.device, s.created_at,
+                           s.target_seconds, s.admin_note,
                            COUNT(c.id) AS takes,
-                           ROUND(COALESCE(SUM(CASE WHEN c.auto_status='accepted' AND c.qc_status<>'flagged'
-                                                   THEN c.duration_s END),0)/60.0, 1) AS accepted_min,
+                           ROUND(COALESCE(SUM({COUNTS} * c.duration_s),0)/60.0, 1) AS accepted_min,
                            SUM(CASE WHEN c.auto_status='retry' THEN 1 ELSE 0 END) AS auto_retry,
                            SUM(CASE WHEN c.qc_status='flagged' THEN 1 ELSE 0 END) AS qc_flagged,
+                           SUM(CASE WHEN c.human_status IS NOT NULL THEN 1 ELSE 0 END) AS human_reviewed,
                            SUM(CASE WHEN c.qc_status='pending' AND c.auto_status='accepted' THEN 1 ELSE 0 END) AS qc_pending,
                            ROUND(AVG(CASE WHEN c.qc_status IN ('accepted','flagged') THEN c.qc_cer END), 1) AS mean_cer,
                            MAX(c.created_at) AS last_clip
@@ -167,12 +196,13 @@ def admin_stats(con: sqlite3.Connection) -> dict:
     per_day = q("""SELECT substr(created_at,1,10) AS day, COUNT(*) AS takes, COUNT(DISTINCT code) AS speakers,
                           ROUND(SUM(CASE WHEN auto_status='accepted' THEN duration_s ELSE 0 END)/3600.0, 2) AS hours
                    FROM clips GROUP BY day ORDER BY day DESC LIMIT 60""")
-    totals = q("""SELECT COUNT(*) AS takes,
-                         SUM(CASE WHEN auto_status='accepted' THEN 1 ELSE 0 END) AS auto_ok,
-                         SUM(CASE WHEN qc_status='flagged' THEN 1 ELSE 0 END) AS qc_flagged,
-                         SUM(CASE WHEN qc_status='pending' AND auto_status='accepted' THEN 1 ELSE 0 END) AS qc_pending,
-                         ROUND(COALESCE(SUM(CASE WHEN auto_status='accepted' AND qc_status<>'flagged'
-                                                 THEN duration_s END),0)/3600.0, 2) AS accepted_hours,
-                         ROUND(COALESCE(SUM(duration_s),0)/3600.0, 2) AS raw_hours FROM clips""")[0]
+    totals = q(f"""SELECT COUNT(*) AS takes,
+                         SUM(CASE WHEN c.auto_status='accepted' THEN 1 ELSE 0 END) AS auto_ok,
+                         SUM(CASE WHEN c.qc_status='flagged' THEN 1 ELSE 0 END) AS qc_flagged,
+                         SUM(CASE WHEN c.qc_status='pending' AND c.auto_status='accepted' THEN 1 ELSE 0 END) AS qc_pending,
+                         ROUND(COALESCE(SUM({COUNTS} * c.duration_s),0)/3600.0, 2) AS accepted_hours,
+                         ROUND(COALESCE(SUM(c.duration_s),0)/3600.0, 2) AS raw_hours FROM clips c""")[0]
     sentences = q("SELECT block, COUNT(*) AS n FROM sentences WHERE active=1 GROUP BY block")
-    return {"totals": totals, "by_gender": by_gender, "sentences": sentences, "speakers": speakers, "per_day": per_day}
+    withdrawn = q("SELECT code, withdrawn_at, admin_note FROM speakers WHERE withdrawn_at IS NOT NULL ORDER BY withdrawn_at DESC")
+    return {"totals": totals, "by_gender": by_gender, "sentences": sentences, "speakers": speakers, "per_day": per_day,
+            "withdrawn": withdrawn}

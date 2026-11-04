@@ -1,26 +1,88 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recording admin</title><link rel="stylesheet" href="style.css">
-<style>table{width:100%;border-collapse:collapse;font-size:.85em}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{position:sticky;top:0;background:var(--bg)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.tile b{font-size:1.5em;display:block}main{max-width:1100px}</style></head>
+<style>
+table{width:100%;border-collapse:collapse;font-size:.85em}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.tile b{font-size:1.5em;display:block}
+main{max-width:1200px} .panel{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px} .grid label{margin-top:4px;font-size:.85em}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8em;border:1px solid var(--line)} .pill.ok{color:var(--ok);border-color:var(--ok)} .pill.bad{color:var(--bad);border-color:var(--bad)}
+.pill.h{background:var(--accent);color:#fff;border-color:var(--accent)} td button{padding:3px 8px;font-size:.85em}
+#msg{min-height:1.4em} .wrap{white-space:normal;max-width:360px}
+</style></head>
 <body><header><div class="brand">Recording admin</div><div><input id="tok" placeholder="admin token" style="width:260px"> <button id="go">Load</button></div></header>
 <main>
+<p id="msg" class="muted small"></p>
 <div class="tiles" id="tiles"></div>
 <h3>By gender</h3><table id="gender"></table>
-<h3>Speakers</h3><p class="muted small">Click a code to list its takes (with audio). Goal: 200 speakers, 100 female / 100 male, 90–120 accepted minutes each.</p>
+<h3>Speakers</h3><p class="muted small">Click a code to open it: edit the profile, change the target, reset the PIN, accept or reject takes by ear, withdraw or restore. Goal: 200 speakers, 100 female / 100 male, 90–120 accepted minutes each.</p>
 <table id="speakers"></table>
-<div id="clips"></div>
+<div id="detail"></div>
+<h3>Withdrawn</h3><table id="withdrawn"></table>
 <h3>Per day</h3><table id="days"></table>
+<h3>Admin log (latest 50)</h3><table id="log"></table>
 </main>
 <script>
 const $=id=>document.getElementById(id); let TOK=localStorage.getItem("ksa_admin")||""; $("tok").value=TOK;
-const h=(o)=>{const H={}; if(TOK)H["X-Admin-Token"]=TOK; return Object.assign({headers:H},o||{});};
-function table(el, rows, cols){ if(!rows.length){el.innerHTML="<tr><td class=muted>none yet</td></tr>";return;} cols=cols||Object.keys(rows[0]);
-  el.innerHTML="<tr>"+cols.map(c=>`<th>${c}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${c==="code"?`<a href="#" data-code="${r[c]}">${r[c]}</a>`:(r[c]??"")}</td>`).join("")+"</tr>").join(""); }
+const H=()=>({"X-Admin-Token":TOK,"Content-Type":"application/json"});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function call(method,path,body){const r=await fetch(path,{method,headers:H(),body:body?JSON.stringify(body):undefined}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||r.statusText); return j;}
+function table(el, rows, cols, fmt={}){ if(!rows||!rows.length){el.innerHTML="<tr><td class=muted>none yet</td></tr>";return;} cols=cols||Object.keys(rows[0]);
+  el.innerHTML="<tr>"+cols.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${fmt[c]?fmt[c](r[c],r):esc(r[c])}</td>`).join("")+"</tr>").join(""); }
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").className="small "+(bad?"err":"muted");};
+
 async function load(){ TOK=$("tok").value.trim(); localStorage.setItem("ksa_admin",TOK);
-  const r=await fetch("/admin/stats",h()); if(!r.ok){alert("admin token rejected");return;} const s=await r.json();
+  let s; try{ s=await call("GET","/admin/stats"); }catch(e){ say("admin token rejected",true); return; } say("loaded "+new Date().toLocaleTimeString());
   const t=s.totals, f=(s.by_gender.find(g=>g.gender==="female")||{}), m=(s.by_gender.find(g=>g.gender==="male")||{});
-  $("tiles").innerHTML=[["speakers",s.speakers.length],["female",f.speakers||0],["male",m.speakers||0],["accepted hours",t.accepted_hours],["raw hours",t.raw_hours],["takes",t.takes],["auto retry",t.takes-t.auto_ok],["QC flagged",t.qc_flagged],["QC pending",t.qc_pending],["sentences",s.sentences.map(x=>`${x.block} ${x.n}`).join(" / ")]].map(([k,v])=>`<div class=tile><b>${v}</b>${k}</div>`).join("");
-  table($("gender"),s.by_gender); table($("speakers"),s.speakers); table($("days"),s.per_day);
-  $("speakers").querySelectorAll("a[data-code]").forEach(a=>a.onclick=async e=>{e.preventDefault(); const rr=await fetch(`/admin/speakers/${a.dataset.code}/clips`,h()); const rows=await rr.json();
-    $("clips").innerHTML=`<h3>${a.dataset.code}: ${rows.length} takes</h3><table id=ct></table>`; table($("ct"),rows.map(x=>Object.assign({audio:`<audio controls preload=none src="/admin/clips/${x.id}/audio?token=${encodeURIComponent(TOK)}"></audio>`},x)),["id","sentence_id","text","take","duration_s","auto_status","auto_reasons","qc_status","qc_cer","qc_hyp","created_at","audio"]); }); }
+  $("tiles").innerHTML=[["speakers",s.speakers.length],["female",f.speakers||0],["male",m.speakers||0],["accepted hours",t.accepted_hours],["raw hours",t.raw_hours],["takes",t.takes],["auto retry",t.takes-t.auto_ok],["QC flagged",t.qc_flagged],["QC pending",t.qc_pending],["sentences",s.sentences.map(x=>`${x.block} ${x.n}`).join(" / ")]].map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
+  table($("gender"),s.by_gender);
+  table($("speakers"),s.speakers,["code","gender","age_band","region","device","accepted_min","target_seconds","takes","auto_retry","qc_flagged","human_reviewed","qc_pending","mean_cer","last_clip","admin_note"],
+    {code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`, target_seconds:v=>Math.round(v/60)+" min"});
+  table($("withdrawn"),s.withdrawn,["code","withdrawn_at","admin_note"],{code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`});
+  table($("days"),s.per_day);
+  try{ const log=await call("GET","/admin/log?limit=50"); table($("log"),log,["at","action","target","payload"]); }catch(_){}
+  document.querySelectorAll("a[data-code]").forEach(a=>a.onclick=e=>{e.preventDefault(); openSpeaker(a.dataset.code);}); }
+
+async function openSpeaker(code){
+  const d=await call("GET",`/admin/speakers/${code}`), sp=d.speaker, p=d.progress;
+  const opt=(vals,cur)=>vals.map(v=>`<option value="${v}" ${v===cur?"selected":""}>${v}</option>`).join("");
+  $("detail").innerHTML=`<div class="panel"><h3>${esc(code)} ${sp.withdrawn_at?'<span class="pill bad">withdrawn '+esc(sp.withdrawn_at)+'</span>':''}</h3>
+  <p class="muted small">created ${esc(sp.created_at)} · consent ${esc(sp.consent_at)} (${esc(sp.consent_version)}) · anon demo ${sp.c_anon_demo} · orig demo ${sp.c_orig_demo} · listening ${sp.c_listening} · open release ${sp.c_open_release}<br>
+  accepted ${(p.accepted_seconds/60).toFixed(1)} / ${Math.round(p.target_seconds/60)} min (${p.percent}%) · takes ${p.takes} · counting ${p.auto_ok} · flagged awaiting re-read ${p.flagged} · fixed block ${p.fixed_done}/${p.fixed_total}</p>
+  <form id="f-edit"><div class="grid">
+    <div><label>gender</label><select name="gender">${opt(["female","male","other","na"],sp.gender)}</select></div>
+    <div><label>age band</label><select name="age_band">${opt(["18-25","26-45","46-59","60+"],sp.age_band)}</select></div>
+    <div><label>region</label><input name="region" value="${esc(sp.region)}" maxlength="80"></div>
+    <div><label>first language</label><select name="first_language">${opt(["khmer","other"],sp.first_language)}</select></div>
+    <div><label>device</label><input name="device" value="${esc(sp.device)}" maxlength="120"></div>
+    <div><label>target minutes</label><input name="target_minutes" type="number" min="1" max="600" value="${Math.round(sp.target_seconds/60)}"></div>
+    <div style="grid-column:1/-1"><label>admin note (why you changed something, who this is for the team, etc.)</label><input name="admin_note" value="${esc(sp.admin_note||"")}" maxlength="1000"></div>
+  </div>
+  <div class="row"><button type="submit" class="primary">Save changes</button>
+    <button type="button" id="b-pin" class="ghost">Reset PIN</button>
+    ${sp.withdrawn_at?'<button type="button" id="b-restore" class="ghost">Restore speaker</button>':'<button type="button" id="b-withdraw" class="ghost">Withdraw speaker</button>'}
+    <button type="button" id="b-close" class="ghost">Close</button></div></form>
+  <p id="pin-out" class="small"></p>
+  <h4>Takes</h4><p class="muted small">Listen, then Accept or Reject to override the automatic checks. "Auto" returns the take to the automatic verdict. Rejected takes stay on disk; they just stop counting and the sentence is offered again.</p>
+  <table id="ct"></table></div>`;
+  $("f-edit").onsubmit=async e=>{e.preventDefault(); const fd=new FormData(e.target), body={}; fd.forEach((v,k)=>body[k]=k==="target_minutes"?Number(v):v);
+    try{ await call("PATCH",`/admin/speakers/${code}`,body); say("saved "+code); await load(); await openSpeaker(code);}catch(err){say(err.message,true);} };
+  $("b-pin").onclick=async()=>{ if(!confirm("Give "+code+" a new PIN? The old one stops working.")) return; const j=await call("POST",`/admin/speakers/${code}/reset-pin`); $("pin-out").textContent="New PIN for "+code+": "+j.pin+"  (tell the speaker; it is not shown again)"; };
+  const bw=$("b-withdraw"); if(bw) bw.onclick=async()=>{ if(!confirm("Withdraw "+code+"? It disappears from stats and exports (audio stays until deleted by hand).")) return; await call("PATCH",`/admin/speakers/${code}`,{withdrawn:true}); await load(); await openSpeaker(code); };
+  const br=$("b-restore"); if(br) br.onclick=async()=>{ await call("PATCH",`/admin/speakers/${code}`,{withdrawn:false}); await load(); await openSpeaker(code); };
+  $("b-close").onclick=()=>{$("detail").innerHTML="";};
+  await loadClips(code);
+  $("detail").scrollIntoView({behavior:"smooth"});
+}
+async function loadClips(code){
+  const rows=await call("GET",`/admin/speakers/${code}/clips`);
+  const verdict=(v,r)=>{ const auto=r.auto_status==="accepted"&&r.qc_status!=="flagged"; return (r.human_status?`<span class="pill h">${esc(r.human_status)} (human)</span>`:`<span class="pill ${auto?"ok":"bad"}">${auto?"counts":"not counting"} (auto)</span>`); };
+  table($("ct"),rows,["id","sentence_id","text","take","duration_s","auto_status","auto_reasons","qc_status","qc_cer","qc_hyp","counts","human_note","created_at","audio","review"],
+   {text:v=>`<div class="wrap">${esc(v)}</div>`, qc_hyp:v=>`<div class="wrap muted">${esc(v)}</div>`, counts:verdict,
+    audio:(v,r)=>`<audio controls preload="none" src="/admin/clips/${r.id}/audio?token=${encodeURIComponent(TOK)}"></audio>`,
+    review:(v,r)=>`<button data-rv="accepted" data-id="${r.id}">Accept</button> <button data-rv="rejected" data-id="${r.id}">Reject</button> <button data-rv="" data-id="${r.id}">Auto</button>`});
+  $("ct").querySelectorAll("button[data-rv]").forEach(b=>b.onclick=async()=>{ const st=b.dataset.rv||null; let note=null;
+    if(st==="rejected") note=prompt("Why? (misread, noise, cut off, wrong speaker, …)")||""; 
+    try{ await call("PATCH",`/admin/clips/${b.dataset.id}`,{human_status:st,human_note:note}); say("take "+b.dataset.id+" → "+(st||"auto")); await loadClips(code); await load(); }catch(err){say(err.message,true);} });
+}
 $("go").onclick=load; if(TOK) load();
 </script></body></html>

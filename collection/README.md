@@ -41,8 +41,14 @@ systemd units and a nightly rclone backup are in `deploy/` (installing them need
 | optional contact (phone/Telegram) for withdrawal, Fernet-encrypted; the only link to a person | `data/own_v1_private/private.sqlite` | **no**: keep on an encrypted folder |
 | `speakers.csv`, `clips.csv` manifests | `python -m collection.scripts.export_manifest` | yes |
 
-No name is ever asked. A withdrawal: `POST /admin/speakers/<code>/withdraw` (hides the speaker), then delete the raw folder
-by hand and note it in `PROGRESS.md`.
+No name is ever asked.
+
+**Admin page (`/admin.html`, token required).** Click a speaker code to: edit gender / age band / region / first language /
+device / target minutes / a team note; **reset the PIN** (new PIN shown once; the speaker keeps their code); **withdraw**
+(hidden from stats and exports, sessions killed; audio stays until deleted by hand and noted in `PROGRESS.md`) or
+**restore**; and review takes by ear: **Accept** / **Reject** override the automatic verdict, **Auto** returns to it.
+Rejected takes stop counting and the sentence is offered again; nothing is deleted. Every admin action is written to
+`admin_log` (shown at the bottom of the page, `GET /admin/log`). Older databases get the new columns automatically.
 
 ## 4. How a take is judged
 1. **Instant** (`app/audio_checks.py`): < 0.8 s or > 30 s, much shorter/longer than the text, peak < -30 dBFS or active RMS

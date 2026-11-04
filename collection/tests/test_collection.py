@@ -153,3 +153,59 @@ def test_qc_worker_cer(client):
     nxt = client.get("/api/next", headers=H).json()
     assert nxt["sentence"]["sentence_id"] == s["sentence_id"] and nxt["sentence"]["take"] == 2
     assert nxt["progress"]["accepted_seconds"] == 0 and nxt["progress"]["flagged"] == 1
+
+
+def test_admin_edit_and_review(client):
+    A = {"X-Admin-Token": "t0k3n"}
+    j = register(client, "female")
+    code, H = j["code"], {"X-Session": j["session"]}
+    sid = client.get("/api/next", headers=H).json()["sentence"]["sentence_id"]
+    r = client.post("/api/clips", headers=H, files={"file": ("t.wav", wav_bytes(), "audio/wav")}, data={"sentence_id": sid}).json()
+    assert r["status"] == "accepted"
+    clip_id = client.get(f"/admin/speakers/{code}/clips", headers=A).json()[0]["id"]
+    # edit profile + target; wrong value rejected
+    d = client.patch(f"/admin/speakers/{code}", headers=A, json={"gender": "male", "target_minutes": 30, "admin_note": "label fixed by ear"}).json()
+    assert d["speaker"]["gender"] == "male" and d["progress"]["target_seconds"] == 1800
+    assert client.patch(f"/admin/speakers/{code}", headers=A, json={"gender": "dog"}).status_code == 422
+    assert client.patch(f"/admin/speakers/{code}", headers=A, json={}).status_code == 400
+    assert client.patch(f"/admin/speakers/{code}", json={"gender": "male"}).status_code == 403
+    # human reject stops the take counting and re-offers the sentence; accept overrides a QC flag
+    p = client.patch(f"/admin/clips/{clip_id}", headers=A, json={"human_status": "rejected", "human_note": "misread"}).json()["progress"]
+    assert p["accepted_seconds"] == 0
+    assert client.get("/api/next", headers=H).json()["sentence"]["sentence_id"] == sid
+    from collection.worker import qc_worker
+    client.patch(f"/admin/clips/{clip_id}", headers=A, json={"human_status": None})
+    qc_worker.run_once(lambda paths: [""] * len(paths))           # QC flags it
+    assert client.get("/api/progress", headers=H).json()["accepted_seconds"] == 0
+    p = client.patch(f"/admin/clips/{clip_id}", headers=A, json={"human_status": "accepted"}).json()["progress"]
+    assert p["accepted_seconds"] == pytest.approx(3.0, abs=0.05) and p["flagged"] == 0
+    assert client.get("/api/next", headers=H).json()["sentence"]["sentence_id"] != sid
+    # PIN reset: old PIN dead, new one works
+    new_pin = client.post(f"/admin/speakers/{code}/reset-pin", headers=A).json()["pin"]
+    assert client.post("/api/login", json={"code": code, "pin": j["pin"]}).status_code == 401
+    assert client.post("/api/login", json={"code": code, "pin": new_pin}).status_code == 200
+    # withdraw hides from stats and kills sessions; restore brings it back
+    client.patch(f"/admin/speakers/{code}", headers=A, json={"withdrawn": True})
+    assert client.get("/api/progress", headers=H).status_code == 401
+    s = client.get("/admin/stats", headers=A).json()
+    assert s["speakers"] == [] and s["withdrawn"][0]["code"] == code
+    client.patch(f"/admin/speakers/{code}", headers=A, json={"withdrawn": False})
+    assert client.get("/admin/stats", headers=A).json()["speakers"][0]["code"] == code
+    # everything was logged
+    actions = [r["action"] for r in client.get("/admin/log", headers=A).json()]
+    assert {"edit_speaker", "review_clip", "reset_pin"} <= set(actions)
+
+
+def test_migration_adds_columns(tmp_path, monkeypatch):
+    """A database made by the first release (no human_status / admin_note columns) is upgraded on connect."""
+    import sqlite3
+    monkeypatch.setenv("COLLECTION_DATA_DIR", str(tmp_path / "d"))
+    for m in [k for k in sys.modules if k.startswith("collection.")]:
+        del sys.modules[m]
+    from collection.app import db
+    db.config.DATA_DIR.mkdir(parents=True)
+    con = sqlite3.connect(db.config.DB_PATH); con.executescript(db.SCHEMA); con.close()   # base schema has no new columns
+    with db.connect() as c:
+        cols = {r[1] for r in c.execute("PRAGMA table_info(clips)")}
+        assert {"human_status", "human_note"} <= cols
+        assert "admin_note" in {r[1] for r in c.execute("PRAGMA table_info(speakers)")}
