@@ -318,6 +318,7 @@ def main():
         if a.step in ("all", "size"):
             size(con, a.limit)
         if a.step in ("all", "probe"):
+            config.use_cpus()
             probe(con, a.limit)
         if a.step in ("all", "add"):
             add(con, a.women, a.men)
