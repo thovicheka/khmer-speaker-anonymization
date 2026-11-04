@@ -283,3 +283,27 @@ def test_auto_lanes_stop_and_order(mods, monkeypatch):
     assert {"finder", "downloader"} <= lanes
     probe = [c for c in calls if c[1] == "find_sources" and c[2][0] == "probe"]
     assert probe and probe[0][3] == {"SCRAPE_TORCH_THREADS": "2"}
+
+
+def test_raw_cap_three_hours(mods, monkeypatch):
+    """Hard cap: never more than RAW_MAX_HOURS raw per speaker; a video that would go over is skipped; when nothing
+    fits the speaker is finished (enough with >= MIN_HOURS kept, else short)."""
+    config, db = mods[0], mods[1]
+    monkeypatch.setattr(config, "TARGET_HOURS", 2.0)
+    monkeypatch.setattr(config, "RAW_FACTOR", 3.0)
+    monkeypatch.setattr(config, "RAW_MAX_HOURS", 3.0)
+    monkeypatch.setattr(config, "MIN_HOURS", 1.0)
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S1','m')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('S1-a','S1','u')")
+        for k, dur, st in (("a", 7200, "segmented"), ("b", 5400, "new"), ("c", 1800, "new")):
+            con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, duration_s,
+                           status, position) VALUES (?,?,?,?,?,?,?,?,0)""", (f"youtube:{k}", "S1-a", "S1", "u", "youtube", k, dur, st))
+        con.execute("""INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s, status)
+                       VALUES ('x','youtube:a',0,0,4000,4000,'accepted')""")          # 1.11 h kept of 2 h raw
+        p = db.progress(con, "S1")
+        assert p["budget_h"] == 3.0 and p["fits"] == 1                                # only the 30-min video fits
+        assert db.speaker_state(p) == "collecting"
+        con.execute("UPDATE videos SET status='segmented' WHERE video_key='youtube:c'")  # now 2.5 h raw
+        p = db.progress(con, "S1")
+        assert p["fits"] == 0 and db.speaker_state(p) == "enough"                     # 1.5-h video would exceed 3 h

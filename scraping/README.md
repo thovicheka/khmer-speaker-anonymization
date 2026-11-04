@@ -52,7 +52,7 @@ sources.csv ──1 discover──► list of videos ──2 download──► r
 | Step | What it does | Where to run |
 |---|---|---|
 | 1 `discover` | Lists the videos of each channel, playlist or video in `sources.csv`. Skips Shorts, videos under 2 min and over 3 h | anywhere (lab server OK) |
-| 2 `download` | Downloads the audio with yt-dlp, converts it to 16 kHz mono WAV, saves the video's details (URL, channel, date, licence). Stops for each speaker at 2 h × 3 = 6 h of raw audio | anywhere (lab server OK) |
+| 2 `download` | Downloads the audio with yt-dlp, converts it to 16 kHz mono WAV, saves the video's details (URL, channel, date, licence). Stops for each speaker at **3 h of raw audio at most** (`SCRAPE_RAW_MAX_HOURS`, team leader 2026-11-05; a video that would go over is skipped); a speaker with < 1 h kept from it is dropped and replaced | anywhere (lab server OK) |
 | 3 `segment` | Silero VAD finds the speech and cuts it into 2–15 s pieces. ECAPA (the same model as our attacker) makes a voice print of each piece | Mac or Modal (models) |
 | 4 `link` | Finds the speaker's voice and keeps only the pieces that match it (see below). Warns if two speaker IDs sound like the same person | Mac (fast, numpy only) |
 | 5 `transcribe` | Qwen3-ASR-0.6B-Khmer writes the text of each kept piece. `--sheet-out` / `--sheet-in` let a teammate correct a sample | Mac or Modal (models) |
@@ -119,7 +119,7 @@ speakers in harder videos: the first batch of real sources is that test.
 
 ## Costs and sizes [estimate]
 
-- Raw audio ~115 MB per hour, so 6 h × 200 speakers ≈ 140 GB if nothing is deleted. Keep `raw/` only until
+- Raw audio ~115 MB per hour, so 3 h × 200 speakers ≈ 70 GB if nothing is deleted. Keep `raw/` only until
   `export_manifest` has cut the clips, then delete it locally (R2 keeps a copy). The lab server (55 GB free) can
   download a batch at a time.
 - Segmenting is fast (~30 s per 25 min of audio on the M3 Pro). **Transcribing is the slow step**: on the Mac's CPU,
