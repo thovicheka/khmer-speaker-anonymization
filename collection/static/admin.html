@@ -13,6 +13,11 @@ main{max-width:1200px} .panel{background:var(--card);border:1px solid var(--acce
 <main>
 <p id="msg" class="muted small"></p>
 <div class="tiles" id="tiles"></div>
+<h3>Reviewers (teammates who check takes by ear)</h3>
+<p class="muted small">Make one key per teammate and send it to them privately. They open <a href="review.html">review.html</a>, paste the key, and every verdict is saved under their name. Disabling a reviewer keeps their past verdicts.</p>
+<div class="row" style="margin-top:4px"><input id="rv-name" placeholder="teammate's first name" maxlength="40" style="width:240px"> <button id="rv-add" class="primary">Make review key</button></div>
+<p id="rv-out" class="small"></p>
+<table id="reviewers"></table>
 <h3>By gender</h3><table id="gender"></table>
 <h3>Speakers</h3><p class="muted small">Click a code to open it: edit the profile, change the target, reset the PIN, accept or reject takes by ear, withdraw or restore. Goal: 200 speakers, 100 female / 100 male, 90–120 accepted minutes each.</p>
 <table id="speakers"></table>
@@ -35,6 +40,12 @@ async function load(){ TOK=$("tok").value.trim(); localStorage.setItem("ksa_admi
   const t=s.totals, f=(s.by_gender.find(g=>g.gender==="female")||{}), m=(s.by_gender.find(g=>g.gender==="male")||{});
   $("tiles").innerHTML=[["speakers",s.speakers.length],["female",f.speakers||0],["male",m.speakers||0],["accepted hours",t.accepted_hours],["raw hours",t.raw_hours],["takes",t.takes],["auto retry",t.takes-t.auto_ok],["QC flagged",t.qc_flagged],["QC pending",t.qc_pending],["sentences",s.sentences.map(x=>`${x.block} ${x.n}`).join(" / ")]].map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
   table($("gender"),s.by_gender);
+  try{ const rv=await call("GET","/admin/reviewers"); table($("reviewers"),rv,["name","active","verdicts","accepted","rejected","today","speakers","last_review","act"],
+    {active:v=>v?"yes":'<span class="pill bad">disabled</span>', act:(v,r)=>`<button data-rk="${esc(r.name)}">New key</button> <button data-ra="${esc(r.name)}" data-on="${r.active?0:1}">${r.active?"Disable":"Enable"}</button>`});
+    $("reviewers").querySelectorAll("[data-rk]").forEach(b=>b.onclick=async()=>{ if(!confirm("New key for "+b.dataset.rk+"? The old key stops working.")) return;
+      const j=await call("PATCH",`/admin/reviewers/${encodeURIComponent(b.dataset.rk)}`,{new_key:true}); $("rv-out").textContent=`New key for ${j.name}: ${j.key}  (send it privately; it is not shown again)`; });
+    $("reviewers").querySelectorAll("[data-ra]").forEach(b=>b.onclick=async()=>{ await call("PATCH",`/admin/reviewers/${encodeURIComponent(b.dataset.ra)}`,{active:b.dataset.on==="1"}); await load(); });
+  }catch(_){}
   table($("speakers"),s.speakers,["code","gender","age_band","region","device","accepted_min","target_seconds","takes","auto_retry","qc_flagged","human_reviewed","qc_pending","mean_cer","last_clip","admin_note"],
     {code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`, target_seconds:v=>Math.round(v/60)+" min"});
   table($("withdrawn"),s.withdrawn,["code","withdrawn_at","admin_note"],{code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`});
@@ -55,6 +66,7 @@ async function openSpeaker(code){
     <div><label>first language</label><select name="first_language">${opt(["khmer","other"],sp.first_language)}</select></div>
     <div><label>device</label><input name="device" value="${esc(sp.device)}" maxlength="120"></div>
     <div><label>target minutes</label><input name="target_minutes" type="number" min="1" max="600" value="${Math.round(sp.target_seconds/60)}"></div>
+    <div><label>review claimed by (reviewer name, empty = nobody)</label><input name="review_assignee" value="${esc(sp.review_assignee||"")}" maxlength="40"></div>
     <div style="grid-column:1/-1"><label>admin note (why you changed something, who this is for the team, etc.)</label><input name="admin_note" value="${esc(sp.admin_note||"")}" maxlength="1000"></div>
   </div>
   <div class="row"><button type="submit" class="primary">Save changes</button>
@@ -75,7 +87,7 @@ async function openSpeaker(code){
 }
 async function loadClips(code){
   const rows=await call("GET",`/admin/speakers/${code}/clips`);
-  const verdict=(v,r)=>{ const auto=r.auto_status==="accepted"&&r.qc_status!=="flagged"; return (r.human_status?`<span class="pill h">${esc(r.human_status)} (human)</span>`:`<span class="pill ${auto?"ok":"bad"}">${auto?"counts":"not counting"} (auto)</span>`); };
+  const verdict=(v,r)=>{ const auto=r.auto_status==="accepted"&&r.qc_status!=="flagged"; return (r.human_status?`<span class="pill h">${esc(r.human_status)} by ${esc(r.human_by||"?")}${r.human_reason?": "+esc(r.human_reason):""}</span>`:`<span class="pill ${auto?"ok":"bad"}">${auto?"counts":"not counting"} (auto)</span>`); };
   table($("ct"),rows,["id","sentence_id","text","take","duration_s","auto_status","auto_reasons","qc_status","qc_cer","qc_hyp","counts","human_note","created_at","audio","review"],
    {text:v=>`<div class="wrap">${esc(v)}</div>`, qc_hyp:v=>`<div class="wrap muted">${esc(v)}</div>`, counts:verdict,
     audio:(v,r)=>`<audio controls preload="none" src="/admin/clips/${r.id}/audio?token=${encodeURIComponent(TOK)}"></audio>`,
@@ -84,5 +96,7 @@ async function loadClips(code){
     if(st==="rejected") note=prompt("Why? (misread, noise, cut off, wrong speaker, …)")||""; 
     try{ await call("PATCH",`/admin/clips/${b.dataset.id}`,{human_status:st,human_note:note}); say("take "+b.dataset.id+" → "+(st||"auto")); await loadClips(code); await load(); }catch(err){say(err.message,true);} });
 }
+$("rv-add").onclick=async()=>{ const name=$("rv-name").value.trim(); if(!name) return;
+  try{ const j=await call("POST","/admin/reviewers",{name}); $("rv-out").textContent=`Review key for ${j.name}: ${j.key}  (send it privately; it is not shown again)`; $("rv-name").value=""; await load(); }catch(err){ say(err.message,true); } };
 $("go").onclick=load; if(TOK) load();
 </script></body></html>

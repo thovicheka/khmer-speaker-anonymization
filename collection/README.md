@@ -50,6 +50,19 @@ device / target minutes / a team note; **reset the PIN** (new PIN shown once; th
 Rejected takes stop counting and the sentence is offered again; nothing is deleted. Every admin action is written to
 `admin_log` (shown at the bottom of the page, `GET /admin/log`). Older databases get the new columns automatically.
 
+**Review page (`/review.html`, one key per teammate).** Teammates check takes by ear and every verdict is saved
+under their name. In `/admin.html` → *Reviewers*, type a teammate's first name → **Make review key**, and send them
+the key privately (shown once; only a hash is stored; **New key** / **Disable** later; a disabled reviewer's verdicts
+stay). On the review page the teammate pastes the key, **claims** a speaker (so two people don't review the same person),
+and goes through the waiting takes one by one: the sentence, the audio (auto-plays), what the ASR heard, then **Accept**
+(`A`) or **Reject** (`R` + a reason `1`–`7`: misread, noise, cut off, other speaker, unclear, technical, other) or
+**Skip** (`S`). The page shows, for every speaker, *reviewed X of Y takes · accepted · rejected · waiting · minutes
+accepted by a person*, and for every reviewer how many verdicts they gave (total, accepted, rejected, today). A later
+verdict replaces an earlier one on the take (`clips.human_status / human_by / human_at / human_reason`); every verdict,
+including changes, is kept in the `reviews` table. The admin page's own Accept/Reject is recorded as reviewer `admin`.
+`clips.csv` gains `human_reason, human_by, human_at` (teammate names, not speakers: drop these columns before any
+public release).
+
 ## 4. How a take is judged
 1. **Instant** (`app/audio_checks.py`): < 0.8 s or > 30 s, much shorter/longer than the text, peak < -30 dBFS or active RMS
    < -42 dBFS, > 0.2 % clipped samples, < 15 % speech frames, SNR < 8 dB → `retry` with a plain-language reason. Up to

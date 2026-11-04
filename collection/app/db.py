@@ -54,6 +54,23 @@ CREATE TABLE IF NOT EXISTS admin_log (
   at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
   action TEXT NOT NULL, target TEXT NOT NULL, payload TEXT NOT NULL DEFAULT '{}'
 );
+CREATE TABLE IF NOT EXISTS reviewers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL UNIQUE,               -- a teammate's first name or nickname (never a speaker)
+  token_hash TEXT NOT NULL UNIQUE,         -- sha256 of the reviewer's login key; the key itself is shown once
+  active INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE TABLE IF NOT EXISTS reviews (       -- every verdict ever given, oldest first; clips.human_* holds the latest
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clip_id INTEGER NOT NULL REFERENCES clips(id),
+  reviewer TEXT NOT NULL,
+  verdict TEXT NOT NULL CHECK (verdict IN ('accepted','rejected','cleared')),
+  reason TEXT, note TEXT,
+  at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS reviews_clip ON reviews(clip_id);
+CREATE INDEX IF NOT EXISTS reviews_reviewer ON reviews(reviewer, at);
 CREATE INDEX IF NOT EXISTS clips_code ON clips(code, sentence_id);
 CREATE INDEX IF NOT EXISTS clips_qc ON clips(qc_status, auto_status);
 """
@@ -71,7 +88,22 @@ MIGRATIONS = [
     ("speakers", "admin_note", "TEXT"),
     ("clips", "human_status", "TEXT CHECK (human_status IN ('accepted','rejected'))"),
     ("clips", "human_note", "TEXT"),
+    ("clips", "human_reason", "TEXT"),
+    ("clips", "human_by", "TEXT"),
+    ("clips", "human_at", "TEXT"),
+    ("speakers", "review_assignee", "TEXT"),
 ]
+
+# Reasons a reviewer can pick when rejecting a take (shown as buttons on review.html).
+REJECT_REASONS = {
+    "misread": "wrong, missing or extra words",
+    "noise": "noise, music, echo or other voices in the background",
+    "cut_off": "start or end of the sentence is cut off",
+    "other_speaker": "a different person is speaking",
+    "unclear": "too fast, mumbled, or very hard to understand",
+    "technical": "distorted, crackling, or very quiet",
+    "other": "something else (write a note)",
+}
 
 # A take counts toward the speaker's minutes if a human said so, or (no human verdict) if the instant checks
 # passed and the ASR check did not flag it. `c` is the clips alias.
@@ -101,6 +133,17 @@ def _connect(path: Path, schema: str) -> sqlite3.Connection:
 def log_admin(con: sqlite3.Connection, action: str, target: str, payload: dict) -> None:
     import json
     con.execute("INSERT INTO admin_log(action,target,payload) VALUES (?,?,?)", (action, target, json.dumps(payload, ensure_ascii=False)))
+
+
+def set_verdict(con: sqlite3.Connection, clip_id: int, reviewer: str, verdict: str | None,
+                reason: str | None = None, note: str | None = None) -> None:
+    """Record a person's verdict on one take. `verdict` None clears it (back to the automatic checks).
+    The latest verdict lives on the clip; every verdict, including clears, is appended to `reviews`."""
+    con.execute("""UPDATE clips SET human_status=?, human_reason=?, human_note=?, human_by=?,
+                   human_at=CASE WHEN ? IS NULL THEN NULL ELSE strftime('%Y-%m-%dT%H:%M:%SZ','now') END WHERE id=?""",
+                (verdict, reason if verdict == "rejected" else None, note, reviewer if verdict else None, verdict, clip_id))
+    con.execute("INSERT INTO reviews(clip_id,reviewer,verdict,reason,note) VALUES (?,?,?,?,?)",
+                (clip_id, reviewer, verdict or "cleared", reason if verdict == "rejected" else None, note))
 
 
 @contextmanager
@@ -206,3 +249,45 @@ def admin_stats(con: sqlite3.Connection) -> dict:
     withdrawn = q("SELECT code, withdrawn_at, admin_note FROM speakers WHERE withdrawn_at IS NOT NULL ORDER BY withdrawn_at DESC")
     return {"totals": totals, "by_gender": by_gender, "sentences": sentences, "speakers": speakers, "per_day": per_day,
             "withdrawn": withdrawn}
+
+
+def review_overview(con: sqlite3.Connection) -> dict:
+    """Numbers for the review page: per speaker (how many takes, how many a person has checked, accepted, rejected)
+    and per reviewer (how many verdicts each teammate gave). Withdrawn speakers are left out."""
+    def q(sql, *a):
+        return [dict(r) for r in con.execute(sql, a).fetchall()]
+    speakers = q(f"""SELECT s.code, s.gender, s.review_assignee AS assignee,
+                           COUNT(c.id) AS takes,
+                           SUM(CASE WHEN c.auto_status='accepted' THEN 1 ELSE 0 END) AS passed_auto,
+                           SUM(CASE WHEN c.human_status IS NOT NULL THEN 1 ELSE 0 END) AS reviewed,
+                           SUM(CASE WHEN c.human_status='accepted' THEN 1 ELSE 0 END) AS human_accepted,
+                           SUM(CASE WHEN c.human_status='rejected' THEN 1 ELSE 0 END) AS human_rejected,
+                           SUM(CASE WHEN c.id IS NOT NULL AND c.human_status IS NULL AND c.auto_status='accepted' THEN 1 ELSE 0 END) AS to_review,
+                           ROUND(COALESCE(SUM(CASE WHEN c.human_status='accepted' THEN c.duration_s END),0)/60.0, 1) AS human_accepted_min,
+                           ROUND(COALESCE(SUM({COUNTS} * c.duration_s),0)/60.0, 1) AS counting_min,
+                           ROUND(s.target_seconds/60.0) AS target_min,
+                           MAX(c.human_at) AS last_review
+                    FROM speakers s LEFT JOIN clips c ON c.code=s.code
+                    WHERE s.withdrawn_at IS NULL GROUP BY s.code ORDER BY s.created_at""")
+    reviewers = q("""SELECT r.name, r.active, r.created_at,
+                            COUNT(v.id) AS verdicts,
+                            SUM(CASE WHEN v.verdict='accepted' THEN 1 ELSE 0 END) AS accepted,
+                            SUM(CASE WHEN v.verdict='rejected' THEN 1 ELSE 0 END) AS rejected,
+                            SUM(CASE WHEN substr(v.at,1,10)=strftime('%Y-%m-%d','now') THEN 1 ELSE 0 END) AS today,
+                            COUNT(DISTINCT c.code) AS speakers,
+                            (SELECT COUNT(*) FROM clips c2 WHERE c2.human_by=r.name) AS current_verdicts,
+                            MAX(v.at) AS last_review
+                     FROM reviewers r LEFT JOIN reviews v ON v.reviewer=r.name AND v.verdict<>'cleared'
+                     LEFT JOIN clips c ON c.id=v.clip_id
+                     GROUP BY r.name ORDER BY verdicts DESC, r.name""")
+    totals = q("""SELECT COUNT(c.id) AS takes,
+                         SUM(CASE WHEN c.human_status IS NOT NULL THEN 1 ELSE 0 END) AS reviewed,
+                         SUM(CASE WHEN c.human_status='accepted' THEN 1 ELSE 0 END) AS human_accepted,
+                         SUM(CASE WHEN c.human_status='rejected' THEN 1 ELSE 0 END) AS human_rejected,
+                         SUM(CASE WHEN c.human_status IS NULL AND c.auto_status='accepted' THEN 1 ELSE 0 END) AS to_review,
+                         ROUND(COALESCE(SUM(CASE WHEN c.human_status='accepted' THEN c.duration_s END),0)/3600.0, 2) AS human_accepted_hours
+                  FROM clips c JOIN speakers s ON s.code=c.code WHERE s.withdrawn_at IS NULL""")[0]
+    reasons = q("""SELECT c.human_reason AS reason, COUNT(*) AS n FROM clips c JOIN speakers s ON s.code=c.code
+                   WHERE s.withdrawn_at IS NULL AND c.human_status='rejected' GROUP BY c.human_reason ORDER BY n DESC""")
+    return {"totals": totals, "speakers": speakers, "reviewers": reviewers, "reasons": reasons,
+            "reason_labels": REJECT_REASONS}

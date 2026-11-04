@@ -207,5 +207,84 @@ def test_migration_adds_columns(tmp_path, monkeypatch):
     con = sqlite3.connect(db.config.DB_PATH); con.executescript(db.SCHEMA); con.close()   # base schema has no new columns
     with db.connect() as c:
         cols = {r[1] for r in c.execute("PRAGMA table_info(clips)")}
-        assert {"human_status", "human_note"} <= cols
+        assert {"human_status", "human_note", "human_by", "human_at", "human_reason"} <= cols
         assert "admin_note" in {r[1] for r in c.execute("PRAGMA table_info(speakers)")}
+
+
+def test_reviewers_and_review_tracking(client):
+    """Teammates get their own key; every verdict is stored under their name; counts per speaker and per reviewer."""
+    A = {"X-Admin-Token": "t0k3n"}
+    # two speakers, two good takes each
+    spk = []
+    for g in ("female", "male"):
+        j = register(client, g)
+        H = {"X-Session": j["session"]}
+        for _ in range(2):
+            sid = client.get("/api/next", headers=H).json()["sentence"]["sentence_id"]
+            assert client.post("/api/clips", headers=H, files={"file": ("t.wav", wav_bytes(), "audio/wav")},
+                               data={"sentence_id": sid}).json()["status"] == "accepted"
+        spk.append((j["code"], H))
+    # admin makes keys; only the admin can; names are unique; key is not stored in clear
+    assert client.post("/admin/reviewers", json={"name": "Dara"}).status_code == 403
+    k1 = client.post("/admin/reviewers", headers=A, json={"name": "Dara"}).json()["key"]
+    k2 = client.post("/admin/reviewers", headers=A, json={"name": "Sokha"}).json()["key"]
+    assert client.post("/admin/reviewers", headers=A, json={"name": "Dara"}).status_code == 409
+    assert client.post("/admin/reviewers", headers=A, json={"name": "admin"}).status_code == 400
+    from collection.app import db
+    with db.connect() as c:
+        assert k1 not in str([tuple(r) for r in c.execute("SELECT * FROM reviewers")])
+    R1, R2 = {"X-Reviewer-Token": k1}, {"X-Reviewer-Token": k2}
+    assert client.get("/review/me").status_code == 401
+    assert client.get("/review/me", headers={"X-Reviewer-Token": "nope"}).status_code == 401
+    assert client.get("/review/me", headers=R1).json()["name"] == "Dara"
+    assert client.get("/review/me", headers={"X-Reviewer-Token": "t0k3n"}).json()["name"] == "admin"
+    # reviewers cannot use admin routes
+    assert client.get("/admin/stats", headers={"X-Admin-Token": k1}).status_code == 403
+    # claims: Dara claims speaker 0; Sokha cannot take it over or release it
+    code0, H0 = spk[0]
+    assert client.post(f"/review/speakers/{code0}/claim", headers=R1).json()["assignee"] == "Dara"
+    assert client.post(f"/review/speakers/{code0}/claim", headers=R2).status_code == 409
+    assert client.post(f"/review/speakers/{code0}/claim?release=true", headers=R2).status_code == 409
+    # verdicts: Dara accepts one, rejects one (reason required)
+    clips = client.get(f"/review/speakers/{code0}/clips", headers=R1).json()
+    assert len(clips) == 2 and all(c["human_status"] is None for c in clips)
+    assert client.get(f"/review/clips/{clips[0]['id']}/audio", headers=R1).status_code == 200
+    r = client.post(f"/review/clips/{clips[0]['id']}", headers=R1, json={"verdict": "accepted"}).json()
+    assert r["clip"]["human_by"] == "Dara" and r["clip"]["human_at"]
+    assert client.post(f"/review/clips/{clips[1]['id']}", headers=R1, json={"verdict": "rejected"}).status_code == 400
+    p = client.post(f"/review/clips/{clips[1]['id']}", headers=R1,
+                    json={"verdict": "rejected", "reason": "misread", "note": "skipped a word"}).json()["progress"]
+    assert p["accepted_seconds"] == pytest.approx(3.0, abs=0.05)          # only the accepted take counts
+    assert client.get("/api/next", headers=H0).json()["sentence"]["sentence_id"] == clips[1]["sentence_id"]  # re-read
+    # Sokha changes Dara's reject to accept: latest verdict wins, both kept in history
+    client.post(f"/review/clips/{clips[1]['id']}", headers=R2, json={"verdict": "accepted"})
+    hist = client.get(f"/review/clips/{clips[1]['id']}/history", headers=R1).json()
+    assert [(h["reviewer"], h["verdict"]) for h in hist] == [("Dara", "rejected"), ("Sokha", "accepted")]
+    # overview: per speaker "accepted N of M", per reviewer counts
+    ov = client.get("/review/overview", headers=R1).json()
+    s0 = next(s for s in ov["speakers"] if s["code"] == code0)
+    s1 = next(s for s in ov["speakers"] if s["code"] == spk[1][0])
+    assert (s0["takes"], s0["reviewed"], s0["human_accepted"], s0["human_rejected"], s0["to_review"]) == (2, 2, 2, 0, 0)
+    assert s0["assignee"] == "Dara" and (s1["reviewed"], s1["to_review"]) == (0, 2)
+    rv = {r["name"]: r for r in ov["reviewers"]}
+    assert (rv["Dara"]["verdicts"], rv["Dara"]["accepted"], rv["Dara"]["rejected"], rv["Dara"]["current_verdicts"]) == (2, 1, 1, 1)
+    assert (rv["Sokha"]["verdicts"], rv["Sokha"]["current_verdicts"], rv["Sokha"]["today"]) == (1, 1, 1)
+    assert ov["totals"]["reviewed"] == 2 and ov["totals"]["to_review"] == 2
+    # clearing a verdict returns the take to the automatic checks
+    client.post(f"/review/clips/{clips[0]['id']}", headers=R1, json={"verdict": None})
+    c0 = client.get(f"/review/speakers/{code0}/clips", headers=R1).json()[0]
+    assert c0["human_status"] is None and c0["human_by"] is None and c0["counts"] == 1
+    # disabling a reviewer locks the key but keeps their verdicts; a new key works
+    client.patch("/admin/reviewers/Sokha", headers=A, json={"active": False})
+    assert client.get("/review/me", headers=R2).status_code == 401
+    assert client.get(f"/review/speakers/{code0}/clips", headers=R1).json()[1]["human_by"] == "Sokha"
+    client.patch("/admin/reviewers/Sokha", headers=A, json={"active": True})
+    k3 = client.patch("/admin/reviewers/Sokha", headers=A, json={"new_key": True}).json()["key"]
+    assert client.get("/review/me", headers=R2).status_code == 401
+    assert client.get("/review/me", headers={"X-Reviewer-Token": k3}).json()["name"] == "Sokha"
+    # admin's own verdicts land in the same history; withdrawn speakers disappear from review
+    client.patch(f"/admin/clips/{clips[0]['id']}", headers=A, json={"human_status": "accepted"})
+    assert client.get(f"/review/clips/{clips[0]['id']}/history", headers=R1).json()[-1]["reviewer"] == "admin"
+    client.patch(f"/admin/speakers/{code0}", headers=A, json={"withdrawn": True})
+    assert code0 not in [s["code"] for s in client.get("/review/overview", headers=R1).json()["speakers"]]
+    assert client.get(f"/review/clips/{clips[0]['id']}/audio", headers=R1).status_code == 404
