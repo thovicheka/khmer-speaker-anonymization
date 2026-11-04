@@ -28,3 +28,6 @@ production_ready/tmp/
 
 # secrets (lab rule 5)
 .env
+
+# recording site (collection/): audio + DBs are under data/ (already ignored); private DB too
+data/own_v1_private/

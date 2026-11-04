@@ -1,0 +1,234 @@
+"""Recording site API (FastAPI). Static pages in ../static, audio under DATA_DIR/raw/<code>/.
+
+Run:  uvicorn collection.app.main:app --host 127.0.0.1 --port 8765   (put HTTPS in front: deploy/README)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import secrets
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from . import audio_checks, config, db
+
+CONSENT_VERSION = "RECORDING_PROTOCOL.md draft 2026-10-07 / web form 2026-11-04"
+STATIC = Path(__file__).resolve().parent.parent / "static"
+
+app = FastAPI(title="Khmer Speaker Anonymization: recording site", docs_url=None, redoc_url=None)
+
+
+# ------------------------------------------------------------------ helpers
+
+def _hash_pin(pin: str, salt: str) -> str:
+    return hashlib.sha256(f"{salt}:{pin}".encode()).hexdigest()
+
+
+def _new_code(con) -> str:
+    while True:
+        code = "own-" + secrets.token_hex(2)
+        if con.execute("SELECT 1 FROM speakers WHERE code=?", (code,)).fetchone() is None:
+            return code
+
+
+def current_speaker(x_session: str = Header(default="")) -> str:
+    if not x_session:
+        raise HTTPException(401, "no session")
+    with db.connect() as con:
+        r = con.execute("""SELECT s.code FROM sessions se JOIN speakers s ON s.code=se.code
+                           WHERE se.token=? AND s.withdrawn_at IS NULL""", (x_session,)).fetchone()
+    if r is None:
+        raise HTTPException(401, "invalid session")
+    return r["code"]
+
+
+def require_admin(request: Request, x_admin_token: str = Header(default="")):
+    tok = x_admin_token or request.query_params.get("token", "")
+    if not secrets.compare_digest(tok, config.admin_token()):
+        raise HTTPException(403, "admin token required")
+
+
+# ------------------------------------------------------------------ models
+
+class Consent(BaseModel):
+    is_adult: bool
+    participate: bool
+    research: bool
+    anon_demo: bool = False
+    orig_demo: bool = False
+    listening: bool = False
+    open_release: bool = False
+
+
+class Profile(BaseModel):
+    gender: str = Field(pattern="^(female|male|other|na)$")
+    age_band: str = Field(pattern="^(18-25|26-45|46-59|60\\+)$")
+    region: str = Field(max_length=80)
+    first_language: str = Field(pattern="^(khmer|other)$")
+    device: str = Field(max_length=120)          # self-reported: phone / laptop / headset / USB mic
+
+
+class Register(BaseModel):
+    consent: Consent
+    profile: Profile
+    contact: str = Field(default="", max_length=200)   # phone / Telegram, for withdrawal only (encrypted, separate DB)
+    user_agent: str = Field(default="", max_length=400)
+
+
+class Login(BaseModel):
+    code: str
+    pin: str
+    user_agent: str = Field(default="", max_length=400)
+
+
+# ------------------------------------------------------------------ routes: speakers
+
+@app.post("/api/speakers")
+def register(body: Register):
+    c = body.consent
+    if not (c.is_adult and c.participate and c.research):
+        raise HTTPException(400, "items 1, 2 and the 18+ confirmation are required to take part")
+    pin = f"{secrets.randbelow(10**6):06d}"
+    salt = secrets.token_hex(8)
+    with db.connect() as con:
+        code = _new_code(con)
+        con.execute(
+            """INSERT INTO speakers(code,pin_salt,pin_hash,gender,age_band,region,first_language,device,is_adult,
+               c_participate,c_research,c_anon_demo,c_orig_demo,c_listening,c_open_release,consent_version,consent_at,
+               target_seconds) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,strftime('%Y-%m-%dT%H:%M:%SZ','now'),?)""",
+            (code, salt, _hash_pin(pin, salt), body.profile.gender, body.profile.age_band, body.profile.region.strip(),
+             body.profile.first_language, body.profile.device.strip(), 1, 1, 1, int(c.anon_demo), int(c.orig_demo),
+             int(c.listening), int(c.open_release), CONSENT_VERSION, config.TARGET_MINUTES * 60))
+        token = secrets.token_urlsafe(24)
+        con.execute("INSERT INTO sessions(token,code,user_agent) VALUES (?,?,?)", (token, code, body.user_agent))
+    if body.contact.strip():
+        from cryptography.fernet import Fernet
+        enc = Fernet(config.fernet_key().encode()).encrypt(body.contact.strip().encode())
+        with db.connect_private() as pcon:
+            pcon.execute("INSERT INTO contacts(code,contact_enc) VALUES (?,?)", (code, enc))
+    (config.RAW_DIR / code).mkdir(parents=True, exist_ok=True)
+    return {"code": code, "pin": pin, "session": token}
+
+
+@app.post("/api/login")
+def login(body: Login):
+    with db.connect() as con:
+        r = con.execute("SELECT pin_salt,pin_hash,withdrawn_at FROM speakers WHERE code=?",
+                        (body.code.strip().lower(),)).fetchone()
+        if r is None or r["withdrawn_at"] or not secrets.compare_digest(_hash_pin(body.pin.strip(), r["pin_salt"]),
+                                                                        r["pin_hash"]):
+            raise HTTPException(401, "wrong code or PIN")
+        token = secrets.token_urlsafe(24)
+        con.execute("INSERT INTO sessions(token,code,user_agent) VALUES (?,?,?)",
+                    (token, body.code.strip().lower(), body.user_agent))
+        return {"code": body.code.strip().lower(), "session": token, "progress": db.speaker_progress(con, body.code.strip().lower())}
+
+
+@app.get("/api/progress")
+def progress(code: str = Depends(current_speaker)):
+    with db.connect() as con:
+        return db.speaker_progress(con, code)
+
+
+@app.get("/api/next")
+def next_sentence(code: str = Depends(current_speaker)):
+    with db.connect() as con:
+        s = db.next_sentence(con, code, config.MAX_TAKES)
+        prog = db.speaker_progress(con, code)
+        if s is None:
+            return {"sentence": None, "progress": prog}
+        takes = con.execute("SELECT COUNT(*) FROM clips WHERE code=? AND sentence_id=?",
+                            (code, s["sentence_id"])).fetchone()[0]
+        return {"sentence": {"sentence_id": s["sentence_id"], "text": s["text"], "block": s["block"],
+                             "take": takes + 1, "approx_s": s["approx_s"]}, "progress": prog}
+
+
+# ------------------------------------------------------------------ routes: clips
+
+@app.post("/api/clips")
+async def upload_clip(code: str = Depends(current_speaker), file: UploadFile = File(...),
+                      sentence_id: str = Form(...), client_sr: int = Form(0), user_agent: str = Form("")):
+    data = await file.read()
+    if len(data) > config.MAX_UPLOAD_BYTES:
+        raise HTTPException(413, "recording too large")
+    with db.connect() as con:
+        s = con.execute("SELECT text FROM sentences WHERE sentence_id=? AND active=1", (sentence_id,)).fetchone()
+        if s is None:
+            raise HTTPException(404, "unknown sentence")
+        take = con.execute("SELECT COUNT(*) FROM clips WHERE code=? AND sentence_id=?", (code, sentence_id)).fetchone()[0] + 1
+        if take > config.MAX_TAKES:
+            raise HTTPException(409, "no more takes for this sentence")
+        try:
+            x, sr = audio_checks.decode_wav(data)
+        except Exception:
+            raise HTTPException(400, "not a readable WAV file")
+        res = audio_checks.check(x, sr, s["text"])
+        rel = f"raw/{code}/{code}_{sentence_id}_t{take}.wav"
+        out = config.DATA_DIR / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+        con.execute(
+            """INSERT INTO clips(code,sentence_id,take,path,sr,duration_s,peak,rms_dbfs,speech_ratio,snr_db,clip_ratio,
+               auto_status,auto_reasons,qc_status,session_token,user_agent,client_sr)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (code, sentence_id, take, rel, res.sr, res.duration_s, res.peak, res.rms_dbfs, res.speech_ratio,
+             res.snr_db, res.clip_ratio, res.status, json.dumps(res.reasons),
+             "pending" if res.status == "accepted" else "skipped", None, user_agent[:400], client_sr))
+        prog = db.speaker_progress(con, code)
+    return {"status": res.status, "reasons": res.reasons, "take": take, "max_takes": config.MAX_TAKES,
+            "checks": res.as_dict(), "progress": prog}
+
+
+# ------------------------------------------------------------------ routes: admin
+
+@app.get("/admin/stats", dependencies=[Depends(require_admin)])
+def stats():
+    with db.connect() as con:
+        return db.admin_stats(con)
+
+
+@app.get("/admin/clips/{clip_id}/audio", dependencies=[Depends(require_admin)])
+def clip_audio(clip_id: int):
+    with db.connect() as con:
+        r = con.execute("SELECT path FROM clips WHERE id=?", (clip_id,)).fetchone()
+    if r is None:
+        raise HTTPException(404)
+    return FileResponse(config.DATA_DIR / r["path"], media_type="audio/wav")
+
+
+@app.get("/admin/speakers/{code}/clips", dependencies=[Depends(require_admin)])
+def speaker_clips(code: str):
+    with db.connect() as con:
+        rows = con.execute("""SELECT c.id,c.sentence_id,s.text,c.take,c.duration_s,c.auto_status,c.auto_reasons,
+                                     c.qc_status,c.qc_cer,c.qc_hyp,c.created_at
+                              FROM clips c JOIN sentences s ON s.sentence_id=c.sentence_id
+                              WHERE c.code=? ORDER BY c.id DESC""", (code,)).fetchall()
+    return [dict(r) for r in rows]
+
+
+@app.post("/admin/speakers/{code}/withdraw", dependencies=[Depends(require_admin)])
+def withdraw(code: str):
+    """Marks the speaker withdrawn (hidden from stats and exports). Deleting the audio is a manual, logged step."""
+    with db.connect() as con:
+        con.execute("UPDATE speakers SET withdrawn_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE code=?", (code,))
+        con.execute("DELETE FROM sessions WHERE code=?", (code,))
+    return {"ok": True}
+
+
+@app.get("/healthz")
+def healthz():
+    with db.connect() as con:
+        n = con.execute("SELECT COUNT(*) FROM sentences WHERE active=1").fetchone()[0]
+    return {"ok": True, "sentences": n}
+
+
+@app.exception_handler(HTTPException)
+async def _http_exc(_, exc: HTTPException):
+    return JSONResponse({"error": exc.detail}, status_code=exc.status_code)
+
+
+app.mount("/", StaticFiles(directory=str(STATIC), html=True), name="static")

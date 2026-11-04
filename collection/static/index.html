@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khmer voice recording</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <div class="brand" data-i18n="title">Khmer voice recording</div>
+  <div class="right">
+    <button id="lang" class="ghost">English</button>
+    <span id="who" class="who"></span>
+  </div>
+</header>
+
+<main>
+<!-- 0. start -->
+<section id="s-start" class="screen">
+  <h1 data-i18n="welcome_h">Help us protect Khmer voices</h1>
+  <p data-i18n="welcome_p">We are students at CADT building a system that hides who is speaking in Khmer recordings while keeping the words. To test it on Khmer we need many people reading Khmer sentences aloud. You read sentences on this page, one at a time, in as many short sittings as you like.</p>
+  <ul class="facts">
+    <li data-i18n="fact_time">Target per person: about 1.5 to 2 hours of reading in total, split over several days if you prefer.</li>
+    <li data-i18n="fact_quiet">Quiet room, phone or computer, no headphones needed. Please do not say your name or personal details.</li>
+    <li data-i18n="fact_anon">Your recordings are stored under a code, never your name.</li>
+  </ul>
+  <div class="row">
+    <button id="btn-new" class="primary" data-i18n="btn_new">I am new: start</button>
+    <button id="btn-continue" data-i18n="btn_continue">I have a code: continue</button>
+  </div>
+</section>
+
+<!-- 1. consent -->
+<section id="s-consent" class="screen hidden">
+  <h2 data-i18n="consent_h">Consent to be recorded</h2>
+  <div class="box small">
+    <p data-i18n="consent_about"><b>What the project is about.</b> We study methods that change a voice so that the speaker cannot be recognized while the words stay understandable ("voice anonymization"). Researchers: Group 11, Year-3 capstone, CADT. Supervisor: Mr. HIM Soklong (CADT/IDRI).</p>
+    <p data-i18n="consent_do"><b>What we will do with the recordings.</b> Computer programs will change your voice, and we will measure whether a speaker-recognition program can still match the changed voice to you and whether a speech-recognition program can still read the words. Recordings are stored under a code. Your name is not collected on this page.</p>
+    <p data-i18n="consent_risk"><b>Risks.</b> Your voice is personal (biometric) information: people who know you might recognize your original voice if it is played (items 4 and 6). If you answer NO to items 4 and 6, your original voice is never shown outside the research team.</p>
+    <p data-i18n="consent_withdraw"><b>Withdrawing.</b> You can stop at any time. You can ask us to delete your recordings by sending your code to the contact below. After the thesis is graded, results that already include your recordings stay as numbers, but your audio is still deleted on request.</p>
+    <p id="contact-line" class="muted">Contact: [team leader contact goes here]</p>
+  </div>
+  <form id="f-consent" class="consent">
+    <label class="req"><input type="checkbox" name="participate" required> <span data-i18n="c1">1. I agree to take part and to be recorded. (required)</span></label>
+    <label class="req"><input type="checkbox" name="research" required> <span data-i18n="c2">2. My recordings may be used for the research described above and the resulting thesis. Results are reported only as numbers, never with my name. (required)</span></label>
+    <label><input type="checkbox" name="anon_demo"> <span data-i18n="c3">3. Anonymized (voice-changed) versions of my recordings may be played on the project's demonstration website and in presentations.</span></label>
+    <label><input type="checkbox" name="orig_demo"> <span data-i18n="c4">4. My original (unchanged) voice may be played on the project's demonstration website and in presentations.</span></label>
+    <label><input type="checkbox" name="listening"> <span data-i18n="c5">5. My recordings may be used in a listening test, where other volunteers rate them.</span></label>
+    <label><input type="checkbox" name="open_release"> <span data-i18n="c6">6. My recordings (under a code, without my name) may be released as an open research dataset under the CC-BY-SA-4.0 licence. I understand a released recording cannot be fully withdrawn once others have copied it.</span></label>
+    <label class="req"><input type="checkbox" name="is_adult" required> <span data-i18n="c_adult">I confirm that I am 18 years or older. (required)</span></label>
+    <div class="row"><button type="button" class="ghost" data-back="s-start" data-i18n="back">Back</button>
+    <button type="submit" class="primary" data-i18n="next">Next</button></div>
+  </form>
+</section>
+
+<!-- 2. profile -->
+<section id="s-profile" class="screen hidden">
+  <h2 data-i18n="profile_h">About you</h2>
+  <p class="muted" data-i18n="profile_p">Only these fields are stored, together with your recordings. No name.</p>
+  <form id="f-profile">
+    <label data-i18n="gender">Gender</label>
+    <select name="gender" required>
+      <option value="female" data-i18n="g_f">Female</option>
+      <option value="male" data-i18n="g_m">Male</option>
+      <option value="other" data-i18n="g_o">Other</option>
+      <option value="na" data-i18n="g_na">Prefer not to say</option>
+    </select>
+    <label data-i18n="age">Age</label>
+    <select name="age_band" required>
+      <option value="18-25">18–25</option><option value="26-45">26–45</option>
+      <option value="46-59">46–59</option><option value="60+">60+</option>
+    </select>
+    <label data-i18n="region">Province or city where you grew up</label>
+    <input name="region" required maxlength="80" placeholder="e.g. Phnom Penh, Battambang, Takeo">
+    <label data-i18n="lang">Is Khmer your first language?</label>
+    <select name="first_language" required>
+      <option value="khmer" data-i18n="yes">Yes</option><option value="other" data-i18n="no">No</option>
+    </select>
+    <label data-i18n="device">What are you recording with?</label>
+    <select name="device" required>
+      <option value="phone built-in mic" data-i18n="d_phone">Phone, built-in microphone</option>
+      <option value="laptop built-in mic" data-i18n="d_laptop">Laptop, built-in microphone</option>
+      <option value="headset / earphones mic" data-i18n="d_headset">Headset or earphones microphone</option>
+      <option value="usb / external mic" data-i18n="d_usb">USB or external microphone</option>
+    </select>
+    <label data-i18n="contact">Phone or Telegram (optional). Only used if you ask us to delete your recordings. Stored encrypted, apart from the audio.</label>
+    <input name="contact" maxlength="200" placeholder="optional">
+    <div class="row"><button type="button" class="ghost" data-back="s-consent" data-i18n="back">Back</button>
+    <button type="submit" class="primary" data-i18n="create">Create my code</button></div>
+  </form>
+</section>
+
+<!-- 3. code shown once -->
+<section id="s-code" class="screen hidden">
+  <h2 data-i18n="code_h">Your code and PIN</h2>
+  <p data-i18n="code_p">Write these down or take a screenshot. You need them to continue another day. We cannot recover them, because we do not know who you are.</p>
+  <div class="codebox"><div>Code: <b id="show-code"></b></div><div>PIN: <b id="show-pin"></b></div></div>
+  <button id="btn-to-mic" class="primary" data-i18n="next">Next</button>
+</section>
+
+<!-- login -->
+<section id="s-login" class="screen hidden">
+  <h2 data-i18n="login_h">Continue</h2>
+  <form id="f-login">
+    <label>Code</label><input name="code" required placeholder="own-ab12" autocapitalize="off">
+    <label>PIN</label><input name="pin" required inputmode="numeric" placeholder="123456">
+    <div class="row"><button type="button" class="ghost" data-back="s-start" data-i18n="back">Back</button>
+    <button type="submit" class="primary" data-i18n="btn_continue">Continue</button></div>
+    <p id="login-err" class="err"></p>
+  </form>
+</section>
+
+<!-- 4. mic check -->
+<section id="s-mic" class="screen hidden">
+  <h2 data-i18n="mic_h">Microphone check</h2>
+  <ol class="small">
+    <li data-i18n="mic_1">Close doors and windows, turn off fans, TV and music.</li>
+    <li data-i18n="mic_2">Hold the phone or sit about 20–30 cm from the microphone, slightly to the side.</li>
+    <li data-i18n="mic_3">Speak at a normal, clear volume. Say a few words and watch the bar: it should move into the green zone, not red.</li>
+  </ol>
+  <div class="meter"><div id="level"></div></div>
+  <p id="mic-status" class="muted"></p>
+  <div class="row"><button id="btn-mic" class="primary" data-i18n="mic_allow">Allow microphone</button>
+  <button id="btn-mic-ok" class="primary hidden" data-i18n="mic_ok">Sounds fine, start reading</button></div>
+</section>
+
+<!-- 5. record -->
+<section id="s-record" class="screen hidden">
+  <div class="progress"><div id="bar"></div></div>
+  <p id="prog-text" class="muted"></p>
+  <div class="sentence-card">
+    <div class="meta"><span id="sent-block"></span> · <span id="sent-id"></span> · <span id="sent-take"></span></div>
+    <div id="sentence" class="sentence">…</div>
+  </div>
+  <div class="row center">
+    <button id="btn-rec" class="rec" data-i18n="rec">● Record</button>
+    <button id="btn-stop" class="rec hidden" data-i18n="stop">■ Stop</button>
+  </div>
+  <div id="review" class="hidden">
+    <audio id="player" controls></audio>
+    <div class="row center">
+      <button id="btn-again" class="ghost" data-i18n="again">Record again</button>
+      <button id="btn-send" class="primary" data-i18n="send">Good, send</button>
+    </div>
+  </div>
+  <p id="feedback" class="feedback"></p>
+  <div class="row center"><button id="btn-skip" class="ghost small" data-i18n="skip">Skip this sentence</button>
+  <button id="btn-pause" class="ghost small" data-i18n="pause">Take a break (log out)</button></div>
+</section>
+
+<section id="s-done" class="screen hidden">
+  <h2 data-i18n="done_h">Thank you!</h2>
+  <p data-i18n="done_p">You have reached the target, or there are no more sentences right now. You may continue later with your code and PIN.</p>
+</section>
+</main>
+<footer class="muted small" data-i18n="footer">Khmer Speaker Anonymization · Group 11 capstone, CADT · No name is collected; recordings are stored under a code.</footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
