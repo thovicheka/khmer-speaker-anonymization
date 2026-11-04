@@ -1,0 +1,178 @@
+"""SQLite schema and helpers. Two databases on purpose:
+
+* `collection.sqlite` (DATA_DIR): speakers under pseudonymous codes, sentences, clips, QC results. No names.
+* `private.sqlite` (PRIVATE_DIR): the code -> encrypted contact link, needed only for withdrawal requests.
+  Keep PRIVATE_DIR on a different path (ideally an encrypted folder) and never back it up with the audio.
+"""
+from __future__ import annotations
+
+import sqlite3
+from contextlib import contextmanager
+from pathlib import Path
+
+from . import config
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS speakers (
+  code TEXT PRIMARY KEY,
+  pin_salt TEXT NOT NULL, pin_hash TEXT NOT NULL,
+  gender TEXT, age_band TEXT, region TEXT, first_language TEXT, device TEXT,
+  is_adult INTEGER NOT NULL,
+  c_participate INTEGER NOT NULL, c_research INTEGER NOT NULL, c_anon_demo INTEGER NOT NULL,
+  c_orig_demo INTEGER NOT NULL, c_listening INTEGER NOT NULL, c_open_release INTEGER NOT NULL,
+  consent_version TEXT NOT NULL, consent_at TEXT NOT NULL,
+  target_seconds REAL NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  withdrawn_at TEXT
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY, code TEXT NOT NULL REFERENCES speakers(code),
+  user_agent TEXT, started_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE TABLE IF NOT EXISTS sentences (
+  sentence_id TEXT PRIMARY KEY, text TEXT NOT NULL,
+  source TEXT NOT NULL, license TEXT NOT NULL,
+  block TEXT NOT NULL CHECK (block IN ('fixed','pool')),
+  approx_s REAL, active INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS clips (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  code TEXT NOT NULL REFERENCES speakers(code),
+  sentence_id TEXT NOT NULL REFERENCES sentences(sentence_id),
+  take INTEGER NOT NULL,
+  path TEXT NOT NULL, sr INTEGER NOT NULL, duration_s REAL NOT NULL,
+  peak REAL, rms_dbfs REAL, speech_ratio REAL, snr_db REAL, clip_ratio REAL,
+  auto_status TEXT NOT NULL CHECK (auto_status IN ('accepted','retry')),
+  auto_reasons TEXT NOT NULL DEFAULT '[]',
+  qc_status TEXT NOT NULL DEFAULT 'pending' CHECK (qc_status IN ('pending','accepted','flagged','error','skipped')),
+  qc_cer REAL, qc_hyp TEXT, qc_at TEXT,
+  session_token TEXT, user_agent TEXT, client_sr INTEGER,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS clips_code ON clips(code, sentence_id);
+CREATE INDEX IF NOT EXISTS clips_qc ON clips(qc_status, auto_status);
+"""
+
+PRIVATE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS contacts (
+  code TEXT PRIMARY KEY, contact_enc BLOB NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+"""
+
+
+def _connect(path: Path, schema: str) -> sqlite3.Connection:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(path, timeout=30, isolation_level=None)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA journal_mode=WAL")
+    con.execute("PRAGMA foreign_keys=ON")
+    con.executescript(schema)
+    return con
+
+
+@contextmanager
+def connect():
+    con = _connect(config.DB_PATH, SCHEMA)
+    try:
+        yield con
+    finally:
+        con.close()
+
+
+@contextmanager
+def connect_private():
+    con = _connect(config.PRIVATE_DB_PATH, PRIVATE_SCHEMA)
+    try:
+        yield con
+    finally:
+        con.close()
+    try:
+        config.PRIVATE_DB_PATH.chmod(0o600)
+    except OSError:
+        pass
+
+
+# ------------------------------------------------------------------ queries used by the API and the admin page
+
+def speaker_progress(con: sqlite3.Connection, code: str) -> dict:
+    row = con.execute(
+        """SELECT
+             COALESCE(SUM(CASE WHEN auto_status='accepted' AND qc_status IN ('pending','accepted','skipped')
+                               THEN duration_s END), 0) AS accepted_s,
+             COUNT(*) AS takes,
+             SUM(CASE WHEN auto_status='accepted' THEN 1 ELSE 0 END) AS auto_ok,
+             SUM(CASE WHEN qc_status='flagged' THEN 1 ELSE 0 END) AS flagged
+           FROM clips WHERE code=?""", (code,)).fetchone()
+    tgt = con.execute("SELECT target_seconds FROM speakers WHERE code=?", (code,)).fetchone()["target_seconds"]
+    fixed_total = con.execute("SELECT COUNT(*) FROM sentences WHERE block='fixed' AND active=1").fetchone()[0]
+    fixed_done = con.execute(
+        """SELECT COUNT(DISTINCT s.sentence_id) FROM sentences s JOIN clips c ON c.sentence_id=s.sentence_id
+           WHERE s.block='fixed' AND c.code=? AND c.auto_status='accepted' AND c.qc_status<>'flagged'""",
+        (code,)).fetchone()[0]
+    return {"accepted_seconds": round(row["accepted_s"], 1), "target_seconds": tgt,
+            "percent": round(100 * min(1.0, row["accepted_s"] / tgt), 1) if tgt else 0,
+            "takes": row["takes"], "auto_ok": row["auto_ok"] or 0, "flagged": row["flagged"] or 0,
+            "fixed_done": fixed_done, "fixed_total": fixed_total}
+
+
+def next_sentence(con: sqlite3.Connection, code: str, max_takes: int) -> sqlite3.Row | None:
+    """Fixed block first (same 86 sentences for everyone, order fixed per speaker), then sentences the QC
+    flagged for a re-read, then a random pool sentence this speaker has not read yet."""
+    # takes per sentence for this speaker, and whether one take already counts
+    done = {r["sentence_id"]: r for r in con.execute(
+        """SELECT sentence_id, COUNT(*) AS takes,
+                  SUM(CASE WHEN auto_status='accepted' AND qc_status<>'flagged' THEN 1 ELSE 0 END) AS ok
+           FROM clips WHERE code=? GROUP BY sentence_id""", (code,))}
+    fixed = con.execute("SELECT * FROM sentences WHERE block='fixed' AND active=1 ORDER BY sentence_id").fetchall()
+    import hashlib, random
+    rnd = random.Random(int(hashlib.sha256(code.encode()).hexdigest()[:8], 16))
+    order = list(range(len(fixed)))
+    rnd.shuffle(order)
+    for i in order:
+        s = fixed[i]
+        d = done.get(s["sentence_id"])
+        if d is None or (d["ok"] == 0 and d["takes"] < max_takes):
+            return s
+    for sid, d in done.items():
+        if d["ok"] == 0 and d["takes"] < max_takes:
+            r = con.execute("SELECT * FROM sentences WHERE sentence_id=? AND active=1", (sid,)).fetchone()
+            if r is not None:
+                return r
+    return con.execute(
+        """SELECT * FROM sentences WHERE block='pool' AND active=1
+           AND sentence_id NOT IN (SELECT sentence_id FROM clips WHERE code=?)
+           ORDER BY RANDOM() LIMIT 1""", (code,)).fetchone()
+
+
+def admin_stats(con: sqlite3.Connection) -> dict:
+    def q(sql, *a):
+        return [dict(r) for r in con.execute(sql, a).fetchall()]
+    by_gender = q("""SELECT s.gender, COUNT(DISTINCT s.code) AS speakers,
+                            ROUND(COALESCE(SUM(CASE WHEN c.auto_status='accepted' AND c.qc_status<>'flagged'
+                                                    THEN c.duration_s END),0)/3600.0, 2) AS hours
+                     FROM speakers s LEFT JOIN clips c ON c.code=s.code
+                     WHERE s.withdrawn_at IS NULL GROUP BY s.gender""")
+    speakers = q("""SELECT s.code, s.gender, s.age_band, s.region, s.device, s.created_at, s.target_seconds,
+                           COUNT(c.id) AS takes,
+                           ROUND(COALESCE(SUM(CASE WHEN c.auto_status='accepted' AND c.qc_status<>'flagged'
+                                                   THEN c.duration_s END),0)/60.0, 1) AS accepted_min,
+                           SUM(CASE WHEN c.auto_status='retry' THEN 1 ELSE 0 END) AS auto_retry,
+                           SUM(CASE WHEN c.qc_status='flagged' THEN 1 ELSE 0 END) AS qc_flagged,
+                           SUM(CASE WHEN c.qc_status='pending' AND c.auto_status='accepted' THEN 1 ELSE 0 END) AS qc_pending,
+                           ROUND(AVG(CASE WHEN c.qc_status IN ('accepted','flagged') THEN c.qc_cer END), 1) AS mean_cer,
+                           MAX(c.created_at) AS last_clip
+                    FROM speakers s LEFT JOIN clips c ON c.code=s.code
+                    WHERE s.withdrawn_at IS NULL GROUP BY s.code ORDER BY accepted_min DESC""")
+    per_day = q("""SELECT substr(created_at,1,10) AS day, COUNT(*) AS takes, COUNT(DISTINCT code) AS speakers,
+                          ROUND(SUM(CASE WHEN auto_status='accepted' THEN duration_s ELSE 0 END)/3600.0, 2) AS hours
+                   FROM clips GROUP BY day ORDER BY day DESC LIMIT 60""")
+    totals = q("""SELECT COUNT(*) AS takes,
+                         SUM(CASE WHEN auto_status='accepted' THEN 1 ELSE 0 END) AS auto_ok,
+                         SUM(CASE WHEN qc_status='flagged' THEN 1 ELSE 0 END) AS qc_flagged,
+                         SUM(CASE WHEN qc_status='pending' AND auto_status='accepted' THEN 1 ELSE 0 END) AS qc_pending,
+                         ROUND(COALESCE(SUM(CASE WHEN auto_status='accepted' AND qc_status<>'flagged'
+                                                 THEN duration_s END),0)/3600.0, 2) AS accepted_hours,
+                         ROUND(COALESCE(SUM(duration_s),0)/3600.0, 2) AS raw_hours FROM clips""")[0]
+    sentences = q("SELECT block, COUNT(*) AS n FROM sentences WHERE active=1 GROUP BY block")
+    return {"totals": totals, "by_gender": by_gender, "sentences": sentences, "speakers": speakers, "per_day": per_day}

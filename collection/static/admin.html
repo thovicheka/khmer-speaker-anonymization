@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording admin</title><link rel="stylesheet" href="style.css">
+<style>table{width:100%;border-collapse:collapse;font-size:.85em}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{position:sticky;top:0;background:var(--bg)}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.tile b{font-size:1.5em;display:block}main{max-width:1100px}</style></head>
+<body><header><div class="brand">Recording admin</div><div><input id="tok" placeholder="admin token" style="width:260px"> <button id="go">Load</button></div></header>
+<main>
+<div class="tiles" id="tiles"></div>
+<h3>By gender</h3><table id="gender"></table>
+<h3>Speakers</h3><p class="muted small">Click a code to list its takes (with audio). Goal: 200 speakers, 100 female / 100 male, 90–120 accepted minutes each.</p>
+<table id="speakers"></table>
+<div id="clips"></div>
+<h3>Per day</h3><table id="days"></table>
+</main>
+<script>
+const $=id=>document.getElementById(id); let TOK=localStorage.getItem("ksa_admin")||""; $("tok").value=TOK;
+const h=(o)=>{const H={}; if(TOK)H["X-Admin-Token"]=TOK; return Object.assign({headers:H},o||{});};
+function table(el, rows, cols){ if(!rows.length){el.innerHTML="<tr><td class=muted>none yet</td></tr>";return;} cols=cols||Object.keys(rows[0]);
+  el.innerHTML="<tr>"+cols.map(c=>`<th>${c}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${c==="code"?`<a href="#" data-code="${r[c]}">${r[c]}</a>`:(r[c]??"")}</td>`).join("")+"</tr>").join(""); }
+async function load(){ TOK=$("tok").value.trim(); localStorage.setItem("ksa_admin",TOK);
+  const r=await fetch("/admin/stats",h()); if(!r.ok){alert("admin token rejected");return;} const s=await r.json();
+  const t=s.totals, f=(s.by_gender.find(g=>g.gender==="female")||{}), m=(s.by_gender.find(g=>g.gender==="male")||{});
+  $("tiles").innerHTML=[["speakers",s.speakers.length],["female",f.speakers||0],["male",m.speakers||0],["accepted hours",t.accepted_hours],["raw hours",t.raw_hours],["takes",t.takes],["auto retry",t.takes-t.auto_ok],["QC flagged",t.qc_flagged],["QC pending",t.qc_pending],["sentences",s.sentences.map(x=>`${x.block} ${x.n}`).join(" / ")]].map(([k,v])=>`<div class=tile><b>${v}</b>${k}</div>`).join("");
+  table($("gender"),s.by_gender); table($("speakers"),s.speakers); table($("days"),s.per_day);
+  $("speakers").querySelectorAll("a[data-code]").forEach(a=>a.onclick=async e=>{e.preventDefault(); const rr=await fetch(`/admin/speakers/${a.dataset.code}/clips`,h()); const rows=await rr.json();
+    $("clips").innerHTML=`<h3>${a.dataset.code}: ${rows.length} takes</h3><table id=ct></table>`; table($("ct"),rows.map(x=>Object.assign({audio:`<audio controls preload=none src="/admin/clips/${x.id}/audio?token=${encodeURIComponent(TOK)}"></audio>`},x)),["id","sentence_id","text","take","duration_s","auto_status","auto_reasons","qc_status","qc_cer","qc_hyp","created_at","audio"]); }); }
+$("go").onclick=load; if(TOK) load();
+</script></body></html>

@@ -1,0 +1,16 @@
+# /etc/systemd/system/ksa-collection-qc.service  (Qwen ASR QC worker; the eval venv, CPU or CUDA)
+[Unit]
+Description=Khmer recording site QC worker (Qwen3-ASR CER)
+After=network.target
+
+[Service]
+User=ksa
+WorkingDirectory=/home/ksa/khmer-speaker-anonymization
+EnvironmentFile=/home/ksa/khmer-speaker-anonymization/.env
+ExecStart=/home/ksa/khmer-speaker-anonymization/.venvs/eval/bin/python -m collection.worker.qc_worker --sleep 15
+Restart=always
+RestartSec=10
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
