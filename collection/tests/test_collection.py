@@ -288,3 +288,31 @@ def test_reviewers_and_review_tracking(client):
     client.patch(f"/admin/speakers/{code0}", headers=A, json={"withdrawn": True})
     assert code0 not in [s["code"] for s in client.get("/review/overview", headers=R1).json()["speakers"]]
     assert client.get(f"/review/clips/{clips[0]['id']}/audio", headers=R1).status_code == 404
+
+
+def test_build_pool_rules_and_sentences_left(client, tmp_path):
+    """build_pool keeps clean Khmer lines, drops Latin / digits / symbols / long / short / duplicates, strips ZWSP."""
+    from collection.scripts import build_pool, import_sentences
+    slr = tmp_path / "line_index.tsv"
+    slr.write_text("khm_1_1\t\tស្ពាន កំពង់ ចម្លង អ្នកលឿង នៅ ព្រៃវែង\n"
+                   "khm_1_2\t\tស្ពាន កំពង់ ចម្លង អ្នកលឿង នៅ ព្រៃវែង\n"          # duplicate
+                   "khm_1_3\t\tសួស្តី\n", encoding="utf-8")                     # too short
+    fl = tmp_path / "flores"
+    (fl / "dev").mkdir(parents=True); (fl / "devtest").mkdir()
+    (fl / "dev" / "khm_Khmr.dev").write_text("អ្នក​វិទ្យាសាស្ត្រ​បាន​ប្រកាស​ពី​ការបង្កើត​ឧបករណ៍​ថ្មី​មួយ។\n"
+                                           "យន្តហោះ JAS 39C បាន​ធ្លាក់។\n" "នៅម៉ោង ៩ ព្រឹក យន្តហោះបានធ្លាក់នៅលើផ្លូវ។\n",
+                                           encoding="utf-8")
+    (fl / "devtest" / "khm_Khmr.devtest").write_text("ក" * 201 + "\n" + "គាត់និយាយថា (សួស្តី) ជាមួយមិត្តភក្តិ។\n", encoding="utf-8")
+    out = tmp_path / "pool.csv"
+    sys.argv = ["x", "--no-db", "--slr42", str(slr), "--flores-dir", str(fl), "-o", str(out)]
+    build_pool.main()
+    import csv
+    rows = list(csv.DictReader(out.open(encoding="utf-8")))
+    assert [r["sentence_id"] for r in rows] == ["slr42-khm_1_1", "flores-dev-0001"]
+    assert "​" not in rows[1]["text"] and rows[1]["license"] == "CC-BY-SA-4.0"
+    # imported into the pool, they count as sentences left for a speaker on the admin page
+    ok, bad = import_sentences.load(rows, "pool", "x", "x")
+    assert (ok, bad) == (2, 0)
+    j = register(client)
+    sp = client.get("/admin/stats", headers={"X-Admin-Token": "t0k3n"}).json()["speakers"][0]
+    assert sp["code"] == j["code"] and sp["sentences_left"] == 86 + 1 + 2

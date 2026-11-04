@@ -233,7 +233,9 @@ def admin_stats(con: sqlite3.Connection) -> dict:
                            SUM(CASE WHEN c.human_status IS NOT NULL THEN 1 ELSE 0 END) AS human_reviewed,
                            SUM(CASE WHEN c.qc_status='pending' AND c.auto_status='accepted' THEN 1 ELSE 0 END) AS qc_pending,
                            ROUND(AVG(CASE WHEN c.qc_status IN ('accepted','flagged') THEN c.qc_cer END), 1) AS mean_cer,
-                           MAX(c.created_at) AS last_clip
+                           MAX(c.created_at) AS last_clip,
+                           (SELECT COUNT(*) FROM sentences x WHERE x.active=1 AND x.sentence_id NOT IN
+                              (SELECT sentence_id FROM clips WHERE code=s.code)) AS sentences_left
                     FROM speakers s LEFT JOIN clips c ON c.code=s.code
                     WHERE s.withdrawn_at IS NULL GROUP BY s.code ORDER BY accepted_min DESC""")
     per_day = q("""SELECT substr(created_at,1,10) AS day, COUNT(*) AS takes, COUNT(DISTINCT code) AS speakers,

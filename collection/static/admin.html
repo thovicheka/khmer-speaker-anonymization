@@ -38,7 +38,7 @@ const say=(t,bad)=>{$("msg").textContent=t;$("msg").className="small "+(bad?"err
 async function load(){ TOK=$("tok").value.trim(); localStorage.setItem("ksa_admin",TOK);
   let s; try{ s=await call("GET","/admin/stats"); }catch(e){ say("admin token rejected",true); return; } say("loaded "+new Date().toLocaleTimeString());
   const t=s.totals, f=(s.by_gender.find(g=>g.gender==="female")||{}), m=(s.by_gender.find(g=>g.gender==="male")||{});
-  $("tiles").innerHTML=[["speakers",s.speakers.length],["female",f.speakers||0],["male",m.speakers||0],["accepted hours",t.accepted_hours],["raw hours",t.raw_hours],["takes",t.takes],["auto retry",t.takes-t.auto_ok],["QC flagged",t.qc_flagged],["QC pending",t.qc_pending],["sentences",s.sentences.map(x=>`${x.block} ${x.n}`).join(" / ")]].map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
+  $("tiles").innerHTML=[["speakers",s.speakers.length],["female",f.speakers||0],["male",m.speakers||0],["accepted hours",t.accepted_hours],["raw hours",t.raw_hours],["takes",t.takes],["auto retry",t.takes-t.auto_ok],["QC flagged",t.qc_flagged],["QC pending",t.qc_pending],["sentences",s.sentences.map(x=>`${x.block} ${x.n}`).join(" / ")],["speakers with < 100 sentences left",s.speakers.filter(x=>x.sentences_left<100).length]].map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
   table($("gender"),s.by_gender);
   try{ const rv=await call("GET","/admin/reviewers"); table($("reviewers"),rv,["name","active","verdicts","accepted","rejected","today","speakers","last_review","act"],
     {active:v=>v?"yes":'<span class="pill bad">disabled</span>', act:(v,r)=>`<button data-rk="${esc(r.name)}">New key</button> <button data-ra="${esc(r.name)}" data-on="${r.active?0:1}">${r.active?"Disable":"Enable"}</button>`});
@@ -46,8 +46,8 @@ async function load(){ TOK=$("tok").value.trim(); localStorage.setItem("ksa_admi
       const j=await call("PATCH",`/admin/reviewers/${encodeURIComponent(b.dataset.rk)}`,{new_key:true}); $("rv-out").textContent=`New key for ${j.name}: ${j.key}  (send it privately; it is not shown again)`; });
     $("reviewers").querySelectorAll("[data-ra]").forEach(b=>b.onclick=async()=>{ await call("PATCH",`/admin/reviewers/${encodeURIComponent(b.dataset.ra)}`,{active:b.dataset.on==="1"}); await load(); });
   }catch(_){}
-  table($("speakers"),s.speakers,["code","gender","age_band","region","device","accepted_min","target_seconds","takes","auto_retry","qc_flagged","human_reviewed","qc_pending","mean_cer","last_clip","admin_note"],
-    {code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`, target_seconds:v=>Math.round(v/60)+" min"});
+  table($("speakers"),s.speakers,["code","gender","age_band","region","device","accepted_min","target_seconds","takes","auto_retry","qc_flagged","human_reviewed","qc_pending","mean_cer","sentences_left","last_clip","admin_note"],
+    {code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`, target_seconds:v=>Math.round(v/60)+" min", sentences_left:v=>v<100?`<span class="pill bad">${v}</span>`:esc(v)});
   table($("withdrawn"),s.withdrawn,["code","withdrawn_at","admin_note"],{code:v=>`<a href="#" data-code="${esc(v)}">${esc(v)}</a>`});
   table($("days"),s.per_day);
   try{ const log=await call("GET","/admin/log?limit=50"); table($("log"),log,["at","action","target","payload"]); }catch(_){}
