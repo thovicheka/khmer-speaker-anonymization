@@ -149,6 +149,35 @@ def progress(con, speaker_id: str) -> dict:
             "videos": r["all_n"] or 0, "budget_h": budget, "fits": fits}
 
 
+def spread(segs, cap_s: float) -> list:
+    """Pick at most cap_s seconds of one speaker's kept pieces, taking one piece from each video in turn (videos in
+    the order given), so the dataset covers as many recording sessions as possible. cap_s <= 0 = keep all."""
+    if cap_s <= 0:
+        return list(segs)
+    by_video: dict = {}
+    for s in segs:
+        by_video.setdefault(s["video_key"], []).append(s)
+    queues, out, total, i = list(by_video.values()), [], 0.0, 0
+    while queues:
+        q = queues[i % len(queues)]
+        s = q.pop(0)
+        if total + s["dur_s"] > cap_s:
+            break
+        out.append(s)
+        total += s["dur_s"]
+        if not q:
+            queues.remove(q)
+        else:
+            i += 1
+    order = {id(s): n for n, s in enumerate(segs)}
+    return sorted(out, key=lambda s: order[id(s)])        # back to video / time order
+
+
+def used_hours(accepted_h: float) -> float:
+    """Kept speech that goes into the dataset (KEPT_MAX_HOURS cap)."""
+    return min(accepted_h, config.KEPT_MAX_HOURS)
+
+
 def speaker_state(p: dict) -> str:
     """complete | enough (1-2 h, nothing left to try) | collecting | dropped-worthy ('short')."""
     if p["accepted_h"] >= config.TARGET_HOURS:

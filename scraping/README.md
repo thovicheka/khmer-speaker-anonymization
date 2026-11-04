@@ -57,7 +57,7 @@ sources.csv ──1 discover──► list of videos ──2 download──► r
 | 4 `link` | Finds the speaker's voice and keeps only the pieces that match it (see below). Warns if two speaker IDs sound like the same person | Mac (fast, numpy only) |
 | 5 `transcribe` | Qwen3-ASR-0.6B-Khmer writes the text of each kept piece. `--sheet-out` / `--sheet-in` let a teammate correct a sample | Mac or Modal (models) |
 | 6 `review` | Builds web pages where a teammate listens to each speaker's clips and confirms: one person, right gender | Mac (open the HTML file) |
-| 7 `export_manifest` | Cuts the final clips (at most 2 h per speaker) and writes the tables | Mac |
+| 7 `export_manifest` | Cuts the final clips (at most **2.5 h per speaker**, `SCRAPE_KEPT_MAX_HOURS`, taken in turn from every video) and writes the tables | Mac |
 
 **Finding the speaker's voice (step 4).** In one video, the pieces are grouped by voice; the biggest group is the
 video's main voice (it must hold at least 40 % of the speech). Across videos, the main voice that agrees best with

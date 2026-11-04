@@ -16,6 +16,7 @@ def mods(tmp_path, monkeypatch):
     monkeypatch.setenv("SCRAPE_DATA_DIR", str(tmp_path / "scraped"))
     monkeypatch.setenv("SCRAPE_TARGET_HOURS", "0.01")
     monkeypatch.setenv("SCRAPE_MIN_HOURS", "0")
+    monkeypatch.setenv("SCRAPE_KEPT_MAX_HOURS", "0.01")
     for m in [k for k in sys.modules if k.startswith("scraping")]:
         del sys.modules[m]
     from scraping import config, db, discover, download, export_manifest, link, transcribe
@@ -307,3 +308,12 @@ def test_raw_cap_three_hours(mods, monkeypatch):
         con.execute("UPDATE videos SET status='segmented' WHERE video_key='youtube:c'")  # now 2.5 h raw
         p = db.progress(con, "S1")
         assert p["fits"] == 0 and db.speaker_state(p) == "enough"                     # 1.5-h video would exceed 3 h
+
+
+def test_kept_cap_spreads_over_videos(mods):
+    db = mods[1]
+    segs = [{"video_key": v, "idx": i, "dur_s": 10.0} for v in ("a", "b", "c") for i in range(5)]
+    pick = db.spread(segs, 60)                                   # 6 pieces of 10 s
+    assert [(s["video_key"], s["idx"]) for s in pick] == [("a", 0), ("a", 1), ("b", 0), ("b", 1), ("c", 0), ("c", 1)]
+    assert len(db.spread(segs, 0)) == 15 and db.spread([], 60) == []
+    assert len(db.spread(segs[:2], 60)) == 2                     # fewer than the cap: all of them

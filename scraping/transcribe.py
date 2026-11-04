@@ -28,14 +28,22 @@ SHEET_COLUMNS = ["clip_id", "audio", "speaker_id", "source_url_at", "transcript_
 
 
 def accepted(con, speakers=None):
-    q = """SELECT s.*, v.wav_path, v.speaker_id, v.url, v.platform FROM segments s
+    """Kept pieces that will go into the dataset: per speaker at most SCRAPE_KEPT_MAX_HOURS, spread over the videos
+    (db.spread, the same pick as export_manifest), so no CPU is spent on speech that would be cut away."""
+    q = """SELECT s.*, v.wav_path, v.speaker_id, v.url, v.platform, v.position FROM segments s
            JOIN videos v ON v.video_key=s.video_key JOIN speakers p ON p.speaker_id=v.speaker_id
            WHERE s.status='accepted' AND COALESCE(p.verified, 1)=1"""
     args = []
     if speakers:
         q += f" AND v.speaker_id IN ({','.join('?' * len(speakers))})"
         args = list(speakers)
-    return con.execute(q + " ORDER BY s.video_key, s.idx", args).fetchall()
+    rows = con.execute(q + " ORDER BY v.speaker_id, v.position, s.video_key, s.idx", args).fetchall()
+    out, by_spk = [], {}
+    for r in rows:
+        by_spk.setdefault(r["speaker_id"], []).append(r)
+    for segs in by_spk.values():
+        out += db.spread(segs, config.KEPT_MAX_HOURS * 3600)
+    return sorted(out, key=lambda s: (s["video_key"], s["idx"]))
 
 
 def cut(wav, seg):
