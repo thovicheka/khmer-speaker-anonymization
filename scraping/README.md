@@ -126,6 +126,15 @@ speakers in harder videos: the first batch of real sources is that test.
   plan for hundreds of hours of computing for 400 h of speech. Run the full set on Modal (CUDA) or overnight in
   batches with `--speaker`.
 
+**No AI voices (`synthetic.py`, team leader 2026-11-05).** Many Khmer channels (movie recaps, Chinese-drama
+retellings, stories) are read by a free text-to-speech voice, not a person. We make our own samples of the Khmer TTS
+voices anyone can use for free (Microsoft Sreymom and Piseth at 3 speeds × 3 pitches, Google Translate, Meta MMS) and
+compare voice prints. A channel is rejected when its voice is within cosine 0.80 of one of them
+(`SCRAPE_AI_VOICE_SIM`), or when its name says AI / TTS. Measured on the first 92 channels listened to: 17 voice
+prints scored 0.81–0.96 (all drama/recap channels), every other one ≤ 0.73. One AI voice had become speaker S0015
+(now rejected). `python -m scraping.synthetic check` lists matches; `--apply` rejects them; the loop runs it after
+every `link`.
+
 ## Known limitations (write these in the data chapter)
 
 1. **Speaker labels come from a voice model, not from consent forms.** The voice print and the "is this the same
@@ -141,3 +150,6 @@ speakers in harder videos: the first batch of real sources is that test.
    fail the voice match and are dropped. If too much is lost, add Demucs before step 3.
 6. **The same person under two IDs** (two channels) would leak between train and test. `link` warns at cosine ≥ 0.75;
    listen to both before using either.
+7. **AI voices we have no sample of** (paid voices, CapCut, ElevenLabs, a clone of a real person) are not caught by
+   `synthetic.py`. Partly covered by the "same voice on two channels" rule and by the channel-name rule; the final
+   check is a teammate listening (step 6). Ask reviewers: "does this sound like a real person?"

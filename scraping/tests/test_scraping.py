@@ -317,3 +317,34 @@ def test_kept_cap_spreads_over_videos(mods):
     assert [(s["video_key"], s["idx"]) for s in pick] == [("a", 0), ("a", 1), ("b", 0), ("b", 1), ("c", 0), ("c", 1)]
     assert len(db.spread(segs, 0)) == 15 and db.spread([], 60) == []
     assert len(db.spread(segs[:2], 60)) == 2                     # fewer than the cap: all of them
+
+
+def test_ai_voice_check(mods):
+    """A voice print close to a known TTS voice is rejected (speaker and waiting channel); a far one is kept;
+    a channel name with AI/TTS as its own word counts, 'Thai' does not. Fake reference voices, no network."""
+    config, db = mods[0], mods[1]
+    from scraping import synthetic
+    rng = np.random.default_rng(3)
+    tts, real = voices(rng, 2, rng.normal(size=192), spread=0.0)[0], fs_unit(rng.normal(size=192))
+    synthetic.REF_DIR.mkdir(parents=True, exist_ok=True)
+    np.savez(synthetic.REF_FILE, names=np.array(["edge-Fake"]), vecs=tts[None])
+    synthetic.refs.cache_clear()
+    near = fs_unit(tts + 0.05 * rng.normal(size=192))
+    assert synthetic.is_ai(near) and synthetic.is_ai(real) is None
+    assert synthetic.ai_name("រឿងភាគចិន AI") and synthetic.ai_name("Khmer TTS story")
+    assert not synthetic.ai_name("Thai food Khmer") and not synthetic.ai_name(None)
+    with db.connect() as con:
+        for sid, c in (("S1", near), ("S2", real)):
+            con.execute("INSERT INTO speakers (speaker_id, gender, centroid) VALUES (?, 'f', ?)", (sid, c.tobytes()))
+        for cid, name, c in (("c1", "Drama", near), ("c2", "Teacher", real), ("c3", "Story AI", real)):
+            con.execute("INSERT INTO candidates (channel_id, channel, channel_url, status, centroid) "
+                        "VALUES (?, ?, 'u', 'accepted', ?)", (cid, name, c.tobytes()))
+        assert {w for w, _ in synthetic.check(con, apply=False)} == {"S1", "Drama", "Story AI"}
+        assert con.execute("SELECT COUNT(*) FROM speakers WHERE verified=0").fetchone()[0] == 0   # dry run
+        synthetic.check(con, apply=True)
+        assert [r[0] for r in con.execute("SELECT speaker_id FROM speakers WHERE verified=0")] == ["S1"]
+        st = dict(con.execute("SELECT channel_id, status FROM candidates").fetchall())
+        assert st == {"c1": "rejected", "c2": "accepted", "c3": "rejected"}
+        n = con.execute("SELECT COUNT(*) FROM events WHERE speaker_id='S1'").fetchone()[0]
+        synthetic.check(con, apply=True)                     # second run: S1 is already marked, no new event
+        assert con.execute("SELECT COUNT(*) FROM events WHERE speaker_id='S1'").fetchone()[0] == n == 1

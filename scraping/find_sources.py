@@ -16,7 +16,9 @@ A channel is accepted when, in 3 samples of 3 min taken from its newest, middle 
   * its median F0 is clearly male (< 165 Hz) or clearly female (> 190 Hz). The project's calibration on iAny + DDD
     put the boundary at 177 Hz (shared/sets/SLR42_GENDER.md); voices in between are skipped as unclear, and voices
     above 300 Hz are skipped because they may be children;
-  * it does not sound like a speaker we already have (cosine < 0.75).
+  * it does not sound like a speaker we already have (cosine < 0.75);
+  * it is not an AI voice: the channel name does not say AI / TTS (skipped without listening), and the voice is not
+    close to a known Khmer TTS voice (synthetic.py, cosine < SCRAPE_AI_VOICE_SIM; 15 of the first 92 channels were).
 Search and size are light (lab server OK); probe needs models (Mac or Modal). Probe audio is deleted after use.
 """
 from __future__ import annotations
@@ -248,7 +250,13 @@ def probe(con, limit: int) -> None:
     if women_behind(con):                         # channels found by women-aimed topics are listened to first
         fq = set(queries("f"))
         todo = sorted(todo, key=lambda c: c["found_by"] not in fq)
+    from scraping import synthetic
     for c in todo[: limit or None]:
+        if synthetic.ai_name(c["channel"]):           # "... AI", "TTS": not a person, no need to listen
+            con.execute("UPDATE candidates SET status='rejected', reason=?, checked_at=? WHERE channel_id=?",
+                        ("AI voice: channel name says AI/TTS", now(), c["channel_id"]))
+            db.say(con, "find", f"skipped channel {c['channel']}: name says AI/TTS")
+            continue
         work = PROBE_DIR / c["channel_id"]
         samples = []
         try:
@@ -267,6 +275,9 @@ def probe(con, limit: int) -> None:
                 samples.append({"share": share, "centroid": unit(emb[labels == main].mean(axis=0)),
                                 "km": is_khmer(mine[:6]), "f0": median_f0(mine)})
             d = judge(samples, known_voices(con))
+            ai = synthetic.is_ai(d.get("centroid")) if d["status"] == "accepted" else None
+            if ai:
+                d = {**d, "status": "rejected", "reason": ai, "gender": None}
         except Exception as e:  # noqa: BLE001
             d = {"status": "error", "reason": str(e)[:300]}
         finally:
