@@ -29,8 +29,11 @@ searches): 3 accepted (all men), 2 skipped as gender unclear (F0 189-190 Hz). Ab
 Teammates' listening (step 6) is optional in this mode but recommended for a sample of speakers.
 
 **Dashboard** (`dashboard.py`, port 8766): women/men done vs the goal, hours kept, every speaker with a progress bar,
-the live log, channels checked with the reason, and a player for random kept and thrown-away clips with a link to
-the second in the source video. It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
+the live log and channels checked with the reason. Clicking a speaker opens their own page in a new tab
+(`/speaker/<id>`): every clip the pipeline judged, filtered by verdict (used in the dataset, kept, other voice,
+distorted, not judged yet) and by video, sorted by time or by similarity ("least similar first" finds mistakes
+quickly), 50 per page, with the transcript, a link to the second in the source video, and an option to play the clips
+one after another. It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
 `SCRAPE_DASHBOARD_TOKEN`, or the generated `data/scraped_v1/dashboard_token`.
 
 **On the Kali box** (no GPU): install CPU torch first so pip does not pull the CUDA libraries:

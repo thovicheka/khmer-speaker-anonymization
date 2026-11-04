@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaker clips</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--f:#c2410c;--m:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#ecebe6}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--f:#fb923c;--m:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+h2{font-size:15px;margin:0 0 10px}
+main{padding:16px 20px;display:grid;gap:16px}
+@media (max-width:600px){main,header{padding:12px 16px}}
+.mute{color:var(--mute)}
+a{color:var(--m)}
+.g{font-weight:700}.g.f{color:var(--f)}.g.m{color:var(--m)}
+.badge{font-size:11px;padding:2px 7px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.complete,.enough,.accepted{color:var(--ok)}.collecting{color:var(--warn)}.rejected,.short,.other_voice,.distorted{color:var(--bad)}.pending{color:var(--mute)}
+.used{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.big{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button,select{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;max-width:100%}
+button.on{border-color:var(--ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute);text-align:left;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{overflow-wrap:anywhere;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+tr.playing td{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+audio{height:30px;width:230px;max-width:70vw;display:block}
+.sim.low{color:var(--bad);font-weight:600}
+.km{font-size:14px}
+.pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.legend{font-size:12px;color:var(--mute);display:grid;gap:2px}
+@media (max-width:700px){
+  thead{display:none}
+  tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  td{border:0;padding:2px 0}
+  td.audio,td.text,td.where{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← all speakers</a>
+  <h1 id="title">Speaker</h1>
+  <span id="state"></span>
+  <span id="channel" class="mute"></span>
+</header>
+<main>
+  <section class="cards" id="cards"></section>
+  <section class="card">
+    <div class="controls">
+      <div class="tabs" id="tabs"></div>
+      <label class="mute">video <select id="video"><option value="">all videos</option></select></label>
+      <label class="mute">order <select id="sort">
+        <option value="time">by time in the videos</option>
+        <option value="sim_low">least similar first (find mistakes)</option>
+        <option value="sim_high">most similar first</option>
+        <option value="long">longest first</option>
+      </select></label>
+      <label class="mute"><input type="checkbox" id="auto"> play the next clip automatically</label>
+    </div>
+    <div class="legend" style="margin-top:10px">
+      <span><b>Similarity</b>: how close the clip's voice print is to this speaker's (1 = identical). Clips at or above
+        <b id="thr">0.55</b> are kept; below are "other voice".</span>
+      <span><b>Used</b>: the kept clips that go into the dataset (at most <span id="cap">2.5</span> h, taken from every video in turn).
+        <b>Distorted</b>: too quiet or clipped. <b>Not judged yet</b>: cut but not yet compared with the voice print.</span>
+    </div>
+  </section>
+  <section class="card">
+    <div class="pager" id="pagerTop"></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>#</th><th>Listen</th><th>Verdict</th><th>Similarity</th><th>Length</th><th>Where</th><th>Transcript (ASR)</th></tr></thead>
+      <tbody id="rows"><tr><td colspan=7 class="mute">loading…</td></tr></tbody>
+    </table></div>
+    <div class="pager" id="pagerBottom" style="margin-top:10px"></div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop());
+const API = `../api/speakers/${encodeURIComponent(id)}`;
+const LABEL = {used: "Used in dataset", accepted: "Kept", other_voice: "Other voice", distorted: "Distorted",
+               pending: "Not judged yet", all: "All"};
+const VERDICT = {accepted: "kept", other_voice: "other voice", distorted: "distorted", pending: "not judged"};
+const hms = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+  return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+const hrs = h => h >= 1 ? h.toFixed(2) + " h" : Math.round(h * 60) + " min";
+let D = null, st = {status: "used", video: "", sort: "time", page: 1};
+
+async function api(p) {
+  const r = await fetch(p, {credentials: "same-origin"});
+  if (r.status === 401) { location.href = "../"; throw new Error("login"); }
+  if (!r.ok) throw new Error((await r.json()).detail || r.status);
+  return r.json();
+}
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  for (const k of ["status", "video", "sort"]) if (h.has(k)) st[k] = h.get(k);
+  if (h.has("page")) st.page = Math.max(1, +h.get("page") || 1);
+}
+function writeHash() { history.replaceState(null, "", "#" + new URLSearchParams(st).toString()); }
+
+async function detail() {
+  D = await api(`${API}/detail`);
+  if (!location.hash && !D.used.n) st.status = "all";          // nothing used yet (new or rejected speaker)
+  document.title = `${D.speaker_id} clips`;
+  $("#title").innerHTML = `${esc(D.speaker_id)} <span class="g ${D.gender}">${D.gender === "f" ? "F" : "M"}</span>`;
+  $("#state").innerHTML = `<span class="badge ${esc(D.state)}" title="${esc(D.note || "")}">${esc(D.state)}</span>` +
+    (D.note ? ` <span class="mute">${esc(D.note)}</span>` : "");
+  $("#channel").innerHTML = D.source_url ? `<a href="${esc(D.source_url)}" target="_blank" rel="noopener">${esc(D.channel || "channel")}</a>` : esc(D.channel || "");
+  $("#thr").textContent = D.sim_threshold.toFixed(2);
+  $("#cap").textContent = D.kept_max_h;
+  const c = k => D.counts[k] || {n: 0, h: 0};
+  const card = (label, n, sub) => `<div class="card"><div class="mute">${label}</div><div class="big">${n}</div><div class="mute">${sub}</div></div>`;
+  $("#cards").innerHTML =
+    card("Used in dataset", D.used.n.toLocaleString(), `${hrs(D.used.h)} of max ${D.kept_max_h} h`) +
+    card("Kept (this voice)", c("accepted").n.toLocaleString(), hrs(c("accepted").h)) +
+    card("Other voice", c("other_voice").n.toLocaleString(), hrs(c("other_voice").h)) +
+    card("Distorted", c("distorted").n.toLocaleString(), hrs(c("distorted").h)) +
+    card("Not judged yet", c("pending").n.toLocaleString(), hrs(c("pending").h)) +
+    card("Downloaded", `${D.raw_h} h`, `${D.videos.length} videos`);
+  const total = Object.values(D.counts).reduce((a, x) => a + x.n, 0);
+  const n = {used: D.used.n, all: total, accepted: c("accepted").n, other_voice: c("other_voice").n,
+             distorted: c("distorted").n, pending: c("pending").n};
+  $("#tabs").innerHTML = Object.keys(LABEL).map(k =>
+    `<button data-s="${k}" class="${st.status === k ? "on" : ""}">${LABEL[k]} <span class="mute">${n[k].toLocaleString()}</span></button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { st.status = b.dataset.s; st.page = 1; render(); });
+  $("#video").innerHTML = `<option value="">all videos (${D.videos.length})</option>` + D.videos.map((v, i) =>
+    `<option value="${esc(v.video_key)}">${i + 1}. ${esc((v.title || v.video_key).slice(0, 60))} · kept ${v.kept || 0}, other ${v.other || 0}</option>`).join("");
+  $("#video").value = st.video; $("#sort").value = st.sort;
+}
+
+function pager(d) {
+  const btn = (label, p, dis) => `<button data-p="${p}" ${dis ? "disabled" : ""}>${label}</button>`;
+  return `${btn("← previous", d.page - 1, d.page <= 1)} <span class="mute">page ${d.page} of ${d.pages} · ${d.total.toLocaleString()} clips</span> ${btn("next →", d.page + 1, d.page >= d.pages)}`;
+}
+
+async function rows() {
+  const q = new URLSearchParams({status: st.status, video: st.video, sort: st.sort, page: st.page, per: 50});
+  const d = await api(`${API}/all_clips?${q}`);
+  const first = (d.page - 1) * d.per;
+  $("#rows").innerHTML = d.rows.map((r, i) => `<tr data-i="${i}">
+    <td class="mute">${first + i + 1}</td>
+    <td class="audio"><audio controls preload="none" src="../api/clip/${encodeURIComponent(r.clip_id)}.wav"></audio></td>
+    <td><span class="badge ${r.status}">${VERDICT[r.status]}</span>${r.used ? ' <span class="badge used">used</span>' : ""}</td>
+    <td class="sim ${r.sim != null && r.sim < D.sim_threshold ? "low" : ""}">${r.sim == null ? "-" : r.sim.toFixed(2)}</td>
+    <td>${r.dur_s.toFixed(1)} s</td>
+    <td class="where"><a href="${esc(r.source_url_at)}" target="_blank" rel="noopener">${esc((r.title || r.video_key).slice(0, 40))} @ ${hms(r.start_s)}</a></td>
+    <td class="text km">${r.transcript_human ? `<b>${esc(r.transcript_human)}</b> <span class="mute">(human)</span>` : esc(r.transcript_asr) || '<span class="mute">not transcribed</span>'}</td>
+  </tr>`).join("") || `<tr><td colspan=7 class="mute">no clips here</td></tr>`;
+  for (const el of [$("#pagerTop"), $("#pagerBottom")]) {
+    el.innerHTML = pager(d);
+    el.querySelectorAll("button[data-p]").forEach(b => b.onclick = () => { st.page = +b.dataset.p; render(); scrollTo(0, 0); });
+  }
+  const players = [...document.querySelectorAll("#rows audio")];
+  players.forEach((a, i) => {
+    a.onplay = () => { players.forEach(o => o !== a && o.pause());
+      document.querySelectorAll("#rows tr").forEach(t => t.classList.toggle("playing", t.dataset.i == i)); };
+    a.onended = () => { if ($("#auto").checked && players[i + 1]) { players[i + 1].scrollIntoView({block: "center"}); players[i + 1].play(); } };
+  });
+}
+
+async function render() {
+  writeHash();
+  $("#tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.s === st.status));
+  try { await rows(); } catch (e) { $("#rows").innerHTML = `<tr><td colspan=7 class="bad">${esc(e.message)}</td></tr>`; }
+}
+
+$("#video").onchange = e => { st.video = e.target.value; st.page = 1; render(); };
+$("#sort").onchange = e => { st.sort = e.target.value; st.page = 1; render(); };
+try { $("#auto").checked = localStorage.getItem("autoplay") === "1"; } catch (e) {}
+$("#auto").onchange = e => { try { localStorage.setItem("autoplay", e.target.checked ? "1" : "0"); } catch (x) {} };
+readHash();
+detail().then(render).catch(e => { $("#title").textContent = `${id}: ${e.message}`; $("#rows").innerHTML = ""; });
+</script>
+</body>
+</html>
