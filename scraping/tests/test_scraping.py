@@ -349,3 +349,30 @@ def test_ai_voice_check(mods):
         n = con.execute("SELECT COUNT(*) FROM events WHERE speaker_id='S1'").fetchone()[0]
         synthetic.check(con, apply=True)                     # second run: S1 is already marked, no new event
         assert con.execute("SELECT COUNT(*) FROM events WHERE speaker_id='S1'").fetchone()[0] == n == 1
+
+
+@pytest.mark.parametrize("stop_during_segment, link_code", [(True, 0), (False, 1)])
+def test_processor_never_drops_before_link(mods, monkeypatch, stop_during_segment, link_code):
+    """A speaker is only judged 'short' after a link that finished: pieces cut but not yet linked are 'pending' and
+    would count as 0 h (S0024/S0025 were wrongly dropped that way when STOP skipped link)."""
+    from scraping import auto
+    drops, steps = [], []
+
+    def fake_step(con, name, *args, lane="auto", env=None):
+        steps.append(name)
+        if name == "segment" and stop_during_segment:
+            auto.STOP.parent.mkdir(parents=True, exist_ok=True)
+            auto.STOP.touch()
+        if name == "link":
+            auto._halt.set()                   # one round only
+            return link_code
+        return 0
+    monkeypatch.setattr(auto, "step", fake_step)
+    monkeypatch.setattr(auto, "counts", lambda con: {"waiting": 1, "states": {"S1": "short"}})
+    monkeypatch.setattr(auto, "drop_short", lambda con, states: drops.append(states))
+    auto._halt.clear()
+    auto.STOP.unlink(missing_ok=True)
+    auto.processor({})
+    auto._halt.clear()
+    assert drops == [] and "synthetic" not in steps
+    assert ("link" in steps) == (not stop_during_segment)
