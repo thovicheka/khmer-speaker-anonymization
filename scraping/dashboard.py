@@ -1,0 +1,279 @@
+"""Progress website for the scraping pipeline: watch speakers, hours and the live log, and listen to clips.
+
+    .venvs/scraping/bin/uvicorn scraping.dashboard:app --host 127.0.0.1 --port 8766
+
+Private: it plays real people's voices. Keep it on the tailnet (never Funnel) and behind the token: the first visit
+asks for SCRAPE_DASHBOARD_TOKEN (generated into DATA_DIR/dashboard_token if unset) and remembers it in a cookie.
+Read-only: it never changes the database; it only cuts clips out of raw/ to play them.
+"""
+from __future__ import annotations
+
+import hmac
+import os
+import secrets
+import sys
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+from scraping import config, db  # noqa: E402
+
+STATIC = Path(__file__).parent / "static"
+COOKIE = "ksa_scrape"
+
+
+def token() -> str:
+    v = os.environ.get("SCRAPE_DASHBOARD_TOKEN")
+    if v:
+        return v
+    f = config.DATA_DIR / "dashboard_token"
+    if not f.exists():
+        config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+        f.write_text(secrets.token_urlsafe(18))
+        f.chmod(0o600)
+    return f.read_text().strip()
+
+
+def authed(request: Request) -> None:
+    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
+        raise HTTPException(401, "log in first")
+
+
+app = FastAPI(title="KSA scraping dashboard", docs_url=None, redoc_url=None)
+
+LOGIN = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Scraping dashboard</title><style>body{font-family:system-ui;max-width:360px;margin:15vh auto;padding:0 16px}
+input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}</style>
+<h2>Scraping dashboard</h2><form method=post action=login><input name=token type=password placeholder="token" autofocus>
+<button>Open</button></form><p style="color:#888">The token is in SCRAPE_DASHBOARD_TOKEN or data/scraped_v1/dashboard_token.</p>"""
+
+
+@app.get("/", response_class=HTMLResponse)
+def index(request: Request):
+    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
+        return HTMLResponse(LOGIN)
+    return FileResponse(STATIC / "dashboard.html")
+
+
+@app.post("/login")
+def login(token_: str = Form(alias="token")):
+    r = RedirectResponse("./", status_code=303)
+    if hmac.compare_digest(token_, token()):
+        r.set_cookie(COOKIE, token_, httponly=True, samesite="strict", max_age=30 * 24 * 3600)
+    return r
+
+
+@app.get("/api/summary", dependencies=[Depends(authed)])
+def summary():
+    with db.connect() as con:
+        spk = con.execute("SELECT speaker_id, gender, verified FROM speakers").fetchall()
+        active = [s for s in spk if s["verified"] != 0]
+        states = {s["speaker_id"]: db.speaker_state(db.progress(con, s["speaker_id"])) for s in active}
+        done = {g: sum(1 for s in active if s["gender"] == g and states[s["speaker_id"]] in ("complete", "enough"))
+                for g in "fm"}
+        last = con.execute("SELECT at, message FROM events WHERE step='auto' ORDER BY id DESC LIMIT 1").fetchone()
+        latest = con.execute("SELECT at FROM events ORDER BY id DESC LIMIT 1").fetchone()
+        return {
+            "goal": {"f": config.WOMEN, "m": config.MEN, "hours_each": config.TARGET_HOURS, "min_hours": config.MIN_HOURS},
+            "speakers": {g: sum(1 for s in active if s["gender"] == g) for g in "fm"},
+            "complete": done, "dropped": sum(1 for s in spk if s["verified"] == 0),
+            "accepted_hours": round(sum(db.accepted_hours(con, s["speaker_id"]) for s in active), 2),
+            "transcribed": con.execute("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NOT NULL"
+                                       ).fetchone()[0],
+            "accepted_clips": con.execute("SELECT COUNT(*) FROM segments WHERE status='accepted'").fetchone()[0],
+            "raw_hours": round((con.execute("""SELECT COALESCE(SUM(duration_s),0) FROM videos
+                                               WHERE status IN ('downloaded','segmented')""").fetchone()[0]) / 3600, 2),
+            "videos": dict(con.execute("SELECT status, COUNT(*) FROM videos GROUP BY status").fetchall()),
+            "candidates": dict(con.execute("SELECT status, COUNT(*) FROM candidates GROUP BY status").fetchall()),
+            "activity": dict(last) if last else None, "last_event_at": latest["at"] if latest else None,
+            "stop_requested": (config.DATA_DIR / "STOP").exists(),
+        }
+
+
+STEPS = ["find_sources", "discover", "download", "segment", "link", "transcribe", "review", "export_manifest"]
+
+
+def _procs() -> list[str]:
+    """Command lines of this user's running `python -m scraping.*` processes (read from /proc; Linux only)."""
+    out = []
+    for d in Path("/proc").glob("[0-9]*"):
+        try:
+            cmd = (d / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        args = [a.decode(errors="replace") for a in cmd if a]
+        if "-m" in args:
+            i = args.index("-m")
+            if i + 1 < len(args) and args[i + 1].startswith("scraping."):
+                out.append(" ".join(args[i + 1:]))
+    return out
+
+
+def _dir_gb(path: Path) -> float:
+    total = 0
+    if path.exists():
+        for f in path.rglob("*"):
+            try:
+                if f.is_file():
+                    total += f.stat().st_size
+            except OSError:
+                pass
+    return round(total / 1e9, 2)
+
+
+_size_cache: dict = {"at": 0.0, "val": {}}
+
+
+@app.get("/api/system", dependencies=[Depends(authed)])
+def system():
+    """Is the loop alive, which step runs now, and how busy is the machine."""
+    import shutil
+    import time
+    procs = _procs()
+    loop = any(p.startswith("scraping.auto") for p in procs)
+    now = next((p for p in procs if not p.startswith("scraping.auto") and not p.startswith("scraping.dashboard")), None)
+    mem = {}
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            k, v = line.split(":", 1)
+            mem[k] = int(v.split()[0]) / 1e6          # kB -> GB
+    except OSError:
+        pass
+    du = shutil.disk_usage(config.DATA_DIR if config.DATA_DIR.exists() else REPO)
+    if time.time() - _size_cache["at"] > 120:          # walking raw/ is slow: at most every 2 min
+        _size_cache["val"] = {d: _dir_gb(config.DATA_DIR / d) for d in ("raw", "emb", "clips")}
+        _size_cache["at"] = time.time()
+    with db.connect() as con:
+        r = con.execute("SELECT at, message FROM events WHERE step='auto' AND message LIKE 'running:%' "
+                        "ORDER BY id DESC LIMIT 1").fetchone()
+    return {"loop_running": loop, "current": now, "current_step": now.split()[0].split(".")[1] if now else None,
+            "step_started": dict(r) if r else None, "steps": STEPS,
+            "load": [round(x, 2) for x in os.getloadavg()], "cpus": os.cpu_count(),
+            "mem_used_gb": round(mem.get("MemTotal", 0) - mem.get("MemAvailable", 0), 1),
+            "mem_total_gb": round(mem.get("MemTotal", 0), 1),
+            "disk_free_gb": round(du.free / 1e9, 1), "disk_total_gb": round(du.total / 1e9, 1),
+            "data_gb": _size_cache["val"]}
+
+
+@app.get("/api/history", dependencies=[Depends(authed)])
+def history(points: int = 300):
+    """Snapshots written by auto.py after each step, thinned to at most `points` rows for the chart."""
+    with db.connect() as con:
+        rows = [dict(r) for r in con.execute("SELECT * FROM snapshots ORDER BY at").fetchall()]
+    if len(rows) > points:
+        k = len(rows) / points
+        rows = [rows[int(i * k)] for i in range(points)] + [rows[-1]]
+    return rows
+
+
+@app.get("/api/funnel", dependencies=[Depends(authed)])
+def funnel():
+    """How much has passed each step, from channels found to transcribed clips."""
+    with db.connect() as con:
+        one = lambda q: con.execute(q).fetchone()[0] or 0  # noqa: E731
+        return {
+            "find_sources": {"found": one("SELECT COUNT(*) FROM candidates"),
+                             "sized": one("SELECT COUNT(*) FROM candidates WHERE status<>'new'"),
+                             "listened": one("SELECT COUNT(*) FROM candidates WHERE khmer_lid IS NOT NULL OR status IN ('accepted','added')"),
+                             "good": one("SELECT COUNT(*) FROM candidates WHERE status IN ('accepted','added')")},
+            "discover": {"videos listed": one("SELECT COUNT(*) FROM videos"),
+                         "skipped": one("SELECT COUNT(*) FROM videos WHERE status='skipped'")},
+            "download": {"downloaded": one("SELECT COUNT(*) FROM videos WHERE status IN ('downloaded','segmented')"),
+                         "raw h": round(one("SELECT SUM(duration_s) FROM videos WHERE status IN ('downloaded','segmented')")
+                                        / 3600, 1),
+                         "failed": one("SELECT COUNT(*) FROM videos WHERE status='error'")},
+            "segment": {"videos cut": one("SELECT COUNT(*) FROM videos WHERE status='segmented'"),
+                        "pieces": one("SELECT COUNT(*) FROM segments")},
+            "link": {"kept": one("SELECT COUNT(*) FROM segments WHERE status='accepted'"),
+                     "other voice": one("SELECT COUNT(*) FROM segments WHERE status='other_voice'"),
+                     "waiting": one("SELECT COUNT(*) FROM segments WHERE status='pending'")},
+            "transcribe": {"done": one("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NOT NULL"),
+                           "human": one("SELECT COUNT(*) FROM segments WHERE transcript_human IS NOT NULL")},
+            "review": {"verified": one("SELECT COUNT(*) FROM speakers WHERE verified=1 AND verified_by<>'auto'"),
+                       "dropped": one("SELECT COUNT(*) FROM speakers WHERE verified=0")},
+            "export_manifest": {"exported clips": _count_csv(config.DATA_DIR / "clips.csv")},
+        }
+
+
+def _count_csv(p: Path) -> int:
+    try:
+        with p.open(encoding="utf-8") as f:
+            return max(sum(1 for _ in f) - 1, 0)
+    except OSError:
+        return 0
+
+
+@app.get("/api/speakers", dependencies=[Depends(authed)])
+def speakers():
+    out = []
+    with db.connect() as con:
+        for s in con.execute("SELECT * FROM speakers ORDER BY speaker_id").fetchall():
+            p = db.progress(con, s["speaker_id"])
+            src = con.execute("SELECT url, notes FROM sources WHERE speaker_id=? ORDER BY source_id LIMIT 1",
+                              (s["speaker_id"],)).fetchone()
+            ch = con.execute("SELECT channel FROM videos WHERE speaker_id=? AND channel IS NOT NULL LIMIT 1",
+                             (s["speaker_id"],)).fetchone()
+            last = con.execute("SELECT at, message FROM events WHERE speaker_id=? ORDER BY id DESC LIMIT 1",
+                               (s["speaker_id"],)).fetchone()
+            state = "rejected" if s["verified"] == 0 else db.speaker_state(p)
+            out.append({"speaker_id": s["speaker_id"], "gender": s["gender"], "state": state,
+                        "verified": s["verified"], "note": s["review_note"], "voice_print": s["method"],
+                        "channel": ch["channel"] if ch else None, "source_url": src["url"] if src else None,
+                        "accepted_h": round(p["accepted_h"], 3), "raw_h": round(p["raw_h"], 2),
+                        "budget_h": round(p["budget_h"], 1), "videos_done": p["segmented"],
+                        "videos_waiting": p["unsegmented"], "videos_left": p["new"],
+                        "last": dict(last) if last else None})
+    return out
+
+
+@app.get("/api/events", dependencies=[Depends(authed)])
+def events(after: int = 0, limit: int = 150):
+    with db.connect() as con:
+        rows = con.execute("SELECT * FROM events WHERE id>? ORDER BY id DESC LIMIT ?", (after, min(limit, 500))).fetchall()
+    return [dict(r) for r in rows]
+
+
+@app.get("/api/candidates", dependencies=[Depends(authed)])
+def candidates(limit: int = 60):
+    with db.connect() as con:
+        rows = con.execute("""SELECT channel, channel_url, found_by, status, reason, gender, f0_median, khmer_lid, main_share,
+                                     eligible_hours, speaker_id, checked_at FROM candidates
+                              WHERE checked_at IS NOT NULL ORDER BY checked_at DESC LIMIT ?""", (min(limit, 300),)).fetchall()
+    return [dict(r) for r in rows]
+
+
+@app.get("/api/speakers/{speaker_id}/clips", dependencies=[Depends(authed)])
+def clips(speaker_id: str, n: int = 8, which: str = "accepted"):
+    if which not in ("accepted", "other_voice"):
+        raise HTTPException(400, "which = accepted | other_voice")
+    with db.connect() as con:
+        rows = con.execute("""SELECT s.clip_id, s.start_s, s.end_s, s.dur_s, s.sim, s.transcript_asr, v.url, v.platform,
+                                     v.title FROM segments s JOIN videos v ON v.video_key=s.video_key
+                              WHERE v.speaker_id=? AND s.status=? ORDER BY RANDOM() LIMIT ?""",
+                           (speaker_id, which, min(n, 30))).fetchall()
+    from scraping.transcribe import url_at
+    return [{**dict(r), "source_url_at": url_at(r["url"], r["platform"], r["start_s"])} for r in rows]
+
+
+@app.get("/api/clip/{clip_id}.wav", dependencies=[Depends(authed)])
+def clip_audio(clip_id: str):
+    with db.connect() as con:
+        r = con.execute("""SELECT s.start_s, s.end_s, v.wav_path FROM segments s JOIN videos v ON v.video_key=s.video_key
+                           WHERE s.clip_id=?""", (clip_id,)).fetchone()
+    if not r or not r["wav_path"] or not (config.DATA_DIR / r["wav_path"]).exists():
+        raise HTTPException(404, "audio not on this machine")
+    path = config.DATA_DIR / r["wav_path"]
+    sr = sf.info(path).samplerate
+    x, _ = sf.read(path, start=int(r["start_s"] * sr), stop=int(r["end_s"] * sr), dtype="float32")
+    peak = float(np.abs(x).max()) if len(x) else 0.0
+    if peak > 0:
+        x = x * min(0.9 / peak, 10.0)    # louder for listening; the stored audio is not changed
+    import io
+    buf = io.BytesIO()
+    sf.write(buf, x, sr, format="WAV", subtype="PCM_16")
+    return Response(buf.getvalue(), media_type="audio/wav", headers={"Cache-Control": "private, max-age=3600"})

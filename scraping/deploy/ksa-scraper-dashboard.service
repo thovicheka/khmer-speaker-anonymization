@@ -1,0 +1,18 @@
+# /etc/systemd/system/ksa-scraper-dashboard.service  (installing needs sudo: the human runs it)
+# Progress website on port 8766, bound to the box's Tailscale address only, so only devices on the tailnet reach it.
+# It plays real people's voices: never put it behind Tailscale Funnel or a public tunnel.
+# If the Tailscale IP changes: tailscale ip -4, then edit --host below.
+[Unit]
+Description=Khmer scraping dashboard (tailnet only)
+After=tailscaled.service network-online.target
+Wants=tailscaled.service
+
+[Service]
+User=vicheese
+WorkingDirectory=/srv/storage/khmer-speaker-anonymization
+ExecStart=/srv/storage/khmer-speaker-anonymization/.venvs/scraping/bin/uvicorn scraping.dashboard:app --host 100.115.39.121 --port 8766
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

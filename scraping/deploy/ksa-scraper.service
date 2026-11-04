@@ -1,0 +1,25 @@
+# /etc/systemd/system/ksa-scraper.service  (installing needs sudo: the human runs it)
+#   sudo cp scraping/deploy/ksa-scraper*.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now ksa-scraper ksa-scraper-dashboard
+# Stop cleanly: touch /srv/storage/ksa-data/scraped_v1/STOP (the loop finishes its step and exits; systemd
+# does not restart it, because it exits with code 0). Logs: journalctl -u ksa-scraper -f
+[Unit]
+Description=Khmer scraping loop (python -m scraping.auto)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vicheese
+WorkingDirectory=/srv/storage/khmer-speaker-anonymization
+# settings come from /srv/storage/khmer-speaker-anonymization/.env (scraping/config.py reads it)
+ExecStart=/srv/storage/khmer-speaker-anonymization/.venvs/scraping/bin/python -m scraping.auto
+Restart=on-failure
+RestartSec=60
+# keep the box usable for the recording site: lower CPU and disk priority
+Nice=10
+IOSchedulingClass=idle
+# torch uses every core by default; leave some for the site and the QC worker
+Environment=OMP_NUM_THREADS=8
+
+[Install]
+WantedBy=multi-user.target
