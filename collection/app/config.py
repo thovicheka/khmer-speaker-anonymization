@@ -17,6 +17,22 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 
+def _load_dotenv(path: Path = REPO / ".env") -> None:
+    """Read KEY=value lines from the repo's .env (lab rule 4) without overriding real environment variables."""
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.split("#", 1)[0].strip()
+        if "=" in line:
+            k, v = line.split("=", 1)
+            k, v = k.strip(), v.strip().strip("'\"")
+            if k and v and k not in os.environ:
+                os.environ[k] = v
+
+
+_load_dotenv()
+
+
 def _env_path(name: str, default: Path) -> Path:
     v = os.environ.get(name)
     return Path(v).expanduser().resolve() if v else default
