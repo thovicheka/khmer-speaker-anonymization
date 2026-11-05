@@ -271,7 +271,11 @@ def test_auto_lanes_stop_and_order(mods, monkeypatch):
 
     def fake_step(con, name, *args, lane="auto", env=None):
         calls.append((lane, name, args, env))
-        if (lane == "finder" and args[:1] == ("probe",)) or len(calls) > 2000:   # lanes race: wait for the finder
+        seen = {c[0] for c in calls}
+        probed = any(c[0] == "finder" and c[2][:1] == ("probe",) for c in calls)
+        # lanes race: stop only after the finder probed AND the downloader started (on a busy machine the finder can
+        # reach its probe before the downloader thread runs at all; 2026-11-05, load 9 of 12)
+        if (probed and "downloader" in seen) or len(calls) > 2000:
             auto.STOP.parent.mkdir(parents=True, exist_ok=True)
             auto.STOP.touch()
         return 0
@@ -539,3 +543,34 @@ def test_dashboard_backup_card(mods, monkeypatch):
         db.say(con, "backup", "R2 backup done: 3997 files + DB snapshot")
     assert c.get("/api/backup").json()["last_done"]["message"].startswith("R2 backup done")
     assert c.get("/api/backup", cookies={dashboard.COOKIE: "wrong"}).status_code == 401
+
+
+def test_dashboard_logs_page(mods, monkeypatch):
+    config, db = mods[0], mods[1]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    c = TestClient(dashboard.app)
+    assert "token" in c.get("/logs").text and "full logs" not in c.get("/logs").text      # login form first
+    assert c.get("/api/logs/auto").status_code == 401
+    c.cookies.set(dashboard.COOKIE, "t0k")
+    assert "full logs" in c.get("/logs").text
+    assert c.get("/api/logs/auto").json()["found"] is False
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (config.DATA_DIR / "auto.log").write_text(
+        "[finder] running: find_sources probe --limit 5\n"
+        "/x/torch_audio_backend.py:64: UserWarning: torchaudio._backend.list_audio_backends has been deprecated\n"
+        "  available_backends = torchaudio.list_audio_backends()\n"
+        "S0012: downloaded https://www.youtube.com/watch?v=a (raw 0.10 / 3.0 h)\n"
+        "S0013: ERROR https://www.youtube.com/watch?v=b: Sign in to confirm\n")
+    d = c.get("/api/logs/auto").json()
+    assert d["found"] and len(d["lines"]) == 3 and not any("UserWarning" in ln for ln in d["lines"])
+    assert d["lines"][0].startswith("[finder]")                          # a short file keeps its first line
+    assert len(c.get("/api/logs/auto", params={"hide_noise": False}).json()["lines"]) == 5
+    assert c.get("/api/logs/auto", params={"q": "s0012"}).json()["lines"] == [
+        "S0012: downloaded https://www.youtube.com/watch?v=a (raw 0.10 / 3.0 h)"]
+    assert c.get("/api/logs/auto", params={"lines": 1}).json()["lines"][0].startswith("S0013")
+    # only the two pipeline logs can be read, nothing else on the disk
+    (config.DATA_DIR / "dashboard_token").write_text("t0k")
+    for bad in ("dashboard_token", "dashboard", "..%2F..%2Fetc%2Fpasswd", "auto.log"):
+        assert c.get(f"/api/logs/{bad}").status_code == 404

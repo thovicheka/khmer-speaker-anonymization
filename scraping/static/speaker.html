@@ -43,6 +43,10 @@ audio{height:30px;width:230px;max-width:70vw;display:block}
   td{border:0;padding:2px 0}
   td.audio,td.text,td.where{grid-column:1/-1}
 }
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 20px;overflow-x:auto}
+nav.tabs a{flex:none;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
+nav.tabs a:hover{background:var(--bar)}
+@media (max-width:600px){nav.tabs{padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -52,6 +56,10 @@ audio{height:30px;width:230px;max-width:70vw;display:block}
   <span id="state"></span>
   <span id="channel" class="mute"></span>
 </header>
+<nav class="tabs" aria-label="Pages">
+  <a href="../#top">Overview</a><a href="../#speakers">Speakers</a><a href="../#channels">Channels checked</a>
+  <a href="../#log-card">Live log</a><a href="../#backup">Backup to R2</a><a href="../#machine">Machine</a><a href="../logs">Full logs</a>
+</nav>
 <main>
   <section class="cards" id="cards"></section>
   <section class="card">

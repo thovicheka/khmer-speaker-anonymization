@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping logs</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#ecebe6;--m:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;--m:#60a5fa}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+.mute{color:var(--mute)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 20px;overflow-x:auto}
+nav.tabs a{flex:none;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
+nav.tabs a:hover{background:var(--bar)}nav.tabs a.on{background:var(--ink);color:var(--bg)}
+main{padding:16px 20px;display:grid;gap:12px}
+@media (max-width:600px){main,header,nav.tabs{padding-left:16px;padding-right:16px}}
+.bar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}.seg button.on{background:var(--ink);color:var(--bg)}
+button,select,input{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=search]{min-width:0;flex:1 1 200px}
+label{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
+#out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:72vh;overflow:auto;
+  font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .e{color:var(--bad);font-weight:600}#out .w{color:var(--warn)}#out .k{color:var(--ok)}
+.help{font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Khmer scraping: full logs</h1>
+  <span class="mute" id="meta">loading…</span>
+</header>
+<nav class="tabs" aria-label="Pages">
+  <a href="./#top">Overview</a><a href="./#speakers">Speakers</a><a href="./#channels">Channels checked</a>
+  <a href="./#log-card">Live log</a><a href="./#backup">Backup to R2</a><a href="./#machine">Machine</a><a href="logs" class="on">Full logs</a>
+</nav>
+<main>
+  <div class="bar">
+    <span class="seg" role="tablist">
+      <button data-log="auto" class="on" title="python -m scraping.auto: finding, downloading, cutting, matching, transcribing">Scraping (auto.log)</button>
+      <button data-log="backup" title="python -m scraping.backup_r2: the nightly copy to Cloudflare R2">Backup (backup.log)</button>
+    </span>
+    <input type="search" id="q" placeholder="Show only lines containing… (e.g. S0012, ERROR, women)">
+    <select id="n" title="how many of the newest lines to show">
+      <option value="200">last 200 lines</option><option value="1000" selected>last 1,000</option><option value="5000">last 5,000</option>
+    </select>
+    <label><input type="checkbox" id="noise" checked> hide warnings</label>
+    <label><input type="checkbox" id="live" checked> live (every 5 s)</label>
+  </div>
+  <div id="out"></div>
+  <div class="mute help">Newest lines are at the bottom. <b>Scraping</b> = the loop (which channel was listened to, which video was
+    downloaded and cut, errors). <b>Backup</b> = the copy to R2 (one line per file, a progress line every minute).
+    "hide warnings" removes a harmless torchaudio warning that the loop prints twice per step.</div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let which = "auto", busy = false, lastText = "";
+
+function cls(line) {
+  if (/\bERROR\b|Traceback|exited with code|failed/i.test(line)) return "e";
+  if (/\bWARN|rejected|dropped|skipped/i.test(line)) return "w";
+  if (/accepted|downloaded|Copied|backup done|goal reached/i.test(line)) return "k";
+  return "";
+}
+
+async function load() {
+  if (busy) return;
+  busy = true;
+  try {
+    const p = new URLSearchParams({lines: $("#n").value, q: $("#q").value, hide_noise: $("#noise").checked});
+    const r = await fetch(`api/logs/${which}?${p}`, {credentials: "same-origin"});
+    if (r.status === 401) { location.href = "./"; return; }
+    const d = await r.json();
+    const out = $("#out");
+    const atBottom = out.scrollHeight - out.scrollTop - out.clientHeight < 40;
+    const text = d.lines.join("\n");
+    if (text !== lastText) {
+      out.innerHTML = d.found ? (d.lines.length ? d.lines.map(l => { const c = cls(l); return c ? `<span class="${c}">${esc(l)}</span>` : esc(l); }).join("\n")
+                                                : '<span class="mute">no line matches</span>')
+                              : '<span class="mute">this log does not exist yet</span>';
+      lastText = text;
+      if (atBottom || !out.dataset.seen) out.scrollTop = out.scrollHeight;   // follow the end unless you scrolled up
+      out.dataset.seen = 1;
+    }
+    $("#meta").textContent = `${d.lines.length.toLocaleString()} lines shown · file ${d.size_mb} MB · updated ${new Date().toLocaleTimeString()}`;
+  } catch (e) {
+    $("#meta").textContent = "cannot reach the server: " + e;
+  } finally { busy = false; }
+}
+
+document.querySelectorAll("[data-log]").forEach(b => b.onclick = () => {
+  which = b.dataset.log; lastText = ""; delete $("#out").dataset.seen;
+  document.querySelectorAll("[data-log]").forEach(x => x.classList.toggle("on", x === b));
+  load();
+});
+let t; $("#q").oninput = () => { clearTimeout(t); t = setTimeout(() => { lastText = ""; load(); }, 300); };
+$("#n").onchange = $("#noise").onchange = () => { lastText = ""; load(); };
+setInterval(() => { if ($("#live").checked) load(); }, 5000);
+load();
+</script>
+</body>
+</html>
