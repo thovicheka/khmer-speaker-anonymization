@@ -1,0 +1,4 @@
+# Nightly copy of the scraped data to Cloudflare R2 (python -m scraping.backup_r2 run). User crontab, no sudo:
+#   (crontab -l 2>/dev/null; grep -v '^#' scraping/deploy/backup.cron) | crontab -
+# flock -n: if last night's upload is still running (the first one is ~25 GB), tonight's run is skipped.
+30 2 * * * cd /srv/storage/khmer-speaker-anonymization && flock -n /srv/storage/ksa-data/scraped_v1/backup.lock .venvs/scraping/bin/python -m scraping.backup_r2 run >> /srv/storage/ksa-data/scraped_v1/backup.log 2>&1

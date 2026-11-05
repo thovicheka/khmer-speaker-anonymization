@@ -138,6 +138,28 @@ prints scored 0.81–0.96 (all drama/recap channels), every other one ≤ 0.73. 
 (now rejected). `python -m scraping.synthetic check` lists matches; `--apply` rejects them; the loop runs it after
 every `link`.
 
+## Backup to R2 (`backup_r2.py`)
+
+The scraped audio must not live on one disk only (rule: "Kali + R2 copy"), and Modal jobs can only read data from R2.
+`python -m scraping.backup_r2 run` copies, to `r2:cloud-ai-lab/khmer-speaker-anonymization/datasets/scraped_v1/`:
+the audio, provenance `.json` and voice prints of every finished video of a speaker who is not rejected, plus
+`sources.csv`, `tts_refs/` and a safe snapshot of the database (`db/scraped.sqlite`). It never copies the dashboard
+password, logs or half-downloaded files, and it **never deletes** anything in R2 (`rclone copy` only).
+
+One-time setup on Kali:
+1. Cloudflare → R2 → Manage API tokens → create a token with **Object Read & Write**, limited to the bucket
+   `cloud-ai-lab` ("Apply to specific buckets only"). Put its endpoint, access key ID and secret into `.env` as
+   `R2_ENDPOINT_URL`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (`R2_BUCKET=cloud-ai-lab`). Never paste them anywhere else.
+2. rclone: `sudo apt update && sudo apt install rclone`, or without sudo the official build in `~/.local/bin/rclone`
+   (that is what Kali uses: Kali's package list had no rclone on 2026-11-05).
+3. `python -m scraping.backup_r2 check` (read-only), then `python -m scraping.backup_r2 run --dry-run`, then `run`.
+4. Nightly at 02:30: add `scraping/deploy/backup.cron` to your crontab (command inside the file). Log:
+   `ksa-data/scraped_v1/backup.log`. Optional `SCRAPE_R2_BWLIMIT=4M` in `.env` limits the upload speed.
+
+**Removing a person on request** now has two places: Kali (the local files and DB rows) and R2.
+`python -m scraping.backup_r2 remove-speaker S0012` lists that speaker's R2 files; add `--yes` to delete them. The
+database snapshot in R2 still contains their rows until the next nightly backup replaces it.
+
 ## Known limitations (write these in the data chapter)
 
 1. **Speaker labels come from a voice model, not from consent forms.** The voice print and the "is this the same
