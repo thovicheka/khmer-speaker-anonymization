@@ -33,7 +33,10 @@ the live log and channels checked with the reason. Clicking a speaker opens thei
 (`/speaker/<id>`): every clip the pipeline judged, filtered by verdict (used in the dataset, kept, other voice,
 distorted, not judged yet) and by video, sorted by time or by similarity ("least similar first" finds mistakes
 quickly), 50 per page, with the transcript, a link to the second in the source video, and an option to play the clips
-one after another. It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
+one after another. A tab bar on every page jumps to Overview, Speakers, Channels checked, Live log, Backup to R2 and
+Machine, and opens **Full logs** (`/logs`): the scraping log (`auto.log`) and the backup log (`backup.log`) in the
+browser, with a search box, the last 200 / 1,000 / 5,000 lines, live refresh every 5 s and the harmless torchaudio
+warnings hidden (only those two files can be read). It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
 `SCRAPE_DASHBOARD_TOKEN`, or the generated `data/scraped_v1/dashboard_token`.
 
 **On the Kali box** (no GPU): install CPU torch first so pip does not pull the CUDA libraries:

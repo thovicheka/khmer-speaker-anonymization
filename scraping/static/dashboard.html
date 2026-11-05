@@ -61,6 +61,11 @@ button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--li
 .legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .sys .kv{display:flex;justify-content:space-between;padding:3px 0;font-variant-numeric:tabular-nums}
 .sys .kv span:first-child{color:var(--mute)}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 20px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs a{flex:none;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
+nav.tabs a:hover{background:var(--bar)}nav.tabs a.on{background:var(--ink);color:var(--bg)}
+@media (max-width:600px){nav.tabs{padding:6px 12px}}
+section[id]{scroll-margin-top:52px}
 </style>
 </head>
 <body>
@@ -70,15 +75,19 @@ button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--li
   <span class="pill" id="loop">…</span>
   <span class="mute" id="updated"></span>
 </header>
+<nav class="tabs" aria-label="Pages">
+  <a href="./#top" class="on">Overview</a><a href="./#speakers">Speakers</a><a href="./#channels">Channels checked</a>
+  <a href="./#log-card">Live log</a><a href="./#backup">Backup to R2</a><a href="./#machine">Machine</a><a href="logs">Full logs</a>
+</nav>
 <main>
-  <section class="cards" id="cards"></section>
+  <section class="cards" id="cards"></section><span id="top"></span>
   <section class="pipe" id="pipe"></section>
   <section class="card chart"><h2>Progress over time</h2>
     <div class="legend"><span><i style="background:var(--ok)"></i>speech kept (h)</span>
       <span><i style="background:var(--mute)"></i>audio downloaded (h)</span>
       <span><i style="background:var(--f)"></i>women done</span><span><i style="background:var(--m)"></i>men done</span></div>
     <div id="chart"><span class="mute">no history yet: the loop writes a point after every step</span></div></section>
-  <section class="card">
+  <section class="card" id="speakers">
     <h2>Speakers <span class="mute" id="spkcount"></span></h2>
     <div class="wrap"><table>
       <thead><tr><th>ID</th><th></th><th>Channel</th><th>State</th><th style="width:28%">Speech kept</th><th>Raw / budget</th><th>Videos done · waiting · left</th></tr></thead>
@@ -87,10 +96,10 @@ button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--li
     <div class="mute" style="margin-top:8px">Click a speaker to open all of their clips in a new tab.</div>
   </section>
   <aside class="side">
-    <section class="card sys"><h2>Machine</h2><div id="sys"></div></section>
-    <section class="card sys"><h2>Backup to R2 <span class="mute" id="bkstate"></span></h2><div id="bk"></div></section>
-    <section class="card"><h2>Live log</h2><div id="log"></div></section>
-    <section class="card"><h2>Channels checked</h2><div class="wrap"><table>
+    <section class="card sys" id="machine"><h2>Machine</h2><div id="sys"></div></section>
+    <section class="card sys" id="backup"><h2>Backup to R2 <span class="mute" id="bkstate"></span></h2><div id="bk"></div></section>
+    <section class="card" id="log-card"><h2>Live log</h2><div id="log"></div></section>
+    <section class="card" id="channels"><h2>Channels checked</h2><div class="wrap"><table>
       <thead><tr><th>Channel</th><th>Result</th></tr></thead><tbody id="cand"></tbody></table></div></section>
   </aside>
 </main>
@@ -230,6 +239,9 @@ async function chart() {
 
 async function tick() { try { await summary(); await Promise.all([speakers(), log(), cands(), pipe(), chart(), backup()]); } catch (e) { $("#activity").textContent = "cannot reach the server: " + e; } }
 tick(); setInterval(tick, 5000);
+function markTab() { const h = location.hash || "#top";
+  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "./" + h)); }
+addEventListener("hashchange", markTab); markTab();
 </script>
 </body>
 </html>

@@ -61,6 +61,39 @@ def index(request: Request):
     return FileResponse(STATIC / "dashboard.html")
 
 
+@app.get("/logs", response_class=HTMLResponse)
+def logs_page(request: Request):
+    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
+        return HTMLResponse(LOGIN)
+    return FileResponse(STATIC / "logs.html")
+
+
+LOGS = {"auto": "auto.log", "backup": "backup.log"}          # the only files /api/logs may read
+NOISE = ("UserWarning", "available_backends = ", "warnings.warn(")   # torchaudio deprecation lines, ~2 per step
+
+
+@app.get("/api/logs/{name}", dependencies=[Depends(authed)])
+def log_tail(name: str, lines: int = 300, q: str = "", hide_noise: bool = True):
+    """The last `lines` lines of one pipeline log (optionally only lines containing `q`, case-insensitive)."""
+    if name not in LOGS:
+        raise HTTPException(404, "unknown log")
+    path = config.DATA_DIR / LOGS[name]
+    if not path.exists():
+        return {"name": name, "lines": [], "size_mb": 0, "found": False}
+    lines = max(1, min(lines, 5000))
+    with open(path, "rb") as f:
+        size = f.seek(0, 2)
+        start = max(0, size - 4_000_000)                       # last ~4 MB is plenty for 5,000 lines
+        f.seek(start)
+        text = f.read().decode(errors="replace").splitlines()[1 if start else 0:]   # a cut first line is dropped
+    if hide_noise:
+        text = [ln for ln in text if not any(n in ln for n in NOISE)]
+    if q:
+        ql = q.lower()
+        text = [ln for ln in text if ql in ln.lower()]
+    return {"name": name, "lines": text[-lines:], "size_mb": round(size / 1e6, 1), "found": True}
+
+
 @app.post("/login")
 def login(token_: str = Form(alias="token")):
     r = RedirectResponse("./", status_code=303)

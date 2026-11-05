@@ -191,6 +191,9 @@ def lanes(no_asr: bool, batch: int) -> int:
                     _halt.set()
                     break
                 died = [t.name for t in threads if not t.is_alive()]
+                if died and stopped():
+                    died = []         # STOP arrived after the while check and that lane already obeyed it: not a crash
+                    break             # (else exit 1 = systemd restart instead of stop; seen 1 in ~60 test runs)
                 if died:
                     db.say(con, "auto", f"lane stopped unexpectedly: {', '.join(died)}; stopping so it can restart")
                     _halt.set()
