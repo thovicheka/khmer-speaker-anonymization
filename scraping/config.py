@@ -11,7 +11,7 @@ SCRAPE_RAW_MAX_HOURS   hard cap on raw audio downloaded per speaker (default 3.0
                        counts as done with >= SCRAPE_MIN_HOURS kept, or is dropped and replaced with less
 SCRAPE_KEPT_MAX_HOURS  at most this much kept speech per speaker goes into the dataset (default 2.5, team leader
                        2026-11-05); pieces are taken in turn from every video (db.spread) and only those are transcribed
-SCRAPE_SIM_THRESHOLD   ECAPA cosine to the speaker's voice print needed to keep a segment (default 0.55)
+SCRAPE_SIM_THRESHOLD   ECAPA cosine to the speaker's voice print needed to keep a segment (default 0.70, team leader 2026-11-06; was 0.55)
 SCRAPE_AI_VOICE_SIM    cosine to a known TTS voice at which a channel counts as an AI voice (default 0.80, synthetic.py)
 SCRAPE_SLEEP           seconds yt-dlp waits between downloads, to be polite to the site (default 5)
 SCRAPE_WOMEN, SCRAPE_MEN  speakers wanted per gender (default 50 / 50; the team leader's first goal, 2026-11-04)
@@ -66,7 +66,7 @@ MIN_HOURS = float(os.environ.get("SCRAPE_MIN_HOURS", "1.0"))
 RAW_FACTOR = float(os.environ.get("SCRAPE_RAW_FACTOR", "3.0"))
 RAW_MAX_HOURS = float(os.environ.get("SCRAPE_RAW_MAX_HOURS", "3.0"))   # hard cap per speaker (team leader, 2026-11-05)
 KEPT_MAX_HOURS = float(os.environ.get("SCRAPE_KEPT_MAX_HOURS", "2.5"))  # speech used per speaker (team leader, 2026-11-05)
-SIM_THRESHOLD = float(os.environ.get("SCRAPE_SIM_THRESHOLD", "0.55"))
+SIM_THRESHOLD = float(os.environ.get("SCRAPE_SIM_THRESHOLD", "0.70"))   # team leader, 2026-11-06 (was 0.55)
 SLEEP_S = int(os.environ.get("SCRAPE_SLEEP", "5"))
 WOMEN = int(os.environ.get("SCRAPE_WOMEN", "50"))
 MAX_GENDER_GAP = int(os.environ.get("SCRAPE_MAX_GENDER_GAP", "10"))

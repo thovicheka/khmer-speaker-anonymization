@@ -574,3 +574,86 @@ def test_dashboard_logs_page(mods, monkeypatch):
     (config.DATA_DIR / "dashboard_token").write_text("t0k")
     for bad in ("dashboard_token", "dashboard", "..%2F..%2Fetc%2Fpasswd", "auto.log"):
         assert c.get(f"/api/logs/{bad}").status_code == 404
+
+
+def test_asr_pack_and_import_round_trip(mods, monkeypatch):
+    """GPU hand-off (asr_pack -> modal_asr -> asr_import) without network or GPU: the 0.70 cut-off is respected before
+    link re-judges, pack 0 holds Kali-checked pieces, the FLAC audio equals transcribe.cut, Kali skips packed pieces,
+    and the import fills only empty transcripts and never touches human text."""
+    import csv
+    import io
+    import json
+    import tarfile
+
+    import soundfile as sf
+    config, db, *_, transcribe = mods
+    from scraping import asr_import, asr_pack
+    monkeypatch.setattr(config, "KEPT_MAX_HOURS", 1.0)
+    monkeypatch.setattr(asr_pack, "SMOKE_SIZE", 4)
+    monkeypatch.setattr(asr_pack, "SMOKE_CHECK", 1)
+    monkeypatch.setattr(asr_pack, "PACK_SIZE", 3)
+    assert config.SIM_THRESHOLD == 0.70
+    rng = np.random.default_rng(3)
+    wav = (0.1 * rng.normal(size=16000 * 60)).astype(np.float32)
+    (config.RAW_DIR / "youtube").mkdir(parents=True)
+    sf.write(config.RAW_DIR / "youtube" / "youtube_v1.wav", wav, 16000, subtype="PCM_16")
+    sims = [0.9, 0.9, 0.62, 0.9, 0.9, 0.9, 0.9, 0.9, 0.69, 0.9, 0.9, 0.9]
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S1','f')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('a','S1','u')")
+        con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, position, status,
+                       wav_path) VALUES ('youtube:v1','a','S1','u','youtube','v1',0,'segmented','raw/youtube/youtube_v1.wav')""")
+        con.executemany("""INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s, sim, status, transcript_asr,
+                           asr_model, transcript_human) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                        [(f"youtube_v1_{i:05d}", "youtube:v1", i, 5.0 * i, 5.0 * i + 4, 4.0, s, "accepted",
+                          "kali text" if i == 0 else None, "m" if i == 0 else None, "human" if i == 1 else None)
+                         for i, s in enumerate(sims)])
+        planned = asr_pack.plan(con)
+    ids = [r["clip_id"] for r in planned]
+    assert "youtube_v1_00002" not in ids and "youtube_v1_00008" not in ids          # below 0.70
+    assert len(ids) == 10 and len(set(ids)) == 10
+    smoke = [r for r in planned if r["pack"] == "pack_00000"]
+    assert len(smoke) == 4 and [r["clip_id"] for r in smoke if r["check"] == 1] == ["youtube_v1_00000"]
+    assert {r["pack"] for r in planned} == {"pack_00000", "pack_00001", "pack_00002"}
+
+    asr_pack.build("t", workers=1, upload=False)
+    assert asr_pack.sent_to_modal() == set(ids)
+    with tarfile.open(asr_pack.run_dir("t") / "packs" / "pack_00001.tar") as tar:
+        m = tar.getmembers()[0]
+        got, sr = sf.read(io.BytesIO(tar.extractfile(m).read()), dtype="float32")
+    cid = m.name.removesuffix(".flac")
+    seg = next(r for r in planned if r["clip_id"] == cid)
+    i = int(cid[-5:])
+    want = transcribe.cut(transcribe.load_audio(config.RAW_DIR / "youtube" / "youtube_v1.wav", normalize=False),
+                          {"start_s": 5.0 * i, "end_s": 5.0 * i + 4})
+    assert sr == 16000 and float(seg["dur_s"]) == 4.0 and len(got) == len(want)
+    assert np.abs(got - want).max() < 2e-4                                           # only 16-bit rounding
+
+    out = asr_pack.run_dir("t") / "out"
+    out.mkdir()
+    for pack in ("pack_00000", "pack_00001"):                                         # pack 2 not finished yet
+        with (out / f"{pack}.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["clip_id", "transcript_asr"])
+            w.writerows([(r["clip_id"], "kali text" if r["check"] else "gpu " + r["clip_id"][-2:])
+                         for r in planned if r["pack"] == pack])
+        (out / f"{pack}.json").write_text(json.dumps({"audio_s": 16.0, "asr_s": 1.0, "gpu": "NVIDIA L4"}))
+    r = asr_import.run_import("t", compare_only=True, download=False)
+    assert r["vs_kali"] == {"pieces": 1, "identical": 1, "identical_pct": 100.0, "char_diff_pct": 0.0}
+    with db.connect() as con:
+        assert con.execute("SELECT COUNT(*) FROM segments WHERE transcript_asr IS NOT NULL").fetchone()[0] == 1
+    r = asr_import.run_import("t", compare_only=False, download=False)
+    assert r["filled"] == 6 and "run_complete" not in r
+    with db.connect() as con:
+        seg = {x["clip_id"]: x for x in con.execute("SELECT * FROM segments")}
+    assert seg["youtube_v1_00000"]["asr_model"] == "m"                               # Kali's own text kept
+    assert seg["youtube_v1_00001"]["transcript_human"] == "human"
+    filled = [x for x in seg.values() if (x["asr_model"] or "").endswith("@modal-L4")]
+    assert len(filled) == 6 and all(x["transcript_asr"].startswith("gpu ") for x in filled)
+    assert asr_pack.sent_to_modal() == set(ids)                                      # pack 2 still waits
+    with (out / "pack_00002.csv").open("w", encoding="utf-8") as f:
+        f.write("clip_id,transcript_asr\n" + "".join(f"{r['clip_id']},gpu\n" for r in planned if r["pack"] == "pack_00002"))
+    (out / "pack_00002.json").write_text(json.dumps({"audio_s": 8.0, "asr_s": 1.0, "gpu": "NVIDIA L4"}))
+    r = asr_import.run_import("t", compare_only=False, download=False)
+    assert r["filled"] == 3 and r["run_complete"] and asr_pack.sent_to_modal() == set()
+    assert asr_import.edit_distance("ក ខ គ", "កខង") == 3 and asr_import.compare([("កខ", "កខ ")])["identical"] == 1
