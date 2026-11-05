@@ -323,3 +323,11 @@ def test_build_pool_rules_and_sentences_left(client, tmp_path):
     j = register(client)
     sp = client.get("/admin/stats", headers={"X-Admin-Token": "t0k3n"}).json()["speakers"][0]
     assert sp["code"] == j["code"] and sp["sentences_left"] == 86 + 1 + 2
+
+
+def test_static_files_must_be_revalidated(client):
+    # Browsers must not reuse an old style.css with a new theme.js (light/dark button did nothing, 2026-11-05).
+    for path in ("/", "/style.css", "/theme.js", "/app.js"):
+        r = client.get(path)
+        assert r.status_code == 200, path
+        assert r.headers.get("cache-control") == "no-cache", path

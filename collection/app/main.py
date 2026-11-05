@@ -480,4 +480,15 @@ async def _http_exc(_, exc: HTTPException):
     return JSONResponse({"error": exc.detail}, status_code=exc.status_code)
 
 
-app.mount("/", StaticFiles(directory=str(STATIC), html=True), name="static")
+class _RevalidatedStatic(StaticFiles):
+    """Pages, scripts and styles: the browser must ask the server before reusing its saved copy (an unchanged file
+    costs a tiny 304 reply). Without this header browsers guess how long to keep files, and after an update they
+    mixed a new theme.js with an old style.css (2026-11-05: the light/dark button did nothing)."""
+
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
+app.mount("/", _RevalidatedStatic(directory=str(STATIC), html=True), name="static")
