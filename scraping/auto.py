@@ -228,12 +228,35 @@ def one_round(no_asr: bool, batch: int) -> None:
         db.snapshot(con)
 
 
+def single_instance():
+    """Hold an exclusive lock on DATA_DIR/auto.lock for the life of this process; None if another loop holds it.
+    (2026-11-04: the loop was started twice; two downloaders fetched the same videos and deleted each other's files,
+    381 videos ended as 'error'.) The OS frees the lock when the process dies, so a crash never leaves it stuck."""
+    import fcntl
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    f = open(config.DATA_DIR / "auto.lock", "a+")    # noqa: SIM115 (kept open on purpose)
+    try:
+        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        f.close()
+        return None
+    f.seek(0)
+    f.truncate()
+    f.write(f"{os.getpid()}\n")
+    f.flush()
+    return f
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true", help="one sequential round, then stop")
     ap.add_argument("--no-asr", action="store_true")
     ap.add_argument("--asr-batch", type=int, default=200)
     a = ap.parse_args()
+    lock = single_instance()          # noqa: F841 (held until the process exits)
+    if lock is None:
+        print("another scraping.auto is already running (see auto.lock); not starting a second one", flush=True)
+        sys.exit(0)                   # 0: systemd (Restart=on-failure) must not keep retrying
     STOP.unlink(missing_ok=True)
     if a.once:
         one_round(a.no_asr, a.asr_batch)

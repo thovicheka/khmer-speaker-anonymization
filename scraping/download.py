@@ -63,6 +63,11 @@ def slim_info(info_path: Path, dst: Path) -> dict:
     return keep
 
 
+# errors that mean "our own file vanished" (another downloader deleted it), not "YouTube refused"
+FILE_ERRORS = ("status_note LIKE '%No such file or directory%' OR status_note LIKE '%Unable to rename file%'"
+               " OR status_note LIKE 'Command ''[''ffmpeg''%'")
+
+
 def download_video(con, v, cc_only: bool) -> str:
     base = config.RAW_DIR / v["platform"] / db.safe_key(v["video_key"])
     got = fetch(v["url"], base, cc_only)
@@ -94,12 +99,17 @@ def main():
     ap.add_argument("--speaker", action="append", help="only these speaker IDs (repeatable)")
     ap.add_argument("--max-videos", type=int, default=0, help="at most this many download attempts per speaker in this run")
     ap.add_argument("--retry-errors", action="store_true", help="try videos that failed before again (e.g. after a yt-dlp update)")
+    ap.add_argument("--retry-file-errors", action="store_true",
+                    help="try again only videos that failed on a missing local file (two downloaders racing, 2026-11-04)")
     ap.add_argument("--raw-factor", type=float, default=config.RAW_FACTOR)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     with db.connect() as con:
         if a.retry_errors:
             con.execute("UPDATE videos SET status='new', status_note=NULL WHERE status='error'")
+        if a.retry_file_errors:
+            n = con.execute(f"UPDATE videos SET status='new', status_note=NULL WHERE status='error' AND ({FILE_ERRORS})").rowcount
+            print(f"{n} videos that failed on a missing local file are back in the queue", flush=True)
         speakers = [r[0] for r in con.execute("SELECT speaker_id FROM speakers ORDER BY speaker_id")]
         for spk in a.speaker or speakers:
             p = db.progress(con, spk)

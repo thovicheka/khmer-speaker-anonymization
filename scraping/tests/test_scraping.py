@@ -418,3 +418,92 @@ def test_speaker_page_lists_every_judged_clip(mods, monkeypatch):
         con.execute("UPDATE speakers SET verified=0 WHERE speaker_id='S0001'")
     d = c.get("/api/speakers/S0001/detail").json()
     assert d["state"] == "rejected" and d["used"]["n"] == 0 and d["counts"]["accepted"]["n"] == 6   # rejected: none used
+
+
+def _backup_fixture(config, db):
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender, verified) VALUES ('S1','f',NULL), ('S2','m',0)")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('a','S1','u'), ('b','S2','u2')")
+        for key, spk, status in (("youtube:v1", "S1", "segmented"), ("youtube:v2", "S1", "new"),
+                                 ("youtube:v3", "S2", "segmented")):
+            safe = db.safe_key(key)
+            wav, meta = f"raw/youtube/{safe}.wav", f"raw/youtube/{safe}.json"
+            con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, status,
+                           wav_path, info_path) VALUES (?,?,?,?,?,?,?,?,?)""",
+                        (key, "a" if spk == "S1" else "b", spk, "u", "youtube", key[-2:], status, wav, meta))
+            for f in (wav, meta, f"emb/{safe}.npy"):
+                (config.DATA_DIR / f).parent.mkdir(parents=True, exist_ok=True)
+                (config.DATA_DIR / f).write_bytes(b"x")
+    (config.DATA_DIR / "dashboard_token").write_text("secret")
+    (config.DATA_DIR / "sources.csv").write_text("source_id\n")
+
+
+def test_backup_r2_copies_only_finished_active_and_hides_keys(mods, monkeypatch, tmp_path):
+    config, db, *_ = mods
+    _backup_fixture(config, db)
+    from scraping import backup_r2
+    log = tmp_path / "rclone.log"
+    fake = tmp_path / "bin" / "rclone"
+    fake.parent.mkdir()
+    fake.write_text(f"""#!/bin/sh
+echo "ARGS $*" >> {log}
+for a in "$@"; do case "$prev" in --files-from-raw) cat "$a" >> {log};; esac; prev="$a"; done
+env | grep -c '^RCLONE_CONFIG_KSAR2_SECRET_ACCESS_KEY=topsecret$' >> {log}
+""")
+    fake.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{fake.parent}:{__import__('os').environ['PATH']}")
+    for k, v in (("R2_ENDPOINT_URL", "https://acc.r2.cloudflarestorage.com"), ("R2_ACCESS_KEY_ID", "id"),
+                 ("R2_SECRET_ACCESS_KEY", "topsecret"), ("R2_BUCKET", "cloud-ai-lab")):
+        monkeypatch.setenv(k, v)
+    assert backup_r2.run(dry_run=False) == 0
+    out = log.read_text()
+    assert "raw/youtube/youtube_v1.wav" in out and "emb/youtube_v1.npy" in out and "sources.csv" in out
+    assert "v2" not in out.replace("ARGS", "")            # not downloaded yet
+    assert "youtube_v3" not in out                        # rejected speaker
+    assert "dashboard_token" not in out
+    assert "topsecret" not in "".join(l for l in out.splitlines() if l.startswith("ARGS"))   # never on the command line
+    assert "\n1\n" in out                                 # ...but handed over through the environment
+    assert "copy " in out and "/khmer-speaker-anonymization/datasets/scraped_v1" in out
+    assert " sync " not in out and " delete " not in out
+    assert "db/scraped.sqlite" in out                     # DB snapshot copied too
+    # removal on request: nothing happens without --yes; with --yes only that speaker's files
+    log.write_text("")
+    assert backup_r2.remove_speaker("S2", yes=False) == 0 and log.read_text() == ""
+    assert backup_r2.remove_speaker("S2", yes=True) == 0
+    out = log.read_text()
+    assert "delete" in out and "youtube_v3.wav" in out and "youtube_v1" not in out
+    # missing keys: refuses before calling rclone
+    monkeypatch.setenv("R2_SECRET_ACCESS_KEY", "fake")
+    with pytest.raises(SystemExit):
+        backup_r2.rclone_env()
+
+
+def test_auto_refuses_a_second_instance(mods):
+    from scraping import auto
+    first = auto.single_instance()
+    assert first is not None
+    assert auto.single_instance() is None                 # a second loop would race the first one's downloads
+    first.close()                                         # the process ended: the lock is free again
+    again = auto.single_instance()
+    assert again is not None
+    again.close()
+
+
+def test_retry_file_errors_leaves_bot_checks_alone(mods, monkeypatch):
+    config, db, _, download, *_ = mods
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S1','f')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('a','S1','u')")
+        notes = ["[Errno 2] No such file or directory: '/x/raw/youtube/a.info.json'",
+                 "Command '['ffmpeg', '-nostdin']' returned non-zero exit status 254.",
+                 "ERROR: Unable to rename file: [Errno 2] No such file or directory",
+                 "ERROR: [youtube] zz: Sign in to confirm you’re not a bot"]
+        for i, n in enumerate(notes):
+            con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, status,
+                           status_note, position) VALUES (?,?,?,?,?,?,?,?,?)""",
+                        (f"youtube:e{i}", "a", "S1", "u", "youtube", f"e{i}", "error", n, i))
+    monkeypatch.setattr(sys, "argv", ["download", "--retry-file-errors", "--dry-run"])
+    download.main()
+    with db.connect() as con:
+        st = dict(con.execute("SELECT video_id, status FROM videos").fetchall())
+    assert st == {"e0": "new", "e1": "new", "e2": "new", "e3": "error"}
