@@ -88,6 +88,7 @@ button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--li
   </section>
   <aside class="side">
     <section class="card sys"><h2>Machine</h2><div id="sys"></div></section>
+    <section class="card sys"><h2>Backup to R2 <span class="mute" id="bkstate"></span></h2><div id="bk"></div></section>
     <section class="card"><h2>Live log</h2><div id="log"></div></section>
     <section class="card"><h2>Channels checked</h2><div class="wrap"><table>
       <thead><tr><th>Channel</th><th>Result</th></tr></thead><tbody id="cand"></tbody></table></div></section>
@@ -182,6 +183,29 @@ async function pipe() {
     kv("raw · voice prints · clips", `${d.raw ?? "-"} · ${d.emb ?? "-"} · ${d.clips ?? "-"} GB`);
 }
 
+async function backup() {
+  const b = await api("api/backup");
+  const kv = (a, v) => `<div class="kv"><span>${a}</span><span>${v}</span></div>`;
+  const p = b.progress;
+  $("#bkstate").innerHTML = b.running ? `<span class="pill on">uploading</span>` : `<span class="pill" style="color:var(--mute)">idle</span>`;
+  let h = "";
+  if (p && b.running) {
+    h += `<div class="bar"><i style="width:${p.percent}%"></i></div>` +
+      kv("sent", `${p.done_gb.toFixed(2)} of ${p.total_gb.toFixed(2)} GB (${p.percent} %)`) +
+      kv("files", p.files_done == null ? "-" : `${p.files_done.toLocaleString()} of ${p.files_total.toLocaleString()}`) +
+      kv("speed", `${p.speed_mb_s} MB/s`) + kv("time left", esc(p.eta)) +
+      kv("progress line", ago(p.at));
+  } else if (p) {
+    h += kv("last run sent", `${p.done_gb.toFixed(2)} GB, ${p.files_done ?? "-"} files`);
+  }
+  if (b.errors) h += `<div class="kv"><span>errors this run</span><span style="color:var(--bad)">${b.errors} (see backup.log)</span></div>`;
+  h += kv("last finished", b.last_done ? ago(b.last_done.at) : "never");
+  if (b.last_done) h += `<div class="mute" style="font-size:12px">${esc(b.last_done.message)}</div>`;
+  if (!b.log_found) h += `<div class="mute" style="font-size:12px">no backup.log yet: see scraping/README.md, "Backup to R2"</div>`;
+  h += `<div class="mute" style="font-size:12px;margin-top:4px">Copies only, never deletes. Runs nightly at 02:30.</div>`;
+  $("#bk").innerHTML = h;
+}
+
 async function chart() {
   const h = await api("api/history");
   if (h.length < 2) return;
@@ -204,7 +228,7 @@ async function chart() {
     ${line("f_done", Ys, "var(--f)")}${line("m_done", Ys, "var(--m)")}</svg>`;
 }
 
-async function tick() { try { await summary(); await Promise.all([speakers(), log(), cands(), pipe(), chart()]); } catch (e) { $("#activity").textContent = "cannot reach the server: " + e; } }
+async function tick() { try { await summary(); await Promise.all([speakers(), log(), cands(), pipe(), chart(), backup()]); } catch (e) { $("#activity").textContent = "cannot reach the server: " + e; } }
 tick(); setInterval(tick, 5000);
 </script>
 </body>

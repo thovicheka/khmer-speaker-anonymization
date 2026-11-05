@@ -507,3 +507,35 @@ def test_retry_file_errors_leaves_bot_checks_alone(mods, monkeypatch):
     with db.connect() as con:
         st = dict(con.execute("SELECT video_id, status FROM videos").fetchall())
     assert st == {"e0": "new", "e1": "new", "e2": "new", "e3": "error"}
+
+
+def test_dashboard_backup_card(mods, monkeypatch):
+    config, db = mods[0], mods[1]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    c = TestClient(dashboard.app)
+    c.cookies.set(dashboard.COOKIE, "t0k")
+    monkeypatch.setattr(dashboard, "_procs", lambda: ["scraping.auto"])
+    b = c.get("/api/backup").json()
+    assert b["log_found"] is False and b["running"] is False and b["progress"] is None
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (config.DATA_DIR / "backup.log").write_text(
+        "backup: 10 files -> ksar2:x\n"                                   # an older run: its error must not count
+        "2026/11/04 02:31:00 ERROR : raw/a.wav: failed\n"
+        "backup: 3997 files -> ksar2:cloud-ai-lab/khmer-speaker-anonymization/datasets/scraped_v1\n"
+        "2026/11/05 14:51:29 INFO  :   637.465 MiB / 23.969 GiB, 3%, 6.164 MiB/s, ETA 1h4m38s (xfr#1271/3997)\n"
+        "2026/11/05 14:51:30 INFO  : emb/youtube_x.npy: Copied (new)\n"
+        "2026/11/05 14:52:29 INFO  :     1.346 GiB / 23.969 GiB, 6%, 6.056 MiB/s, ETA 1h3m45s (xfr#1383/3997)\n")
+    monkeypatch.setattr(dashboard, "_procs", lambda: ["scraping.auto", "scraping.backup_r2 run"])
+    b = c.get("/api/backup").json()
+    p = b["progress"]
+    assert b["running"] is True and b["files_planned"] == 3997 and b["errors"] == 0
+    assert p["percent"] == 6 and abs(p["done_gb"] - 1.445) < 0.01 and abs(p["total_gb"] - 25.736) < 0.01
+    assert p["files_done"] == 1383 and p["eta"] == "1h3m45s" and abs(p["speed_mb_s"] - 6.35) < 0.01
+    s = c.get("/api/system").json()
+    assert s["running_cmds"] == [] and s["loop_running"] is True    # the backup is not shown as a pipeline step
+    with db.connect() as con:
+        db.say(con, "backup", "R2 backup done: 3997 files + DB snapshot")
+    assert c.get("/api/backup").json()["last_done"]["message"].startswith("R2 backup done")
+    assert c.get("/api/backup", cookies={dashboard.COOKIE: "wrong"}).status_code == 401

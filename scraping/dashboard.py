@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import re
 import secrets
 import sys
 from pathlib import Path
@@ -138,7 +139,7 @@ def system():
     import time
     procs = _procs()
     loop = any(p.startswith("scraping.auto") for p in procs)
-    steps_now = [p for p in procs if not p.startswith("scraping.auto") and not p.startswith("scraping.dashboard")]
+    steps_now = [p for p in procs if not p.startswith(("scraping.auto", "scraping.dashboard", "scraping.backup_r2"))]
     now = steps_now[0] if steps_now else None
     mem = {}
     try:
@@ -163,6 +164,53 @@ def system():
             "mem_total_gb": round(mem.get("MemTotal", 0), 1),
             "disk_free_gb": round(du.free / 1e9, 1), "disk_total_gb": round(du.total / 1e9, 1),
             "data_gb": _size_cache["val"]}
+
+
+BACKUP_LOG = "backup.log"
+_UNIT = {"B": 1e-9, "KiB": 1024 / 1e9, "MiB": 1024**2 / 1e9, "GiB": 1024**3 / 1e9, "TiB": 1024**4 / 1e9}
+# rclone --stats-one-line, e.g. "2026/11/05 14:55:29 INFO  :     2.069 GiB / 23.978 GiB, 9%, 6.208 MiB/s, ETA 1h14s (xfr#1471/3997)"
+_STATS = re.compile(r"^(\d{4}/\d\d/\d\d \d\d:\d\d:\d\d) INFO\s+:\s+([\d.]+) (\w+) / ([\d.]+) (\w+), (\d+)%, "
+                    r"([\d.]+) (\w+)/s, ETA (\S+)(?: \(xfr#(\d+)/(\d+)\))?")
+
+
+def _gb(num: str, unit: str) -> float:
+    return round(float(num) * _UNIT.get(unit, 0), 3)
+
+
+def backup_status(log_path: Path, procs: list[str], last_done: dict | None) -> dict:
+    """What the R2 backup (scraping/backup_r2.py) is doing, read from the tail of its log: the last run's latest
+    rclone progress line and how many errors it printed. Never contacts R2."""
+    running = any(p.startswith("scraping.backup_r2 run") for p in procs)
+    out = {"running": running, "last_done": last_done, "log_found": log_path.exists(), "progress": None,
+           "errors": 0, "files_planned": None}
+    if not log_path.exists():
+        return out
+    with open(log_path, "rb") as f:
+        f.seek(max(0, f.seek(0, 2) - 512_000))
+        lines = f.read().decode(errors="replace").splitlines()
+    start = max((i for i, ln in enumerate(lines) if ln.startswith("backup: ") and " files -> " in ln), default=None)
+    if start is None:
+        return out
+    run = lines[start:]
+    out["files_planned"] = int(run[0].split()[1])
+    out["errors"] = sum(" ERROR " in ln for ln in run)
+    for ln in reversed(run):
+        m = _STATS.match(ln)
+        if m:
+            at, done_n, done_u, tot_n, tot_u, pct, sp_n, sp_u, eta, x, xt = m.groups()
+            out["progress"] = {"at": at.replace("/", "-").replace(" ", "T"),     # Kali's local time
+                               "done_gb": _gb(done_n, done_u), "total_gb": _gb(tot_n, tot_u), "percent": int(pct),
+                               "speed_mb_s": round(float(sp_n) * _UNIT.get(sp_u, 0) * 1000, 2), "eta": eta,
+                               "files_done": int(x) if x else None, "files_total": int(xt) if xt else None}
+            break
+    return out
+
+
+@app.get("/api/backup", dependencies=[Depends(authed)])
+def backup():
+    with db.connect() as con:
+        r = con.execute("SELECT at, message FROM events WHERE step='backup' ORDER BY id DESC LIMIT 1").fetchone()
+    return backup_status(config.DATA_DIR / BACKUP_LOG, _procs(), dict(r) if r else None)
 
 
 @app.get("/api/history", dependencies=[Depends(authed)])
