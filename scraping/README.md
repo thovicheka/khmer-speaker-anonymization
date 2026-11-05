@@ -67,8 +67,9 @@ sources.csv ──1 discover──► list of videos ──2 download──► r
 
 **Finding the speaker's voice (step 4).** In one video, the pieces are grouped by voice; the biggest group is the
 video's main voice (it must hold at least 40 % of the speech). Across videos, the main voice that agrees best with
-the others becomes the speaker's voice print. Then every piece whose voice print is close enough (cosine ≥ 0.55) is
-kept. The voice print is recomputed from the kept pieces once and the pieces are checked again. For channels with two
+the others becomes the speaker's voice print. Then every piece whose voice print is close enough (cosine ≥ 0.70,
+`SCRAPE_SIM_THRESHOLD`; team leader 2026-11-06, was 0.55) is kept. Measured at the switch: 0.70 instead of 0.55
+removes 21.2 of 223.9 h kept (9.5 %), and 5 women and 1 man fall below 1 h (they get more videos or are replaced). The voice print is recomputed from the kept pieces once and the pieces are checked again. For channels with two
 or more hosts, write an **enrolment clip** in `sources.csv`: one video plus start and end seconds (at least 10 s)
 where only that person talks. The pipeline then uses that clip instead of guessing.
 
@@ -140,6 +141,26 @@ compare voice prints. A channel is rejected when its voice is within cosine 0.80
 prints scored 0.81–0.96 (all drama/recap channels), every other one ≤ 0.73. One AI voice had become speaker S0015
 (now rejected). `python -m scraping.synthetic check` lists matches; `--apply` rejects them; the loop runs it after
 every `link`.
+
+## Transcribing on a GPU (`asr_pack.py`, `modal_asr.py`, `asr_import.py`, team leader 2026-11-06)
+
+Kali's CPU writes about 170 transcripts an hour while the other lanes run (measured 2026-11-05: 21–66 min per 200
+pieces), which is weeks for the backlog. So the backlog goes to rented GPUs on Modal, from Kali, in three commands:
+
+```bash
+P=.venvs/scraping/bin/python; M=~/.venvs/modal/bin/modal       # Modal's tool lives in its own small venv
+$P -m scraping.asr_pack build --run 2026-11-06                 # cut + pack the pieces (FLAC, ~2,000 per pack), copy to R2
+$M run scraping/modal_asr.py --run 2026-11-06                  # smoke test: pack 0 (500 pieces, 100 already done by Kali)
+$P -m scraping.asr_import --run 2026-11-06 --compare-only      # GPU text vs Kali text on those 100: must be (nearly) equal
+$M run scraping/modal_asr.py --run 2026-11-06 --packs all      # prints the measured cost estimate, starts nothing
+$M run --detach scraping/modal_asr.py --run 2026-11-06 --packs all --confirm   # the full run (paid: the leader starts it)
+$P -m scraping.asr_import --run 2026-11-06                     # fill transcript_asr (empty ones only)
+```
+
+Same model and settings as on Kali (Qwen3-ASR-0.6B-Khmer, float32, max 256 new tokens). The audio only goes Kali → our
+R2 → our own Modal containers. The text is stored with the model name tagged `@modal-<gpu>`. Kali's own `transcribe`
+skips packed pieces until the run is imported. The Kali-vs-GPU comparison only checks that the GPU runs the model the
+same way; it is **not** an accuracy number (that needs human transcripts).
 
 ## Backup to R2 (`backup_r2.py`)
 

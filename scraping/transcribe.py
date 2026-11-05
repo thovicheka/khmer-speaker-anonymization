@@ -29,14 +29,17 @@ SHEET_COLUMNS = ["clip_id", "audio", "speaker_id", "source_url_at", "transcript_
 
 def accepted(con, speakers=None):
     """Kept pieces that will go into the dataset: per speaker at most SCRAPE_KEPT_MAX_HOURS, spread over the videos
-    (db.spread, the same pick as export_manifest), so no CPU is spent on speech that would be cut away."""
+    (db.spread, the same pick as export_manifest), so no CPU is spent on speech that would be cut away.
+    The similarity cut-off is checked here too, so a raised SCRAPE_SIM_THRESHOLD counts before `link` has re-judged
+    every speaker (link sets the status; a piece below the new cut-off would still say 'accepted' until then)."""
     q = """SELECT s.*, v.wav_path, v.speaker_id, v.url, v.platform, v.position FROM segments s
            JOIN videos v ON v.video_key=s.video_key JOIN speakers p ON p.speaker_id=v.speaker_id
-           WHERE s.status='accepted' AND COALESCE(p.verified, 1)=1"""
-    args = []
+           WHERE s.status='accepted' AND COALESCE(p.verified, 1)=1
+             AND COALESCE(s.sim, 1) >= COALESCE(p.sim_threshold, ?)"""
+    args = [config.SIM_THRESHOLD]
     if speakers:
         q += f" AND v.speaker_id IN ({','.join('?' * len(speakers))})"
-        args = list(speakers)
+        args += list(speakers)
     rows = con.execute(q + " ORDER BY v.speaker_id, v.position, s.video_key, s.idx", args).fetchall()
     out, by_spk = [], {}
     for r in rows:
@@ -120,7 +123,9 @@ def main():
             print(f"{sheet_in(con, a.sheet_in, a.by)} human transcripts saved")
         else:
             config.use_cpus()
-            todo = [s for s in accepted(con, a.speaker) if s["transcript_asr"] is None]
+            from scraping.asr_pack import sent_to_modal
+            sent = sent_to_modal()   # packed for a Modal run that is not imported yet: the GPU does those
+            todo = [s for s in accepted(con, a.speaker) if s["transcript_asr"] is None and s["clip_id"] not in sent]
             print(f"{run_asr(con, todo[: a.limit or None])} segments transcribed")
 
 
