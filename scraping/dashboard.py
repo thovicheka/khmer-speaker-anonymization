@@ -4,7 +4,10 @@
 
 Private: it plays real people's voices. Keep it on the tailnet (never Funnel) and behind the token: the first visit
 asks for SCRAPE_DASHBOARD_TOKEN (generated into DATA_DIR/dashboard_token if unset) and remembers it in a cookie.
-Read-only: it never changes the database; it only cuts clips out of raw/ to play them.
+Read-only except the Evaluate page (/evaluate): teammates confirm or reject speakers, fix a speaker's gender and type
+human transcripts. Those edits change only speakers.verified/gender/review_note and segments.transcript_human, and
+each one is logged in `events` (step 'evaluate') with the editor's name. Open to anyone with the dashboard token for
+now; set SCRAPE_EDIT_PASSWORD to require a second password for edits (team leader, 2026-11-06).
 """
 from __future__ import annotations
 
@@ -58,7 +61,7 @@ input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-to
 PAGES = {"/": "dashboard.html", "/speakers": "speakers.html", "/channels": "channels.html",
          "/system": "system.html", "/logs": "logs.html",
          "/results": "results.html", "/history": "history.html", "/architecture": "architecture.html",
-         "/timing": "timing.html"}
+         "/timing": "timing.html", "/evaluate": "evaluate.html"}
 ASSETS = {"common.css": "text/css", "common.js": "text/javascript",          # shared look + header; no data inside
           "history.css": "text/css", "history-data.js": "text/javascript"}  # facts for Results/History/Architecture/Timing
 
@@ -495,3 +498,218 @@ def clip_audio(clip_id: str):
     buf = io.BytesIO()
     sf.write(buf, x, sr, format="WAV", subtype="PCM_16")
     return Response(buf.getvalue(), media_type="audio/wav", headers={"Cache-Control": "private, max-age=3600"})
+
+
+# ------------------------------------------------------------------ Evaluate page: human checks (the only writes)
+
+from pydantic import BaseModel  # noqa: E402
+
+
+def can_edit(request: Request) -> None:
+    """Who may change data from the Evaluate page. For now (team leader, 2026-11-06): anyone with the dashboard token.
+    When SCRAPE_EDIT_PASSWORD is set, the request must also carry it in the X-Edit-Password header."""
+    authed(request)
+    pw = os.environ.get("SCRAPE_EDIT_PASSWORD")
+    if pw and not hmac.compare_digest(request.headers.get("x-edit-password", ""), pw):
+        raise HTTPException(403, "editing needs the edit password")
+
+
+def _who(by: str) -> str:
+    by = re.sub(r"\s+", " ", (by or "")).strip()[:40]
+    if not by:
+        raise HTTPException(400, "write your name or initials first")
+    return by
+
+
+def _cer_rows(con, speaker_id: str | None = None):
+    q = """SELECT s.clip_id, s.transcript_asr, s.transcript_human, v.speaker_id FROM segments s
+           JOIN videos v ON v.video_key=s.video_key WHERE s.transcript_human IS NOT NULL AND s.transcript_asr IS NOT NULL"""
+    return con.execute(q + (" AND v.speaker_id=?" if speaker_id else ""), (speaker_id,) if speaker_id else ()).fetchall()
+
+
+def _cer(rows) -> float | None:
+    """Corpus CER in % of the ASR text against the human text (the project's Khmer normalisation, shared/eval)."""
+    if not rows:
+        return None
+    from shared.eval.scoring import corpus_cer
+    return round(corpus_cer([r["transcript_human"] for r in rows], [r["transcript_asr"] for r in rows]), 2)
+
+
+@app.get("/api/eval/summary", dependencies=[Depends(authed)])
+def eval_summary():
+    with db.connect() as con:
+        spk = con.execute("SELECT gender, verified, verified_by FROM speakers").fetchall()
+        human = [s for s in spk if s["verified_by"] and s["verified_by"] != "auto"]
+        rows = _cer_rows(con)
+        by_spk: dict = {}
+        for r in rows:
+            by_spk.setdefault(r["speaker_id"], []).append(r)
+        editors = con.execute("SELECT COUNT(DISTINCT human_by) FROM segments WHERE transcript_human IS NOT NULL").fetchone()[0]
+    active = [s for s in spk if not (s["verified"] == 0 and s["verified_by"] == "auto")]
+    return {"speakers": len(active),
+            "checked": {g: sum(1 for s in human if s["gender"] == g and s["verified"] == 1) for g in "fm"},
+            "rejected_by_team": sum(1 for s in human if s["verified"] == 0),
+            "not_checked": sum(1 for s in active if s["verified"] is None),
+            "human_transcripts": len(rows), "transcribers": editors, "cer": _cer(rows),
+            "cer_speakers": [{"speaker_id": k, "n": len(v), "cer": _cer(v)} for k, v in sorted(by_spk.items())],
+            "edit_password": bool(os.environ.get("SCRAPE_EDIT_PASSWORD"))}
+
+
+@app.get("/api/eval/speakers", dependencies=[Depends(authed)])
+def eval_speakers():
+    """Every speaker a teammate could check (not the ones the pipeline itself dropped), with their state."""
+    with db.connect() as con:
+        rows = con.execute("""SELECT p.speaker_id, p.gender, p.verified, p.verified_by, p.verified_at, p.review_note,
+                                     (SELECT COUNT(*) FROM segments s JOIN videos v ON v.video_key=s.video_key
+                                      WHERE v.speaker_id=p.speaker_id AND s.transcript_human IS NOT NULL) human_n
+                              FROM speakers p WHERE NOT (COALESCE(p.verified, 1)=0 AND p.verified_by='auto')
+                              ORDER BY p.speaker_id""").fetchall()
+    out = []
+    for r in rows:
+        state = "not checked" if r["verified"] is None else ("confirmed" if r["verified"] == 1 else "rejected")
+        out.append({**dict(r), "state": state})
+    return out
+
+
+@app.get("/api/eval/speaker/{speaker_id}/samples", dependencies=[Depends(authed)])
+def eval_samples(speaker_id: str, n: int = 6, seed: int = 0):
+    """Clips to judge a speaker by ear: random used clips from different videos + the 2 least similar used clips
+    (where a wrong voice would show first)."""
+    import random
+    with db.connect() as con:
+        s = _speaker_or_404(con, speaker_id)
+        used = _used(con, speaker_id)
+        rows = con.execute("""SELECT s.clip_id, s.video_key, s.start_s, s.dur_s, s.sim, s.transcript_asr, s.transcript_human,
+                                     v.url, v.platform, v.title FROM segments s JOIN videos v ON v.video_key=s.video_key
+                              WHERE v.speaker_id=? AND s.status='accepted'""", (speaker_id,)).fetchall()
+    rows = [r for r in rows if r["clip_id"] in used] or rows
+    rng = random.Random(seed)
+    low = sorted([r for r in rows if r["sim"] is not None], key=lambda r: r["sim"])[:2]
+    low_ids = {r["clip_id"] for r in low}
+    by_video: dict = {}
+    for r in rows:
+        if r["clip_id"] not in low_ids:                    # the least similar ones are shown separately
+            by_video.setdefault(r["video_key"], []).append(r)
+    pick, videos = [], list(by_video.values())
+    rng.shuffle(videos)
+    while len(pick) < max(1, n - len(low)) and any(videos):
+        for v in videos:
+            if v and len(pick) < n - len(low):
+                pick.append(v.pop(rng.randrange(len(v))))
+    from scraping.transcribe import url_at
+    clip = lambda r, why: {**{k: r[k] for k in ("clip_id", "dur_s", "sim", "transcript_asr", "transcript_human", "title")},  # noqa: E731
+                           "why": why, "source_url_at": url_at(r["url"], r["platform"], r["start_s"])}
+    return {"speaker_id": speaker_id, "gender": s["gender"], "verified": s["verified"], "verified_by": s["verified_by"],
+            "note": s["review_note"], "clips": [clip(r, "random") for r in pick] +
+            [clip(r, "least similar") for r in low]}
+
+
+class SpeakerVerdict(BaseModel):
+    action: str            # confirm | reject | gender | reset
+    by: str
+    note: str = ""
+    gender: str = ""
+
+
+@app.post("/api/eval/speaker/{speaker_id}", dependencies=[Depends(can_edit)])
+def eval_speaker(speaker_id: str, v: SpeakerVerdict):
+    import time
+    by, now = _who(v.by), time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    note = (v.note or "").strip()[:300]
+    with db.connect() as con:
+        s = _speaker_or_404(con, speaker_id)
+        if s["verified"] == 0 and s["verified_by"] == "auto":
+            raise HTTPException(409, "the pipeline dropped this speaker; nothing to check")
+        if v.action == "confirm":
+            con.execute("UPDATE speakers SET verified=1, verified_by=?, verified_at=?, review_note=? WHERE speaker_id=?",
+                        (by, now, note or None, speaker_id))
+            msg = "confirmed by ear (one person, right gender, a real voice)"
+        elif v.action == "reject":
+            if not note:
+                raise HTTPException(400, "write why (e.g. two people, AI voice, child)")
+            con.execute("UPDATE speakers SET verified=0, verified_by=?, verified_at=?, review_note=? WHERE speaker_id=?",
+                        (by, now, note, speaker_id))
+            msg = f"rejected: {note}"
+        elif v.action == "gender":
+            if v.gender not in ("f", "m"):
+                raise HTTPException(400, "gender = f | m")
+            con.execute("UPDATE speakers SET gender=? WHERE speaker_id=?", (v.gender, speaker_id))
+            msg = f"gender changed {s['gender']} -> {v.gender}"
+        elif v.action == "reset":
+            con.execute("UPDATE speakers SET verified=NULL, verified_by=NULL, verified_at=NULL WHERE speaker_id=?",
+                        (speaker_id,))
+            msg = "check undone (back to not checked)"
+        else:
+            raise HTTPException(400, "action = confirm | reject | gender | reset")
+        db.say(con, "evaluate", f"{msg} [by {by}]", speaker_id)
+    return {"ok": True, "message": msg}
+
+
+@app.get("/api/eval/next_clip", dependencies=[Depends(authed)])
+def eval_next_clip(speaker: str = "", skip: str = ""):
+    """A used clip without a human transcript, from the speaker with the fewest human transcripts (or the one asked
+    for), so the corrected sample spreads over all speakers."""
+    import random
+    skipped = set(filter(None, skip.split(",")))
+    with db.connect() as con:
+        if speaker:
+            order = [speaker]
+        else:
+            counts = con.execute("""SELECT p.speaker_id, (SELECT COUNT(*) FROM segments s JOIN videos v ON v.video_key=s.video_key
+                                       WHERE v.speaker_id=p.speaker_id AND s.transcript_human IS NOT NULL) n
+                                    FROM speakers p WHERE COALESCE(p.verified, 1)=1""").fetchall()
+            random.shuffle(counts)
+            order = [r["speaker_id"] for r in sorted(counts, key=lambda r: r["n"])]
+        from scraping.transcribe import url_at
+        for sid in order[:20]:
+            used = _used(con, sid)
+            rows = con.execute("""SELECT s.clip_id, s.start_s, s.dur_s, s.sim, s.transcript_asr, v.url, v.platform, v.title,
+                                         v.speaker_id FROM segments s JOIN videos v ON v.video_key=s.video_key
+                                  WHERE v.speaker_id=? AND s.status='accepted' AND s.transcript_human IS NULL
+                                    AND s.transcript_asr IS NOT NULL""", (sid,)).fetchall()
+            rows = [r for r in rows if r["clip_id"] in used and r["clip_id"] not in skipped]
+            if rows:
+                r = random.choice(rows)
+                return {**{k: r[k] for k in ("clip_id", "speaker_id", "dur_s", "sim", "transcript_asr", "title")},
+                        "source_url_at": url_at(r["url"], r["platform"], r["start_s"])}
+    raise HTTPException(404, "no clip left to transcribe")
+
+
+class ClipText(BaseModel):
+    text: str
+    by: str
+
+
+@app.post("/api/eval/clip/{clip_id}", dependencies=[Depends(can_edit)])
+def eval_clip(clip_id: str, t: ClipText):
+    """Save (or, with empty text, remove) a teammate's transcript of one clip. The ASR text is never changed."""
+    by, text = _who(t.by), re.sub(r"\s+", " ", t.text or "").strip()[:2000]
+    with db.connect() as con:
+        r = con.execute("""SELECT s.clip_id, s.transcript_human, v.speaker_id FROM segments s JOIN videos v
+                           ON v.video_key=s.video_key WHERE s.clip_id=?""", (clip_id,)).fetchone()
+        if not r:
+            raise HTTPException(404, "no such clip")
+        con.execute("UPDATE segments SET transcript_human=?, human_by=? WHERE clip_id=?",
+                    (text or None, by if text else None, clip_id))
+        msg = (("corrected" if r["transcript_human"] else "transcribed") if text else "transcript removed")
+        db.say(con, "evaluate", f"{clip_id}: {msg} [by {by}]", r["speaker_id"])
+    return {"ok": True, "message": msg}
+
+
+@app.get("/api/eval/transcripts", dependencies=[Depends(authed)])
+def eval_transcripts(limit: int = 50):
+    """Human transcripts so far (by speaker), with the ASR text and the CER of that one clip."""
+    with db.connect() as con:
+        rows = con.execute("""SELECT s.clip_id, s.transcript_asr, s.transcript_human, s.human_by, v.speaker_id
+                              FROM segments s JOIN videos v ON v.video_key=s.video_key
+                              WHERE s.transcript_human IS NOT NULL ORDER BY v.speaker_id, s.clip_id LIMIT ?""",
+                           (max(1, min(limit, 300)),)).fetchall()
+    return [{**dict(r), "cer": _cer([r])} for r in rows]
+
+
+@app.get("/api/eval/log", dependencies=[Depends(authed)])
+def eval_log(limit: int = 100):
+    with db.connect() as con:
+        rows = con.execute("SELECT * FROM events WHERE step='evaluate' ORDER BY id DESC LIMIT ?",
+                           (max(1, min(limit, 500)),)).fetchall()
+    return [dict(r) for r in rows]
