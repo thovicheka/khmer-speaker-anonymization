@@ -121,8 +121,11 @@ def say(con, step: str, message: str, speaker_id: str | None = None) -> None:
 
 
 def accepted_hours(con, speaker_id: str) -> float:
+    # "+s.status" stops SQLite from using the status index here: it would read every kept piece of every speaker
+    # (~135,000) for each call; through videos_speaker + segments_video it reads only this speaker's pieces.
+    # Measured on the live DB (2026-11-06): dashboard /api/speakers 8.6 s -> 0.22 s, /api/summary 17.6 s -> 0.43 s.
     row = con.execute("""SELECT COALESCE(SUM(s.dur_s), 0) FROM segments s JOIN videos v ON v.video_key=s.video_key
-                         WHERE v.speaker_id=? AND s.status='accepted'""", (speaker_id,)).fetchone()
+                         WHERE v.speaker_id=? AND +s.status='accepted'""", (speaker_id,)).fetchone()
     return row[0] / 3600
 
 
