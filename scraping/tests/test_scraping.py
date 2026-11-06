@@ -195,6 +195,41 @@ def test_dashboard_snapshot_funnel_system(mods, monkeypatch):
     assert len(c.get("/api/history").json()) == 1
 
 
+def test_dashboard_pages_assets_and_reasons(mods, monkeypatch):
+    """Every menu entry is a real page behind the token; the shared CSS/JS load without it; rejection reasons group."""
+    config, db = mods[0], mods[1]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    with db.connect() as con:
+        for cid, st, reason, g in [("UC1", "rejected", "only 0.6 h in 3 long videos", None),
+                                   ("UC2", "rejected", "only 1.2 h in 7 long videos", None),
+                                   ("UC3", "rejected", "same voice as S0107 (cosine 0.75)", None),
+                                   ("UC4", "accepted", None, "f")]:
+            con.execute("INSERT INTO candidates (channel_id, channel, channel_url, status, reason, gender, checked_at) "
+                        "VALUES (?,?,?,?,?,?,'2026-11-06T00:00:00Z')", (cid, cid, "u", st, reason, g))
+    c = TestClient(dashboard.app)
+    for path in dashboard.PAGES:
+        r = c.get(path)
+        assert r.status_code == 200 and 'name=token' in r.text                    # login form, not the page
+    for name in dashboard.ASSETS:
+        assert c.get(f"/static/{name}").status_code == 200                       # no token needed: no data inside
+    assert c.get("/static/..%2Fdashboard.py").status_code == 404
+    assert c.get("/static/speaker.html").status_code == 404                     # only the shared files
+    c.cookies.set(dashboard.COOKIE, "t0k")
+    for path, file in dashboard.PAGES.items():
+        r = c.get(path)
+        assert r.status_code == 200 and "common.js" in r.text, path
+    assert "common.js" in c.get("/speaker/S0001").text
+    js = c.get("/static/common.js").text
+    for path in dashboard.PAGES:                                                # the menu links to every page
+        assert f'["{path.strip("/")}", ' in js
+    d = c.get("/api/candidates/reasons").json()
+    assert d["total"] == 4 and d["checked"] == 4 and d["good_by_gender"] == {"f": 1}
+    assert d["reasons"][0] == {"reason": "only N h in N long videos", "n": 2}
+    assert {"reason": "same voice as one of our speakers", "n": 1} in d["reasons"]
+
+
 def test_worker_count_respects_reserve(mods, monkeypatch):
     config = mods[0]
     monkeypatch.setattr(config, "WORKERS", 0)

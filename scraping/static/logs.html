@@ -3,24 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scraping logs</title>
+<title>Scraping: full logs</title>
+<link rel="stylesheet" href="static/common.css">
+<script src="static/common.js"></script>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#ecebe6;--m:#1d4ed8}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;--m:#60a5fa}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}
-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-h1{font-size:18px;margin:0}
-.mute{color:var(--mute)}
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 20px;overflow-x:auto}
-nav.tabs a{flex:none;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
-nav.tabs a:hover{background:var(--bar)}nav.tabs a.on{background:var(--ink);color:var(--bg)}
-main{padding:16px 20px;display:grid;gap:12px}
-@media (max-width:600px){main,header,nav.tabs{padding-left:16px;padding-right:16px}}
-.bar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+main{gap:12px}
+.tools{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}.seg button.on{background:var(--ink);color:var(--bg)}
-button,select,input{font:inherit;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 input[type=search]{min-width:0;flex:1 1 200px}
 label{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-size:13px}
 #out{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:72vh;overflow:auto;
@@ -29,17 +19,10 @@ label{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-size
 .help{font-size:12px}
 </style>
 </head>
-<body>
-<header>
-  <h1>Khmer scraping: full logs</h1>
-  <span class="mute" id="meta">loading…</span>
-</header>
-<nav class="tabs" aria-label="Pages">
-  <a href="./#top">Overview</a><a href="./#speakers">Speakers</a><a href="./#channels">Channels checked</a>
-  <a href="./#log-card">Live log</a><a href="./#backup">Backup to R2</a><a href="./#machine">Machine</a><a href="logs" class="on">Full logs</a>
-</nav>
+<body data-page="logs">
 <main>
-  <div class="bar">
+  <div class="pagehead"><h1>Full logs</h1><span class="mute" id="meta">loading…</span></div>
+  <div class="tools">
     <span class="seg" role="tablist">
       <button data-log="auto" class="on" title="python -m scraping.auto: finding, downloading, cutting, matching, transcribing">Scraping (auto.log)</button>
       <button data-log="backup" title="python -m scraping.backup_r2: the nightly copy to Cloudflare R2">Backup (backup.log)</button>
@@ -57,8 +40,6 @@ label{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-size
     "hide warnings" removes a harmless torchaudio warning that the loop prints twice per step.</div>
 </main>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let which = "auto", busy = false, lastText = "";
 
 function cls(line) {

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping: channels checked</title>
+<link rel="stylesheet" href="static/common.css">
+<script src="static/common.js"></script>
+<style>
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}}
+.reason{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px;padding:4px 0}
+.reason .bar{grid-column:1/-1;margin-top:0}
+.reason .bar>i{background:var(--bad)}
+</style>
+</head>
+<body data-page="channels">
+<main>
+  <div class="pagehead"><h1>Channels checked</h1><span class="mute" id="count"></span>
+    <p class="mute">Where new speakers come from: every YouTube channel the finder listened to, and why it was kept or not.</p></div>
+  <section class="cards" id="cards"></section>
+  <div class="grid">
+    <section class="card">
+      <div class="controls" style="margin-bottom:10px">
+        <label class="mute">result <select id="st"><option value="">all</option><option value="good">kept (became a speaker)</option>
+          <option value="rejected">rejected</option></select></label>
+      </div>
+      <div class="wrap"><table>
+        <thead><tr><th>Channel</th><th>Result</th><th>Checked</th></tr></thead>
+        <tbody id="cand"><tr><td colspan=3 class="mute">loading…</td></tr></tbody></table></div>
+    </section>
+    <section class="card"><h2>Why channels were rejected</h2><div id="reasons"></div>
+      <p class="mute" style="font-size:12px">Numbers in the reasons are replaced by N, so the same reason is counted together.</p></section>
+  </div>
+</main>
+<script>
+const card = (label, value, sub) => `<div class="card"><div class="mute">${label}</div><div class="big">${value}</div><div class="mute">${sub}</div></div>`;
+let rows = [];
+
+function draw() {
+  const st = $("#st").value;
+  const good = c => c.status === "accepted" || c.status === "added";
+  const shown = rows.filter(c => !st || (st === "good" ? good(c) : !good(c)));
+  $("#count").textContent = `latest ${shown.length}`;
+  $("#cand").innerHTML = shown.map(c => `<tr><td><a href="${esc(c.channel_url)}" target="_blank" rel="noopener">${esc(c.channel)}</a>
+    <div class="mute">search: ${esc(c.found_by)}</div></td>
+    <td><span class="badge ${c.status}">${c.status}</span> ${c.speaker_id ? `→ <a href="speaker/${encodeURIComponent(c.speaker_id)}"><b>${esc(c.speaker_id)}</b></a>` : ""}
+    <div class="mute">${good(c) ? `${c.gender === "f" ? "woman" : "man"}, ${Math.round(c.f0_median)} Hz` : esc(c.reason || "")}</div></td>
+    <td class="mute">${ago(c.checked_at)}</td></tr>`).join("") || '<tr><td colspan=3 class="mute">none yet</td></tr>';
+}
+
+async function load() {
+  try {
+    const [r, s] = await Promise.all([api("api/candidates?limit=300"), api("api/candidates/reasons")]);
+    rows = r; draw();
+    const by = s.status;
+    $("#cards").innerHTML =
+      card("Channels found", (s.total).toLocaleString(), "by the YouTube searches") +
+      card("Checked", (s.checked).toLocaleString(), "titles, size, then 3 short voice samples") +
+      card("Kept", ((by.accepted || 0) + (by.added || 0)).toLocaleString(), `women ${s.good_by_gender.f || 0} · men ${s.good_by_gender.m || 0}`) +
+      card("Rejected", ((by.rejected || 0) + (by.too_small || 0)).toLocaleString(), "reasons on the right");
+    const top = s.reasons[0] ? s.reasons[0].n : 1;
+    $("#reasons").innerHTML = s.reasons.map(x => `<div class="reason"><span>${esc(x.reason)}</span><b>${x.n.toLocaleString()}</b>
+      <div class="bar"><i style="width:${pct(x.n, top)}%"></i></div></div>`).join("") || '<span class="mute">none yet</span>';
+  } catch (e) { $("#cand").innerHTML = `<tr><td colspan=3 class="bad">${esc(e.message)}</td></tr>`; }
+}
+$("#st").onchange = draw;
+load(); setInterval(load, 30000);
+</script>
+</body>
+</html>

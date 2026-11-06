@@ -28,15 +28,14 @@ after round, drops speakers who cannot reach 1 h and finds replacements. First t
 searches): 3 accepted (all men), 2 skipped as gender unclear (F0 189-190 Hz). About 45 s per channel checked.
 Teammates' listening (step 6) is optional in this mode but recommended for a sample of speakers.
 
-**Dashboard** (`dashboard.py`, port 8766): women/men done vs the goal, hours kept, every speaker with a progress bar,
-the live log and channels checked with the reason. Clicking a speaker opens their own page in a new tab
-(`/speaker/<id>`): every clip the pipeline judged, filtered by verdict (used in the dataset, kept, other voice,
-distorted, not judged yet) and by video, sorted by time or by similarity ("least similar first" finds mistakes
-quickly), 50 per page, with the transcript, a link to the second in the source video, and an option to play the clips
-one after another. A tab bar on every page jumps to Overview, Speakers, Channels checked, Live log, Backup to R2 and
-Machine, and opens **Full logs** (`/logs`): the scraping log (`auto.log`) and the backup log (`backup.log`) in the
-browser, with a search box, the last 200 / 1,000 / 5,000 lines, live refresh every 5 s and the harmless torchaudio
-warnings hidden (only those two files can be read). It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
+**Dashboard** (`dashboard.py`, port 8766). One page per question, with the same header (what the loop did last, loop
+running or not, a light/dark switch remembered on each device) and menu on every page: **Overview** (`/`, women/men
+done vs the goal, hours kept, the 8 steps, progress over time), **Speakers** (`/speakers`, filter by gender, state, ID or
+channel; each speaker opens `/speaker/<id>`: every clip the pipeline judged, filtered by verdict and video, sorted by
+time or similarity, "least similar first" finds mistakes quickly, 50 per page, transcript, link to the second in the
+source video, play one after another), **Channels checked** (`/channels`, every channel listened to and the most common
+rejection reasons), **Machine & backup** (`/system`, CPU, memory, disk, the R2 backup and the live log) and **Full logs**
+(`/logs`, `auto.log` and `backup.log` with a search box). Shared look and header: `static/common.css`, `static/common.js`. It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
 `SCRAPE_DASHBOARD_TOKEN`, or the generated `data/scraped_v1/dashboard_token`.
 
 **On the Kali box** (no GPU): install CPU torch first so pip does not pull the CUDA libraries:
