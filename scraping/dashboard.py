@@ -2,8 +2,13 @@
 
     .venvs/scraping/bin/uvicorn scraping.dashboard:app --host 127.0.0.1 --port 8766
 
-Private: it plays real people's voices. Keep it on the tailnet (never Funnel) and behind the token: the first visit
-asks for SCRAPE_DASHBOARD_TOKEN (generated into DATA_DIR/dashboard_token if unset) and remembers it in a cookie.
+Who sees what (team leader, 2026-11-06):
+  - from the tailnet (a Tailscale device talking to Kali directly): everything, no login (SCRAPE_TAILNET_NO_LOGIN=0
+    turns this off);
+  - from anywhere else, e.g. the public Funnel link (Tailscale's proxy connects from Kali itself): the numbers-only
+    pages (PUBLIC_PAGES: no audio, no channel names, no log text) are open; the pages that play real voices, show
+    channel names or change data ask once for the token SCRAPE_DASHBOARD_TOKEN (generated into
+    DATA_DIR/dashboard_token if unset), kept in a cookie for 30 days. The audio is never served without one of the two.
 Read-only except the Evaluate page (/evaluate): teammates confirm or reject speakers, fix a speaker's gender and type
 human transcripts. Those edits change only speakers.verified/gender/review_note and segments.transcript_human, and
 each one is logged in `events` (step 'evaluate') with the editor's name. Open to anyone with the dashboard token for
@@ -12,6 +17,7 @@ now; set SCRAPE_EDIT_PASSWORD to require a second password for edits (team leade
 from __future__ import annotations
 
 import hmac
+import ipaddress
 import os
 import re
 import secrets
@@ -43,18 +49,49 @@ def token() -> str:
     return f.read_text().strip()
 
 
+_TAILNET = [ipaddress.ip_network("100.64.0.0/10"), ipaddress.ip_network("fd7a:115c:a1e0::/48")]
+
+
+def from_tailnet(request: Request) -> bool:
+    """True for a Tailscale device connecting straight to the dashboard. False for requests relayed by a proxy on
+    this machine (Tailscale Funnel / serve connect from Kali's own address and add forwarding headers), for
+    localhost, and for anything outside Tailscale's address ranges."""
+    if os.environ.get("SCRAPE_TAILNET_NO_LOGIN", "1") == "0":
+        return False
+    if any(h in request.headers for h in ("tailscale-funnel-request", "x-forwarded-for", "forwarded")):
+        return False
+    client = request.client.host if request.client else ""
+    server = (request.scope.get("server") or ("",))[0]
+    if not client or client == server or client in ("127.0.0.1", "::1"):
+        return False
+    try:
+        ip = ipaddress.ip_address(client)
+    except ValueError:
+        return False
+    return any(ip in n for n in _TAILNET)
+
+
+def logged_in(request: Request) -> bool:
+    return from_tailnet(request) or hmac.compare_digest(request.cookies.get(COOKIE, ""), token())
+
+
 def authed(request: Request) -> None:
-    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
+    if not logged_in(request):
         raise HTTPException(401, "log in first")
 
 
 app = FastAPI(title="KSA scraping dashboard", docs_url=None, redoc_url=None)
 
 LOGIN = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Scraping dashboard</title><style>body{font-family:system-ui;max-width:360px;margin:15vh auto;padding:0 16px}
-input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}</style>
-<h2>Scraping dashboard</h2><form method=post action=login><input name=token type=password placeholder="token" autofocus>
-<button>Open</button></form><p style="color:#888">The token is in SCRAPE_DASHBOARD_TOKEN or data/scraped_v1/dashboard_token.</p>"""
+<title>Scraping dashboard</title><style>body{font-family:system-ui;max-width:380px;margin:15vh auto;padding:0 16px}
+input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}a{color:#1d4ed8}</style>
+<h2>This page plays real people's voices</h2><p>It needs the dashboard token once (your browser keeps it for 30 days).</p>
+<form method=post action="{base}login"><input type=hidden name=next value="{next}">
+<input name=token type=password placeholder="token" autofocus><button>Open</button></form>
+<p><a href="{base}">← back to the overview</a> (open to everyone: numbers, charts, history)</p>"""
+
+# Open to everyone, also through the public link: numbers, charts and diagrams only (no audio, no channel names).
+PUBLIC_PAGES = {"/", "/results", "/history", "/architecture", "/timing"}
 
 
 # One real page per menu entry (each answers one question; common.js draws the same header and menu on all of them).
@@ -66,16 +103,22 @@ ASSETS = {"common.css": "text/css", "common.js": "text/javascript",          # s
           "history.css": "text/css", "history-data.js": "text/javascript"}  # facts for Results/History/Architecture/Timing
 
 
-def _page(file: str):
+def login_page(request: Request) -> HTMLResponse:
+    path = request.url.path
+    base = "../" * max(0, path.count("/") - 1) or "./"
+    return HTMLResponse(LOGIN.replace("{base}", base).replace("{next}", path.lstrip("/")), status_code=401)
+
+
+def _page(path: str, file: str):
     def page(request: Request):
-        if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
-            return HTMLResponse(LOGIN)
-        return FileResponse(STATIC / file)
+        if path not in PUBLIC_PAGES and not logged_in(request):
+            return login_page(request)
+        return FileResponse(STATIC / file, headers={"Cache-Control": "no-cache"})
     return page
 
 
 for _path, _file in PAGES.items():
-    app.add_api_route(_path, _page(_file), methods=["GET"], response_class=HTMLResponse, include_in_schema=False)
+    app.add_api_route(_path, _page(_path, _file), methods=["GET"], response_class=HTMLResponse, include_in_schema=False)
 
 
 @app.get("/static/{name}")
@@ -111,15 +154,23 @@ def log_tail(name: str, lines: int = 300, q: str = "", hide_noise: bool = True):
     return {"name": name, "lines": text[-lines:], "size_mb": round(size / 1e6, 1), "found": True}
 
 
+@app.get("/api/me")
+def me(request: Request):
+    """Lets the menu mark the pages that will ask for the token."""
+    return {"logged_in": logged_in(request), "tailnet": from_tailnet(request),
+            "public_pages": sorted(p.strip("/") for p in PUBLIC_PAGES)}
+
+
 @app.post("/login")
-def login(token_: str = Form(alias="token")):
-    r = RedirectResponse("./", status_code=303)
+def login(token_: str = Form(alias="token"), next_: str = Form("", alias="next")):
+    nxt = next_ if ("/" + next_.split("/")[0]) in PAGES or next_.startswith("speaker/") else ""
+    r = RedirectResponse("./" + nxt, status_code=303)
     if hmac.compare_digest(token_, token()):
         r.set_cookie(COOKIE, token_, httponly=True, samesite="strict", max_age=30 * 24 * 3600)
     return r
 
 
-@app.get("/api/summary", dependencies=[Depends(authed)])
+@app.get("/api/summary")   # public: numbers only
 def summary():
     with db.connect() as con:
         spk = con.execute("SELECT speaker_id, gender, verified FROM speakers").fetchall()
@@ -182,7 +233,7 @@ def _dir_gb(path: Path) -> float:
 _size_cache: dict = {"at": 0.0, "val": {}}
 
 
-@app.get("/api/system", dependencies=[Depends(authed)])
+@app.get("/api/system")   # public: numbers only
 def system():
     """Is the loop alive, which step runs now, and how busy is the machine."""
     import shutil
@@ -256,14 +307,14 @@ def backup_status(log_path: Path, procs: list[str], last_done: dict | None) -> d
     return out
 
 
-@app.get("/api/backup", dependencies=[Depends(authed)])
+@app.get("/api/backup")   # public: numbers only
 def backup():
     with db.connect() as con:
         r = con.execute("SELECT at, message FROM events WHERE step='backup' ORDER BY id DESC LIMIT 1").fetchone()
     return backup_status(config.DATA_DIR / BACKUP_LOG, _procs(), dict(r) if r else None)
 
 
-@app.get("/api/history", dependencies=[Depends(authed)])
+@app.get("/api/history")   # public: numbers only
 def history(points: int = 300):
     """Snapshots written by auto.py after each step, thinned to at most `points` rows for the chart."""
     with db.connect() as con:
@@ -274,7 +325,7 @@ def history(points: int = 300):
     return rows
 
 
-@app.get("/api/funnel", dependencies=[Depends(authed)])
+@app.get("/api/funnel")   # public: numbers only
 def funnel():
     """How much has passed each step, from channels found to transcribed clips."""
     with db.connect() as con:
@@ -411,9 +462,9 @@ def _used(con, speaker_id: str) -> dict[str, float]:
 
 @app.get("/speaker/{speaker_id}", response_class=HTMLResponse)
 def speaker_page(request: Request, speaker_id: str):
-    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
-        return RedirectResponse("../", status_code=303)      # the main page asks for the token
-    return FileResponse(STATIC / "speaker.html")
+    if not logged_in(request):
+        return login_page(request)
+    return FileResponse(STATIC / "speaker.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/speakers/{speaker_id}/detail", dependencies=[Depends(authed)])

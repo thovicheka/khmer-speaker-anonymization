@@ -186,7 +186,7 @@ def test_dashboard_snapshot_funnel_system(mods, monkeypatch):
         snap = dict(con.execute("SELECT * FROM snapshots").fetchone())
     assert snap["f"] == 1 and snap["m"] == 0 and abs(snap["accepted_h"] - 0.01) < 1e-6 and snap["raw_h"] == 1.0
     c = TestClient(dashboard.app)
-    assert c.get("/api/funnel").status_code == 401
+    assert c.get("/api/speakers").status_code == 401
     c.cookies.set(dashboard.COOKIE, "t0k")
     f = c.get("/api/funnel").json()
     assert f["link"]["kept"] == 1 and f["download"]["raw h"] == 1.0
@@ -211,7 +211,12 @@ def test_dashboard_pages_assets_and_reasons(mods, monkeypatch):
     c = TestClient(dashboard.app)
     for path in dashboard.PAGES:
         r = c.get(path)
-        assert r.status_code == 200 and 'name=token' in r.text                    # login form, not the page
+        if path in dashboard.PUBLIC_PAGES:                                     # numbers only: open to everyone
+            assert r.status_code == 200 and "common.js" in r.text, path
+        else:                                                                  # voices / names / edits: login form
+            assert r.status_code == 401 and 'name=token' in r.text, path
+    assert c.get("/speaker/S0001").status_code == 401
+    assert 'action="../login"' in c.get("/speaker/S0001").text and 'value="speaker/S0001"' in c.get("/speaker/S0001").text
     for name in dashboard.ASSETS:
         assert c.get(f"/static/{name}").status_code == 200                       # no token needed: no data inside
     assert c.get("/static/..%2Fdashboard.py").status_code == 404
@@ -285,6 +290,42 @@ def test_evaluate_page_edits(mods, monkeypatch):
     assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"}).status_code == 403
     assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"},
                   headers={"X-Edit-Password": "pw"}).status_code == 200
+
+
+def test_dashboard_who_sees_what(mods, monkeypatch):
+    """Tailnet devices: everything without a login. Requests through a proxy (Funnel) or from outside Tailscale:
+    numbers-only pages and APIs open; audio, clips, names, logs and edits need the token; login returns to the page."""
+    config, db = mods[0], mods[1]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    monkeypatch.delenv("SCRAPE_TAILNET_NO_LOGIN", raising=False)
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S0001','f')")
+    locked = ["/api/speakers", "/api/events", "/api/candidates", "/api/logs/auto", "/api/eval/summary",
+              "/api/clip/x.wav", "/api/speakers/S0001/detail"]
+    open_ = ["/api/summary", "/api/system", "/api/history", "/api/funnel", "/api/backup", "/api/me"]
+    tail = TestClient(dashboard.app, client=("100.94.22.28", 50000))           # a Tailscale device
+    assert tail.get("/api/me").json()["logged_in"] is True
+    assert tail.get("/api/speakers").status_code == 200 and tail.get("/evaluate").status_code == 200
+    assert tail.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"}).status_code == 200
+    funnel = TestClient(dashboard.app, client=("100.94.22.28", 50000), headers={"X-Forwarded-For": "203.0.113.9"})
+    outside = TestClient(dashboard.app, client=("203.0.113.9", 50000))         # not a Tailscale address
+    for c in (funnel, outside):
+        assert c.get("/api/me").json()["logged_in"] is False
+        for p in locked:
+            assert c.get(p).status_code == 401, p
+        for p in open_:
+            assert c.get(p).status_code == 200, p
+        assert c.post("/api/eval/speaker/S0001", json={"action": "reset", "by": "V"}).status_code == 401
+    r = outside.post("/login", data={"token": "t0k", "next": "speaker/S0001"}, follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "./speaker/S0001"
+    r = outside.post("/login", data={"token": "t0k", "next": "https://evil.example"}, follow_redirects=False)
+    assert r.headers["location"] == "./"                                       # no open redirect
+    outside.cookies.set(dashboard.COOKIE, "t0k")
+    assert outside.get("/api/speakers").status_code == 200
+    monkeypatch.setenv("SCRAPE_TAILNET_NO_LOGIN", "0")                        # switch: tailnet must log in too
+    assert tail.get("/api/speakers").status_code == 401
 
 
 def test_worker_count_respects_reserve(mods, monkeypatch):
@@ -495,7 +536,7 @@ def test_speaker_page_lists_every_judged_clip(mods, monkeypatch):
         want_used = {s["clip_id"] for s in transcribe.accepted(con)}
     c = TestClient(dashboard.app)
     assert c.get("/api/speakers/S0001/detail").status_code == 401
-    assert c.get("/speaker/S0001", follow_redirects=False).status_code == 303          # no token: to the login
+    assert c.get("/speaker/S0001", follow_redirects=False).status_code == 401          # no token: the login form
     c.cookies.set(dashboard.COOKIE, "t0k")
     assert "Speaker clips" in c.get("/speaker/S0001").text
     d = c.get("/api/speakers/S0001/detail").json()
@@ -634,7 +675,7 @@ def test_dashboard_backup_card(mods, monkeypatch):
     with db.connect() as con:
         db.say(con, "backup", "R2 backup done: 3997 files + DB snapshot")
     assert c.get("/api/backup").json()["last_done"]["message"].startswith("R2 backup done")
-    assert c.get("/api/backup", cookies={dashboard.COOKIE: "wrong"}).status_code == 401
+    assert c.get("/api/events", cookies={dashboard.COOKIE: "wrong"}).status_code == 401
 
 
 def test_dashboard_logs_page(mods, monkeypatch):
