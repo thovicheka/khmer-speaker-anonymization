@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping: speakers</title>
+<link rel="stylesheet" href="static/common.css">
+<script src="static/common.js"></script>
+<style>
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--line) 40%,transparent)}
+input[type=search]{flex:1 1 180px;min-width:0}
+td.id{white-space:nowrap}
+@media (max-width:700px){.hide-sm{display:none}}
+</style>
+</head>
+<body data-page="speakers">
+<main>
+  <div class="pagehead"><h1>Speakers</h1><span class="mute" id="count"></span>
+    <p class="mute">Who we have, how far each person is, and where their voice comes from. Click a speaker to open all of their clips.</p></div>
+  <section class="card">
+    <div class="controls" style="margin-bottom:10px">
+      <label class="mute">gender <select id="g"><option value="">all</option><option value="f">women</option><option value="m">men</option></select></label>
+      <label class="mute">state <select id="s"><option value="">all</option><option value="complete">complete</option>
+        <option value="enough">enough</option><option value="collecting">collecting</option><option value="short">short</option>
+        <option value="rejected">dropped / rejected</option></select></label>
+      <input type="search" id="q" placeholder="Find an ID or channel (e.g. S0012)">
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>ID</th><th></th><th>Channel</th><th>State</th><th style="width:28%">Speech kept</th><th class="hide-sm">Raw / budget</th><th class="hide-sm">Videos done · waiting · left</th></tr></thead>
+      <tbody id="spk"><tr><td colspan=7 class="mute">loading…</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+let rows = [], goal = null;
+const f = {g: "", s: "", q: ""};
+
+function readHash() { const h = new URLSearchParams(location.hash.slice(1)); for (const k in f) f[k] = h.get(k) || "";
+  $("#g").value = f.g; $("#s").value = f.s; $("#q").value = f.q; }
+function writeHash() { const h = new URLSearchParams(Object.entries(f).filter(([, v]) => v)); history.replaceState(null, "", h.toString() ? "#" + h : location.pathname); }
+
+function draw() {
+  const q = f.q.toLowerCase(), H = goal ? goal.hours_each : 2;
+  const shown = rows.filter(r => (!f.g || r.gender === f.g) && (!f.s || r.state === f.s) &&
+    (!q || r.speaker_id.toLowerCase().includes(q) || (r.channel || "").toLowerCase().includes(q)));
+  $("#count").textContent = shown.length === rows.length ? `${rows.length} speakers` : `${shown.length} of ${rows.length} speakers`;
+  $("#spk").innerHTML = shown.map(r => `<tr class="row" data-id="${esc(r.speaker_id)}">
+    <td class="id"><a href="speaker/${encodeURIComponent(r.speaker_id)}"><b>${esc(r.speaker_id)}</b></a></td><td class="g ${r.gender}">${r.gender === "f" ? "F" : "M"}</td>
+    <td>${r.source_url ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.channel || "channel")}</a>` : esc(r.channel)}</td>
+    <td><span class="badge ${r.state}" title="${esc(r.note || "")}">${r.state}</span></td>
+    <td><div>${r.accepted_h.toFixed(2)} / ${H} h${r.accepted_h > r.used_h ? ` <span class="mute">(${r.used_h.toFixed(1)} h used)</span>` : ""}</div><div class="bar ${r.gender}"><i style="width:${pct(r.accepted_h, H)}%"></i></div></td>
+    <td class="hide-sm">${r.raw_h.toFixed(1)} / ${r.budget_h} h</td>
+    <td class="hide-sm">${r.videos_done} · ${r.videos_waiting} · ${r.videos_left}</td></tr>`).join("") ||
+    `<tr><td colspan=7 class="mute">${rows.length ? "No speaker matches these filters." : "No speakers yet. The pipeline finds them automatically (python -m scraping.auto)."}</td></tr>`;
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = e => {
+    if (!e.target.closest("a")) location.href = `speaker/${encodeURIComponent(tr.dataset.id)}`;
+  });
+}
+
+async function load() {
+  try {
+    const [s, r] = await Promise.all([goal ? null : api("api/summary"), api("api/speakers")]);
+    if (s) goal = s.goal;
+    rows = r; draw();
+  } catch (e) { $("#spk").innerHTML = `<tr><td colspan=7 class="bad">${esc(e.message)}</td></tr>`; }
+}
+
+for (const k of ["g", "s"]) $("#" + k).onchange = e => { f[k] = e.target.value; writeHash(); draw(); };
+$("#q").oninput = e => { f.q = e.target.value.trim(); writeHash(); draw(); };
+readHash(); load(); setInterval(load, 15000);
+</script>
+</body>
+</html>

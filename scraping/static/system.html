@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping: machine and backup</title>
+<link rel="stylesheet" href="static/common.css">
+<script src="static/common.js"></script>
+<style>
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));align-items:start}
+#log{max-height:70vh;overflow:auto;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,Menlo,monospace}
+#log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+#log .t{color:var(--mute)}#log .s{font-weight:600}
+.note{font-size:12px}
+</style>
+</head>
+<body data-page="system">
+<main>
+  <div class="pagehead"><h1>Machine &amp; backup</h1>
+    <p class="mute">Is Kali healthy, is the copy to R2 working, and what has the loop done in the last minutes.</p></div>
+  <div class="grid">
+    <section class="card"><h2>Machine (Kali)</h2><div id="sys">loading…</div></section>
+    <section class="card"><h2>Backup to R2 <span id="bkstate"></span></h2><div id="bk">loading…</div></section>
+  </div>
+  <section class="card"><h2>Live log <span class="mute" style="font-weight:400">(latest 150 steps; every line of the log file is in <a href="logs">Full logs</a>)</span></h2>
+    <div id="log"></div></section>
+</main>
+<script>
+let lastId = 0;
+
+async function machine() {
+  const sys = await api("api/system");
+  const d = sys.data_gb || {};
+  $("#sys").innerHTML =
+    kv("now running", (sys.running_cmds || []).length ? sys.running_cmds.map(c => esc(c.replace("scraping.", ""))).join("<br>") : "nothing") +
+    kv("step started", sys.step_started ? ago(sys.step_started.at) : "-") +
+    kv("CPU load (1/5/15 min)", `${sys.load.join(" / ")} of ${sys.cpus}`) +
+    kv("memory", `${sys.mem_used_gb} / ${sys.mem_total_gb} GB`) +
+    kv("disk free", `${sys.disk_free_gb} of ${sys.disk_total_gb} GB`) +
+    kv("raw · voice prints · clips", `${d.raw ?? "-"} · ${d.emb ?? "-"} · ${d.clips ?? "-"} GB`);
+}
+
+async function backup() {
+  const b = await api("api/backup"), p = b.progress;
+  $("#bkstate").innerHTML = b.running ? `<span class="pill on">uploading</span>` : `<span class="pill" style="color:var(--mute)">idle</span>`;
+  let h = "";
+  if (p && b.running) {
+    h += `<div class="bar"><i style="width:${p.percent}%"></i></div>` +
+      kv("sent", `${p.done_gb.toFixed(2)} of ${p.total_gb.toFixed(2)} GB (${p.percent} %)`) +
+      kv("files", p.files_done == null ? "-" : `${p.files_done.toLocaleString()} of ${p.files_total.toLocaleString()}`) +
+      kv("speed", `${p.speed_mb_s} MB/s`) + kv("time left", esc(p.eta)) + kv("progress line", ago(p.at));
+  } else if (p) {
+    h += kv("last run sent", `${p.done_gb.toFixed(2)} GB, ${p.files_done ?? "-"} files`);
+  }
+  if (b.errors) h += `<div class="kv"><span>errors this run</span><span class="bad">${b.errors} (see Full logs → Backup)</span></div>`;
+  h += kv("last finished", b.last_done ? ago(b.last_done.at) : "never");
+  if (b.last_done) h += `<div class="mute note">${esc(b.last_done.message)}</div>`;
+  if (!b.log_found) h += `<div class="mute note">no backup.log yet: see scraping/README.md, "Backup to R2"</div>`;
+  h += `<div class="mute note" style="margin-top:4px">Copies only, never deletes. Runs nightly at 02:30.</div>`;
+  $("#bk").innerHTML = h;
+}
+
+async function log() {
+  const ev = await api("api/events?limit=150");
+  if (ev.length && ev[0].id === lastId) return;
+  lastId = ev.length ? ev[0].id : 0;
+  $("#log").innerHTML = ev.map(e => `<div><span class="t">${esc(new Date(e.at).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false}))}</span> <span class="s">${esc(e.step)}</span>
+    ${e.speaker_id ? `<b>${esc(e.speaker_id)}</b> ` : ""}${esc(e.message)}</div>`).join("") || '<span class="mute">nothing yet</span>';
+}
+
+async function tick() {
+  try { await Promise.all([machine(), backup(), log()]); }
+  catch (e) { $("#sys").innerHTML = `<span class="bad">${esc(e.message)}</span>`; }
+}
+tick(); setInterval(tick, 5000);
+</script>
+</body>
+</html>

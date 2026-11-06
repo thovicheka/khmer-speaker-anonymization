@@ -4,32 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Speaker clips</title>
+<link rel="stylesheet" href="../static/common.css">
+<script src="../static/common.js"></script>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--f:#c2410c;--m:#1d4ed8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--bar:#ecebe6}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--f:#fb923c;--m:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}
-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap}
-h1{font-size:18px;margin:0}
-h2{font-size:15px;margin:0 0 10px}
-main{padding:16px 20px;display:grid;gap:16px}
-@media (max-width:600px){main,header{padding:12px 16px}}
-.mute{color:var(--mute)}
-a{color:var(--m)}
-.g{font-weight:700}.g.f{color:var(--f)}.g.m{color:var(--m)}
-.badge{font-size:11px;padding:2px 7px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
-.complete,.enough,.accepted{color:var(--ok)}.collecting{color:var(--warn)}.rejected,.short,.other_voice,.distorted{color:var(--bad)}.pending{color:var(--mute)}
 .used{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:transparent}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .big{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
-.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-button,select{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;max-width:100%}
-button.on{border-color:var(--ink);font-weight:600}
-button:disabled{opacity:.4;cursor:default}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th{font-weight:600;color:var(--mute);text-align:left;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px}
 td{overflow-wrap:anywhere;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
 tr.playing td{background:color-mix(in srgb,var(--ok) 10%,transparent)}
 audio{height:30px;width:230px;max-width:70vw;display:block}
@@ -43,28 +23,17 @@ audio{height:30px;width:230px;max-width:70vw;display:block}
   td{border:0;padding:2px 0}
   td.audio,td.text,td.where{grid-column:1/-1}
 }
-nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px 20px;overflow-x:auto}
-nav.tabs a{flex:none;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
-nav.tabs a:hover{background:var(--bar)}
-@media (max-width:600px){nav.tabs{padding:6px 12px}}
+select{max-width:100%}
 </style>
 </head>
-<body>
-<header>
-  <a href="../">← all speakers</a>
-  <h1 id="title">Speaker</h1>
-  <span id="state"></span>
-  <span id="channel" class="mute"></span>
-</header>
-<nav class="tabs" aria-label="Pages">
-  <a href="../#top">Overview</a><a href="../#speakers">Speakers</a><a href="../#channels">Channels checked</a>
-  <a href="../#log-card">Live log</a><a href="../#backup">Backup to R2</a><a href="../#machine">Machine</a><a href="../logs">Full logs</a>
-</nav>
+<body data-page="speakers">
 <main>
+  <div class="pagehead"><a href="../speakers">← all speakers</a>
+    <h1 id="title">Speaker</h1><span id="state"></span><span id="channel" class="mute"></span></div>
   <section class="cards" id="cards"></section>
   <section class="card">
     <div class="controls">
-      <div class="tabs" id="tabs"></div>
+      <div class="vtabs" id="tabs"></div>
       <label class="mute">video <select id="video"><option value="">all videos</option></select></label>
       <label class="mute">order <select id="sort">
         <option value="time">by time in the videos</option>
@@ -91,10 +60,8 @@ nav.tabs a:hover{background:var(--bar)}
   </section>
 </main>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const id = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop());
-const API = `../api/speakers/${encodeURIComponent(id)}`;
+const API = `api/speakers/${encodeURIComponent(id)}`;      // api() adds the dashboard's base path
 const LABEL = {used: "Used in dataset", accepted: "Kept", other_voice: "Other voice", distorted: "Distorted",
                pending: "Not judged yet", all: "All"};
 const VERDICT = {accepted: "kept", other_voice: "other voice", distorted: "distorted", pending: "not judged"};
@@ -103,12 +70,6 @@ const hms = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.f
 const hrs = h => h >= 1 ? h.toFixed(2) + " h" : Math.round(h * 60) + " min";
 let D = null, st = {status: "used", video: "", sort: "time", page: 1};
 
-async function api(p) {
-  const r = await fetch(p, {credentials: "same-origin"});
-  if (r.status === 401) { location.href = "../"; throw new Error("login"); }
-  if (!r.ok) throw new Error((await r.json()).detail || r.status);
-  return r.json();
-}
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   for (const k of ["status", "video", "sort"]) if (h.has(k)) st[k] = h.get(k);
@@ -157,7 +118,7 @@ async function rows() {
   const first = (d.page - 1) * d.per;
   $("#rows").innerHTML = d.rows.map((r, i) => `<tr data-i="${i}">
     <td class="mute">${first + i + 1}</td>
-    <td class="audio"><audio controls preload="none" src="../api/clip/${encodeURIComponent(r.clip_id)}.wav"></audio></td>
+    <td class="audio"><audio controls preload="none" src="${BASE}api/clip/${encodeURIComponent(r.clip_id)}.wav"></audio></td>
     <td><span class="badge ${r.status}">${VERDICT[r.status]}</span>${r.used ? ' <span class="badge used">used</span>' : ""}</td>
     <td class="sim ${r.sim != null && r.sim < D.sim_threshold ? "low" : ""}">${r.sim == null ? "-" : r.sim.toFixed(2)}</td>
     <td>${r.dur_s.toFixed(1)} s</td>

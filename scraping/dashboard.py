@@ -54,18 +54,29 @@ input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-to
 <button>Open</button></form><p style="color:#888">The token is in SCRAPE_DASHBOARD_TOKEN or data/scraped_v1/dashboard_token.</p>"""
 
 
-@app.get("/", response_class=HTMLResponse)
-def index(request: Request):
-    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
-        return HTMLResponse(LOGIN)
-    return FileResponse(STATIC / "dashboard.html")
+# One real page per menu entry (each answers one question; common.js draws the same header and menu on all of them).
+PAGES = {"/": "dashboard.html", "/speakers": "speakers.html", "/channels": "channels.html",
+         "/system": "system.html", "/logs": "logs.html"}
+ASSETS = {"common.css": "text/css", "common.js": "text/javascript"}   # shared look + header; they hold no data
 
 
-@app.get("/logs", response_class=HTMLResponse)
-def logs_page(request: Request):
-    if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
-        return HTMLResponse(LOGIN)
-    return FileResponse(STATIC / "logs.html")
+def _page(file: str):
+    def page(request: Request):
+        if not hmac.compare_digest(request.cookies.get(COOKIE, ""), token()):
+            return HTMLResponse(LOGIN)
+        return FileResponse(STATIC / file)
+    return page
+
+
+for _path, _file in PAGES.items():
+    app.add_api_route(_path, _page(_file), methods=["GET"], response_class=HTMLResponse, include_in_schema=False)
+
+
+@app.get("/static/{name}")
+def asset(name: str):
+    if name not in ASSETS:
+        raise HTTPException(404, "not found")
+    return FileResponse(STATIC / name, media_type=ASSETS[name], headers={"Cache-Control": "no-cache"})
 
 
 LOGS = {"auto": "auto.log", "backup": "backup.log"}          # the only files /api/logs may read
@@ -332,6 +343,28 @@ def candidates(limit: int = 60):
                                      eligible_hours, speaker_id, checked_at FROM candidates
                               WHERE checked_at IS NOT NULL ORDER BY checked_at DESC LIMIT ?""", (min(limit, 300),)).fetchall()
     return [dict(r) for r in rows]
+
+
+def _reason_kind(reason: str) -> str:
+    """'only 0.6 h in 3 long videos' -> 'only N h in N long videos', so the same reason is counted together."""
+    r = re.sub(r"\s*\([^)]*\)", "", reason or "")
+    r = re.sub(r"\bS\d{4}\b", "one of our speakers", r)
+    return re.sub(r"(?<![A-Za-z])\d+(\.\d+)?", "N", r).strip() or "(no reason written)"   # keeps "F0"
+
+
+@app.get("/api/candidates/reasons", dependencies=[Depends(authed)])
+def candidate_reasons(top: int = 12):
+    """How many channels were found / listened to / kept, and the most common reasons for a rejection."""
+    from collections import Counter
+    with db.connect() as con:
+        status = dict(con.execute("SELECT status, COUNT(*) FROM candidates GROUP BY status").fetchall())
+        good = dict(con.execute("SELECT gender, COUNT(*) FROM candidates WHERE status IN ('accepted','added') "
+                                "GROUP BY gender").fetchall())
+        checked = con.execute("SELECT COUNT(*) FROM candidates WHERE checked_at IS NOT NULL").fetchone()[0]
+        why = Counter(_reason_kind(r[0]) for r in con.execute(
+            "SELECT reason FROM candidates WHERE status IN ('rejected','too_small')"))
+    return {"total": sum(status.values()), "checked": checked, "status": status, "good_by_gender": good,
+            "reasons": [{"reason": k, "n": n} for k, n in why.most_common(max(1, min(top, 50)))]}
 
 
 @app.get("/api/speakers/{speaker_id}/clips", dependencies=[Depends(authed)])

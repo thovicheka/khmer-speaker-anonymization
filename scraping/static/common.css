@@ -1,0 +1,63 @@
+/* Shared by every dashboard page: colours (light + dark), the header, the menu and the common pieces.
+   Dark mode follows the device until the switch in the header is used; the choice is then kept (common.js). */
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--f:#c2410c;--m:#1d4ed8;--ok:#15803d;
+  --warn:#b45309;--bad:#b91c1c;--bar:#ecebe6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;
+  --line:#2e2e2b;--f:#fb923c;--m:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--f:#fb923c;--m:#60a5fa;
+  --ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}
+h1{font-size:18px;margin:0}
+h2{font-size:15px;margin:0 0 10px}
+a{color:var(--m)}
+.mute{color:var(--mute)}
+.bad{color:var(--bad)}
+
+/* header + menu (built by common.js) */
+header.top{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+header.top .brand{font-weight:700;font-size:16px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.live{display:flex;align-items:center;gap:8px;flex:1;min-width:200px;font-size:13px}
+.live span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute);flex:none}
+.dot.on{background:var(--ok);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.35}}
+.theme-btn{width:34px;height:30px;padding:0;font-size:16px;line-height:1}
+nav.menu{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;
+  padding:6px 20px;overflow-x:auto;scrollbar-width:thin}
+nav.menu a{flex:none;padding:6px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
+nav.menu a:hover{background:var(--bar)}
+nav.menu a.on{background:var(--ink);color:var(--bg)}
+.pagehead{display:flex;gap:8px 14px;align-items:baseline;flex-wrap:wrap}
+.pagehead p{margin:0;flex-basis:100%}
+@media (max-width:600px){header.top,nav.menu{padding-left:16px;padding-right:16px}
+  header.top .live{order:3;flex-basis:100%}}
+
+/* common pieces */
+main{padding:16px 20px;display:grid;gap:16px}
+@media (max-width:600px){main{padding:12px 16px}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.big{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.bar{height:7px;background:var(--bar);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.f .bar>i,.bar.f>i{background:var(--f)}.m .bar>i,.bar.m>i{background:var(--m)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mute);text-align:left;font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{overflow-wrap:anywhere;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.wrap{overflow-x:auto}
+.g{font-weight:700}.g.f{color:var(--f)}.g.m{color:var(--m)}
+.badge{font-size:11px;padding:2px 7px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.complete,.enough,.accepted,.added{color:var(--ok)}
+.collecting,.sized,.new{color:var(--warn)}
+.rejected,.short,.error,.too_small,.other_voice,.distorted{color:var(--bad)}
+.pending{color:var(--mute)}
+button,select,input{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+button.on{border-color:var(--ink);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+.pill{font-size:12px;padding:3px 10px;border-radius:12px;border:1px solid currentColor;font-weight:600;white-space:nowrap}
+.pill.on{color:var(--ok)}.pill.off{color:var(--bad)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-variant-numeric:tabular-nums}
+.kv span:first-child{color:var(--mute)}
+.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
