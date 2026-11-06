@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Take review</title><link rel="stylesheet" href="style.css?v=2"><script src="theme.js?v=2"></script>
+<title>Take review</title><link rel="stylesheet" href="style.css?v=3"><script src="theme.js?v=3"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 main{max-width:1200px}
 table{width:100%;border-collapse:collapse;font-size:.85em}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{background:var(--bg)}
@@ -24,9 +25,16 @@ label.inline{display:inline-flex;gap:6px;align-items:center;font-weight:normal;m
 details{margin:12px 0}
 </style></head>
 <body><header><div class="brand">Take review <span class="who" id="who"></span></div>
-<div><input id="key" type="password" placeholder="your review key" style="width:220px" autocomplete="off"> <button id="go">Sign in</button> <button id="out" class="ghost small hidden">Sign out</button></div></header>
+<div><button id="out" class="ghost small hidden">Sign out</button></div></header>
 <main>
-<p id="msg" class="muted small">Paste the review key the team leader gave you. It is personal: every verdict is saved under your name.</p>
+<div id="signin" class="box signin"><h2 style="margin-top:0">Sign in</h2>
+<p class="small muted">Paste the review key the team leader gave you. It is personal: every verdict is saved under your name.</p>
+<div class="row"><input id="key" type="password" placeholder="your review key" autocomplete="off"><button id="go" class="primary">Sign in</button></div></div>
+<p id="msg" class="muted small"></p>
+
+<div id="app" class="hidden">
+<nav class="tabs"><button data-tab="t-review" class="on">Review takes</button><button data-tab="t-second">Second opinion</button><button data-tab="t-team">Team</button></nav>
+<section id="t-review">
 
 <details><summary><b>How to judge a take (read once)</b></summary>
 <ul class="small">
@@ -38,16 +46,17 @@ details{margin:12px 0}
 <li>Shortcuts in the one-by-one view: <kbd>A</kbd> accept, <kbd>R</kbd> reject (then <kbd>1</kbd>–<kbd>7</kbd> for the reason), <kbd>S</kbd> skip, <kbd>Space</kbd> play again, <kbd>B</kbd> back.</li>
 </ul></details>
 
-<div id="app" class="hidden">
 <div class="tiles" id="tiles"></div>
 
 <h3>Speakers</h3>
 <p class="hint">"Reviewed" = takes a person has listened to and judged, out of all takes. "Waiting" = takes that passed the automatic checks and nobody has judged yet. Claim a speaker before you start so two teammates don't review the same person.</p>
 <div class="toolbar">Show <select id="filter"><option value="all">all speakers</option><option value="mine">claimed by me</option><option value="free">not claimed</option><option value="waiting">with takes waiting</option></select></div>
-<div class="scroll"><table id="speakers"></table></div>
+<div class="scroll"><table id="speakers" class="stack"></table></div>
 
 <div id="detail"></div>
+</section>
 
+<section id="t-second" class="hidden">
 <h3>Second opinion (agreement check)</h3>
 <p class="hint">How reliable is one person's verdict? Here you judge takes that a teammate has <b>already</b> judged, without seeing their verdict. Your verdict does not change the take: it is only compared with theirs. Judge exactly as you normally would. We aim for a second opinion on 10 % of the judged takes (at least 200). Kappa corrects the agreement for luck: above 0.6 is usually called good, above 0.8 very good.</p>
 <div class="tiles" id="ag-tiles"></div>
@@ -55,18 +64,21 @@ details{margin:12px 0}
 <div id="s-card"></div>
 <details><summary><b>Agreement details</b></summary>
 <h4>Both verdicts side by side</h4><div class="scroll"><table id="ag-conf"></table></div>
-<h4>By pair of reviewers</h4><div class="scroll"><table id="ag-pairs"></table></div>
+<h4>By pair of reviewers</h4><div class="scroll"><table id="ag-pairs" class="stack"></table></div>
 <h4>Takes where the two disagree</h4>
 <p class="hint">Talk these through as a team: they show where the judging rules above are unclear. Changing the take's verdict afterwards is fine (use the speaker's table); the agreement number keeps the verdict as it was, so it stays honest.</p>
-<div class="scroll"><table id="ag-dis"></table></div>
+<div class="scroll"><table id="ag-dis" class="stack"></table></div>
 </details>
+</section>
 
+<section id="t-team" class="hidden">
 <h3>Reviewers</h3>
 <p class="hint">Verdicts given by each teammate (a changed verdict counts again). "Current" = takes whose latest verdict is theirs.</p>
-<div class="scroll"><table id="reviewers"></table></div>
+<div class="scroll"><table id="reviewers" class="stack"></table></div>
 
 <h3>Why takes were rejected</h3>
-<div class="scroll"><table id="reasons"></table></div>
+<div class="scroll"><table id="reasons" class="stack"></table></div>
+</section>
 </div>
 </main>
 <script>
@@ -77,16 +89,21 @@ let ME="", REASONS={}, OV=null, CUR=null;   // CUR = {code, clips, queue, i, inc
 const say=(t,bad)=>{$("msg").textContent=t;$("msg").className="small "+(bad?"err":"muted");};
 async function call(method,path,body){ const r=await fetch(path,{method,headers:{"X-Reviewer-Token":KEY,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
   const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||r.statusText); return j; }
-function table(el,rows,cols,fmt={},heads={}){ if(!rows||!rows.length){el.innerHTML="<tr><td class=muted>none yet</td></tr>";return;}
-  el.innerHTML="<tr>"+cols.map(c=>`<th>${esc(heads[c]||c)}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td>${fmt[c]?fmt[c](r[c],r):esc(r[c]??"")}</td>`).join("")+"</tr>").join(""); }
+function table(el,rows,cols,fmt={},heads={},opt=[]){ if(!rows||!rows.length){el.innerHTML="<tr><td class=muted>none yet</td></tr>";return;}
+  el.innerHTML="<tr>"+cols.map(c=>`<th>${esc(heads[c]||c)}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+cols.map(c=>`<td data-label="${esc(heads[c]??c)}"${opt.includes(c)?' class="opt"':""}>${fmt[c]?fmt[c](r[c],r):esc(r[c]??"")}</td>`).join("")+"</tr>").join(""); }
+const when=v=>{ if(!v) return "–"; const d=new Date(v); return isNaN(d)?esc(v):esc(d.toLocaleString([],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})); };   // short, local time
 const pct=(a,b)=>b?Math.round(100*a/b):0;
+function tab(id){ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));
+  ["t-review","t-second","t-team"].forEach(t=>$(t).classList.toggle("hidden",t!==id)); try{localStorage.setItem("ksa_review_tab",id);}catch(_){} }
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 const audioURL=id=>`/review/clips/${id}/audio?token=${encodeURIComponent(KEY)}`;
 
 async function signIn(){ KEY=$("key").value.trim()||KEY; if(!KEY) return;
-  try{ const me=await call("GET","/review/me"); ME=me.name; REASONS=me.reasons; }catch(e){ say("That review key was not accepted ("+e.message+").",true); return; }
+  try{ const me=await call("GET","/review/me"); ME=me.name; REASONS=me.reasons; }catch(e){ say("That review key was not accepted ("+e.message+").",true); try{localStorage.removeItem("ksa_review_key");}catch(_){} KEY=""; return; }
   try{localStorage.setItem("ksa_review_key",KEY);}catch(_){}
-  $("key").classList.add("hidden"); $("go").classList.add("hidden"); $("out").classList.remove("hidden");
-  $("who").textContent="· signed in as "+ME; $("app").classList.remove("hidden"); await loadOverview(); }
+  $("signin").classList.add("hidden"); $("out").classList.remove("hidden");
+  $("who").textContent="· "+ME; $("app").classList.remove("hidden");
+  let t="t-review"; try{t=localStorage.getItem("ksa_review_tab")||t;}catch(_){} tab($(t)?t:"t-review"); await loadOverview(); }
 $("out").onclick=()=>{ try{localStorage.removeItem("ksa_review_key");}catch(_){} location.reload(); };
 
 async function loadOverview(){
@@ -97,8 +114,8 @@ async function loadOverview(){
     .map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
   renderSpeakers();
   table($("reviewers"),OV.reviewers,["name","verdicts","accepted","rejected","today","speakers","current_verdicts","second_opinions","last_review","active"],
-    {name:(v)=>v===ME?`<b>${esc(v)}</b> (you)`:esc(v), active:v=>v?"":'<span class="pill bad">disabled</span>'},
-    {speakers:"speakers touched",current_verdicts:"current",second_opinions:"second opinions",last_review:"last review (UTC)"});
+    {name:(v)=>v===ME?`<b>${esc(v)}</b> (you)`:esc(v), last_review:when, active:v=>v?"":'<span class="pill bad">disabled</span>'},
+    {speakers:"speakers touched",current_verdicts:"current",second_opinions:"second opinions",last_review:"last review",active:""});
   loadAgreement();
   table($("reasons"),OV.reasons.map(r=>({...r,meaning:REASONS[r.reason]||""})),["reason","meaning","n"],{},{n:"takes"});
 }
@@ -108,14 +125,16 @@ function renderSpeakers(){
   table($("speakers"),rows,["code","gender","assignee","takes","reviewed","human_accepted","human_rejected","to_review","human_accepted_min","counting_min","last_review","act"],{
     code:v=>`<b>${esc(v)}</b>`,
     assignee:v=>v?(v===ME?`<span class="pill ok">${esc(v)} (you)</span>`:`<span class="pill">${esc(v)}</span>`):'<span class="muted">nobody</span>',
-    reviewed:(v,r)=>`${v||0} / ${r.takes} <div class="bar"><i style="width:${pct(v,r.takes)}%"></i></div>`,
+    reviewed:(v,r)=>`<span style="display:inline-flex;gap:8px;align-items:center">${v||0} / ${r.takes} <span class="bar" style="display:block;width:80px"><i style="width:${pct(v,r.takes)}%"></i></span></span>`,
     human_accepted:(v,r)=>`<span class="pill ok">${v||0} of ${r.takes}</span>`,
     human_rejected:(v)=>v?`<span class="pill bad">${v}</span>`:"0",
     to_review:v=>v?`<span class="pill wait">${v}</span>`:"0",
     counting_min:(v,r)=>`${v} / ${r.target_min}`,
+    last_review:when,
     act:(v,r)=>`<button data-open="${esc(r.code)}">Review</button> `+
       (r.assignee===ME?`<button class="ghost" data-release="${esc(r.code)}">Release</button>`:(!r.assignee||ME==="admin")?`<button class="ghost" data-claim="${esc(r.code)}">Claim</button>`:"")
-  },{assignee:"claimed by",human_accepted:"accepted",human_rejected:"rejected",to_review:"waiting",human_accepted_min:"accepted min",counting_min:"counting min / target",last_review:"last review",act:""});
+  },{assignee:"claimed by",human_accepted:"accepted",human_rejected:"rejected",to_review:"waiting",human_accepted_min:"accepted min",counting_min:"counting min / target",last_review:"last review",act:""},
+  ["takes","human_accepted","human_rejected","human_accepted_min","last_review"]);
   $("speakers").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openSpeaker(b.dataset.open));
   $("speakers").querySelectorAll("[data-claim]").forEach(b=>b.onclick=async()=>{ try{await call("POST",`/review/speakers/${b.dataset.claim}/claim`); await loadOverview();}catch(e){say(e.message,true);} });
   $("speakers").querySelectorAll("[data-release]").forEach(b=>b.onclick=async()=>{ try{await call("POST",`/review/speakers/${b.dataset.release}/claim?release=true`); await loadOverview();}catch(e){say(e.message,true);} });
@@ -142,7 +161,7 @@ async function loadAgreement(){
     second:(v,r)=>`<span class="pill ${v==="accepted"?"ok":"bad"}">${esc(v)}${r.second_reason?": "+esc(r.second_reason):""}</span> ${esc(r.second_by)}${r.second_note?"<div class=hint>"+esc(r.second_note)+"</div>":""}`,
     first_now:(v,r)=>v===r.first?"unchanged":`<span class="pill wait">now ${esc(v||"automatic")}</span>`,
     play:(v,r)=>`<audio controls preload="none" src="${audioURL(r.clip_id)}" style="width:220px;margin:0"></audio>`
-  },{clip_id:"clip",first:"first verdict",second:"second verdict",first_now:"take today"});
+  },{clip_id:"clip",first:"first verdict",second:"second verdict",first_now:"take today",play:""});
 }
 async function secondNext(){
   try{ const j=await call("GET","/review/second/next?exclude="+SC.skipped.join(",")); SC.clip=j.clip; $("s-left").textContent=j.left+" takes you could still judge blind"; }
@@ -176,12 +195,12 @@ async function secondDecide(v,reason){
     SC.clip=j.next; $("s-left").textContent=j.left+" takes you could still judge blind"; renderSecond(); loadAgreement();
   }catch(e){ say(e.message,true); }
 }
-$("s-start").onclick=()=>{ CUR=null; $("detail").innerHTML=""; SC={clip:null,skipped:[]}; secondNext(); $("s-card").scrollIntoView({behavior:"smooth"}); };
+$("s-start").onclick=()=>{ CUR=null; $("detail").innerHTML=""; SC={clip:null,skipped:[]}; secondNext(); };
 
 async function openSpeaker(code){
-  if(SC) stopSecond();
+  if(SC) stopSecond(); tab("t-review");
   const clips=await call("GET",`/review/speakers/${code}/clips`);
-  CUR={code,clips,i:0,includeFailed:CUR&&CUR.code===code?CUR.includeFailed:false,skipped:new Set()};
+  CUR={code,clips,i:0,includeFailed:CUR&&CUR.code===code?CUR.includeFailed:false,skipped:new Set(),page:0,allOpen:false};
   buildQueue(); renderDetail(); $("detail").scrollIntoView({behavior:"smooth"});
 }
 function buildQueue(){ CUR.queue=CUR.clips.filter(c=>!c.human_status&&!CUR.skipped.has(c.id)&&(CUR.includeFailed||c.auto_status==="accepted")); CUR.i=0; }
@@ -196,16 +215,22 @@ function renderDetail(){
    <p class="small">${rev} of ${n} takes reviewed · <span class="pill ok">${acc} accepted</span> <span class="pill bad">${rej} rejected</span> · ${n-rev} not reviewed</p>
    <label class="inline small"><input type="checkbox" id="d-failed" ${CUR.includeFailed?"checked":""}> also show takes the automatic check already failed (too quiet, too short, …)</label>
    <div id="card"></div>
-   <h4>All takes of ${esc(CUR.code)}</h4><p class="hint">Change any verdict here. "Auto" removes the person's verdict so the automatic checks decide again.</p>
-   <div class="scroll"><table id="all"></table></div></div>`;
+   <details id="d-all" ${CUR.allOpen?"open":""}><summary><b>All ${n} takes of ${esc(CUR.code)}</b> <span class="hint">(list view: change any verdict)</span></summary>
+   <p class="hint">"Auto" removes the person's verdict so the automatic checks decide again.</p>
+   <div class="pager" id="pg-top"></div><div class="scroll"><table id="all" class="stack"></table></div><div class="pager" id="pg-bot"></div></details></div>`;
+  $("d-all").ontoggle=e=>{ CUR.allOpen=e.target.open; };
   $("d-close").onclick=()=>{ CUR=null; $("detail").innerHTML=""; };
   $("d-failed").onchange=e=>{ CUR.includeFailed=e.target.checked; buildQueue(); renderDetail(); };
   renderCard();
-  table($("all"),c,["id","text","take","duration_s","auto_status","qc_cer","verdict","human_note","play","change"],{
+  const PER=25, pages=Math.max(1,Math.ceil(n/PER)); CUR.page=Math.min(CUR.page,pages-1);
+  const pager=`<button class="ghost" data-pg="-1" ${CUR.page?"":"disabled"}>‹ Previous</button> <span>takes ${CUR.page*PER+1}–${Math.min(n,(CUR.page+1)*PER)} of ${n}</span> <button class="ghost" data-pg="1" ${CUR.page<pages-1?"":"disabled"}>Next ›</button>`;
+  if(n>PER){ $("pg-top").innerHTML=pager; $("pg-bot").innerHTML=pager; }
+  $("detail").querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{ CUR.page+=+b.dataset.pg; renderDetail(); $("d-all").scrollIntoView(); });
+  table($("all"),c.slice(CUR.page*PER,(CUR.page+1)*PER),["id","text","take","duration_s","auto_status","qc_cer","verdict","human_note","play","change"],{
     text:v=>`<div class="wrap">${esc(v)}</div>`, duration_s:v=>(+v).toFixed(1)+" s", qc_cer:v=>v==null?"":v+" %",
     verdict:(v,r)=>verdictPill(r), play:(v,r)=>`<audio controls preload="none" src="${audioURL(r.id)}" style="width:220px;margin:0"></audio>`,
     change:(v,r)=>`<button data-v="accepted" data-id="${r.id}">Accept</button> <button data-v="rejected" data-id="${r.id}">Reject</button> <button class="ghost" data-v="" data-id="${r.id}">Auto</button>`
-  },{duration_s:"length",qc_cer:"ASR CER",human_note:"note"});
+  },{id:"clip",text:"sentence",duration_s:"length",auto_status:"auto check",qc_cer:"ASR CER",human_note:"note",play:"",change:""},["take","auto_status"]);
   $("all").querySelectorAll("button[data-v]").forEach(b=>b.onclick=async()=>{ const v=b.dataset.v||null; let reason=null,note=null;
     if(v==="rejected"){ reason=askReason(); if(!reason) return; if(reason==="other") note=prompt("Note (what is wrong?)")||""; }
     await send(+b.dataset.id,v,reason,note,false); });
@@ -246,7 +271,8 @@ async function send(id,v,reason,note,advance){
   }catch(e){ say(e.message,true); } }
 
 document.addEventListener("keydown",e=>{
-  if(SC&&SC.clip&&$("s-acc")&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+  const shown=id=>!$(id).classList.contains("hidden");   // shortcuts only act on the tab you can see
+  if(SC&&SC.clip&&$("s-acc")&&shown("t-second")&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
     const k=e.key.toLowerCase(), row=$("s-reasons");
     if(k==="a") secondDecide("accepted");
     else if(k==="r") row.classList.toggle("hidden");
@@ -255,7 +281,7 @@ document.addEventListener("keydown",e=>{
     else if(/^[1-9]$/.test(k)&&!row.classList.contains("hidden")){ const r=Object.keys(REASONS)[+k-1]; if(r) secondDecide("rejected",r); }
     return;
   }
-  if(!CUR||!$("b-acc")||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(!CUR||!$("b-acc")||!shown("t-review")||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey) return;
   const k=e.key.toLowerCase(), row=$("reasons-row");
   if(k==="a") decide("accepted");
   else if(k==="r") row.classList.toggle("hidden");

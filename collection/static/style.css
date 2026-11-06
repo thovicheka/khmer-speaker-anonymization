@@ -1,15 +1,18 @@
-:root { --bg:#fafaf7; --fg:#1b1b1b; --muted:#666; --card:#fff; --line:#ddd; --accent:#1f6f8b; --ok:#2e7d32; --warn:#b26a00; --bad:#c62828; }
+:root { --bg:#fafaf7; --fg:#1b1b1b; --muted:#666; --card:#fff; --line:#ddd; --accent:#1f6f8b; --ok:#2e7d32; --warn:#b26a00; --bad:#c62828; --on-accent:#fff; }
 /* Light by default; dark follows the device setting unless the person picked a theme with the header button
    (theme.js sets <html data-theme="light|dark"> and remembers it on this device). */
 :root { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; }
+  :root:not([data-theme="light"]) { color-scheme: dark; --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; --on-accent:#0d1b21; }
 }
-:root[data-theme="dark"] { color-scheme: dark; --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; }
-.theme-btn { padding:6px 10px; font-size:1.05em; line-height:1; margin-left:8px; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141516; --fg:#ececec; --muted:#9a9a9a; --card:#1e2022; --line:#333; --accent:#5fb3d0; --on-accent:#0d1b21; }
+.theme-btn { padding:6px 10px !important; font-size:1.05em; line-height:1; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font-family:"Noto Sans Khmer","Noto Sans",system-ui,sans-serif; line-height:1.5; }
-header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); }
+header > div:last-child { display:flex; align-items:center; gap:8px; flex-wrap:nowrap; flex-shrink:0; }
+header button { padding:6px 12px; }
+header .brand { min-width:0; }
 .brand { font-weight:600; } .who { font-size:.85em; color:var(--muted); margin-left:8px; }
 main { max-width:760px; margin:0 auto; padding:16px; }
 footer { text-align:center; padding:24px 16px; color:var(--muted); }
@@ -17,7 +20,7 @@ h1 { font-size:1.6em; } h2 { font-size:1.3em; }
 .hidden { display:none !important; }
 .row { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; } .row.center { justify-content:center; }
 button { font:inherit; padding:10px 18px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
-button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+button.primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
 button.ghost { background:transparent; } button.small { font-size:.85em; padding:6px 12px; }
 button:disabled { opacity:.5; cursor:default; }
 button.rec { font-size:1.2em; padding:14px 28px; border-radius:40px; background:var(--bad); color:#fff; border-color:var(--bad); }
@@ -39,3 +42,38 @@ audio { width:100%; margin-top:12px; }
 .feedback { min-height:1.5em; text-align:center; font-weight:600; }
 .feedback.ok { color:var(--ok); } .feedback.bad { color:var(--warn); }
 ul.facts li { margin:6px 0; }
+
+/* ---- shared by admin.html and review.html ---- */
+.scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.tabs { display:flex; gap:4px; flex-wrap:wrap; margin:8px 0 16px; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; background:var(--bg); padding-top:6px; }
+.tabs button { border-radius:8px 8px 0 0; border:1px solid transparent; border-bottom:0; background:transparent; padding:8px 14px; margin-bottom:-1px; color:var(--muted); }
+.tabs button.on { background:var(--card); border-color:var(--line); color:var(--accent); font-weight:600; }
+.signin { max-width:440px; margin:32px auto; }
+.signin .row { flex-wrap:nowrap; } .signin input { margin-top:0; }
+.pager { display:flex; gap:8px; align-items:center; justify-content:center; margin:12px 0; font-size:.9em; }
+.pager button { padding:4px 12px; }
+/* Phones: a table with class "stack" becomes one card per row, each cell labelled (labels come from data-label). */
+@media (max-width: 700px) {
+  main { padding:12px; }
+  h1 { font-size:1.35em; }
+  .sentence { font-size:1.6em; }
+  header { padding:8px 12px; } .brand { font-size:.95em; }
+  .tabs { flex-wrap:nowrap; overflow-x:auto; } .tabs button { padding:8px 10px; white-space:nowrap; flex-shrink:0; }
+  .bar { min-width:60px; flex:0 0 80px; }
+  table.stack, table.stack tbody { display:block; width:100%; }
+  table.stack tr:first-child:has(th) { display:none; }
+  table.stack tr { display:block; border:1px solid var(--line); border-radius:10px; margin:8px 0; padding:6px 12px; background:var(--card); }
+  table.stack td { display:flex; justify-content:space-between; align-items:center; gap:12px; border:0; padding:4px 0; text-align:right; }
+  table.stack td::before { content:attr(data-label); color:var(--muted); font-size:.85em; text-align:left; flex-shrink:0; }
+  table.stack td.opt { display:none; }   /* less important on a phone; shown on a laptop */
+  table.stack td[data-label=""]::before { content:none; }
+  table.stack td[data-label=""] { justify-content:flex-end; }
+  table.stack .wrap { max-width:none; text-align:right; }
+  table.stack audio { width:100% !important; }
+  table.stack td.full { display:block; text-align:left; } table.stack td.full::before { display:block; margin-bottom:4px; }
+}
+#detail, .panel, details, table, #s-card { scroll-margin-top:64px; }   /* jumps stop below the sticky tabs */
+button.accept kbd, button.reject kbd, button.primary kbd { background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.55); color:inherit; }
+@media (hover: none) { kbd { display:none; } }   /* touch screens: no keyboard shortcuts */
+/* Tables on admin / review: short cells stay on one line; long text uses .wrap */
+table td { white-space:nowrap; } table td .wrap, table td.wrapcell { white-space:normal; }
