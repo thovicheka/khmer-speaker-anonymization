@@ -230,6 +230,63 @@ def test_dashboard_pages_assets_and_reasons(mods, monkeypatch):
     assert {"reason": "same voice as one of our speakers", "n": 1} in d["reasons"]
 
 
+def test_evaluate_page_edits(mods, monkeypatch):
+    """Evaluate page: name required, reject needs a reason, gender switch, undo, human text + CER, removal, log;
+    an edit password (later) blocks edits without it; the pipeline's own drops cannot be edited."""
+    config, db = mods[0], mods[1]
+    monkeypatch.setenv("SCRAPE_DASHBOARD_TOKEN", "t0k")
+    monkeypatch.delenv("SCRAPE_EDIT_PASSWORD", raising=False)
+    from fastapi.testclient import TestClient
+    from scraping import dashboard
+    with db.connect() as con:
+        con.execute("INSERT INTO speakers (speaker_id, gender) VALUES ('S0001','f')")
+        con.execute("INSERT INTO speakers (speaker_id, gender, verified, verified_by) VALUES ('S0002','m',0,'auto')")
+        con.execute("INSERT INTO sources (source_id, speaker_id, url) VALUES ('S0001-a','S0001','u')")
+        con.execute("""INSERT INTO videos (video_key, source_id, speaker_id, url, platform, video_id, duration_s, status)
+                       VALUES ('youtube:a','S0001-a','S0001','https://www.youtube.com/watch?v=a','youtube','a',600,'segmented')""")
+        for i in range(4):
+            con.execute("""INSERT INTO segments (clip_id, video_key, idx, start_s, end_s, dur_s, sim, status, transcript_asr)
+                           VALUES (?, 'youtube:a', ?, ?, ?, 5, ?, 'accepted', ?)""",
+                        (f"c{i}", i, 10 * i, 10 * i + 5, 0.9 - i / 10, "សួស្តី ពិភពលោក"))
+    c = TestClient(dashboard.app)
+    assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"}).status_code == 401
+    c.cookies.set(dashboard.COOKIE, "t0k")
+    assert c.get("/evaluate").status_code == 200
+    assert [s["speaker_id"] for s in c.get("/api/eval/speakers").json()] == ["S0001"]      # pipeline drops hidden
+    sm = c.get("/api/eval/speaker/S0001/samples?n=3").json()
+    assert {x["why"] for x in sm["clips"]} >= {"least similar"} and len(sm["clips"]) >= 3
+    assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": " "}).status_code == 400   # no name
+    assert c.post("/api/eval/speaker/S0001", json={"action": "reject", "by": "V"}).status_code == 400    # no reason
+    assert c.post("/api/eval/speaker/S0002", json={"action": "confirm", "by": "V"}).status_code == 409
+    assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"}).json()["ok"]
+    assert c.post("/api/eval/speaker/S0001", json={"action": "gender", "gender": "m", "by": "V"}).json()["ok"]
+    with db.connect() as con:
+        s = dict(con.execute("SELECT * FROM speakers WHERE speaker_id='S0001'").fetchone())
+    assert s["verified"] == 1 and s["verified_by"] == "V" and s["gender"] == "m"
+    assert c.post("/api/eval/speaker/S0001", json={"action": "reset", "by": "V"}).json()["ok"]
+    assert c.get("/api/eval/summary").json()["not_checked"] == 1
+    clip = c.get("/api/eval/next_clip").json()
+    assert clip["speaker_id"] == "S0001" and clip["transcript_asr"]
+    assert c.post(f"/api/eval/clip/{clip['clip_id']}", json={"text": "សួស្តី ពិភពលោក", "by": "V"}).json()["ok"]
+    other = c.get(f"/api/eval/next_clip?skip={clip['clip_id']}").json()["clip_id"]
+    assert other != clip["clip_id"]
+    c.post(f"/api/eval/clip/{other}", json={"text": "សួស្តី", "by": "D"})
+    s = c.get("/api/eval/summary").json()
+    assert s["human_transcripts"] == 2 and s["transcribers"] == 2
+    assert 0 < s["cer"] < 100 and s["cer_speakers"][0]["n"] == 2
+    tx = {r["clip_id"]: r["cer"] for r in c.get("/api/eval/transcripts").json()}
+    assert tx[clip["clip_id"]] == 0.0
+    assert c.post(f"/api/eval/clip/{other}", json={"text": "", "by": "D"}).json()["message"] == "transcript removed"
+    with db.connect() as con:
+        assert con.execute("SELECT transcript_asr FROM segments WHERE clip_id=?", (other,)).fetchone()[0]  # ASR untouched
+    log = c.get("/api/eval/log").json()
+    assert len(log) == 6 and all("[by " in e["message"] for e in log)
+    monkeypatch.setenv("SCRAPE_EDIT_PASSWORD", "pw")                                      # later: edits need it
+    assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"}).status_code == 403
+    assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"},
+                  headers={"X-Edit-Password": "pw"}).status_code == 200
+
+
 def test_worker_count_respects_reserve(mods, monkeypatch):
     config = mods[0]
     monkeypatch.setattr(config, "WORKERS", 0)

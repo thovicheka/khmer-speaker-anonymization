@@ -11,6 +11,7 @@
 const BASE = document.currentScript.src.replace(/static\/common\.js(\?.*)?$/, "");
 const PAGES = [["", "Overview"], ["speakers", "Speakers"], ["channels", "Channels checked"],
                ["system", "Machine & backup"], ["logs", "Full logs"],
+               ["evaluate", "Evaluate"],
                ["results", "Results"], ["history", "History"], ["architecture", "Architecture"], ["timing", "Speed & timing"]];
 
 const $ = s => document.querySelector(s);
