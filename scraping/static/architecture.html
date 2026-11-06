@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping: architecture</title>
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/history.css">
+<script src="static/common.js"></script>
+</head>
+<body data-page="architecture">
+<div id="tip" role="tooltip"></div>
+<main>
+  <div class="pagehead"><h1>Architecture</h1><span class="mute">4 – 6 Nov 2026</span>
+    <p class="mute lead">How the pipeline worked in each version: a diagram of the steps, why it changed, what changed, what it achieved, and the limit that led to the next version. Every number was measured unless it says <i>estimate</i>. Times are Kali's local time (UTC+7).</p></div>
+  <section class="card">
+    <p class="mute" style="margin:0 0 14px">Boxes are steps (each one a Python command in <code>scraping/</code>); a bold box is what that
+      version changed; dashed boxes run outside Kali.</p>
+    <div class="arch" id="arch"></div>
+  </section>
+  <p class="mute src">Sources: <code>PROGRESS.md</code> (collection-scraper and LEAD entries, 4–6 Nov), the git history of
+    <code>scraping/</code> (commit times) and the pipeline's own database. Related pages: <a href="results">Results</a>, <a href="history">History</a>, <a href="timing">Speed &amp; timing</a>.</p>
+</main>
+<script src="static/history-data.js"></script>
+<script>renderArch();</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping: results</title>
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/history.css">
+<script src="static/common.js"></script>
+</head>
+<body data-page="results">
+<div id="tip" role="tooltip"></div>
+<main>
+  <div class="pagehead"><h1>Results</h1><span class="mute">4 – 6 Nov 2026</span>
+    <p class="mute lead">What the scraping achieved and when: the totals, when each number of complete speakers was reached, and how speakers and hours grew over time. Every number was measured unless it says <i>estimate</i>. Times are Kali's local time (UTC+7).</p></div>
+  <section class="cards" id="tiles"></section>
+  <section class="card"><h2>When the speakers were complete</h2>
+    <p class="mute" style="margin:0 0 8px;font-size:12px">In brackets: hours since the first round started (4 Nov 22:21).</p>
+    <div class="wrap"><table><thead><tr><th>Milestone</th><th><span class="g f">Women</span></th><th><span class="g m">Men</span></th></tr></thead>
+      <tbody id="miles"></tbody></table></div></section>
+  <div class="grid2">
+    <section class="card chart"><h2>Speakers complete over time</h2>
+      <div class="legend"><span><i style="background:var(--f)"></i>women</span><span><i style="background:var(--m)"></i>men</span>
+        <span>dotted lines = <a href="architecture">versions</a> v1–v4</span></div>
+      <div id="c-spk"><span class="mute">loading…</span></div></section>
+    <section class="card chart"><h2>Hours of audio over time</h2>
+      <div class="legend"><span><i style="background:var(--ok)"></i>speech kept (this speaker's voice)</span>
+        <span><i class="dash"></i>audio downloaded</span></div>
+      <div id="c-hours"><span class="mute">loading…</span></div></section>
+  </div>
+  <p class="mute src">Sources: <code>PROGRESS.md</code> (collection-scraper and LEAD entries, 4–6 Nov), the git history of
+    <code>scraping/</code> (commit times) and the pipeline's own database. Related pages: <a href="history">History</a>, <a href="architecture">Architecture</a>, <a href="timing">Speed &amp; timing</a>.</p>
+</main>
+<script src="static/history-data.js"></script>
+<script>renderTiles(); renderMilestones(); renderCharts();</script>
+</body>
+</html>

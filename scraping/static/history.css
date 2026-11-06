@@ -1,0 +1,48 @@
+/* Shared by the Results, History, Architecture and Speed & timing pages. */
+main{max-width:1200px}
+.lead{margin:0;max-width:75ch}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+@media (max-width:520px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid line{stroke:var(--line)}
+.chart text{fill:var(--mute);font-size:11px}
+.chart .lbl{fill:var(--ink);font-size:12px;font-weight:600}
+.chart .mk line{stroke:var(--mute);stroke-dasharray:2 3}
+.chart .mk text{fill:var(--mute);font-size:10px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--mute) 0 4px,transparent 4px 7px)!important}
+#tip{position:fixed;pointer-events:none;z-index:20;background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgb(0 0 0 / .15);display:none;max-width:260px}
+#tip b{display:block;margin-bottom:2px}
+.tl{position:relative;display:grid;gap:0}
+.tl .ev{display:grid;grid-template-columns:118px 18px minmax(0,1fr);gap:0 10px;align-items:start}
+.tl .when{text-align:right;font-size:12px;color:var(--mute);padding-top:2px;font-variant-numeric:tabular-nums}
+.tl .rail{position:relative;align-self:stretch}
+.tl .rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl .rail i{position:absolute;left:3px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--mute)}
+.tl .ev.ver .rail i{background:var(--ink);border-color:var(--ink)}
+.tl .ev.goal .rail i{background:var(--ok);border-color:var(--ok)}
+.tl .ev.bug .rail i{border-color:var(--bad)}
+.tl .what{padding-bottom:14px}
+.tl .what b{display:block}
+.tl .tag{font-size:11px;padding:1px 7px;border-radius:9px;border:1px solid var(--line);color:var(--mute);margin-left:6px;font-weight:400}
+@media (max-width:520px){.tl .ev{grid-template-columns:84px 18px minmax(0,1fr)}}
+.arch{display:grid;gap:12px}
+.arch .head{display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap}
+.arch .v{font-size:12px;font-weight:700;padding:2px 9px;border-radius:9px;background:var(--ink);color:var(--bg)}
+.arch h3{margin:0;font-size:15px}
+.arch .cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.arch .cols div b{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.arch ul{margin:0;padding-left:18px}
+.flow svg{width:100%;height:auto;display:block}
+.flow rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.flow rect.hl{stroke:var(--ink);stroke-width:2}
+.flow rect.ext{fill:var(--bar);stroke:var(--line);stroke-dasharray:4 3}
+.flow text{fill:var(--ink);font-size:12px}
+.flow text.small{fill:var(--mute);font-size:10.5px}
+.flow .arrow{stroke:var(--mute);stroke-width:1.5;fill:none}
+.flow .lane{fill:var(--mute);font-size:11px;font-weight:600}
+table.dur td:first-child{color:var(--ink)}
+table.dur td.n{white-space:nowrap;text-align:right}
+.src{font-size:12px}

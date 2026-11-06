@@ -56,8 +56,11 @@ input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-to
 
 # One real page per menu entry (each answers one question; common.js draws the same header and menu on all of them).
 PAGES = {"/": "dashboard.html", "/speakers": "speakers.html", "/channels": "channels.html",
-         "/system": "system.html", "/logs": "logs.html", "/history": "history.html"}
-ASSETS = {"common.css": "text/css", "common.js": "text/javascript"}   # shared look + header; they hold no data
+         "/system": "system.html", "/logs": "logs.html",
+         "/results": "results.html", "/history": "history.html", "/architecture": "architecture.html",
+         "/timing": "timing.html"}
+ASSETS = {"common.css": "text/css", "common.js": "text/javascript",          # shared look + header; no data inside
+          "history.css": "text/css", "history-data.js": "text/javascript"}  # facts for Results/History/Architecture/Timing
 
 
 def _page(file: str):
