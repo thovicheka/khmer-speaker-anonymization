@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
   nav.className = "menu"; nav.setAttribute("aria-label", "Pages");
   const draw = () => nav.innerHTML = PAGES.map(([p, label]) => {
     const locked = !ME.logged_in && !(ME.public_pages || []).includes(p);
-    return `<a href="${BASE}${p}"${p === page ? ' class="on" aria-current="page"' : ""}${locked ? ' title="plays real voices: asks for the token once"' : ""}>${label}${locked ? " 🔒" : ""}</a>`;
+    return `<a href="${BASE}${p}"${p === page ? ' class="on" aria-current="page"' : ""}${locked ? ' title="plays real voices: asks for the password once"' : ""}>${label}${locked ? " 🔒" : ""}</a>`;
   }).join("");
   draw();
   document.body.prepend(head, nav);
