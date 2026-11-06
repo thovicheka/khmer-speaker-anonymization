@@ -9,8 +9,10 @@ Who sees what (team leader, 2026-11-06):
     pages (PUBLIC_PAGES: no audio, no channel names, no log text) are open; the pages that play real voices, show
     channel names or change data ask once for the token SCRAPE_DASHBOARD_TOKEN (generated into
     DATA_DIR/dashboard_token if unset), kept in a cookie for 30 days. The audio is never served without one of the two.
-Read-only except the Evaluate page (/evaluate): teammates confirm or reject speakers, fix a speaker's gender and type
-human transcripts. Those edits change only speakers.verified/gender/review_note and segments.transcript_human, and
+Read-only except the Evaluate page (/evaluate): teammates confirm or reject speakers, edit what we know about a speaker
+(gender, age group, accent, style, audio quality, note) and go through a confirmed speaker's clips one by one (fix the
+transcript, mark the clip usable or not). Those edits change only those speakers columns and segments.transcript_human
+/ human_by / human_ok*, and
 each one is logged in `events` (step 'evaluate') with the editor's name. Open to anyone with the dashboard token for
 now; set SCRAPE_EDIT_PASSWORD to require a second password for edits (team leader, 2026-11-06).
 """
@@ -451,11 +453,13 @@ def _speaker_or_404(con, speaker_id: str):
 
 def _used(con, speaker_id: str) -> dict[str, float]:
     """The kept clips that go into the dataset (at most SCRAPE_KEPT_MAX_HOURS), the same pick and order as
-    transcribe.accepted and export_manifest. A rejected speaker (verified=0) has none."""
+    transcribe.accepted and export_manifest. A rejected speaker (verified=0) has none; clips a teammate rejected on
+    the Evaluate page (human_ok=0) are left out and the next kept clip takes their place."""
     if con.execute("SELECT verified FROM speakers WHERE speaker_id=?", (speaker_id,)).fetchone()["verified"] == 0:
         return {}
     rows = con.execute("""SELECT s.clip_id, s.video_key, s.dur_s FROM segments s JOIN videos v ON v.video_key=s.video_key
-                          WHERE v.speaker_id=? AND s.status='accepted' ORDER BY v.position, s.video_key, s.idx""",
+                          WHERE v.speaker_id=? AND s.status='accepted' AND COALESCE(s.human_ok, 1)=1
+                          ORDER BY v.position, s.video_key, s.idx""",
                        (speaker_id,)).fetchall()
     return {r["clip_id"]: r["dur_s"] for r in db.spread(rows, config.KEPT_MAX_HOURS * 3600)}
 
@@ -610,16 +614,126 @@ def eval_summary():
 def eval_speakers():
     """Every speaker a teammate could check (not the ones the pipeline itself dropped), with their state."""
     with db.connect() as con:
-        rows = con.execute("""SELECT p.speaker_id, p.gender, p.verified, p.verified_by, p.verified_at, p.review_note,
-                                     (SELECT COUNT(*) FROM segments s JOIN videos v ON v.video_key=s.video_key
-                                      WHERE v.speaker_id=p.speaker_id AND s.transcript_human IS NOT NULL) human_n
+        rows = con.execute("""SELECT p.speaker_id, p.gender, p.verified, p.verified_by, p.verified_at, p.review_note
                               FROM speakers p WHERE NOT (COALESCE(p.verified, 1)=0 AND p.verified_by='auto')
                               ORDER BY p.speaker_id""").fetchall()
+        # one pass over the kept pieces of every speaker ("+s.status": see db.accepted_hours)
+        kept = {r["speaker_id"]: r for r in con.execute(
+            """SELECT v.speaker_id, SUM(s.dur_s) / 3600.0 h, COUNT(*) n, SUM(s.human_ok=1) ok, SUM(s.human_ok=0) bad,
+                      SUM(CASE WHEN s.human_ok=0 THEN s.dur_s END) / 3600.0 bad_h, SUM(s.transcript_human IS NOT NULL) human_n
+               FROM segments s JOIN videos v ON v.video_key=s.video_key WHERE +s.status='accepted' GROUP BY v.speaker_id""")}
     out = []
     for r in rows:
         state = "not checked" if r["verified"] is None else ("confirmed" if r["verified"] == 1 else "rejected")
-        out.append({**dict(r), "state": state})
+        k = kept.get(r["speaker_id"])
+        out.append({**dict(r), "state": state, "accepted_h": round(k["h"], 3) if k else 0.0,
+                    "clips": k["n"] if k else 0, "clips_ok": (k["ok"] or 0) if k else 0,
+                    "clips_rejected": (k["bad"] or 0) if k else 0, "rejected_h": round(k["bad_h"] or 0, 3) if k else 0.0,
+                    "human_n": (k["human_n"] or 0) if k else 0})
     return out
+
+
+# What a teammate can write about a speaker (Evaluate page). Facts the pipeline measured (hours, videos, channel,
+# voice print) are shown but not editable: changing them by hand would make them wrong.
+INFO_CHOICES = {"age_group": ("", "18-30", "30-50", "50+", "unsure"),
+                "style": ("", "podcast / talk", "vlog", "teaching", "news / reading", "religious / sermon",
+                          "selling / live", "other"),
+                "audio_quality": ("", "clean", "some noise", "noisy", "music in the background")}
+
+
+@app.get("/api/eval/speaker/{speaker_id}/info", dependencies=[Depends(authed)])
+def eval_info(speaker_id: str):
+    """Everything about one speaker for the Evaluate page: the editable fields and the totals."""
+    with db.connect() as con:
+        s = _speaker_or_404(con, speaker_id)
+        p = db.progress(con, speaker_id)
+        used = _used(con, speaker_id)
+        k = con.execute("""SELECT COUNT(*) n, SUM(s.human_ok=1) ok, SUM(s.human_ok=0) bad,
+                                  SUM(CASE WHEN s.human_ok=1 THEN s.dur_s END) ok_s,
+                                  SUM(CASE WHEN s.human_ok=0 THEN s.dur_s END) bad_s,
+                                  SUM(s.transcript_human IS NOT NULL) human_n, COUNT(DISTINCT s.video_key) videos
+                           FROM segments s JOIN videos v ON v.video_key=s.video_key
+                           WHERE v.speaker_id=? AND +s.status='accepted'""", (speaker_id,)).fetchone()
+        ch = con.execute("""SELECT COUNT(DISTINCT COALESCE(channel_url, channel)) n, MIN(upload_date) first,
+                                   MAX(upload_date) last, MAX(channel) channel FROM videos
+                            WHERE speaker_id=? AND status='segmented'""", (speaker_id,)).fetchone()
+        src = con.execute("SELECT url FROM sources WHERE speaker_id=? ORDER BY source_id LIMIT 1", (speaker_id,)).fetchone()
+    h = lambda sec: round((sec or 0) / 3600, 3)  # noqa: E731
+    return {"speaker_id": speaker_id, "gender": s["gender"], "verified": s["verified"], "verified_by": s["verified_by"],
+            "verified_at": s["verified_at"], "note": s["review_note"],
+            **{f: s[f] for f in ("age_group", "accent", "style", "audio_quality")}, "choices": INFO_CHOICES,
+            "voice_print": s["method"], "sim_threshold": s["sim_threshold"] or config.SIM_THRESHOLD,
+            "channel": ch["channel"], "channels": ch["n"], "source_url": src["url"] if src else None,
+            "upload_first": ch["first"], "upload_last": ch["last"],
+            "totals": {"raw_h": round(p["raw_h"], 2), "videos": k["videos"] or 0,
+                       "accepted_h": round(p["accepted_h"], 3), "clips": k["n"] or 0,
+                       "used_h": h(sum(used.values())), "used_n": len(used), "kept_max_h": config.KEPT_MAX_HOURS,
+                       "ok_n": k["ok"] or 0, "ok_h": h(k["ok_s"]), "rejected_n": k["bad"] or 0, "rejected_h": h(k["bad_s"]),
+                       "human_n": k["human_n"] or 0}}
+
+
+class SpeakerInfo(BaseModel):
+    by: str
+    gender: str = ""
+    age_group: str = ""
+    accent: str = ""
+    style: str = ""
+    audio_quality: str = ""
+    note: str = ""
+
+
+@app.post("/api/eval/speaker/{speaker_id}/info", dependencies=[Depends(can_edit)])
+def eval_info_save(speaker_id: str, v: SpeakerInfo):
+    """Save the fields a teammate can write about a speaker; each change is logged with the old and new value."""
+    by = _who(v.by)
+    new = {"gender": v.gender, "age_group": v.age_group, "accent": re.sub(r"\s+", " ", v.accent).strip()[:60],
+           "style": v.style, "audio_quality": v.audio_quality,
+           "review_note": re.sub(r"\s+", " ", v.note).strip()[:300]}
+    if new["gender"] not in ("f", "m"):
+        raise HTTPException(400, "gender = f | m")
+    for f, ok in INFO_CHOICES.items():
+        if new[f] not in ok:
+            raise HTTPException(400, f"{f} = " + " | ".join(x or "(empty)" for x in ok))
+    with db.connect() as con:
+        s = _speaker_or_404(con, speaker_id)
+        changed = [f for f in new if (s[f] or "") != new[f]]
+        if not changed:
+            return {"ok": True, "message": "nothing changed"}
+        con.execute(f"UPDATE speakers SET {', '.join(f + '=?' for f in changed)} WHERE speaker_id=?",
+                    [new[f] or None for f in changed] + [speaker_id])
+        msg = "info: " + "; ".join(f"{f} {s[f] or '–'} -> {new[f] or '–'}" for f in changed)
+        db.say(con, "evaluate", f"{msg} [by {by}]", speaker_id)
+    return {"ok": True, "message": msg}
+
+
+@app.get("/api/eval/speaker/{speaker_id}/clips", dependencies=[Depends(authed)])
+def eval_clip_list(speaker_id: str):
+    """Every kept piece of one speaker, in video order, short form (the text is fetched one clip at a time):
+    [clip_id, seconds, similarity, human_ok (null/1/0), has human text, goes into the dataset]."""
+    with db.connect() as con:
+        _speaker_or_404(con, speaker_id)
+        rows = con.execute("""SELECT s.clip_id, s.dur_s, s.sim, s.human_ok, s.transcript_human IS NOT NULL ht, s.video_key
+                              FROM segments s JOIN videos v ON v.video_key=s.video_key
+                              WHERE v.speaker_id=? AND +s.status='accepted' ORDER BY v.position, s.video_key, s.idx""",
+                           (speaker_id,)).fetchall()
+        used = _used(con, speaker_id)
+    return {"speaker_id": speaker_id, "fields": ["clip_id", "dur_s", "sim", "human_ok", "has_text", "used"],
+            "rows": [[r["clip_id"], round(r["dur_s"], 2), None if r["sim"] is None else round(r["sim"], 3), r["human_ok"],
+                      int(r["ht"]), int(r["clip_id"] in used)] for r in rows]}
+
+
+@app.get("/api/eval/clip/{clip_id}", dependencies=[Depends(authed)])
+def eval_clip_get(clip_id: str):
+    from scraping.transcribe import url_at
+    with db.connect() as con:
+        r = con.execute("""SELECT s.clip_id, s.start_s, s.dur_s, s.sim, s.status, s.transcript_asr, s.transcript_human,
+                                  s.human_by, s.human_ok, s.human_ok_by, s.human_ok_at, s.human_note, v.speaker_id,
+                                  v.url, v.platform, v.title FROM segments s JOIN videos v ON v.video_key=s.video_key
+                           WHERE s.clip_id=?""", (clip_id,)).fetchone()
+    if not r:
+        raise HTTPException(404, "no such clip")
+    return {**{k: r[k] for k in r.keys() if k not in ("url", "platform")},
+            "source_url_at": url_at(r["url"], r["platform"], r["start_s"])}
 
 
 @app.get("/api/eval/speaker/{speaker_id}/samples", dependencies=[Depends(authed)])
@@ -696,54 +810,47 @@ def eval_speaker(speaker_id: str, v: SpeakerVerdict):
     return {"ok": True, "message": msg}
 
 
-@app.get("/api/eval/next_clip", dependencies=[Depends(authed)])
-def eval_next_clip(speaker: str = "", skip: str = ""):
-    """A used clip without a human transcript, from the speaker with the fewest human transcripts (or the one asked
-    for), so the corrected sample spreads over all speakers."""
-    import random
-    skipped = set(filter(None, skip.split(",")))
-    with db.connect() as con:
-        if speaker:
-            order = [speaker]
-        else:
-            counts = con.execute("""SELECT p.speaker_id, (SELECT COUNT(*) FROM segments s JOIN videos v ON v.video_key=s.video_key
-                                       WHERE v.speaker_id=p.speaker_id AND s.transcript_human IS NOT NULL) n
-                                    FROM speakers p WHERE COALESCE(p.verified, 1)=1""").fetchall()
-            random.shuffle(counts)
-            order = [r["speaker_id"] for r in sorted(counts, key=lambda r: r["n"])]
-        from scraping.transcribe import url_at
-        for sid in order[:20]:
-            used = _used(con, sid)
-            rows = con.execute("""SELECT s.clip_id, s.start_s, s.dur_s, s.sim, s.transcript_asr, v.url, v.platform, v.title,
-                                         v.speaker_id FROM segments s JOIN videos v ON v.video_key=s.video_key
-                                  WHERE v.speaker_id=? AND s.status='accepted' AND s.transcript_human IS NULL
-                                    AND s.transcript_asr IS NOT NULL""", (sid,)).fetchall()
-            rows = [r for r in rows if r["clip_id"] in used and r["clip_id"] not in skipped]
-            if rows:
-                r = random.choice(rows)
-                return {**{k: r[k] for k in ("clip_id", "speaker_id", "dur_s", "sim", "transcript_asr", "title")},
-                        "source_url_at": url_at(r["url"], r["platform"], r["start_s"])}
-    raise HTTPException(404, "no clip left to transcribe")
-
-
 class ClipText(BaseModel):
-    text: str
     by: str
+    text: str | None = None    # None = leave the human text as it is; "" = remove it
+    verdict: str = ""          # "" = leave as it is | ok | reject | clear
+    note: str = ""             # why the clip was rejected
 
 
 @app.post("/api/eval/clip/{clip_id}", dependencies=[Depends(can_edit)])
 def eval_clip(clip_id: str, t: ClipText):
-    """Save (or, with empty text, remove) a teammate's transcript of one clip. The ASR text is never changed."""
-    by, text = _who(t.by), re.sub(r"\s+", " ", t.text or "").strip()[:2000]
+    """One clip, by a teammate: save (or, with empty text, remove) the human transcript, and/or mark the clip usable
+    (ok) or not (reject: left out of the next export, the next kept clip takes its place). The ASR text is never
+    changed; the audio is never deleted."""
+    import time
+    by = _who(t.by)
+    if t.verdict not in ("", "ok", "reject", "clear"):
+        raise HTTPException(400, "verdict = ok | reject | clear")
+    note = re.sub(r"\s+", " ", t.note or "").strip()[:200]
+    if t.verdict == "reject" and not note:
+        raise HTTPException(400, "write why (e.g. another voice, music, not Khmer)")
+    msgs = []
     with db.connect() as con:
-        r = con.execute("""SELECT s.clip_id, s.transcript_human, v.speaker_id FROM segments s JOIN videos v
+        r = con.execute("""SELECT s.clip_id, s.transcript_human, s.human_ok, v.speaker_id FROM segments s JOIN videos v
                            ON v.video_key=s.video_key WHERE s.clip_id=?""", (clip_id,)).fetchone()
         if not r:
             raise HTTPException(404, "no such clip")
-        con.execute("UPDATE segments SET transcript_human=?, human_by=? WHERE clip_id=?",
-                    (text or None, by if text else None, clip_id))
-        msg = (("corrected" if r["transcript_human"] else "transcribed") if text else "transcript removed")
-        db.say(con, "evaluate", f"{clip_id}: {msg} [by {by}]", r["speaker_id"])
+        if t.text is not None:
+            text = re.sub(r"\s+", " ", t.text).strip()[:2000]
+            if (text or None) != r["transcript_human"]:
+                con.execute("UPDATE segments SET transcript_human=?, human_by=? WHERE clip_id=?",
+                            (text or None, by if text else None, clip_id))
+                msgs.append(("corrected" if r["transcript_human"] else "transcribed") if text else "transcript removed")
+        if t.verdict:
+            ok = {"ok": 1, "reject": 0, "clear": None}[t.verdict]
+            now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) if ok is not None else None
+            con.execute("UPDATE segments SET human_ok=?, human_ok_by=?, human_ok_at=?, human_note=? WHERE clip_id=?",
+                        (ok, by if ok is not None else None, now, note if ok == 0 else None, clip_id))
+            if ok != r["human_ok"] or ok == 0:
+                msgs.append({1: "clip ok", 0: f"clip rejected: {note}", None: "clip check undone"}[ok])
+        msg = ", ".join(msgs) or "nothing changed"
+        if msgs:
+            db.say(con, "evaluate", f"{clip_id}: {msg} [by {by}]", r["speaker_id"])
     return {"ok": True, "message": msg}
 
 

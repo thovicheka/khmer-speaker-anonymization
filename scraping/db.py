@@ -31,7 +31,8 @@ CREATE TABLE IF NOT EXISTS speakers (
   n_videos_voted INTEGER,
   sim_threshold REAL,          -- per-speaker override of SCRAPE_SIM_THRESHOLD, set after listening
   verified INTEGER,            -- NULL = not reviewed, 1 = a teammate confirmed one person + gender, 0 = rejected
-  verified_by TEXT, verified_at TEXT, review_note TEXT
+  verified_by TEXT, verified_at TEXT, review_note TEXT,
+  age_group TEXT, accent TEXT, style TEXT, audio_quality TEXT   -- written by a teammate on the Evaluate page
 );
 CREATE TABLE IF NOT EXISTS videos (
   video_key TEXT PRIMARY KEY,  -- '<platform>:<id>', e.g. 'youtube:dQw4w9WgXcQ'
@@ -58,7 +59,9 @@ CREATE TABLE IF NOT EXISTS segments (
   status TEXT NOT NULL DEFAULT 'pending'
     CHECK (status IN ('pending','accepted','other_voice','distorted')),
   transcript_asr TEXT, asr_model TEXT,
-  transcript_human TEXT, human_by TEXT
+  transcript_human TEXT, human_by TEXT,
+  human_ok INTEGER,            -- Evaluate page, clip by clip: NULL = no person listened yet, 1 = usable, 0 = rejected
+  human_ok_by TEXT, human_ok_at TEXT, human_note TEXT
 );
 CREATE TABLE IF NOT EXISTS candidates (    -- channels found automatically by find_sources.py
   channel_id TEXT PRIMARY KEY,
@@ -90,6 +93,19 @@ CREATE INDEX IF NOT EXISTS segments_status ON segments(status);
 """
 
 
+# Columns added after the first database was made (CREATE TABLE IF NOT EXISTS does not add them to an old table).
+ADDED_COLUMNS = {"segments": ("human_ok INTEGER", "human_ok_by TEXT", "human_ok_at TEXT", "human_note TEXT"),
+                 "speakers": ("age_group TEXT", "accent TEXT", "style TEXT", "audio_quality TEXT")}
+
+
+def _add_columns(con) -> None:
+    for table, cols in ADDED_COLUMNS.items():
+        have = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        for col in cols:
+            if col.split()[0] not in have:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN {col}")
+
+
 def _connect(path: Path) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path, timeout=30, isolation_level=None)
@@ -97,6 +113,7 @@ def _connect(path: Path) -> sqlite3.Connection:
     con.execute("PRAGMA journal_mode=WAL")
     con.execute("PRAGMA foreign_keys=ON")
     con.executescript(SCHEMA)
+    _add_columns(con)
     return con
 
 

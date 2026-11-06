@@ -34,7 +34,7 @@ def accepted(con, speakers=None):
     every speaker (link sets the status; a piece below the new cut-off would still say 'accepted' until then)."""
     q = """SELECT s.*, v.wav_path, v.speaker_id, v.url, v.platform, v.position FROM segments s
            JOIN videos v ON v.video_key=s.video_key JOIN speakers p ON p.speaker_id=v.speaker_id
-           WHERE s.status='accepted' AND COALESCE(p.verified, 1)=1
+           WHERE s.status='accepted' AND COALESCE(p.verified, 1)=1 AND COALESCE(s.human_ok, 1)=1
              AND COALESCE(s.sim, 1) >= COALESCE(p.sim_threshold, ?)"""
     args = [config.SIM_THRESHOLD]
     if speakers:
