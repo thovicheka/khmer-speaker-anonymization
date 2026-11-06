@@ -3,8 +3,8 @@
 :root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--mute:#6b6b66;--line:#e4e3de;--f:#c2410c;--m:#1d4ed8;--ok:#15803d;
   --warn:#b45309;--bad:#b91c1c;--bar:#ecebe6;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;
-  --line:#2e2e2b;--f:#fb923c;--m:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--f:#fb923c;--m:#60a5fa;
+  --line:#2e2e2b;--f:#ea580c;--m:#3b82f6;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a9992;--line:#2e2e2b;--f:#ea580c;--m:#3b82f6;
   --ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--bar:#2a2a27;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI","Noto Sans Khmer","Khmer OS",sans-serif}

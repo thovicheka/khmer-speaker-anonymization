@@ -10,7 +10,7 @@
 // The dashboard can live under any path (e.g. behind a proxy), so links are built from where this file was loaded.
 const BASE = document.currentScript.src.replace(/static\/common\.js(\?.*)?$/, "");
 const PAGES = [["", "Overview"], ["speakers", "Speakers"], ["channels", "Channels checked"],
-               ["system", "Machine & backup"], ["logs", "Full logs"]];
+               ["system", "Machine & backup"], ["logs", "Full logs"], ["history", "History"]];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
