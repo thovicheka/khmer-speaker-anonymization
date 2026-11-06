@@ -35,7 +35,7 @@ channel; each speaker opens `/speaker/<id>`: every clip the pipeline judged, fil
 time or similarity, "least similar first" finds mistakes quickly, 50 per page, transcript, link to the second in the
 source video, play one after another), **Channels checked** (`/channels`, every channel listened to and the most common
 rejection reasons), **Machine & backup** (`/system`, CPU, memory, disk, the R2 backup and the live log) and **Full logs**
-(`/logs`, `auto.log` and `backup.log` with a search box), and **History** (`/history`, every version of the architecture with a diagram, what changed, what it achieved and how long each operation took, with charts of speakers and hours over time). Shared look and header: `static/common.css`, `static/common.js`. It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
+(`/logs`, `auto.log` and `backup.log` with a search box). Four report pages share their facts (`static/history-data.js`): **Results** (`/results`, totals, when 1/10/25/40/50 women and men were complete, speakers and hours over time), **History** (`/history`, timeline of versions, goals and problems; dashboard versions), **Architecture** (`/architecture`, the 5 versions v0–v4 with a diagram each) and **Speed & timing** (`/timing`, speed bars and how long every operation took). Shared look and header: `static/common.css`, `static/common.js`. It plays real voices: keep it on the tailnet only (never Funnel). Token: `.env`
 `SCRAPE_DASHBOARD_TOKEN`, or the generated `data/scraped_v1/dashboard_token`.
 
 **On the Kali box** (no GPU): install CPU torch first so pip does not pull the CUDA libraries:
