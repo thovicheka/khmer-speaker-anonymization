@@ -49,7 +49,6 @@ textarea{font:16px/1.6 "Noto Sans Khmer","Khmer OS",system-ui,sans-serif;width:1
 .tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .tiles>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .tiles .big{font-size:20px}
-.player{border:1px solid var(--line);border-radius:10px;padding:12px}
 .mark{display:inline-block;width:1.4em;text-align:center;font-weight:700}
 .mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}.mark.todo{color:var(--mute)}
 .cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin-top:8px}
@@ -57,6 +56,24 @@ textarea{font:16px/1.6 "Noto Sans Khmer","Khmer OS",system-ui,sans-serif;width:1
 .cl button.cur{outline:2px solid var(--ink)}
 .cl .out{opacity:.55}
 .pager{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.prog{height:8px;border-radius:4px;background:var(--bar);overflow:hidden;display:flex;margin-top:4px}
+.prog i{display:block;height:100%}.prog .pok{background:var(--ok)}.prog .pno{background:var(--bad)}
+.ed details{border-top:1px solid var(--line);padding:6px 0}
+.ed summary{cursor:pointer;font-weight:600;padding:6px 0;font-size:15px}
+.ed .player{border:2px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+.player textarea{min-height:110px;font-size:18px}
+.bigrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;margin-top:10px}
+.bigrow button{padding:12px 14px;font-size:15px}
+.bigrow .main{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bigrow .main{color:#0b0b0a}}
+:root[data-theme="dark"] .bigrow .main{color:#0b0b0a}
+@media (max-width:600px){.bigrow{grid-template-columns:1fr 1fr}.bigrow .main{grid-column:1/-1;order:-1}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.chips button{border-color:var(--bad);color:var(--bad);font-size:13px;padding:6px 10px;border-radius:16px}
+.speed button{font-size:12px;padding:4px 8px}.speed button.on{background:var(--ink);color:var(--bg)}
+.keys{font-size:12px;color:var(--mute);margin-top:8px}.keys kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font:inherit}
+@media (hover:none){.keys{display:none}}
+.empty{padding:30px 10px;text-align:center}
 </style>
 </head>
 <body data-page="evaluate">
@@ -70,7 +87,8 @@ textarea{font:16px/1.6 "Noto Sans Khmer","Khmer OS",system-ui,sans-serif;width:1
   </section>
   <div class="seg" role="tablist">
     <button data-tab="speakers" class="on">1 · Check speakers</button>
-    <button data-tab="scores">2 · Scores &amp; log</button>
+    <button data-tab="clips">2 · Evaluate clips</button>
+    <button data-tab="scores">3 · Scores &amp; log</button>
   </div>
 
   <!-- 1 speakers -->
@@ -86,7 +104,18 @@ textarea{font:16px/1.6 "Noto Sans Khmer","Khmer OS",system-ui,sans-serif;width:1
     <div class="card" id="judge"><p class="mute">Pick a speaker on the left.</p></div>
   </section>
 
-  <!-- 2 scores -->
+  <!-- 2 clips of confirmed speakers -->
+  <section id="t-clips" class="split" hidden>
+    <div class="card">
+      <div class="controls" style="margin-bottom:8px">
+        <label class="mute">order <select id="csort"><option value="todo">least checked first</option><option value="id">by ID</option></select></label>
+      </div>
+      <div class="list" id="cspklist"></div>
+    </div>
+    <div class="card" id="ed"><p class="mute">Pick a confirmed speaker on the left.</p></div>
+  </section>
+
+  <!-- 3 scores -->
   <section id="t-scores" hidden>
     <section class="cards" id="tiles"></section>
     <div class="grid2" style="margin-top:16px">
@@ -125,12 +154,14 @@ function needName() { if (by.value.trim()) return false; by.focus(); by.style.bo
 
 // ------------------------------------------------------------ tabs
 let tab = "speakers";
-function show(t) {
+function show(t, id) {
   tab = t;
   document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  for (const k of ["speakers", "scores"]) $("#t-" + k).hidden = k !== t;
-  history.replaceState(null, "", "#" + t);
+  for (const k of ["speakers", "clips", "scores"]) $("#t-" + k).hidden = k !== t;
+  const want = t === "clips" ? (id || (ed && ed.id) || firstConfirmed()) : null;
+  history.replaceState(null, "", "#" + t + (want ? "/" + want : ""));
   if (t === "scores") scores();
+  if (t === "clips") { drawConfirmed(); if (want && (!ed || ed.id !== want)) editor(want); }
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => show(b.dataset.tab));
 
@@ -146,19 +177,38 @@ async function loadSpeakers() {
     shown.map(s => `<div class="item ${s.speaker_id === selected ? "sel" : ""}" data-id="${esc(s.speaker_id)}">
     <span><b>${esc(s.speaker_id)}</b> <span class="g ${s.gender}">${s.gender === "f" ? "F" : "M"}</span>
       <span class="hrs" title="speech the pipeline kept for this speaker">${hrs(s.accepted_h)}</span>
-      ${s.state === "confirmed" ? `<div class="sub">clips checked ✓${s.clips_ok} ✗${s.clips_rejected} of ${s.clips.toLocaleString()}</div>` : ""}</span>
+</span>
     <span class="st-${s.state === "not checked" ? "not" : s.state}" style="font-size:12px;text-align:right">${s.state}${s.verified_by ? "<br>" + esc(s.verified_by) : ""}</span></div>`).join("")
     || '<p class="mute">none here</p>';
   $("#spklist").querySelectorAll(".item").forEach(el => el.onclick = () => judge(el.dataset.id));
+  drawConfirmed();
 }
+const bar = (ok, no, n) => `<div class="prog" title="✓ ${ok} usable · ✗ ${no} rejected · ${n - ok - no} not checked">
+  <i class="pok" style="width:${pct(ok, n)}%"></i><i class="pno" style="width:${pct(no, n)}%"></i></div>`;
+function confirmedList() {
+  const c = speakers.filter(s => s.state === "confirmed"), done = s => (s.clips_ok + s.clips_rejected) / (s.clips || 1);
+  if ($("#csort").value === "todo") c.sort((a, b) => done(a) - done(b) || a.speaker_id.localeCompare(b.speaker_id));
+  return c;
+}
+const firstConfirmed = () => (confirmedList()[0] || {}).speaker_id;
+function drawConfirmed() {
+  const c = confirmedList(), cur = ed && ed.id;
+  $("#cspklist").innerHTML = c.length ? `<div class="sub" style="padding:4px 8px">${c.length} confirmed speakers · ${c.reduce((a, s) => a + s.accepted_h, 0).toFixed(1)} h kept</div>` +
+    c.map(s => { const done = s.clips_ok + s.clips_rejected;
+      return `<div class="item ${s.speaker_id === cur ? "sel" : ""}" data-id="${esc(s.speaker_id)}" style="display:block">
+      <div style="display:flex;justify-content:space-between;gap:8px"><span><b>${esc(s.speaker_id)}</b> <span class="g ${s.gender}">${s.gender === "f" ? "F" : "M"}</span>
+        <span class="hrs">${hrs(s.accepted_h)}</span></span><span class="sub">${done.toLocaleString()} / ${s.clips.toLocaleString()} checked</span></div>
+      ${bar(s.clips_ok, s.clips_rejected, s.clips)}</div>`; }).join("")
+    : '<p class="mute empty">No confirmed speakers yet: confirm one in “1 · Check speakers” first.</p>';
+  $("#cspklist").querySelectorAll(".item").forEach(el => el.onclick = () => { editor(el.dataset.id); history.replaceState(null, "", "#clips/" + el.dataset.id); });
+}
+$("#csort").onchange = drawConfirmed;
 const hrs = h => h >= 1 ? `${h.toFixed(2)} h` : h * 60 >= 1 ? `${Math.round(h * 60)} min` : `${Math.round(h * 3600)} s`;
 $("#flt").onchange = loadSpeakers;
 
 async function judge(id) {
   selected = id; loadSpeakers();
   $("#judge").innerHTML = '<span class="mute">loading…</span>';
-  const st = (speakers.find(s => s.speaker_id === id) || {}).state;
-  if (st === "confirmed") return editor(id);
   const d = await api(`api/eval/speaker/${encodeURIComponent(id)}/samples`);
   const state = d.verified == null ? "not checked" : d.verified ? `confirmed by ${esc(d.verified_by)}` : `rejected by ${esc(d.verified_by)}`;
   $("#judge").innerHTML = `
@@ -180,6 +230,7 @@ async function judge(id) {
       <button class="no" id="b-no">✗ Reject</button>
       <button id="b-g">Wrong gender → ${d.gender === "f" ? "man" : "woman"}</button>
       ${d.verified != null ? '<button id="b-reset">Undo check</button>' : ""}
+      ${d.verified === 1 ? '<button class="ok" id="b-go">Evaluate this speaker’s clips →</button>' : ""}
       <span class="msg" id="jmsg"></span></div>
     <p class="help" style="margin-top:8px">Reject removes this speaker from the next dataset export (the audio is kept). Undo puts them back.</p>`;
   const act = async (action, extra = {}) => {
@@ -196,6 +247,7 @@ async function judge(id) {
   $("#b-no").onclick = () => act("reject", {note: $("#why").value});
   $("#b-g").onclick = () => { if (confirm(`Change ${id} to ${d.gender === "f" ? "man" : "woman"}?`)) act("gender", {gender: d.gender === "f" ? "m" : "f"}); };
   if ($("#b-reset")) $("#b-reset").onclick = () => act("reset");
+  if ($("#b-go")) $("#b-go").onclick = () => show("clips", id);
 }
 function nextUnchecked(after) {
   const todo = speakers.filter(s => s.state === "not checked");
@@ -203,63 +255,77 @@ function nextUnchecked(after) {
   if (n) judge(n.speaker_id); else $("#judge").innerHTML = '<p class="mute">Every speaker has been checked.</p>';
 }
 
-// ------------------------------------------------------------ 1b a confirmed speaker: info, totals, clips one by one
+// ------------------------------------------------------------ 2 evaluate clips: one confirmed speaker at a time
 let ed = null;             // {id, info, rows, i, filter, page}
 const F = {clip_id: 0, dur_s: 1, sim: 2, human_ok: 3, has_text: 4, used: 5};
 const markOf = r => r[F.human_ok] === 1 ? '<span class="mark ok" title="checked: usable">✓</span>'
   : r[F.human_ok] === 0 ? '<span class="mark no" title="checked: rejected">✗</span>' : '<span class="mark todo" title="not checked yet">○</span>';
-const REASONS = ["another voice", "two people talking", "music or noise", "not Khmer / mostly English", "cut off / unclear", "not a real voice"];
+const REASONS = ["another voice", "two people talking", "music or noise", "mostly English / not Khmer", "cut off / unclear", "AI voice"];
+let speed = 1;
+try { speed = +localStorage.getItem("ksa_speed") || 1; } catch (_) {}
+const fmtDate = d => d && d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : (d || "–");
+const tile = (label, big, sub) => `<div><div class="sub">${label}</div><div class="big">${big}</div><div class="sub">${sub}</div></div>`;
+const openState = (k, dflt) => { try { const v = localStorage.getItem("ksa_open_" + k); return v == null ? dflt : v === "1"; } catch (_) { return dflt; } };
 
 async function editor(id) {
+  $("#ed").innerHTML = '<span class="mute">loading…</span>';
+  ed = {id, loading: true};
+  drawConfirmed();
   const [info, cl] = await Promise.all([api(`api/eval/speaker/${encodeURIComponent(id)}/info`), api(`api/eval/speaker/${encodeURIComponent(id)}/clips`)]);
-  if (selected !== id) return;
+  if (!ed || ed.id !== id) return;
   ed = {id, info, rows: cl.rows, i: -1, filter: "", page: 1};
   const opt = (f, v) => info.choices[f].map(x => `<option value="${esc(x)}" ${x === (v || "") ? "selected" : ""}>${x ? esc(x) : "–"}</option>`).join("");
-  $("#judge").innerHTML = `<div class="ed">
+  $("#ed").innerHTML = `<div class="ed">
     <div class="controls"><h2 style="margin:0">${esc(id)} <span class="g ${info.gender}">${info.gender === "f" ? "woman" : "man"}</span></h2>
-      <span class="st-confirmed">confirmed by ${esc(info.verified_by)}</span>
-      <a href="speaker/${encodeURIComponent(id)}" target="_blank" rel="noopener">speaker page ↗</a>
-      <button id="b-reset">Undo check</button></div>
-    <h3>Total audio</h3><div class="tiles" id="tot"></div>
-    <h3>About this speaker</h3>
-    <div class="form">
-      <label>Gender<select id="i-gender"><option value="f" ${info.gender === "f" ? "selected" : ""}>woman</option><option value="m" ${info.gender === "m" ? "selected" : ""}>man</option></select></label>
-      <label>Age group (guess by ear)<select id="i-age_group">${opt("age_group", info.age_group)}</select></label>
-      <label>Accent / region<input id="i-accent" maxlength="60" value="${esc(info.accent)}" placeholder="e.g. Phnom Penh, Battambang"></label>
-      <label>Speaking style<select id="i-style">${opt("style", info.style)}</select></label>
-      <label>Audio quality<select id="i-audio_quality">${opt("audio_quality", info.audio_quality)}</select></label>
-      <label class="wide">Note<textarea id="i-note" maxlength="300" style="min-height:56px">${esc(info.note)}</textarea></label>
-    </div>
-    <div class="actions" style="margin-top:8px"><button class="ok" id="i-save">Save info</button><span class="msg" id="imsg"></span></div>
-    <div class="facts">
-      <div><span>Channel</span> ${esc(info.channel || "–")}${info.channels > 1 ? ` (+${info.channels - 1} more)` : ""}</div>
-      <div><span>Source</span> ${info.source_url ? `<a href="${esc(info.source_url)}" target="_blank" rel="noopener">link ↗</a>` : "–"}</div>
-      <div><span>Videos uploaded</span> ${esc(fmtDate(info.upload_first))} – ${esc(fmtDate(info.upload_last))}</div>
-      <div><span>Voice print</span> ${esc(info.voice_print || "–")}, similarity cut-off ${info.sim_threshold.toFixed(2)}</div>
-    </div>
-    <p class="help">Channel, hours, videos and the voice print were measured by the pipeline, so they are shown but not editable.</p>
-    <h3>Clips one by one</h3>
-    <p class="help">Listen, fix the text so it matches exactly what is said (Khmer script; spaces and punctuation do not matter), then
-      <b>Save &amp; next</b> (Ctrl+Enter): the clip is marked usable and the text is saved. <b>Reject clip</b> leaves it out of the next
-      export (the audio is kept; the next kept clip takes its place in the 2.5 h). ✓ usable · ✗ rejected · ○ not checked yet.</p>
+      <span class="st-confirmed" style="font-size:13px">confirmed by ${esc(info.verified_by)}</span>
+      <a href="speaker/${encodeURIComponent(id)}" target="_blank" rel="noopener" style="font-size:13px">speaker page ↗</a>
+      <button id="b-unconfirm" style="margin-left:auto;font-size:12px">Undo confirm</button></div>
+    <div id="eprog" style="margin-top:10px"></div>
     <div class="player" id="player"></div>
-    <div class="controls" style="margin-top:12px">
-      <label class="mute">show <select id="cf"><option value="">all</option><option value="todo">not checked</option><option value="ok">usable ✓</option><option value="no">rejected ✗</option></select></label>
-      <span class="sub" id="cfn"></span></div>
-    <div class="cl" id="cl"></div><div class="pager" id="pg"></div>
+    <details data-k="tot" ${openState("tot", true) ? "open" : ""}><summary>Total audio</summary><div class="tiles" id="tot"></div></details>
+    <details data-k="info" ${openState("info", true) ? "open" : ""}><summary>About this speaker <span class="sub">(you can edit this)</span></summary>
+      <div class="form" style="margin-top:6px">
+        <label>Gender<select id="i-gender"><option value="f" ${info.gender === "f" ? "selected" : ""}>woman</option><option value="m" ${info.gender === "m" ? "selected" : ""}>man</option></select></label>
+        <label>Age group (guess by ear)<select id="i-age_group">${opt("age_group", info.age_group)}</select></label>
+        <label>Accent / region<input id="i-accent" maxlength="60" value="${esc(info.accent)}" placeholder="e.g. Phnom Penh, Battambang"></label>
+        <label>Speaking style<select id="i-style">${opt("style", info.style)}</select></label>
+        <label>Audio quality<select id="i-audio_quality">${opt("audio_quality", info.audio_quality)}</select></label>
+        <label class="wide">Note<textarea id="i-note" maxlength="300" style="min-height:56px;font-size:15px">${esc(info.note)}</textarea></label>
+      </div>
+      <div class="actions" style="margin-top:8px"><button class="ok" id="i-save">Save info</button><span class="msg" id="imsg"></span></div>
+      <div class="facts">
+        <div><span>Channel</span> ${esc(info.channel || "–")}${info.channels > 1 ? ` (+${info.channels - 1} more)` : ""}</div>
+        <div><span>Source</span> ${info.source_url ? `<a href="${esc(info.source_url)}" target="_blank" rel="noopener">link ↗</a>` : "–"}</div>
+        <div><span>Videos uploaded</span> ${esc(fmtDate(info.upload_first))} – ${esc(fmtDate(info.upload_last))}</div>
+        <div><span>Voice print</span> ${esc(info.voice_print || "–")}, similarity cut-off ${info.sim_threshold.toFixed(2)}</div>
+      </div>
+      <p class="help">Channel, hours, videos and the voice print were measured by the pipeline, so they are shown but not editable.</p>
+    </details>
+    <details data-k="list" ${openState("list", true) ? "open" : ""}><summary>All clips <span class="sub">✓ usable · ✗ rejected · ○ not checked yet · T = has a human text</span></summary>
+      <div class="controls" style="margin-top:6px">
+        <label class="mute">show <select id="cf"><option value="">all</option><option value="todo">not checked</option><option value="ok">usable ✓</option><option value="no">rejected ✗</option></select></label>
+        <span class="sub" id="cfn"></span></div>
+      <div class="cl" id="cl"></div><div class="pager" id="pg"></div>
+    </details>
   </div>`;
-  $("#b-reset").onclick = async () => {
-    if (needName() || !confirm(`Put ${id} back to "not checked"?`)) return;
-    try { await post(`api/eval/speaker/${encodeURIComponent(id)}`, {action: "reset"}); await loadSpeakers(); judge(id); } catch (e) { alert(e.message); }
+  document.querySelectorAll("#ed details").forEach(d => d.ontoggle = () => { try { localStorage.setItem("ksa_open_" + d.dataset.k, d.open ? "1" : "0"); } catch (_) {} });
+  $("#b-unconfirm").onclick = async () => {
+    if (needName() || !confirm(`Put ${id} back to "not checked"? The clip checks already made are kept.`)) return;
+    try { await post(`api/eval/speaker/${encodeURIComponent(id)}`, {action: "reset"}); ed = null; await loadSpeakers();
+      const n = firstConfirmed(); if (n) editor(n); else $("#ed").innerHTML = '<p class="mute empty">No confirmed speakers left.</p>';
+    } catch (e) { alert(e.message); }
   };
   $("#i-save").onclick = saveInfo;
   $("#cf").onchange = () => { ed.filter = $("#cf").value; ed.page = 1; drawList(); };
-  totals(); drawList();
+  totals();
   const first = ed.rows.findIndex(r => r[F.human_ok] == null);
   openClip(first >= 0 ? first : 0, false);
 }
-const fmtDate = d => d && d.length === 8 ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : (d || "–");
-const tile = (label, big, sub) => `<div><div class="sub">${label}</div><div class="big">${big}</div><div class="sub">${sub}</div></div>`;
+function progress() {
+  const n = ed.rows.length, ok = ed.rows.filter(r => r[F.human_ok] === 1).length, no = ed.rows.filter(r => r[F.human_ok] === 0).length;
+  $("#eprog").innerHTML = `<div class="controls" style="font-size:13px;margin-bottom:4px"><b>${(ok + no).toLocaleString()} of ${n.toLocaleString()} clips checked</b>
+    <span class="sub">✓ ${ok.toLocaleString()} usable · ✗ ${no.toLocaleString()} rejected · ${pct(ok + no, n).toFixed(1)} %</span></div>${bar(ok, no, n)}`;
+}
 function totals() {
   const t = ed.info.totals;
   $("#tot").innerHTML =
@@ -275,11 +341,11 @@ async function refreshTotals() {
   if (ed && ed.id === id) { ed.info.totals = info.totals; totals(); }
 }
 async function saveInfo() {
-  if (needName()) { $("#imsg").className = "msg err"; $("#imsg").textContent = "write your name first"; return; }
+  if (needName()) { $("#imsg").className = "msg err"; $("#imsg").textContent = "write your name first (top of the page)"; return; }
   const body = {}; for (const f of ["gender", "age_group", "accent", "style", "audio_quality", "note"]) body[f] = $("#i-" + f).value;
   try { const r = await post(`api/eval/speaker/${encodeURIComponent(ed.id)}/info`, body);
     $("#imsg").className = "msg ok"; $("#imsg").textContent = "saved: " + r.message;
-    if (body.gender !== ed.info.gender) { await loadSpeakers(); judge(ed.id); }
+    if (body.gender !== ed.info.gender) { await loadSpeakers(); editor(ed.id); }
   } catch (e) { $("#imsg").className = "msg err"; $("#imsg").textContent = e.message; }
 }
 const PER = 60;
@@ -288,21 +354,21 @@ function filtered() {
   return ed.rows.map((r, i) => [r, i]).filter(([r]) => !f || (f === "todo" ? r[F.human_ok] == null : f === "ok" ? r[F.human_ok] === 1 : r[F.human_ok] === 0));
 }
 function drawList() {
+  progress();
   const list = filtered(), pages = Math.max(1, Math.ceil(list.length / PER));
   ed.page = Math.min(ed.page, pages);
-  const todo = ed.rows.filter(r => r[F.human_ok] == null).length;
-  $("#cfn").textContent = `${list.length.toLocaleString()} clips here · ${(ed.rows.length - todo).toLocaleString()} of ${ed.rows.length.toLocaleString()} checked`;
+  $("#cfn").textContent = `${list.length.toLocaleString()} clips here`;
   $("#cl").innerHTML = list.slice((ed.page - 1) * PER, ed.page * PER).map(([r, i]) =>
     `<button data-i="${i}" class="${i === ed.i ? "cur" : ""} ${r[F.used] ? "" : "out"}" title="${esc(r[F.clip_id])}${r[F.used] ? "" : " (not in the dataset: over the 2.5 h cap)"}">
       ${markOf(r)}<span>#${i + 1}</span><span class="sub">${r[F.dur_s].toFixed(1)} s${r[F.has_text] ? " · T" : ""}</span></button>`).join("")
     || '<p class="mute">none here</p>';
-  $("#cl").querySelectorAll("button").forEach(b => b.onclick = () => openClip(+b.dataset.i, true));
+  $("#cl").querySelectorAll("button").forEach(b => b.onclick = () => { openClip(+b.dataset.i); $("#player").scrollIntoView({behavior: "smooth", block: "start"}); });
   $("#pg").innerHTML = pages > 1 ? `<button id="pp" ${ed.page === 1 ? "disabled" : ""}>‹</button><span class="sub">page ${ed.page} / ${pages}</span>
     <button id="pn" ${ed.page === pages ? "disabled" : ""}>›</button>` : "";
   if (pages > 1) { $("#pp").onclick = () => { ed.page--; drawList(); }; $("#pn").onclick = () => { ed.page++; drawList(); }; }
 }
 async function openClip(i, play = true) {
-  if (!ed.rows.length) { $("#player").innerHTML = '<p class="mute">This speaker has no kept clips.</p>'; return; }
+  if (!ed.rows.length) { progress(); $("#player").innerHTML = '<p class="mute">This speaker has no kept clips.</p>'; return; }
   i = Math.max(0, Math.min(i, ed.rows.length - 1)); ed.i = i;
   const pos = filtered().findIndex(([, j]) => j === i);          // keep the list page on the open clip
   if (pos >= 0) ed.page = Math.floor(pos / PER) + 1;
@@ -311,53 +377,75 @@ async function openClip(i, play = true) {
   $("#player").innerHTML = '<span class="mute">loading…</span>';
   const c = await api(`api/eval/clip/${encodeURIComponent(row[F.clip_id])}`);
   if (!ed || ed.id !== id || ed.i !== i) return;
-  const state = c.human_ok === 1 ? `<span class="mark ok">✓</span> usable (${esc(c.human_ok_by)})`
-    : c.human_ok === 0 ? `<span class="mark no">✗</span> rejected (${esc(c.human_ok_by)}): ${esc(c.human_note)}` : '<span class="mark todo">○</span> not checked yet';
+  const state = c.human_ok === 1 ? `<span class="mark ok">✓</span> usable · checked by ${esc(c.human_ok_by)}`
+    : c.human_ok === 0 ? `<span class="mark no">✗</span> rejected by ${esc(c.human_ok_by)}: ${esc(c.human_note)}` : '<span class="mark todo">○</span> not checked yet';
   $("#player").innerHTML = `
-    <div class="controls" style="font-size:13px"><b>Clip ${i + 1} of ${ed.rows.length.toLocaleString()}</b><span>${state}</span>
+    <div class="controls" style="font-size:13px"><b style="font-size:15px">Clip ${i + 1} of ${ed.rows.length.toLocaleString()}</b><span>${state}</span>
       <span class="sub">${c.dur_s.toFixed(1)} s · similarity ${c.sim == null ? "–" : c.sim.toFixed(2)}${row[F.used] ? "" : " · not in the dataset (over the cap)"}</span>
       <a href="${esc(c.source_url_at)}" target="_blank" rel="noopener">source video ↗</a></div>
-    <audio id="aud" controls ${play ? "autoplay" : ""} preload="auto" src="${BASE}api/clip/${encodeURIComponent(c.clip_id)}.wav" style="margin:8px 0"></audio>
-    <p class="help">Machine text (ASR):</p><div class="km mute" style="margin-bottom:6px">${esc(c.transcript_asr || "(none)")}</div>
+    <div class="controls" style="margin:8px 0"><audio id="aud" controls preload="auto" src="${BASE}api/clip/${encodeURIComponent(c.clip_id)}.wav"></audio>
+      <span class="speed seg">${[0.75, 1].map(v => `<button data-v="${v}" class="${v === speed ? "on" : ""}">${v}×</button>`).join("")}</span></div>
+    <p class="help">Machine text (ASR):</p><div class="km mute" style="margin-bottom:8px">${esc(c.transcript_asr || "(none)")}</div>
+    <p class="help"><b>What is said</b>: fix the text below so it matches exactly (Khmer script; spaces and punctuation do not matter).${c.transcript_human ? ` Saved before by ${esc(c.human_by)}.` : ""}</p>
     <textarea id="txt" lang="km">${esc(c.transcript_human ?? c.transcript_asr ?? "")}</textarea>
-    ${c.transcript_human ? `<p class="help">Human text saved by ${esc(c.human_by)}.</p>` : ""}
-    <div class="actions" style="margin-top:8px">
+    <div class="bigrow">
       <button id="c-prev" ${i === 0 ? "disabled" : ""}>◀ Previous</button>
-      <button class="ok" id="c-save">✓ Save &amp; next</button>
+      <button class="main" id="c-save">✓ Text is right: save &amp; next</button>
       <button id="c-skip">Skip ▶</button>
-      <button id="c-replay">▶ Play again</button>
-      <button id="c-todo">Next not checked ⏭</button></div>
-    <div class="actions" style="margin-top:8px">
-      <input id="c-why" list="reasons" value="${c.human_ok === 0 ? esc(c.human_note) : ""}" placeholder="why reject this clip?" style="flex:1 1 220px;min-width:0">
-      <datalist id="reasons">${REASONS.map(r => `<option value="${esc(r)}">`).join("")}</datalist>
-      <button class="no" id="c-rej">✗ Reject clip</button>
-      ${c.human_ok != null ? '<button id="c-clear">Undo clip check</button>' : ""}
-      <span class="msg" id="cmsg"></span></div>`;
+      <button id="c-replay">▶ Play again</button></div>
+    <div class="chips"><span class="sub">Clip not usable? One click rejects it and goes on:</span>
+      ${REASONS.map(r => `<button data-r="${esc(r)}">✗ ${esc(r)}</button>`).join("")}
+      <input id="c-why" placeholder="other reason…" style="flex:1 1 140px;min-width:0;font-size:13px">
+      <button id="c-rej">✗ Reject</button></div>
+    <div class="actions" style="margin-top:10px">
+      <button id="c-todo" style="font-size:13px">Next not checked ⏭</button>
+      ${c.human_ok != null ? '<button id="c-clear" style="font-size:13px">Undo this clip’s check</button>' : ""}
+      <span class="msg" id="cmsg"></span></div>
+    <div class="keys">Keys: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> save &amp; next · <kbd>Ctrl</kbd>+<kbd>↑</kbd> previous · <kbd>Ctrl</kbd>+<kbd>↓</kbd> skip · <kbd>Esc</kbd> play again</div>`;
+  const aud = $("#aud");
+  aud.playbackRate = speed;
+  if (play) aud.play().catch(() => {});
+  document.querySelectorAll(".speed button").forEach(b => b.onclick = () => {
+    speed = +b.dataset.v; aud.playbackRate = speed; try { localStorage.setItem("ksa_speed", speed); } catch (_) {}
+    document.querySelectorAll(".speed button").forEach(x => x.classList.toggle("on", x === b)); });
   $("#c-prev").onclick = () => openClip(i - 1);
   $("#c-skip").onclick = () => openClip(i + 1);
-  $("#c-replay").onclick = () => { const a = $("#aud"); a.currentTime = 0; a.play(); };
+  $("#c-replay").onclick = replay;
   $("#c-todo").onclick = () => { const n = ed.rows.findIndex((r, j) => j > i && r[F.human_ok] == null);
     const m = n >= 0 ? n : ed.rows.findIndex(r => r[F.human_ok] == null);
-    if (m >= 0) openClip(m); else { $("#cmsg").className = "msg ok"; $("#cmsg").textContent = "every clip of this speaker is checked"; } };
+    if (m >= 0) openClip(m); else say("every clip of this speaker is checked", true); };
   $("#c-save").onclick = () => clipAct("ok");
-  $("#c-rej").onclick = () => clipAct("reject");
+  document.querySelectorAll(".chips [data-r]").forEach(b => b.onclick = () => clipAct("reject", b.dataset.r));
+  $("#c-rej").onclick = () => clipAct("reject", $("#c-why").value.trim());
   if ($("#c-clear")) $("#c-clear").onclick = () => clipAct("clear");
-  $("#txt").onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); clipAct("ok"); } };
 }
-async function clipAct(verdict) {
-  const i = ed.i, row = ed.rows[i], err = m => { $("#cmsg").className = "msg err"; $("#cmsg").textContent = m; };
-  if (needName()) return err("write your name first");
+function replay() { const a = $("#aud"); if (a) { a.currentTime = 0; a.playbackRate = speed; a.play().catch(() => {}); } }
+function say(m, ok) { const e = $("#cmsg"); if (e) { e.className = "msg " + (ok ? "ok" : "err"); e.textContent = m; } }
+async function clipAct(verdict, note = "") {
+  const i = ed.i, row = ed.rows[i];
+  if (needName()) { window.scrollTo({top: 0, behavior: "smooth"}); return say("write your name first (top of the page)"); }
   const body = {verdict};
-  if (verdict === "ok") { body.text = $("#txt").value.trim(); if (!body.text) return err("empty: write the text, or reject the clip"); }
-  if (verdict === "reject") { body.note = $("#c-why").value.trim(); if (!body.note) { $("#c-why").focus(); return err("write or pick why"); } }
+  if (verdict === "ok") { body.text = $("#txt").value.trim(); if (!body.text) return say("empty: write the text, or reject the clip"); }
+  if (verdict === "reject") { if (!note) { $("#c-why").focus(); return say("pick or write why"); } body.note = note; }
   try {
     await post(`api/eval/clip/${encodeURIComponent(row[F.clip_id])}`, body);
     row[F.human_ok] = verdict === "ok" ? 1 : verdict === "reject" ? 0 : null;
     if (verdict === "ok") row[F.has_text] = 1;
     refreshTotals(); loadSpeakers();
-    if (verdict === "clear") openClip(i, false); else if (i + 1 < ed.rows.length) openClip(i + 1); else { drawList(); err(""); $("#cmsg").className = "msg ok"; $("#cmsg").textContent = "saved: that was the last clip"; }
-  } catch (e) { err(e.message); }
+    if (verdict === "clear") openClip(i, false);
+    else if (i + 1 < ed.rows.length) openClip(i + 1);
+    else { drawList(); say("saved: that was the last clip", true); }
+  } catch (e) { say(e.message); }
 }
+document.addEventListener("keydown", e => {
+  if (tab !== "clips" || !ed || !ed.rows || !$("#txt")) return;
+  const inOther = e.target.matches("input, select") || (e.target.matches("textarea") && e.target.id !== "txt");
+  if (inOther) return;
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); clipAct("ok"); }
+  else if (e.key === "ArrowUp" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (ed.i > 0) openClip(ed.i - 1); }
+  else if (e.key === "ArrowDown" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); openClip(ed.i + 1); }
+  else if (e.key === "Escape") { e.preventDefault(); replay(); }
+});
 
 // ------------------------------------------------------------ 3 scores
 const card = (label, value, sub) => `<div class="card"><div class="mute">${label}</div><div class="big">${value}</div><div class="mute">${sub}</div></div>`;
@@ -386,7 +474,8 @@ async function scores() {
 
 // ------------------------------------------------------------ start
 api("api/eval/summary").then(s => { if (s.edit_password) $("#open").textContent = "Editing needs the edit password (you will be asked once)."; });
-loadSpeakers().then(() => { const h = location.hash.slice(1); show(["speakers", "scores"].includes(h) ? h : "speakers"); nextUnchecked(""); });
+loadSpeakers().then(() => { const [h, id] = location.hash.slice(1).split("/");
+  show(["speakers", "clips", "scores"].includes(h) ? h : "speakers", id); nextUnchecked(""); });
 </script>
 </body>
 </html>
