@@ -85,9 +85,9 @@ app = FastAPI(title="KSA scraping dashboard", docs_url=None, redoc_url=None)
 LOGIN = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Scraping dashboard</title><style>body{font-family:system-ui;max-width:380px;margin:15vh auto;padding:0 16px}
 input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}a{color:#1d4ed8}</style>
-<h2>This page plays real people's voices</h2><p>It needs the dashboard token once (your browser keeps it for 30 days).</p>
+<h2>Log in once</h2><p>This page plays real people's voices. Type the dashboard password once: this browser then stays logged in for a year, with no other password anywhere.</p>
 <form method=post action="{base}login"><input type=hidden name=next value="{next}">
-<input name=token type=password placeholder="token" autofocus><button>Open</button></form>
+<input name=token type=password placeholder="password" autofocus><button>Open</button></form>
 <p><a href="{base}">← back to the overview</a> (open to everyone: numbers, charts, history)</p>"""
 
 # Open to everyone, also through the public link: numbers, charts and diagrams only (no audio, no channel names).
@@ -166,7 +166,7 @@ def login(token_: str = Form(alias="token"), next_: str = Form("", alias="next")
     nxt = next_ if ("/" + next_.split("/")[0]) in PAGES or next_.startswith("speaker/") else ""
     r = RedirectResponse("./" + nxt, status_code=303)
     if hmac.compare_digest(token_, token()):
-        r.set_cookie(COOKIE, token_, httponly=True, samesite="strict", max_age=30 * 24 * 3600)
+        r.set_cookie(COOKIE, token_, httponly=True, samesite="lax", max_age=365 * 24 * 3600)   # one login per browser
     return r
 
 
