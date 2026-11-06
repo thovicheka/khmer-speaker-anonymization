@@ -1,10 +1,12 @@
-// Shared by every dashboard page. Load it in <head> without defer, so the saved light/dark choice applies before the
-// page paints. It adds the header (live status, loop state, light/dark switch) and the menu, and gives the pages a few
+// Shared by every dashboard page. Load it in <head> without defer, so the light/dark choice applies before the
+// page paints. Light by default (team leader, 2026-11-06); the switch flips it and remembers it on this device. It adds the header (live status, loop state, light/dark switch) and the menu, and gives the pages a few
 // helpers: $, esc, pct, ago, api, kv, BASE.
 // <body data-page="speakers"> marks the current page in the menu.
 (function () {
   var KEY = "ksa_theme", root = document.documentElement;
-  try { var s = localStorage.getItem(KEY); if (s === "light" || s === "dark") root.dataset.theme = s; } catch (_) {}
+  var s = null;
+  try { s = localStorage.getItem(KEY); } catch (_) {}
+  root.dataset.theme = (s === "dark") ? "dark" : "light";
 })();
 
 // The dashboard can live under any path (e.g. behind a proxy), so links are built from where this file was loaded.
@@ -50,9 +52,11 @@ function themeButton() {
   return b;
 }
 
+let ME = {logged_in: true};
 async function status() {
   try {
-    const [sys, ev] = await Promise.all([api("api/system"), api("api/events?limit=1")]);
+    const sys = await api("api/system");
+    const ev = ME.logged_in ? await api("api/events?limit=1") : [];
     const L = $("#loop"), R = sys.running || [];
     L.className = "pill " + (sys.loop_running ? "on" : "off");
     L.textContent = sys.loop_running ? (R.length ? `loop running: ${R.length} step${R.length > 1 ? "s" : ""}` : "loop running: waiting")
@@ -60,7 +64,8 @@ async function status() {
     L.title = (sys.running_cmds || []).join("\n");
     const e = ev[0], fresh = e && (Date.now() - Date.parse(e.at)) < 15 * 60 * 1000;
     $("#dot").className = "dot" + (fresh ? " on" : "");
-    $("#activity").textContent = e ? `${e.step}: ${e.speaker_id ? e.speaker_id + " " : ""}${e.message} (${ago(e.at)})` : "nothing has run yet";
+    $("#activity").textContent = !ME.logged_in ? (sys.loop_running ? "the pipeline is running" : "the pipeline is stopped") :
+      e ? `${e.step}: ${e.speaker_id ? e.speaker_id + " " : ""}${e.message} (${ago(e.at)})` : "nothing has run yet";
   } catch (err) {
     $("#activity").textContent = "cannot reach the server: " + err.message;
   }
@@ -76,7 +81,12 @@ document.addEventListener("DOMContentLoaded", () => {
   head.appendChild(themeButton());
   const nav = document.createElement("nav");
   nav.className = "menu"; nav.setAttribute("aria-label", "Pages");
-  nav.innerHTML = PAGES.map(([p, label]) => `<a href="${BASE}${p}"${p === page ? ' class="on" aria-current="page"' : ""}>${label}</a>`).join("");
+  const draw = () => nav.innerHTML = PAGES.map(([p, label]) => {
+    const locked = !ME.logged_in && !(ME.public_pages || []).includes(p);
+    return `<a href="${BASE}${p}"${p === page ? ' class="on" aria-current="page"' : ""}${locked ? ' title="plays real voices: asks for the token once"' : ""}>${label}${locked ? " 🔒" : ""}</a>`;
+  }).join("");
+  draw();
   document.body.prepend(head, nav);
-  status(); setInterval(status, 10000);
+  fetch(BASE + "api/me", {credentials: "same-origin"}).then(r => r.json()).then(m => { ME = m; draw(); })
+    .catch(() => {}).finally(() => { status(); setInterval(status, 10000); });
 });
