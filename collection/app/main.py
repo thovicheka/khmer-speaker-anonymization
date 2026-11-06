@@ -468,6 +468,47 @@ def give_verdict(clip_id: int, body: Verdict, who: str = Depends(current_reviewe
         return {"clip": dict(row), "progress": db.speaker_progress(con, r["code"])}
 
 
+# ------------------------------------------------------------------ routes: second-reviewer agreement check
+
+@app.get("/review/second/next")
+def second_next(exclude: str = "", who: str = Depends(current_reviewer)):
+    """A random take someone else has judged, for `who` to judge blind (the first verdict is not sent).
+    `exclude` = comma-separated clip ids skipped in this sitting."""
+    skip = tuple(int(x) for x in exclude.split(",") if x.strip().isdigit())[:500]
+    with db.connect() as con:
+        clip, left = db.second_next(con, who, skip)
+    return {"clip": clip, "left": left}
+
+
+@app.post("/review/second/{clip_id}")
+def give_second(clip_id: int, body: Verdict, who: str = Depends(current_reviewer)):
+    """Save a blind second verdict. It does not change whether the take counts: the first verdict stays."""
+    if body.verdict is None:
+        raise HTTPException(400, "accept or reject")
+    if body.verdict == "rejected" and body.reason not in db.REJECT_REASONS:
+        raise HTTPException(400, "pick a reason for rejecting")
+    with db.connect() as con:
+        r = con.execute("""SELECT c.human_status, c.human_by FROM clips c JOIN speakers s ON s.code=c.code
+                           WHERE c.id=? AND s.withdrawn_at IS NULL""", (clip_id,)).fetchone()
+        if r is None:
+            raise HTTPException(404, "unknown clip")
+        if r["human_status"] is None:
+            raise HTTPException(409, "nobody has judged this take yet: use the normal review")
+        if r["human_by"] == who or con.execute("SELECT 1 FROM reviews WHERE clip_id=? AND reviewer=?",
+                                               (clip_id, who)).fetchone():
+            raise HTTPException(409, "you already judged this take, so your second opinion would not be blind")
+        db.save_second(con, clip_id, who, body.verdict, body.reason, (body.note or "").strip() or None)
+        out = db.agreement(con)
+        clip, left = db.second_next(con, who)
+    return {"agreement": {k: out[k] for k in ("pairs", "agree_pct", "kappa", "goal")}, "next": clip, "left": left}
+
+
+@app.get("/review/agreement")
+def review_agreement(who: str = Depends(current_reviewer)):
+    with db.connect() as con:
+        return db.agreement(con)
+
+
 @app.get("/healthz")
 def healthz():
     with db.connect() as con:

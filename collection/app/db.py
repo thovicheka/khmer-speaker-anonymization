@@ -69,6 +69,16 @@ CREATE TABLE IF NOT EXISTS reviews (       -- every verdict ever given, oldest f
   reason TEXT, note TEXT,
   at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
 );
+CREATE TABLE IF NOT EXISTS second_reviews (  -- blind second opinions for the agreement check; never change a clip's status
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clip_id INTEGER NOT NULL REFERENCES clips(id),
+  reviewer TEXT NOT NULL,
+  verdict TEXT NOT NULL CHECK (verdict IN ('accepted','rejected')),
+  reason TEXT, note TEXT,
+  first_verdict TEXT NOT NULL, first_by TEXT NOT NULL, first_reason TEXT,   -- the first verdict as it was at that moment
+  at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS second_reviews_clip ON second_reviews(clip_id);
 CREATE INDEX IF NOT EXISTS reviews_clip ON reviews(clip_id);
 CREATE INDEX IF NOT EXISTS reviews_reviewer ON reviews(reviewer, at);
 CREATE INDEX IF NOT EXISTS clips_code ON clips(code, sentence_id);
@@ -278,6 +288,7 @@ def review_overview(con: sqlite3.Connection) -> dict:
                             SUM(CASE WHEN substr(v.at,1,10)=strftime('%Y-%m-%d','now') THEN 1 ELSE 0 END) AS today,
                             COUNT(DISTINCT c.code) AS speakers,
                             (SELECT COUNT(*) FROM clips c2 WHERE c2.human_by=r.name) AS current_verdicts,
+                            (SELECT COUNT(*) FROM second_reviews x WHERE x.reviewer=r.name) AS second_opinions,
                             MAX(v.at) AS last_review
                      FROM reviewers r LEFT JOIN reviews v ON v.reviewer=r.name AND v.verdict<>'cleared'
                      LEFT JOIN clips c ON c.id=v.clip_id
@@ -293,3 +304,105 @@ def review_overview(con: sqlite3.Connection) -> dict:
                    WHERE s.withdrawn_at IS NULL AND c.human_status='rejected' GROUP BY c.human_reason ORDER BY n DESC""")
     return {"totals": totals, "speakers": speakers, "reviewers": reviewers, "reasons": reasons,
             "reason_labels": REJECT_REASONS}
+
+
+# ------------------------------------------------------------------ second-reviewer agreement check
+# A teammate listens to a random take that someone else has already judged, without seeing that verdict, and gives
+# their own. The second verdict goes to `second_reviews` only: the take keeps the first verdict. Comparing the two
+# tells us how reliable one person's judgement is (a number the thesis needs). Goal: a second opinion on 10 % of
+# the judged takes, at least 200 (fewer if fewer takes have been judged).
+SECOND_SHARE, SECOND_MIN = 0.10, 200
+
+
+def _blind_eligible(who: str) -> str:
+    """SQL condition (alias c) for takes `who` may judge blind: judged by someone else, never seen by `who`,
+    no second opinion yet, speaker not withdrawn."""
+    return """c.human_status IS NOT NULL AND c.human_by <> :who
+              AND NOT EXISTS (SELECT 1 FROM reviews v WHERE v.clip_id=c.id AND v.reviewer=:who)
+              AND NOT EXISTS (SELECT 1 FROM second_reviews x WHERE x.clip_id=c.id)
+              AND (SELECT withdrawn_at FROM speakers s WHERE s.code=c.code) IS NULL"""
+
+
+def second_next(con: sqlite3.Connection, who: str, exclude: tuple[int, ...] = ()):
+    """One random take for `who` to judge blind, from the speaker with the fewest second opinions so far (so the
+    sample covers many speakers). None when nothing is left. The first verdict is NOT returned."""
+    r = con.execute(f"""SELECT c.id, c.code, c.sentence_id, t.text, c.take, c.duration_s, c.qc_hyp, c.qc_cer
+                        FROM clips c JOIN sentences t ON t.sentence_id=c.sentence_id
+                        WHERE {_blind_eligible(who)} AND c.id NOT IN ({",".join(str(int(i)) for i in exclude) or "0"})
+                        ORDER BY (SELECT COUNT(*) FROM second_reviews x JOIN clips c2 ON c2.id=x.clip_id
+                                  WHERE c2.code=c.code), random() LIMIT 1""", {"who": who}).fetchone()
+    left = con.execute(f"SELECT COUNT(*) FROM clips c WHERE {_blind_eligible(who)}", {"who": who}).fetchone()[0]
+    return (dict(r) if r else None), left
+
+
+def save_second(con: sqlite3.Connection, clip_id: int, who: str, verdict: str, reason, note) -> None:
+    """Store the blind verdict together with a copy of the first verdict as it is now, so a first verdict changed
+    later (for example after the team discussed a disagreement) does not hide the disagreement."""
+    con.execute("""INSERT INTO second_reviews(clip_id,reviewer,verdict,reason,note,first_verdict,first_by,first_reason)
+                   SELECT ?,?,?,?,?, human_status, human_by, human_reason FROM clips WHERE id=?""",
+                (clip_id, who, verdict, reason if verdict == "rejected" else None, note, clip_id))
+
+
+def _wilson(k: int, n: int, z: float = 1.96):
+    """95 % confidence interval for a share k/n (Wilson score), in percent."""
+    if not n:
+        return None
+    import math
+    p = k / n
+    d = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(100 * max(0.0, mid - half), 1), round(100 * min(1.0, mid + half), 1)]
+
+
+def _kappa(pairs):
+    """Cohen's kappa for (first, second) accept/reject pairs: agreement corrected for the agreement two people
+    would reach by chance. 1 = always agree, 0 = no better than chance. None when it cannot be computed."""
+    n = len(pairs)
+    if not n:
+        return None
+    po = sum(a == b for a, b in pairs) / n
+    a1 = sum(a == "accepted" for a, _ in pairs) / n
+    b1 = sum(b == "accepted" for _, b in pairs) / n
+    pe = a1 * b1 + (1 - a1) * (1 - b1)
+    return None if pe >= 1 else round((po - pe) / (1 - pe), 3)
+
+
+def agreement_pairs(con: sqlite3.Connection) -> list[dict]:
+    """One row per blind second opinion: the first verdict as it was at that moment vs. the second verdict.
+    `first_now` is the take's verdict today (it differs if the team changed it after discussing)."""
+    return [dict(r) for r in con.execute("""
+        SELECT c.id AS clip_id, c.code, c.sentence_id, t.text, x.first_verdict AS first, x.first_by,
+               x.first_reason, c.human_status AS first_now, x.verdict AS second, x.reviewer AS second_by, x.reason AS second_reason,
+               x.note AS second_note, x.at
+        FROM second_reviews x JOIN clips c ON c.id=x.clip_id JOIN sentences t ON t.sentence_id=c.sentence_id
+        JOIN speakers s ON s.code=c.code
+        WHERE s.withdrawn_at IS NULL
+        ORDER BY x.id""")]
+
+
+def agreement(con: sqlite3.Connection) -> dict:
+    """Numbers for the agreement check: share of takes where both people agree (with a 95 % interval), Cohen's
+    kappa, the 2 x 2 table, per pair of reviewers, and the takes they disagree on (for the team to discuss)."""
+    rows = agreement_pairs(con)
+    pairs = [(r["first"], r["second"]) for r in rows]
+    n, agree = len(pairs), sum(a == b for a, b in pairs)
+    confusion = {f"{a}/{b}": sum(p == (a, b) for p in pairs) for a in ("accepted", "rejected") for b in ("accepted", "rejected")}
+    both_rej = [r for r in rows if r["first"] == r["second"] == "rejected"]
+    by_pair = {}
+    for r in rows:
+        k = " + ".join(sorted((r["first_by"], r["second_by"])))
+        by_pair.setdefault(k, []).append((r["first"], r["second"]))
+    judged = con.execute("""SELECT COUNT(*) FROM clips c JOIN speakers s ON s.code=c.code
+                            WHERE s.withdrawn_at IS NULL AND c.human_status IS NOT NULL""").fetchone()[0]
+    import math
+    goal = min(judged, max(SECOND_MIN, math.ceil(SECOND_SHARE * judged)))
+    return {
+        "pairs": n, "agree": agree, "agree_pct": round(100 * agree / n, 1) if n else None, "agree_ci": _wilson(agree, n),
+        "kappa": _kappa(pairs), "confusion": confusion,
+        "reason_same": sum(r["first_reason"] == r["second_reason"] for r in both_rej), "both_rejected": len(both_rej),
+        "speakers": len({r["code"] for r in rows}), "judged_takes": judged, "goal": goal,
+        "by_pair": [{"pair": k, "pairs": len(v), "agree_pct": round(100 * sum(a == b for a, b in v) / len(v), 1),
+                     "kappa": _kappa(v)} for k, v in sorted(by_pair.items())],
+        "disagreements": [r for r in rows if r["first"] != r["second"]][-200:],
+    }
