@@ -162,6 +162,11 @@ R2 → our own Modal containers. The text is stored with the model name tagged `
 skips packed pieces until the run is imported. The Kali-vs-GPU comparison only checks that the GPU runs the model the
 same way; it is **not** an accuracy number (that needs human transcripts).
 
+**First real run (2026-11-06, measured):** 81,022 pieces in 42 packs (9.77 GB, packed and uploaded in 27 min);
+Kali-vs-GPU on 100 pieces: 94 identical, 0.3 % of characters differ; 151.5 h of speech transcribed in 118.7 min on
+4 L4 GPUs at once (Modal gave 4, not 8), about 15× real time per GPU; estimate printed before the run ≈ $9.77. The loop
+keeps finding speakers, so pieces segmented after the packing need a new run (new `--run` name) or Kali's CPU.
+
 ## Backup to R2 (`backup_r2.py`)
 
 The scraped audio must not live on one disk only (rule: "Kali + R2 copy"), and Modal jobs can only read data from R2.
