@@ -63,6 +63,18 @@ including changes, is kept in the `reviews` table. The admin page's own Accept/R
 `clips.csv` gains `human_reason, human_by, human_at` (teammate names, not speakers: drop these columns before any
 public release).
 
+**Second opinion (agreement check, for the thesis).** How reliable is one teammate's verdict? On the review page,
+*Start blind check* plays a random take that **someone else** has already judged, without showing their verdict; the
+teammate judges it as usual. The second verdict goes to the `second_reviews` table only: the take keeps the first
+verdict and still counts (or not) because of it. Each take gets at most one second opinion; a take you judged
+yourself is never offered to you. The speaker with the fewest second opinions comes first, so the sample covers many
+speakers. Goal: 10 % of the judged takes, at least 200. The page shows the share of takes where both agree (with a
+95 % range, Wilson interval), **Cohen's kappa** (agreement corrected for chance: 0 = no better than luck, 1 =
+always agree; above about 0.6 is usually called good), the 2 × 2 table, numbers per pair of reviewers, whether both
+picked the same reason when both rejected, and the list of disagreements for the team to discuss. The first verdict
+is copied into `second_reviews` when the second one is given, so changing a take after the discussion does not hide
+the disagreement. `export_manifest` writes `agreement.csv` (teammate names: drop them before any public release).
+
 **Light / dark switch.** Every page (recording, admin, review) has a ☾ / ☀ button in the header. The first visit
 follows the device's own setting; a click flips it and is remembered on that device (`static/theme.js`, `localStorage`
 key `ksa_theme`). The button has no text, so there is nothing to translate.

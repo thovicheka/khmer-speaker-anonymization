@@ -48,6 +48,19 @@ details{margin:12px 0}
 
 <div id="detail"></div>
 
+<h3>Second opinion (agreement check)</h3>
+<p class="hint">How reliable is one person's verdict? Here you judge takes that a teammate has <b>already</b> judged, without seeing their verdict. Your verdict does not change the take: it is only compared with theirs. Judge exactly as you normally would. We aim for a second opinion on 10 % of the judged takes (at least 200). Kappa corrects the agreement for luck: above 0.6 is usually called good, above 0.8 very good.</p>
+<div class="tiles" id="ag-tiles"></div>
+<div class="toolbar"><button id="s-start">Start blind check</button> <span class="hint" id="s-left"></span></div>
+<div id="s-card"></div>
+<details><summary><b>Agreement details</b></summary>
+<h4>Both verdicts side by side</h4><div class="scroll"><table id="ag-conf"></table></div>
+<h4>By pair of reviewers</h4><div class="scroll"><table id="ag-pairs"></table></div>
+<h4>Takes where the two disagree</h4>
+<p class="hint">Talk these through as a team: they show where the judging rules above are unclear. Changing the take's verdict afterwards is fine (use the speaker's table); the agreement number keeps the verdict as it was, so it stays honest.</p>
+<div class="scroll"><table id="ag-dis"></table></div>
+</details>
+
 <h3>Reviewers</h3>
 <p class="hint">Verdicts given by each teammate (a changed verdict counts again). "Current" = takes whose latest verdict is theirs.</p>
 <div class="scroll"><table id="reviewers"></table></div>
@@ -83,9 +96,10 @@ async function loadOverview(){
   $("tiles").innerHTML=[["takes recorded",t.takes||0],["reviewed by a person",`${t.reviewed||0} (${pct(t.reviewed,t.takes)}%)`],["accepted",t.human_accepted||0],["rejected",t.human_rejected||0],["waiting for review",t.to_review||0],["hours accepted by a person",t.human_accepted_hours||0]]
     .map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
   renderSpeakers();
-  table($("reviewers"),OV.reviewers,["name","verdicts","accepted","rejected","today","speakers","current_verdicts","last_review","active"],
+  table($("reviewers"),OV.reviewers,["name","verdicts","accepted","rejected","today","speakers","current_verdicts","second_opinions","last_review","active"],
     {name:(v)=>v===ME?`<b>${esc(v)}</b> (you)`:esc(v), active:v=>v?"":'<span class="pill bad">disabled</span>'},
-    {speakers:"speakers touched",current_verdicts:"current",last_review:"last review (UTC)"});
+    {speakers:"speakers touched",current_verdicts:"current",second_opinions:"second opinions",last_review:"last review (UTC)"});
+  loadAgreement();
   table($("reasons"),OV.reasons.map(r=>({...r,meaning:REASONS[r.reason]||""})),["reason","meaning","n"],{},{n:"takes"});
 }
 function renderSpeakers(){
@@ -108,7 +122,64 @@ function renderSpeakers(){
 }
 $("filter").onchange=renderSpeakers;
 
+// ---- second opinion (blind): the first verdict is never shown on the card
+let SC=null;   // {clip, skipped:[]}
+async function loadAgreement(){
+  let g; try{ g=await call("GET","/review/agreement"); }catch(e){ return; }
+  const few=g.pairs<50?" (too few to trust yet)":"";
+  $("ag-tiles").innerHTML=[["second opinions",`${g.pairs} / ${g.goal}`],["agree",g.agree_pct==null?"–":g.agree_pct+" %"],
+    ["95 % range",g.agree_ci?g.agree_ci[0]+"–"+g.agree_ci[1]+" %":"–"],["kappa"+few,g.kappa==null?"–":g.kappa],
+    ["speakers covered",g.speakers],["same reason when both reject",g.both_rejected?`${g.reason_same} of ${g.both_rejected}`:"–"]]
+    .map(([k,v])=>`<div class=tile><b>${esc(v)}</b>${esc(k)}</div>`).join("");
+  const c=g.confusion;
+  $("ag-conf").innerHTML=`<tr><th></th><th>second: accepted</th><th>second: rejected</th></tr>
+    <tr><th>first: accepted</th><td>${c["accepted/accepted"]}</td><td>${c["accepted/rejected"]}</td></tr>
+    <tr><th>first: rejected</th><td>${c["rejected/accepted"]}</td><td>${c["rejected/rejected"]}</td></tr>`;
+  table($("ag-pairs"),g.by_pair,["pair","pairs","agree_pct","kappa"],{agree_pct:v=>v+" %",kappa:v=>v==null?"–":v},{pairs:"takes",agree_pct:"agree"});
+  table($("ag-dis"),g.disagreements.slice().reverse(),["clip_id","code","text","first","second","first_now","play"],{
+    text:v=>`<div class="wrap">${esc(v)}</div>`,
+    first:(v,r)=>`<span class="pill ${v==="accepted"?"ok":"bad"}">${esc(v)}${r.first_reason?": "+esc(r.first_reason):""}</span> ${esc(r.first_by)}`,
+    second:(v,r)=>`<span class="pill ${v==="accepted"?"ok":"bad"}">${esc(v)}${r.second_reason?": "+esc(r.second_reason):""}</span> ${esc(r.second_by)}${r.second_note?"<div class=hint>"+esc(r.second_note)+"</div>":""}`,
+    first_now:(v,r)=>v===r.first?"unchanged":`<span class="pill wait">now ${esc(v||"automatic")}</span>`,
+    play:(v,r)=>`<audio controls preload="none" src="${audioURL(r.clip_id)}" style="width:220px;margin:0"></audio>`
+  },{clip_id:"clip",first:"first verdict",second:"second verdict",first_now:"take today"});
+}
+async function secondNext(){
+  try{ const j=await call("GET","/review/second/next?exclude="+SC.skipped.join(",")); SC.clip=j.clip; $("s-left").textContent=j.left+" takes you could still judge blind"; }
+  catch(e){ say(e.message,true); return; }
+  renderSecond();
+}
+function renderSecond(){
+  const el=$("s-card"), c=SC&&SC.clip;
+  if(!SC){ el.innerHTML=""; return; }
+  if(!c){ el.innerHTML=`<div class="box" style="margin-top:12px;text-align:center"><b>No takes left for you to judge blind.</b><p class="hint">Takes appear here once a teammate has judged them (and you have not).</p><button class="ghost" id="s-stop">Close</button></div>`; $("s-stop").onclick=stopSecond; return; }
+  el.innerHTML=`<div class="panel"><div class="hint">blind check · clip ${c.id} · ${esc(c.code)} · take ${c.take} · ${(+c.duration_s).toFixed(1)} s · the first verdict is hidden</div>
+    <div class="card-sentence">${esc(c.text)}</div>
+    <audio id="player" controls autoplay src="${audioURL(c.id)}"></audio>
+    <p class="hint">ASR heard: ${esc(c.qc_hyp||"(not transcribed yet)")}${c.qc_cer!=null?" · CER "+c.qc_cer+" %":""}</p>
+    <input id="s-note" type="text" placeholder="note (optional)" maxlength="500">
+    <div class="big"><button class="accept" id="s-acc">Accept <kbd>A</kbd></button><button class="reject" id="s-rej">Reject <kbd>R</kbd></button>
+      <button id="s-skip">Skip <kbd>S</kbd></button><button class="ghost" id="s-stop">Stop</button></div>
+    <div class="reasons hidden" id="s-reasons">${Object.keys(REASONS).map((k,i)=>`<button data-sreason="${k}" title="${esc(REASONS[k])}"><kbd>${i+1}</kbd> ${esc(k.replace("_"," "))}</button>`).join("")}</div></div>`;
+  $("s-acc").onclick=()=>secondDecide("accepted");
+  $("s-rej").onclick=()=>$("s-reasons").classList.toggle("hidden");
+  $("s-skip").onclick=()=>{ SC.skipped.push(c.id); secondNext(); };
+  $("s-stop").onclick=stopSecond;
+  el.querySelectorAll("[data-sreason]").forEach(b=>b.onclick=()=>secondDecide("rejected",b.dataset.sreason));
+}
+function stopSecond(){ SC=null; renderSecond(); }
+async function secondDecide(v,reason){
+  const c=SC.clip, note=$("s-note").value.trim()||null;
+  if(v==="rejected"&&reason==="other"&&!note){ say("Write a short note for 'other', then pick it again.",true); $("s-note").focus(); return; }
+  try{ const j=await call("POST",`/review/second/${c.id}`,{verdict:v,reason:reason||null,note});
+    say(`second opinion on clip ${c.id} saved (${v}) · ${j.agreement.pairs} of ${j.agreement.goal} so far`);
+    SC.clip=j.next; $("s-left").textContent=j.left+" takes you could still judge blind"; renderSecond(); loadAgreement();
+  }catch(e){ say(e.message,true); }
+}
+$("s-start").onclick=()=>{ CUR=null; $("detail").innerHTML=""; SC={clip:null,skipped:[]}; secondNext(); $("s-card").scrollIntoView({behavior:"smooth"}); };
+
 async function openSpeaker(code){
+  if(SC) stopSecond();
   const clips=await call("GET",`/review/speakers/${code}/clips`);
   CUR={code,clips,i:0,includeFailed:CUR&&CUR.code===code?CUR.includeFailed:false,skipped:new Set()};
   buildQueue(); renderDetail(); $("detail").scrollIntoView({behavior:"smooth"});
@@ -175,6 +246,15 @@ async function send(id,v,reason,note,advance){
   }catch(e){ say(e.message,true); } }
 
 document.addEventListener("keydown",e=>{
+  if(SC&&SC.clip&&$("s-acc")&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    const k=e.key.toLowerCase(), row=$("s-reasons");
+    if(k==="a") secondDecide("accepted");
+    else if(k==="r") row.classList.toggle("hidden");
+    else if(k==="s") $("s-skip").click();
+    else if(k===" "){ e.preventDefault(); const p=$("player"); p.currentTime=0; p.play(); }
+    else if(/^[1-9]$/.test(k)&&!row.classList.contains("hidden")){ const r=Object.keys(REASONS)[+k-1]; if(r) secondDecide("rejected",r); }
+    return;
+  }
   if(!CUR||!$("b-acc")||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey) return;
   const k=e.key.toLowerCase(), row=$("reasons-row");
   if(k==="a") decide("accepted");

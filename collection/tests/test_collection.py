@@ -331,3 +331,63 @@ def test_static_files_must_be_revalidated(client):
         r = client.get(path)
         assert r.status_code == 200, path
         assert r.headers.get("cache-control") == "no-cache", path
+
+
+def test_second_reviewer_agreement(client):
+    """Blind second opinions: hidden first verdict, no effect on the take, honest numbers even after a change."""
+    A = {"X-Admin-Token": "t0k3n"}
+    j = register(client, "female")
+    H = {"X-Session": j["session"]}
+    for _ in range(4):
+        sid = client.get("/api/next", headers=H).json()["sentence"]["sentence_id"]
+        client.post("/api/clips", headers=H, files={"file": ("t.wav", wav_bytes(), "audio/wav")}, data={"sentence_id": sid})
+    R1 = {"X-Reviewer-Token": client.post("/admin/reviewers", headers=A, json={"name": "Dara"}).json()["key"]}
+    R2 = {"X-Reviewer-Token": client.post("/admin/reviewers", headers=A, json={"name": "Sokha"}).json()["key"]}
+    clips = client.get(f"/review/speakers/{j['code']}/clips", headers=R1).json()
+    # nothing judged yet -> nothing to give a second opinion on
+    assert client.get("/review/second/next", headers=R2).json()["clip"] is None
+    assert client.post(f"/review/second/{clips[3]['id']}", headers=R2, json={"verdict": "accepted"}).status_code == 409
+    # Dara judges 3 takes: accept, accept, reject
+    for c, v in zip(clips[:3], ("accepted", "accepted", "rejected")):
+        client.post(f"/review/clips/{c['id']}", headers=R1, json={"verdict": v, "reason": "noise" if v == "rejected" else None})
+    # Dara cannot judge her own takes blind; Sokha gets one without the first verdict
+    assert client.get("/review/second/next", headers=R1).json()["clip"] is None
+    assert client.post(f"/review/second/{clips[0]['id']}", headers=R1, json={"verdict": "accepted"}).status_code == 409
+    nx = client.get("/review/second/next", headers=R2).json()
+    assert nx["left"] == 3 and not {"human_status", "human_by", "human_reason"} & set(nx["clip"])
+    skip = nx["clip"]["id"]
+    assert client.get(f"/review/second/next?exclude={skip}", headers=R2).json()["clip"]["id"] != skip
+    assert client.post(f"/review/second/{clips[2]['id']}", headers=R2, json={"verdict": "rejected"}).status_code == 400
+    # Sokha: agrees on take 0 and 2, disagrees on take 1
+    for c, v in zip(clips[:3], ("accepted", "rejected", "rejected")):
+        assert client.post(f"/review/second/{c['id']}", headers=R2,
+                           json={"verdict": v, "reason": "misread" if v == "rejected" else None}).status_code == 200
+    assert client.get("/review/second/next", headers=R2).json() == {"clip": None, "left": 0}   # one second opinion per take
+    # the second opinion did not change the take: take 1 is still accepted by Dara and still counts
+    after = {c["id"]: c for c in client.get(f"/review/speakers/{j['code']}/clips", headers=R1).json()}
+    assert after[clips[1]["id"]]["human_status"] == "accepted" and after[clips[1]["id"]]["counts"] == 1
+    g = client.get("/review/agreement", headers=R1).json()
+    assert (g["pairs"], g["agree"], g["agree_pct"]) == (3, 2, 66.7)
+    assert g["confusion"] == {"accepted/accepted": 1, "accepted/rejected": 1, "rejected/accepted": 0, "rejected/rejected": 1}
+    assert g["kappa"] == 0.4 and g["both_rejected"] == 1 and g["reason_same"] == 0    # noise vs misread
+    assert g["goal"] == 3 and g["by_pair"][0]["pair"] == "Dara + Sokha"
+    assert [d["clip_id"] for d in g["disagreements"]] == [clips[1]["id"]]
+    # the team discusses and Dara changes take 1 to rejected: the take changes, the measured disagreement stays
+    client.post(f"/review/clips/{clips[1]['id']}", headers=R1, json={"verdict": "rejected", "reason": "misread"})
+    g = client.get("/review/agreement", headers=R1).json()
+    assert g["agree"] == 2 and g["disagreements"][0]["first_now"] == "rejected"
+    # export writes agreement.csv
+    from collection.scripts import export_manifest
+    from collection.app import config
+    import sys as _s
+    _s.argv = ["export_manifest"]
+    export_manifest.main()
+    rows = (config.DATA_DIR / "agreement.csv").read_text(encoding="utf-8").splitlines()
+    assert len(rows) == 4 and rows[0].startswith("clip_id,code,sentence_id,first,first_by")
+
+
+def test_kappa_and_interval():
+    from collection.app import db
+    assert db._kappa([("accepted", "accepted"), ("rejected", "rejected")]) == 1.0
+    assert db._kappa([("accepted", "accepted")] * 5) is None            # everyone accepts everything: undefined
+    assert db._wilson(0, 0) is None and db._wilson(50, 100) == [40.4, 59.6]
