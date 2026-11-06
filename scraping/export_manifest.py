@@ -28,7 +28,7 @@ from scraping.transcribe import cut, url_at  # noqa: E402
 from shared.io import load_audio, save_audio  # noqa: E402
 
 CLIP_COLUMNS = ["clip_id", "speaker_id", "gender", "path", "duration_s", "transcript_asr", "asr_model",
-                "transcript_human", "human_by", "sim", "source_url", "source_url_at", "platform", "video_id", "channel",
+                "transcript_human", "human_by", "human_ok", "sim", "source_url", "source_url_at", "platform", "video_id", "channel",
                 "channel_url", "upload_date", "license", "start_s", "end_s"]
 
 
@@ -55,7 +55,8 @@ def main():
             segs = con.execute("""SELECT s.*, v.wav_path, v.url, v.platform, v.video_id, v.channel, v.channel_url,
                                          v.upload_date, v.license, v.downloaded_at, v.title FROM segments s
                                   JOIN videos v ON v.video_key=s.video_key
-                                  WHERE v.speaker_id=? AND s.status='accepted' ORDER BY v.position, s.video_key, s.idx""",
+                                  WHERE v.speaker_id=? AND s.status='accepted' AND COALESCE(s.human_ok, 1)=1
+                                  ORDER BY v.position, s.video_key, s.idx""",
                                (sid,)).fetchall()
             segs = db.spread(segs, a.cap_hours * 3600)
             cache = {}
@@ -78,7 +79,8 @@ def main():
                              "hours": round(sum(s["dur_s"] for s in segs) / 3600, 3), "n_clips": len(segs),
                              "n_videos": len({s["video_key"] for s in segs}),
                              "n_channels": len({s["channel_url"] or s["channel"] for s in segs}),
-                             "voice_print": spk["method"], "verified_by": spk["verified_by"]})
+                             "voice_print": spk["method"], "verified_by": spk["verified_by"],
+                             **{k: spk[k] for k in ("age_group", "accent", "style", "audio_quality")}})
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     write_csv(config.DATA_DIR / "clips.csv", clips, CLIP_COLUMNS)
     write_csv(config.DATA_DIR / "speakers.csv", speakers, list(speakers[0]) if speakers else ["speaker_id"])

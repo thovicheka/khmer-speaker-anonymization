@@ -270,22 +270,41 @@ def test_evaluate_page_edits(mods, monkeypatch):
     assert s["verified"] == 1 and s["verified_by"] == "V" and s["gender"] == "m"
     assert c.post("/api/eval/speaker/S0001", json={"action": "reset", "by": "V"}).json()["ok"]
     assert c.get("/api/eval/summary").json()["not_checked"] == 1
-    clip = c.get("/api/eval/next_clip").json()
-    assert clip["speaker_id"] == "S0001" and clip["transcript_asr"]
-    assert c.post(f"/api/eval/clip/{clip['clip_id']}", json={"text": "សួស្តី ពិភពលោក", "by": "V"}).json()["ok"]
-    other = c.get(f"/api/eval/next_clip?skip={clip['clip_id']}").json()["clip_id"]
-    assert other != clip["clip_id"]
+    sp = {x["speaker_id"]: x for x in c.get("/api/eval/speakers").json()}["S0001"]
+    assert sp["clips"] == 4 and abs(sp["accepted_h"] - 20 / 3600) < 1e-3                # hours in the speaker list
+    cl = c.get("/api/eval/speaker/S0001/clips").json()["rows"]
+    assert [r[0] for r in cl] == ["c0", "c1", "c2", "c3"] and all(r[3] is None for r in cl)
+    one = c.get("/api/eval/clip/c0").json()
+    assert one["transcript_asr"] and one["human_ok"] is None and "t=" in one["source_url_at"]
+    clip, other = "c0", "c1"
+    assert c.post(f"/api/eval/clip/{clip}", json={"text": "សួស្តី ពិភពលោក", "verdict": "ok", "by": "V"}).json()["message"] \
+        == "transcribed, clip ok"
     c.post(f"/api/eval/clip/{other}", json={"text": "សួស្តី", "by": "D"})
     s = c.get("/api/eval/summary").json()
     assert s["human_transcripts"] == 2 and s["transcribers"] == 2
     assert 0 < s["cer"] < 100 and s["cer_speakers"][0]["n"] == 2
     tx = {r["clip_id"]: r["cer"] for r in c.get("/api/eval/transcripts").json()}
-    assert tx[clip["clip_id"]] == 0.0
+    assert tx[clip] == 0.0
     assert c.post(f"/api/eval/clip/{other}", json={"text": "", "by": "D"}).json()["message"] == "transcript removed"
     with db.connect() as con:
         assert con.execute("SELECT transcript_asr FROM segments WHERE clip_id=?", (other,)).fetchone()[0]  # ASR untouched
+    assert c.post("/api/eval/clip/c2", json={"verdict": "reject", "by": "V"}).status_code == 400       # no reason
+    assert c.post("/api/eval/clip/c2", json={"verdict": "reject", "note": "music", "by": "V"}).json()["ok"]
+    with db.connect() as con:
+        r = dict(con.execute("SELECT * FROM segments WHERE clip_id='c2'").fetchone())
+        assert r["human_ok"] == 0 and r["human_note"] == "music" and r["status"] == "accepted"
+        assert "c2" not in dashboard._used(con, "S0001")                                     # left out of the export
+    t = c.get("/api/eval/speaker/S0001/info").json()["totals"]
+    assert t["ok_n"] == 1 and t["rejected_n"] == 1 and t["clips"] == 4
+    assert c.post("/api/eval/speaker/S0001/info", json={"by": "V", "gender": "f", "age_group": "teen"}).status_code == 400
+    assert c.post("/api/eval/speaker/S0001/info", json={"by": "V", "gender": "f", "age_group": "18-30", "accent": " Battambang ",
+                                                        "style": "vlog", "audio_quality": "clean", "note": "nice"}).json()["ok"]
+    i = c.get("/api/eval/speaker/S0001/info").json()
+    assert (i["gender"], i["age_group"], i["accent"], i["style"], i["note"]) == ("f", "18-30", "Battambang", "vlog", "nice")
+    assert c.post("/api/eval/speaker/S0001/info", json={"by": "V", "gender": "f", "age_group": "18-30", "accent": "Battambang",
+                                                        "style": "vlog", "audio_quality": "clean", "note": "nice"}).json()["message"] == "nothing changed"
     log = c.get("/api/eval/log").json()
-    assert len(log) == 6 and all("[by " in e["message"] for e in log)
+    assert len(log) == 8 and all("[by " in e["message"] for e in log)
     monkeypatch.setenv("SCRAPE_EDIT_PASSWORD", "pw")                                      # later: edits need it
     assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"}).status_code == 403
     assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": "V"},
