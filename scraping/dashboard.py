@@ -56,7 +56,7 @@ input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-to
 
 # One real page per menu entry (each answers one question; common.js draws the same header and menu on all of them).
 PAGES = {"/": "dashboard.html", "/speakers": "speakers.html", "/channels": "channels.html",
-         "/system": "system.html", "/logs": "logs.html"}
+         "/system": "system.html", "/logs": "logs.html", "/history": "history.html"}
 ASSETS = {"common.css": "text/css", "common.js": "text/javascript"}   # shared look + header; they hold no data
 
 
