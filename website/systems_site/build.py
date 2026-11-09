@@ -502,14 +502,14 @@ def not_tested(content, results) -> str:
 
 
 CSS = r"""
-:root{color-scheme:light dark;--bg:#fcfcfb;--panel:#ffffff;--ink:#0b0b0b;--ink2:#52514e;--line:#d6d5cf;--grid:#e8e7e2;
+:root{color-scheme:light;--bg:#fcfcfb;--panel:#ffffff;--ink:#0b0b0b;--ink2:#52514e;--line:#d6d5cf;--grid:#e8e7e2;
 --accent:#1f5fae;--en:#2a78d6;--zh:#eb6834;--km:#1baf7a;--en-f:#e3eefb;--zh-f:#fde9e1;--km-f:#dcf3ea;--none-f:#f0efec;
 --unk-f:#ffffff;--hatch:#b9b7d6;--hatch-bg:#f4f3fb;--ring:#b45309;--prov:#9a3412;--prov-bg:#fff1e6;--flag-bg:#eef6ff;
 --a:#2a78d6;--b:#eb6834;--ref:#52514e}
-@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--panel:#222220;--ink:#f0efec;--ink2:#c3c2b7;--line:#45443f;
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1a19;--panel:#222220;--ink:#f0efec;--ink2:#c3c2b7;--line:#45443f;
 --grid:#2f2e2b;--accent:#8fb8f0;--en:#3987e5;--zh:#d95926;--km:#199e70;--en-f:#1d2b40;--zh-f:#3a2318;--km-f:#15322a;
 --none-f:#2c2b28;--unk-f:#222220;--hatch:#5d5a7a;--hatch-bg:#26253a;--ring:#f59e0b;--prov:#fdba74;--prov-bg:#3a2414;
---flag-bg:#1b2a3d;--a:#3987e5;--b:#d95926;--ref:#c3c2b7}}
+--flag-bg:#1b2a3d;--a:#3987e5;--b:#d95926;--ref:#c3c2b7}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1000px;margin:0 auto;padding:0 16px 48px}
@@ -518,7 +518,15 @@ h1{font-size:1.7rem;line-height:1.25;margin:0 0 .3em}h2{font-size:1.35rem;margin
 h3{font-size:1.15rem;margin:0 0 .2em}h4{font-size:1rem;margin:1.1em 0 .3em}
 a{color:var(--accent)}code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
 p,li{overflow-wrap:break-word}.muted,.fine,.src,.raw{color:var(--ink2)}.fine{font-size:.85rem}
-nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem;margin:.5em 0 0}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line);margin:.8em 0 0;scrollbar-width:thin}
+nav.tabs a{flex:0 0 auto;padding:8px 14px;text-decoration:none;color:var(--ink2);border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;font-size:.95rem;margin-bottom:-1px}
+nav.tabs a:hover{color:var(--ink);background:var(--panel)}
+nav.tabs a[aria-selected=true]{color:var(--accent);background:var(--bg);border-color:var(--line);font-weight:600}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+button.theme{flex:0 0 auto;font:inherit;font-size:.88rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.theme:hover{border-color:var(--accent)}
+html.js .tab-panel{display:none}html.js .tab-panel.active{display:block}
+.tab-panel>section:first-child>h2{margin-top:1em}
 .box-note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 dl.metrics{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}dl.metrics dt{font-weight:600}dl.metrics dd{margin:0}
 @media (max-width:600px){dl.metrics{grid-template-columns:1fr}dl.metrics dd{margin-bottom:6px}}
@@ -583,7 +591,24 @@ SVG_DEFS = ('<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" mark
             '<rect class="hatch-bg" width="7" height="7"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="7"/>'
             '</pattern></defs>')
 
+HEAD_JS = r"""
+(function(){var d=document.documentElement;d.className+=' js';var t='light';
+try{t=localStorage.getItem('ksa-theme')==='dark'?'dark':'light'}catch(e){}d.setAttribute('data-theme',t)})();
+"""
+
 JS = r"""
+(function(){var d=document.documentElement,b=document.getElementById('theme-toggle');
+function label(){var dark=d.getAttribute('data-theme')==='dark';b.textContent=dark?'☀️ Light':'🌙 Dark';b.setAttribute('aria-pressed',dark?'true':'false')}
+if(b){label();b.addEventListener('click',function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';
+d.setAttribute('data-theme',t);try{localStorage.setItem('ksa-theme',t)}catch(e){}label()})}})();
+(function(){var panels=[].slice.call(document.querySelectorAll('.tab-panel')),tabs=[].slice.call(document.querySelectorAll('nav.tabs a'));
+if(!panels.length)return;
+function show(hash){var id=(hash||'').replace(/^#/,''),el=null;try{el=id&&document.getElementById(decodeURIComponent(id))}catch(e){}
+var p=el&&el.closest?el.closest('.tab-panel'):null;if(!p)p=panels[0];var name=p.getAttribute('data-tab');
+panels.forEach(function(x){x.classList.toggle('active',x===p)});
+tabs.forEach(function(a){a.setAttribute('aria-selected',a.getAttribute('data-tab')===name?'true':'false')});
+var top=p.querySelector('section'),deep=el&&el!==top&&el.id!==name;setTimeout(function(){if(deep){el.scrollIntoView()}else{window.scrollTo(0,0)}},0)}
+window.addEventListener('hashchange',function(){show(location.hash)});show(location.hash)})();
 (function(){var t=document.getElementById('summary');if(!t)return;var hs=t.tHead.rows[0].cells;
 function key(r,i){var c=r.cells[i];return c?c.getAttribute('data-sort'):''}
 function sort(i){var b=t.tBodies[0],rows=[].slice.call(b.rows),h=hs[i],dir=h.getAttribute('aria-sort')==='ascending'?-1:1;
@@ -682,19 +707,38 @@ def build(results_dir: Path = DEFAULT_RESULTS, out: Path = DEFAULT_OUT, with_aud
                     f'among systems whose semi-informed EER is at least 30 %. It has semi-informed EER '
                     f'{fmt(metric(flag["res"], "eer_semi"))} % and CER {fmt(metric(flag["res"], "cer"))} % '
                     f'(original {fill("{original.cer}", REFERENCE, results)} %). Source: research/06 §6, research/09 §14.7.</p>')
+    diagrams_html = f"""<h2>Reading the diagrams</h2>
+<p>Every diagram reads left to right: Khmer speech goes in, anonymized speech comes out. Each block is one part of
+the system. Its <strong>colour and the small italic text</strong> say what language that part was trained on. This is
+the main point of the project: parts trained only on English (or Chinese) data do not know Khmer sounds, and that is
+where Khmer content gets lost. Track B systems replace exactly one such part with a Khmer one; that block has a
+dashed orange ring and a ★.</p>
+{render_legend(content.LANGS)}
+<p class="fine">"No training" = a fixed rule or plain signal processing. "[verify]" on a block = the training
+language of that part is not confirmed in our documents yet. Diagrams scroll sideways on small screens.</p>
+"""
+    legend_html = ('<p class="fine">Block colours = the language each part was trained on (details in the Introduction tab).</p>'
+                   + render_legend(content.LANGS))
     body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khmer Anonymization Systems</title>
 <meta name="description" content="Every speaker-anonymization system tested on Khmer: diagrams, plain explanations, results.">
-<style>{CSS}</style></head><body>
+<style>{CSS}</style>
+<script>{HEAD_JS}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">{SVG_DEFS}</svg>
-<header class="hero"><h1>Khmer speaker anonymization: every system we tested</h1>
+<header class="hero"><div class="hero-top"><h1>Khmer speaker anonymization: every system we tested</h1>
+<button class="theme" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">🌙 Dark</button></div>
 <p class="muted">Capstone Group 11 (CADT). {len(rows) - len(ref)} systems with results ({n_a} Track A, {n_b} Track B)
 plus the original audio as reference. For the team and the advisor; not a public page.</p>
-<nav class="toc"><a href="#intro">What this is</a><a href="#overview">Overview</a><a href="#diagrams">Reading the diagrams</a>
-<a href="#reference">Reference</a><a href="#track-a">Track A</a><a href="#track-b">Track B</a><a href="#todo">Not tested yet</a></nav></header>
+<nav class="tabs" role="tablist" aria-label="Page sections"><a role="tab" href="#intro" data-tab="intro">Introduction</a>
+<a role="tab" href="#overview" data-tab="overview">Overview</a><a role="tab" href="#track-a" data-tab="track-a">Track A systems</a>
+<a role="tab" href="#track-b" data-tab="track-b">Track B systems</a><a role="tab" href="#todo" data-tab="todo">Not tested yet</a></nav></header>
 <main>
+<div class="tab-panel" data-tab="intro" role="tabpanel">
 {intro(results)}
+<section id="diagrams">{diagrams_html}</section>
+</div>
+<div class="tab-panel" data-tab="overview" role="tabpanel">
 <section id="overview"><h2>Overview: privacy versus content</h2>
 <p>Each dot is one system. Further <strong>up</strong> = harder for the attacker (more private). Further
 <strong>left</strong> = more Khmer words survive. The ideal system sits in the top-left corner; nothing is there yet.
@@ -705,26 +749,25 @@ Hover or tap a dot for its numbers; on a phone the chart scrolls sideways.</p>
 <figure class="chart">{render_scatter(rows)}</figure>
 {summary_table(rows)}
 </section>
-<section id="diagrams"><h2>Reading the diagrams</h2>
-<p>Every diagram reads left to right: Khmer speech goes in, anonymized speech comes out. Each block is one part of
-the system. Its <strong>colour and the small italic text</strong> say what language that part was trained on. This is
-the main point of the project: parts trained only on English (or Chinese) data do not know Khmer sounds, and that is
-where Khmer content gets lost. Track B systems replace exactly one such part with a Khmer one; that block has a
-dashed orange ring and a ★.</p>
-{render_legend(content.LANGS)}
-<p class="fine">"No training" = a fixed rule or plain signal processing. "[verify]" on a block = the training
-language of that part is not confirmed in our documents yet. Diagrams scroll sideways on small screens.</p>
-</section>
-<section id="reference"><h2>Reference</h2>{secs(ref)}</section>
+<section id="reference"><h2>Reference: the original audio</h2>{secs(ref)}</section>
+</div>
+<div class="tab-panel" data-tab="track-a" role="tabpanel">
 <section id="track-a"><h2>Track A: foreign systems, run as released</h2>
 <p>Official code, official weights, default settings. Only file input/output and resampling were changed (research/05 R.3).</p>
+{legend_html}
 {secs(track_a)}</section>
+</div>
+<div class="tab-panel" data-tab="track-b" role="tabpanel">
 <section id="track-b"><h2>Track B: one part changed for Khmer</h2>
 <p>An existing system plus <strong>one</strong> Khmer-specific change, compared with the Track A system without that
 change (research/06 §1). Some rows are controls or ablations: experiments that only exist to explain another result.</p>
+{legend_html}
 {secs(track_b)}</section>
+</div>
+<div class="tab-panel" data-tab="todo" role="tabpanel">
 {('<section id="other"><h2>Other</h2>' + secs(other) + "</section>") if other else ""}
-{not_tested(content, results)}
+{not_tested(content, results) or "<section id=\"todo\"><h2>Not tested yet</h2><p>Every planned system has results.</p></section>"}
+</div>
 </main>
 <footer><p>Generated by <code>website/systems_site/build.py</code> on {_dt.date.today().isoformat()} from
 repository commit <code>{html.escape(g["head"])}</code>; results last changed in commit
