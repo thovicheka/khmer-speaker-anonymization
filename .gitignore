@@ -10,6 +10,7 @@ results/*/eval_cache/
 results/*/sweep/**/*.wav
 website/mock_results/**/*.wav
 website/build/
+website/systems_site/build/
 demo/outputs/
 
 # environments and tooling
