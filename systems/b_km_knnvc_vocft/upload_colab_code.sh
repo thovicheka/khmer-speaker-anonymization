@@ -11,10 +11,15 @@ cd "$(git rev-parse --show-toplevel)"
 [ -z "$(git status --porcelain -- systems shared)" ] || echo "note: uncommitted changes in systems/ or shared/ are NOT packed"
 
 # R2 keys from .env, read line by line (sourcing .env breaks on other keys' <placeholder> values).
+# .env is gitignored, so a `git worktree` has none: fall back to the main checkout's .env.
+ENV_FILE=".env"
+[ -f "$ENV_FILE" ] || ENV_FILE="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)/.env"
+[ -f "$ENV_FILE" ] || { echo "no .env found (looked here and in the main checkout)" >&2; exit 1; }
+echo "R2 keys from $ENV_FILE"
 while IFS='=' read -r k v; do
   case "$k" in R2_ENDPOINT_URL|R2_ACCESS_KEY_ID|R2_SECRET_ACCESS_KEY|R2_BUCKET)
     v="${v%\"}"; v="${v#\"}"; export "$k=$v";; esac
-done < .env
+done < "$ENV_FILE"
 for k in R2_ENDPOINT_URL R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
   [ -n "${!k:-}" ] || { echo "missing $k in .env" >&2; exit 1; }
 done
