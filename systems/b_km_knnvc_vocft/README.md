@@ -106,3 +106,9 @@ Lock slot: B6 is P2 and not in the lead's lock order. Ask the LEAD for a slot (`
 - 17 speakers, ~5 h: the vocoder may overfit to them. That is acceptable here, because those are the only voices it must render. Validation uses held-out clips of the same speakers, not unseen speakers.
 - DDD is read speech recorded in one setting. Evaluation audio (SLR42 studio, iAny phone) never passes through the vocoder directly, only as kNN-matched DDD frames.
 - Fresh discriminators (if the released full checkpoint is unavailable) make early fine-tuning updates noisier. The step-0 baseline in the selection rule guards against a net loss.
+
+## Evaluation on Colab (2026-11-10, after the Mac's data was lost)
+The Mac that held B6's checkpoint and B1's caches lost its `data/` folder (PROGRESS 2026-11-05). B6's files were recovered from Google Drive and are in R2 (`checkpoints/b_km_knnvc_vocft/`, `datasets/b6_bundle/`). The evaluation now runs in **`colab_b6_eval.ipynb`**:
+1. On Kali: `bash systems/b_km_knnvc_vocft/upload_colab_code.sh` (packs the committed code → R2 `runs/b_km_knnvc_vocft/colab/`).
+2. In Colab (T4 runtime, R2 keys in Colab Secrets): Run all. Part A makes the test outputs on **CPU** (as B1's), Part B scores B6 and re-scores B1 (reproduce check + `shared.eval.compare b_km_knnvc_kmpool b_km_knnvc_vocft`), Part C trains B6's semi-informed attacker (attacker set anonymized on **GPU**, `KSA_KNNVC_DEVICE=cuda`), optional C2 does the same for B1 so ΔEER-semi is paired. Progress is kept on Drive (`MyDrive/khmer_anon/b6_eval/`).
+3. Results come back as `runs/b_km_knnvc_vocft/colab/b6_results.zip` + `runs/b_km_knnvc_vocft/eval_audio/`.

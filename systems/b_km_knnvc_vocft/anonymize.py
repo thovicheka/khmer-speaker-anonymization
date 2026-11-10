@@ -52,7 +52,7 @@ def swap_vocoder(knn, checkpoint) -> None:
     """Replace knn.hifigan (once per checkpoint) by the generator in `checkpoint`; same class and config."""
     key = (id(knn), str(checkpoint))
     if key not in _vocoder:
-        _vocoder[key] = load_generator(checkpoint, type(knn.hifigan), knn.h, device="cpu")
+        _vocoder[key] = load_generator(checkpoint, type(knn.hifigan), knn.h, device=getattr(knn, "device", "cpu"))  # B1's device (CPU unless KSA_KNNVC_DEVICE)
     knn.hifigan = _vocoder[key]
 
 
