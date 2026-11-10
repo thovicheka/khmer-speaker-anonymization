@@ -421,7 +421,8 @@ def metric_cards(row) -> str:
     return '<div class="cards">' + "".join(cards) + "</div>"
 
 
-def system_section(row, content, results, with_audio: bool, out_dir: Path, results_dir: Path, clip: str | None) -> str:
+def system_section(row, content, results, with_audio: bool, out_dir: Path, results_dir: Path, clip: str | None,
+                   prev_row=None, next_row=None) -> str:
     sid, c, res = row["id"], row["c"] or {}, row["res"]
     m = res["metrics"]
     badges = [f'<span class="badge track-{html.escape(row["track"].lower())}">{html.escape(track_text(row))}</span>',
@@ -459,8 +460,34 @@ def system_section(row, content, results, with_audio: bool, out_dir: Path, resul
         src = Path(os.path.relpath(results_dir.resolve() / sid / "audio" / clip, out_dir.resolve())).as_posix()
         parts.append(f'<p class="audio"><span>Demo clip <code>{html.escape(clip)}</code>:</span> '
                      f'<audio controls preload="none" src="{html.escape(src)}"></audio></p>')
+    if prev_row or next_row:
+        def step(r, cls, arrow_first):
+            if not r:
+                return '<span></span>'
+            txt = (f'← <span class="short">{html.escape(r["short"])}</span> {html.escape(r["name"])}' if arrow_first
+                   else f'<span class="short">{html.escape(r["short"])}</span> {html.escape(r["name"])} →')
+            return f'<a class="{cls}" href="#sys-{r["id"]}">{txt}</a>'
+        parts.append(f'<nav class="pager" aria-label="Previous and next system">{step(prev_row, "prev", True)}'
+                     f'{step(next_row, "next", False)}</nav>')
     parts.append('<p class="top"><a href="#overview">↑ back to the overview</a></p></section>')
     return "".join(parts)
+
+
+def system_tabs(rows, group: str, label: str, render) -> str:
+    """One track's systems as tabs: a list of systems (left on wide screens, on top on phones) + one system shown.
+
+    Without JavaScript every section is shown and the list works as jump links."""
+    links = []
+    for r in rows:
+        marks = (' <span class="mk-flag" title="Current flagship">★</span>' if r["id"] == FLAGSHIP else "") + \
+                (' <span class="mk-prov" title="Provisional">P</span>' if r["provisional"] else "")
+        links.append(f'<a class="sys-link" role="tab" href="#sys-{r["id"]}" data-sys="{r["id"]}" title="{html.escape(r["name"])}">'
+                     f'<span class="short">{html.escape(r["short"])}</span><span class="nm">{html.escape(r["name"])}</span>'
+                     f'{marks}</a>')
+    secs = [render(r, rows[i - 1] if i else None, rows[i + 1] if i + 1 < len(rows) else None) for i, r in enumerate(rows)]
+    return (f'<div class="systabs" data-group="{group}"><nav class="sysnav" role="tablist" aria-label="{html.escape(label)}">'
+            f'<p class="sysnav-h">{html.escape(label)} ({len(rows)})</p>{"".join(links)}</nav>'
+            f'<div class="sys-panes">{"".join(secs)}</div></div>')
 
 
 def summary_table(rows) -> str:
@@ -512,8 +539,9 @@ CSS = r"""
 --flag-bg:#1b2a3d;--a:#3987e5;--b:#d95926;--ref:#c3c2b7}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:0 16px 48px}
-header.hero{max-width:1000px;margin:0 auto;padding:28px 16px 8px}
+main{max-width:1200px;margin:0 auto;padding:0 16px 48px}
+header.hero{max-width:1200px;margin:0 auto;padding:28px 16px 8px}
+main p,main li,main dl,header.hero p{max-width:82ch}
 h1{font-size:1.7rem;line-height:1.25;margin:0 0 .3em}h2{font-size:1.35rem;margin:2em 0 .5em;border-bottom:1px solid var(--line);padding-bottom:.2em}
 h3{font-size:1.15rem;margin:0 0 .2em}h4{font-size:1rem;margin:1.1em 0 .3em}
 a{color:var(--accent)}code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
@@ -580,9 +608,30 @@ svg.scatter{display:block;width:100%;height:auto;min-width:600px}
 .halo{fill:none;stroke:var(--accent);stroke-width:2.5}
 .pt-label{font:600 11px system-ui,sans-serif;fill:var(--ink)}.pt-label.flagship{fill:var(--accent);font-size:12px}
 ul.todo{padding-left:1.1em}ul.todo li{margin:.6em 0}.src{font-size:.85rem;display:block}
-footer{max-width:1000px;margin:0 auto;padding:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink2)}
+footer{max-width:1200px;margin:0 auto;padding:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink2)}
 .audio{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.audio audio{max-width:100%}
 .top{font-size:.85rem;margin:.8em 0 0}
+.systabs{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.sysnav{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;display:flex;flex-direction:column;gap:3px;
+padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sysnav-h{margin:2px 6px 6px;font-size:.78rem;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sys-link{display:flex;gap:8px;align-items:baseline;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);
+font-size:.88rem;line-height:1.3;border:1px solid transparent}
+.sys-link .short{flex:0 0 auto}.sys-link .nm{flex:1 1 auto;min-width:0}
+.sys-link:hover{background:var(--bg);border-color:var(--line)}
+.sys-link[aria-selected=true]{background:var(--flag-bg);border-color:var(--accent);font-weight:600}
+.mk-flag{color:var(--accent);flex:0 0 auto}
+.mk-prov{flex:0 0 auto;font-size:.68rem;font-weight:700;color:var(--prov);background:var(--prov-bg);border-radius:4px;padding:0 4px}
+.sys-panes>section.system{margin-top:0}
+html.js .sys-panes>section.system{display:none}html.js .sys-panes>section.system.active{display:block}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.pager a{flex:0 1 48%;text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.86rem;background:var(--bg)}
+.pager a.next{text-align:right;margin-left:auto}.pager a:hover{border-color:var(--accent)}
+@media (max-width:820px){.systabs{grid-template-columns:minmax(0,1fr);gap:12px}
+.sysnav{position:static;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}.sysnav-h{grid-column:1/-1}
+.sys-link{font-size:.8rem;padding:6px 7px;border-color:var(--line)}
+.sys-link .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+@media (max-width:600px){.sysnav{grid-template-columns:minmax(0,1fr)}.pager{flex-direction:column}.pager a{flex-basis:auto}.pager a.next{margin-left:0}}
 """
 
 SVG_DEFS = ('<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
@@ -607,7 +656,14 @@ function show(hash){var id=(hash||'').replace(/^#/,''),el=null;try{el=id&&docume
 var p=el&&el.closest?el.closest('.tab-panel'):null;if(!p)p=panels[0];var name=p.getAttribute('data-tab');
 panels.forEach(function(x){x.classList.toggle('active',x===p)});
 tabs.forEach(function(a){a.setAttribute('aria-selected',a.getAttribute('data-tab')===name?'true':'false')});
-var top=p.querySelector('section'),deep=el&&el!==top&&el.id!==name;setTimeout(function(){if(deep){el.scrollIntoView()}else{window.scrollTo(0,0)}},0)}
+var sys=el&&el.closest?el.closest('section.system'):null,grp=null;
+[].forEach.call(p.querySelectorAll('.systabs'),function(g){var ss=[].slice.call(g.querySelectorAll('.sys-panes>section.system'));if(!ss.length)return;
+var cur=(sys&&g.contains(sys))?sys:(g._cur||ss[0]);if(sys&&g.contains(sys))grp=g;g._cur=cur;
+ss.forEach(function(s){s.classList.toggle('active',s===cur)});
+[].forEach.call(g.querySelectorAll('.sys-link'),function(a){a.setAttribute('aria-selected',a.getAttribute('data-sys')===cur.getAttribute('data-system')?'true':'false')})});
+var top=p.querySelector('section'),deep=el&&el!==top&&el.id!==name;setTimeout(function(){
+if(grp){var narrow=window.matchMedia&&window.matchMedia('(max-width:820px)').matches,t=narrow?sys:grp,y=t.getBoundingClientRect().top;
+if(narrow||y<0||y>window.innerHeight*.5)t.scrollIntoView()}else if(deep){el.scrollIntoView()}else{window.scrollTo(0,0)}},0)}
 window.addEventListener('hashchange',function(){show(location.hash)});show(location.hash)})();
 (function(){var t=document.getElementById('summary');if(!t)return;var hs=t.tHead.rows[0].cells;
 function key(r,i){var c=r.cells[i];return c?c.getAttribute('data-sort'):''}
@@ -699,6 +755,10 @@ def build(results_dir: Path = DEFAULT_RESULTS, out: Path = DEFAULT_OUT, with_aud
     def secs(rs):
         return "".join(system_section(r, content, results, with_audio, out.parent, results_dir, clip) for r in rs)
 
+    def tabbed(rs, group, label):
+        return system_tabs(rs, group, label, lambda r, p, n: system_section(
+            r, content, results, with_audio, out.parent, results_dir, clip, p, n))
+
     flag = next((r for r in rows if r["id"] == FLAGSHIP), None)
     flag_txt = ""
     if flag:
@@ -755,17 +815,17 @@ Hover or tap a dot for its numbers; on a phone the chart scrolls sideways.</p>
 <section id="track-a"><h2>Track A: foreign systems, run as released</h2>
 <p>Official code, official weights, default settings. Only file input/output and resampling were changed (research/05 R.3).</p>
 {legend_html}
-{secs(track_a)}</section>
+{tabbed(track_a, "track-a", "Track A systems")}</section>
 </div>
 <div class="tab-panel" data-tab="track-b" role="tabpanel">
 <section id="track-b"><h2>Track B: one part changed for Khmer</h2>
 <p>An existing system plus <strong>one</strong> Khmer-specific change, compared with the Track A system without that
 change (research/06 §1). Some rows are controls or ablations: experiments that only exist to explain another result.</p>
 {legend_html}
-{secs(track_b)}</section>
+{tabbed(track_b, "track-b", "Track B systems")}</section>
 </div>
 <div class="tab-panel" data-tab="todo" role="tabpanel">
-{('<section id="other"><h2>Other</h2>' + secs(other) + "</section>") if other else ""}
+{('<section id="other"><h2>Other</h2>' + tabbed(other, "other", "Other systems") + "</section>") if other else ""}
 {not_tested(content, results) or "<section id=\"todo\"><h2>Not tested yet</h2><p>Every planned system has results.</p></section>"}
 </div>
 </main>

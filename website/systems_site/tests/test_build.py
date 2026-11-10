@@ -134,6 +134,25 @@ class RealResults(unittest.TestCase):
         self.assertIn("Current flagship", self.secs[build.FLAGSHIP])
         self.assertIn('class="pt t-b att-semi flagship"', self.page)
 
+    def test_each_track_shows_systems_as_tabs_in_page_order(self):
+        for group in ["track-a", "track-b"]:
+            block = self.page.split(f'<div class="systabs" data-group="{group}">', 1)[1]
+            nav, panes = block.split("</nav>", 1)
+            tabs = re.findall(r'class="sys-link" role="tab" href="#sys-([a-z0-9_]+)" data-sys="\1"', nav)
+            secs = [c.split('"', 1)[0] for c in panes.split('<section class="system" id="sys-')[1:]]
+            self.assertTrue(tabs, group)
+            self.assertEqual(tabs, secs[:len(tabs)], f"{group}: one tab per section, same order")
+            for i, sid in enumerate(tabs):  # pager: previous / next = neighbours in the list
+                pager = self.secs[sid].split('<nav class="pager"', 1)[1].split("</nav>", 1)[0]
+                self.assertEqual('class="prev"' in pager, i > 0, sid)
+                self.assertEqual('class="next"' in pager, i + 1 < len(tabs), sid)
+                if i > 0:
+                    self.assertIn(f'class="prev" href="#sys-{tabs[i - 1]}"', pager, sid)
+                if i + 1 < len(tabs):
+                    self.assertIn(f'class="next" href="#sys-{tabs[i + 1]}"', pager, sid)
+        self.assertIn(f'data-sys="{build.FLAGSHIP}"', self.page)
+        self.assertNotIn('class="systabs" data-group="reference"', self.page)
+
     def test_all_placeholders_filled(self):
         text = strip_code(self.page)
         self.assertIsNone(build.PLACEHOLDER.search(text), "an unfilled {placeholder} is left in the page")
