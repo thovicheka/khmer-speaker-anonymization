@@ -494,7 +494,7 @@ def system_tabs(rows, group: str, label: str, render) -> str:
               '<button type="button" class="sb-next" aria-label="Next system">›</button></div>')
     return (f'<div class="systabs" data-group="{group}"><nav class="sysnav" role="tablist" aria-label="{html.escape(label)}">'
             f'<p class="sysnav-h">{html.escape(label)} ({len(rows)})</p>{sysbar}<div class="sys-links">{"".join(links)}</div></nav>'
-            f'<div class="sys-panes">{"".join(secs)}</div></div>')
+            f'<div class="sys-panes" tabindex="-1">{"".join(secs)}</div></div>')
 
 
 def summary_table(rows) -> str:
@@ -659,6 +659,39 @@ grid-template-columns:minmax(0,1fr);padding:6px;background:var(--panel);border:1
 box-shadow:0 8px 24px rgba(0,0,0,.18)}
 html.js .sysnav.open .sys-links{display:grid}
 html.js .sys-link .nm{-webkit-line-clamp:3}}
+/* Track heads: title + fold-out description/colour key */
+.track-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;border-bottom:1px solid var(--line);margin:1.2em 0 .4em}
+.track-head h2{border:none;margin:0;padding:0}
+details.track-info{position:relative}
+details.track-info summary{cursor:pointer;font-size:.88rem;color:var(--accent);list-style:none;padding:4px 0}
+details.track-info summary::-webkit-details-marker{display:none}
+.ti-body{padding:6px 0 10px}.ti-body p{margin:.3em 0}
+/* App mode (JS + a track tab open): the page stands still, only the system details scroll */
+html.app,html.app body{height:100%;overflow:hidden;overflow:clip}
+html.app body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+html.app header.hero{flex:0 0 auto;width:100%;padding:8px 16px 2px}
+html.app header.hero h1{font-size:1.05rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.app header.hero .hero-top{align-items:center}html.app header.hero p.muted{display:none}
+html.app button.theme{padding:3px 10px;font-size:.8rem}
+html.app .tabbar{flex:0 0 auto;position:relative}
+html.app main{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;padding-bottom:10px}
+html.app footer{display:none}
+html.app .tab-panel.active{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+html.app section.track{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+html.app .track-head{flex:0 0 auto;margin:.5em 0 0;position:relative;z-index:25}
+html.app .track-head h2{font-size:1.1rem}
+html.app details.track-info{position:static}
+html.app .ti-body{position:absolute;left:0;right:0;top:100%;max-height:60vh;overflow-y:auto;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+html.app .systabs{flex:1 1 auto;min-height:0;margin-top:10px;grid-template-rows:minmax(0,1fr);align-items:stretch}
+html.app .sysnav,html.app .sys-panes{min-width:0}
+html.app .sysnav{position:static;top:auto;height:100%;max-height:none;overflow-y:auto}
+html.app .sys-panes{min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;outline:none}
+html.app .sys-panes>section.system{margin:0;scroll-margin-top:0}
+html.app .sys-panes>section.system.flag,html.app .sys-panes>section.system#sys-b_km_knnvc_kmpool{border-width:2px}
+@media (max-width:820px){html.app .systabs{display:flex;flex-direction:column;gap:8px}
+html.app .sysnav{flex:0 0 auto;height:auto;position:relative;top:auto;overflow:visible;box-shadow:none}
+html.app .sys-panes{flex:1 1 auto;height:auto}}
 @media (max-width:600px){.sys-links{grid-template-columns:minmax(0,1fr)}.pager{flex-direction:column}.pager a{flex-basis:auto}.pager a.next{margin-left:0}}
 """
 
@@ -684,29 +717,31 @@ if(!panels.length)return;
 function narrow(){return !!(window.matchMedia&&window.matchMedia('(max-width:820px)').matches)}
 function sizes(){R.style.setProperty('--bar',(bar?bar.offsetHeight:0)+'px');
 var n=D.querySelector('.tab-panel.active .sysnav');R.style.setProperty('--sb',(narrow()&&n?n.offsetHeight+8:0)+'px')}
-function closeAll(){[].forEach.call(D.querySelectorAll('.sysnav.open'),function(n){n.classList.remove('open');
+function closeAll(){[].forEach.call(D.querySelectorAll('details.track-info[open]'),function(d){d.open=false});[].forEach.call(D.querySelectorAll('.sysnav.open'),function(n){n.classList.remove('open');
 var b=n.querySelector('.sb-cur');if(b)b.setAttribute('aria-expanded','false')})}
 function list(g){return [].slice.call(g.querySelectorAll('.sys-panes>section.system'))}
 function go(g,d){var ss=list(g),i=ss.indexOf(g._cur)+d;if(g._cur&&i>=0&&i<ss.length)location.hash='sys-'+ss[i].getAttribute('data-system')}
 function show(hash){var id=(hash||'').replace(/^#/,''),el=null;try{el=id&&D.getElementById(decodeURIComponent(id))}catch(e){}
 var p=el&&el.closest?el.closest('.tab-panel'):null;if(!p)p=panels[0];var name=p.getAttribute('data-tab');
-panels.forEach(function(x){x.classList.toggle('active',x===p)});
+panels.forEach(function(x){x.classList.toggle('active',x===p)});var app=!!p.querySelector('.systabs');R.classList.toggle('app',app);
 tabs.forEach(function(a){var y=a.getAttribute('data-tab')===name;a.setAttribute('aria-selected',y?'true':'false');
 if(y&&a.parentNode){var nv=a.parentNode;if(a.offsetLeft<nv.scrollLeft||a.offsetLeft+a.offsetWidth>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=a.offsetLeft-16}});
 var sys=el&&el.closest?el.closest('section.system'):null,grp=null;
 [].forEach.call(p.querySelectorAll('.systabs'),function(g){var ss=list(g);if(!ss.length)return;
-var cur=(sys&&g.contains(sys))?sys:(g._cur||ss[0]);if(sys&&g.contains(sys))grp=g;g._cur=cur;
+var cur=(sys&&g.contains(sys))?sys:(g._cur||ss[0]);if(sys&&g.contains(sys))grp=g;g._moved=g._cur!==cur;g._cur=cur;
 ss.forEach(function(s){s.classList.toggle('active',s===cur)});var sid=cur.getAttribute('data-system'),on=null;
 [].forEach.call(g.querySelectorAll('.sys-link'),function(a){var y=a.getAttribute('data-sys')===sid;a.setAttribute('aria-selected',y?'true':'false');if(y)on=a});
 var lab=g.querySelector('.sb-lab');if(lab&&on)lab.innerHTML=on.querySelector('.short').outerHTML+' '+on.querySelector('.nm').innerHTML;
 var i=ss.indexOf(cur),pv=g.querySelector('.sb-prev'),nx=g.querySelector('.sb-next');if(pv)pv.disabled=i<=0;if(nx)nx.disabled=i>=ss.length-1});
 closeAll();sizes();
 var top=p.querySelector('section'),deep=el&&el!==top&&el.id!==name;setTimeout(function(){
+if(app){window.scrollTo(0,0);[].forEach.call(p.querySelectorAll('.systabs'),function(g){var pn=g.querySelector('.sys-panes');if(pn&&g._moved){pn.scrollTop=0;g._moved=false}if(pn&&g===grp){try{pn.focus({preventScroll:true})}catch(e){}}});return}
 if(grp){var lim=(bar?bar.offsetHeight:0)+(narrow()?grp.querySelector('.sysnav').offsetHeight:0),y=sys.getBoundingClientRect().top;
 if(y<lim||y>window.innerHeight*.6)sys.scrollIntoView()}else if(deep){el.scrollIntoView()}else{window.scrollTo(0,0)}},0)}
 D.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('.sb-prev,.sb-next,.sb-cur'):null;
 if(t){var g=t.closest('.systabs'),n=t.closest('.sysnav');if(t.classList.contains('sb-cur')){var o=!n.classList.contains('open');closeAll();
 if(o){n.classList.add('open');t.setAttribute('aria-expanded','true')}}else{go(g,t.classList.contains('sb-prev')?-1:1)}return}
+if(e.target.closest&&e.target.closest('details.track-info'))return;
 if(!e.target.closest||!e.target.closest('.sysnav')||e.target.closest('.sys-link'))closeAll()});
 D.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();return}
 if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -826,9 +861,11 @@ dashed orange ring and a ★.</p>
 <p class="fine">"No training" = a fixed rule or plain signal processing. "[verify]" on a block = the training
 language of that part is not confirmed in our documents yet. Diagrams scroll sideways on small screens.</p>
 """
-    legend_html = ('<details class="legend-box"><summary>Colour key for the diagrams</summary>'
-                   '<p class="fine">Block colours = the language each part was trained on (details in the Introduction tab).</p>'
-                   + render_legend(content.LANGS) + "</details>")
+    def track_head(title, desc):
+        # Title on one line; description + colour key in a fold-out that opens over the page (does not push it down)
+        return (f'<div class="track-head"><h2>{title}</h2><details class="track-info"><summary>ⓘ About this track · colour key'
+                f'</summary><div class="ti-body"><p>{desc}</p><p class="fine">Block colours = the language each part was '
+                f'trained on (details in the Introduction tab).</p>{render_legend(content.LANGS)}</div></details></div>')
     body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khmer Anonymization Systems</title>
@@ -862,20 +899,18 @@ Hover or tap a dot for its numbers; on a phone the chart scrolls sideways.</p>
 <section id="reference"><h2>Reference: the original audio</h2>{secs(ref)}</section>
 </div>
 <div class="tab-panel" data-tab="track-a" role="tabpanel">
-<section id="track-a"><h2>Track A: foreign systems, run as released</h2>
-<p>Official code, official weights, default settings. Only file input/output and resampling were changed (research/05 R.3).</p>
-{legend_html}
+<section id="track-a" class="track">{track_head("Track A: foreign systems, run as released",
+"Official code, official weights, default settings. Only file input/output and resampling were changed (research/05 R.3).")}
 {tabbed(track_a, "track-a", "Track A systems")}</section>
 </div>
 <div class="tab-panel" data-tab="track-b" role="tabpanel">
-<section id="track-b"><h2>Track B: one part changed for Khmer</h2>
-<p>An existing system plus <strong>one</strong> Khmer-specific change, compared with the Track A system without that
-change (research/06 §1). Some rows are controls or ablations: experiments that only exist to explain another result.</p>
-{legend_html}
+<section id="track-b" class="track">{track_head("Track B: one part changed for Khmer",
+"An existing system plus <strong>one</strong> Khmer-specific change, compared with the Track A system without that "
+"change (research/06 §1). Some rows are controls or ablations: experiments that only exist to explain another result.")}
 {tabbed(track_b, "track-b", "Track B systems")}</section>
 </div>
 <div class="tab-panel" data-tab="todo" role="tabpanel">
-{('<section id="other"><h2>Other</h2>' + tabbed(other, "other", "Other systems") + "</section>") if other else ""}
+{('<section id="other" class="track">' + track_head("Other", "Systems that are neither Track A nor Track B.") + tabbed(other, "other", "Other systems") + "</section>") if other else ""}
 {not_tested(content, results) or "<section id=\"todo\"><h2>Not tested yet</h2><p>Every planned system has results.</p></section>"}
 </div>
 </main>
