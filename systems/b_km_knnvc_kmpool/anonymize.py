@@ -4,6 +4,9 @@ Everything except the target pool is identical to A2 (systems/a_en_knnvc): offic
 (github.com/bshall/knn-vc @ c616845c), WavLM-Large layer 6, prematched HiFi-GAN, topk=4, matching-set VAD
 trigger 7, ~8 min of speech per target speaker, one target per UTTERANCE seeded with sha256(utt_id),
 output written at kNN-VC's own level (only limited to 0.95 peak), CPU.
+Device: CPU unless the environment variable KSA_KNNVC_DEVICE says otherwise (e.g. "cuda" on Colab, added
+2026-11-10 for the attacker-set runs). Every headline eval output so far was made on CPU; GPU outputs differ in
+the last float digits, so keep one device per comparison (shared/eval/models.py says the same for the harness).
 
 The Khmer change: target speakers are Khmer speakers from Digital-Divide-Data/khmer-speech-dataset
 (roles.csv: target_pool_km, never evaluation speakers), so the "new voice" speaks with Khmer phones
@@ -18,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from collections import OrderedDict
 from pathlib import Path
 
@@ -34,6 +38,7 @@ EN_LIBRI = REPO / "data" / "a_agent" / "LibriSpeech"          # AGENT-A's data, 
 EN_CACHE = REPO / "data" / "a_agent" / "knnvc_pool_testclean"  # AGENT-A's matching sets, read-only
 TOPK = 4
 SR = 16000
+DEVICE = os.environ.get("KSA_KNNVC_DEVICE", "cpu")
 
 _model = None
 _ram = OrderedDict()
@@ -43,7 +48,7 @@ def model():
     global _model
     if _model is None:
         _model = torch.hub.load(str(KNNVC_DIR), "knn_vc", source="local", prematched=True,
-                                pretrained=True, device="cpu")
+                                pretrained=True, device=DEVICE)
     return _model
 
 

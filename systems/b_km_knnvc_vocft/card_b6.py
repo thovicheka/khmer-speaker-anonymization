@@ -6,6 +6,7 @@ read-only (adds this card at runtime; card.py itself is not edited) + the Colab 
 
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -40,7 +41,10 @@ def main():
                 "vocoder_data": rep.get("data")},
         entrypoint=f"systems/{SID}/anonymize.py:anonymize",
         run_params={"checkpoint": "data/b_agent/vocft/best_g.pt"})
-    card.write(SID, extra={"vocoder_sha256": hashlib.sha256(ck.read_bytes()).hexdigest(),
+    # KSA_DEVICE_TESTED: where shared.batch ran (colab_b6_eval.ipynb sets it); card.py's default is the old Mac.
+    dev = os.environ.get("KSA_DEVICE_TESTED")
+    card.write(SID, extra={**({"device_tested": dev} if dev else {}),
+                           "vocoder_sha256": hashlib.sha256(ck.read_bytes()).hexdigest(),
                            "vocoder_training_device": rep.get("gpu"), "vocoder_report": "data/b_agent/vocft/finetune_report.json"})
 
 
