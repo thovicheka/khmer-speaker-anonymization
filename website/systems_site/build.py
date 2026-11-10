@@ -437,6 +437,13 @@ def system_section(row, content, results, with_audio: bool, out_dir: Path, resul
     if row["provisional"]:
         parts.append(f'<p class="provnote"><strong>{html.escape(PROV_LINE)}</strong> '
                      f'<span class="raw">({html.escape(row["provisional"])})</span></p>')
+    # Results first: switching systems keeps the numbers in the same place on screen, easy to compare.
+    parts.append('<h4>Results on the Khmer test set</h4>' + metric_cards(row))
+    parts.append(f'<p class="fine">Test split <code>{html.escape(str(m.get("eval_set", DASH)))}</code>, '
+                 f'{html.escape(str(m.get("n_speakers", DASH)))} speakers, scored {html.escape(str(m.get("date", DASH)))} '
+                 f'(<code>results/{sid}/metrics.json</code>; RTF from <code>system.json</code>).'
+                 + (f' Sources: {rich("; ".join(c["sources"]))}.' if c.get("sources") else "") + "</p>")
+    parts.append('<h4>How it is built</h4>')
     if c.get("compare"):
         parts.append(f'<p class="compare"><strong>Compared with:</strong> {rich(c["compare"])}</p>')
     if c.get("diagram"):
@@ -451,11 +458,6 @@ def system_section(row, content, results, with_audio: bool, out_dir: Path, resul
     parts.append(f'<h4>How it works</h4><p>{rich(fill(how, sid, results))}</p>')
     if c.get("khmer"):
         parts.append(f'<h4>What happened on Khmer</h4><p>{rich(fill(c["khmer"], sid, results))}</p>')
-    parts.append('<h4>Results on the Khmer test set</h4>' + metric_cards(row))
-    parts.append(f'<p class="fine">Test split <code>{html.escape(str(m.get("eval_set", DASH)))}</code>, '
-                 f'{html.escape(str(m.get("n_speakers", DASH)))} speakers, scored {html.escape(str(m.get("date", DASH)))} '
-                 f'(<code>results/{sid}/metrics.json</code>; RTF from <code>system.json</code>).'
-                 + (f' Sources: {rich("; ".join(c["sources"]))}.' if c.get("sources") else "") + "</p>")
     if with_audio and clip and clip in res["audio"]:
         src = Path(os.path.relpath(results_dir.resolve() / sid / "audio" / clip, out_dir.resolve())).as_posix()
         parts.append(f'<p class="audio"><span>Demo clip <code>{html.escape(clip)}</code>:</span> '
@@ -485,8 +487,13 @@ def system_tabs(rows, group: str, label: str, render) -> str:
                      f'<span class="short">{html.escape(r["short"])}</span><span class="nm">{html.escape(r["name"])}</span>'
                      f'{marks}</a>')
     secs = [render(r, rows[i - 1] if i else None, rows[i + 1] if i + 1 < len(rows) else None) for i, r in enumerate(rows)]
+    # sysbar = the phone switcher (‹ current ▾ ›), pinned under the top tabs; hidden on wide screens and without JS
+    sysbar = ('<div class="sysbar"><button type="button" class="sb-prev" aria-label="Previous system">‹</button>'
+              '<button type="button" class="sb-cur" aria-expanded="false"><span class="sb-lab"></span>'
+              '<span class="sb-caret" aria-hidden="true">▾</span></button>'
+              '<button type="button" class="sb-next" aria-label="Next system">›</button></div>')
     return (f'<div class="systabs" data-group="{group}"><nav class="sysnav" role="tablist" aria-label="{html.escape(label)}">'
-            f'<p class="sysnav-h">{html.escape(label)} ({len(rows)})</p>{"".join(links)}</nav>'
+            f'<p class="sysnav-h">{html.escape(label)} ({len(rows)})</p>{sysbar}<div class="sys-links">{"".join(links)}</div></nav>'
             f'<div class="sys-panes">{"".join(secs)}</div></div>')
 
 
@@ -612,8 +619,9 @@ footer{max-width:1200px;margin:0 auto;padding:16px;border-top:1px solid var(--li
 .audio{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.audio audio{max-width:100%}
 .top{font-size:.85rem;margin:.8em 0 0}
 .systabs{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
-.sysnav{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto;display:flex;flex-direction:column;gap:3px;
+.sysnav{position:sticky;top:calc(var(--bar,48px) + 8px);max-height:calc(100vh - var(--bar,48px) - 16px);overflow-y:auto;
 padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.sys-links{display:flex;flex-direction:column;gap:3px}
 .sysnav-h{margin:2px 6px 6px;font-size:.78rem;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .sys-link{display:flex;gap:8px;align-items:baseline;padding:7px 9px;border-radius:8px;text-decoration:none;color:var(--ink);
 font-size:.88rem;line-height:1.3;border:1px solid transparent}
@@ -622,16 +630,36 @@ font-size:.88rem;line-height:1.3;border:1px solid transparent}
 .sys-link[aria-selected=true]{background:var(--flag-bg);border-color:var(--accent);font-weight:600}
 .mk-flag{color:var(--accent);flex:0 0 auto}
 .mk-prov{flex:0 0 auto;font-size:.68rem;font-weight:700;color:var(--prov);background:var(--prov-bg);border-radius:4px;padding:0 4px}
-.sys-panes>section.system{margin-top:0}
+.sys-panes>section.system{margin-top:0;scroll-margin-top:calc(var(--bar,48px) + var(--sb,0px) + 10px)}
 html.js .sys-panes>section.system{display:none}html.js .sys-panes>section.system.active{display:block}
+.sysbar{display:none;gap:6px;align-items:stretch}
+.sysbar button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.sysbar button:disabled{opacity:.35;cursor:default}
+.sb-prev,.sb-next{flex:0 0 auto;min-width:44px;font-size:1.25rem!important;line-height:1}
+.sb-cur{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;text-align:left;font-size:.9rem!important}
+.sb-lab{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-caret{flex:0 0 auto;color:var(--ink2)}.sysnav.open .sb-caret{transform:rotate(180deg)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
 .pager a{flex:0 1 48%;text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.86rem;background:var(--bg)}
 .pager a.next{text-align:right;margin-left:auto}.pager a:hover{border-color:var(--accent)}
+.tabbar{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.tabbar nav.tabs{max-width:1200px;margin:0 auto;padding:6px 16px 0;border-bottom:none}
+details.legend-box{margin:.6em 0;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--panel)}
+details.legend-box summary{cursor:pointer;font-size:.9rem;color:var(--ink2)}
+details.legend-box[open] summary{margin-bottom:.4em}
 @media (max-width:820px){.systabs{grid-template-columns:minmax(0,1fr);gap:12px}
-.sysnav{position:static;max-height:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}.sysnav-h{grid-column:1/-1}
+.sysnav{position:static;max-height:none}
+.sys-links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
 .sys-link{font-size:.8rem;padding:6px 7px;border-color:var(--line)}
-.sys-link .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
-@media (max-width:600px){.sysnav{grid-template-columns:minmax(0,1fr)}.pager{flex-direction:column}.pager a{flex-basis:auto}.pager a.next{margin-left:0}}
+.sys-link .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html.js .sysnav{position:sticky;top:var(--bar,48px);z-index:20;padding:6px;overflow:visible;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+html.js .sysnav-h{display:none}html.js .sysbar{display:flex}
+html.js .sys-links{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:60vh;overflow-y:auto;
+grid-template-columns:minmax(0,1fr);padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+box-shadow:0 8px 24px rgba(0,0,0,.18)}
+html.js .sysnav.open .sys-links{display:grid}
+html.js .sys-link .nm{-webkit-line-clamp:3}}
+@media (max-width:600px){.sys-links{grid-template-columns:minmax(0,1fr)}.pager{flex-direction:column}.pager a{flex-basis:auto}.pager a.next{margin-left:0}}
 """
 
 SVG_DEFS = ('<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
@@ -650,20 +678,41 @@ JS = r"""
 function label(){var dark=d.getAttribute('data-theme')==='dark';b.textContent=dark?'☀️ Light':'🌙 Dark';b.setAttribute('aria-pressed',dark?'true':'false')}
 if(b){label();b.addEventListener('click',function(){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';
 d.setAttribute('data-theme',t);try{localStorage.setItem('ksa-theme',t)}catch(e){}label()})}})();
-(function(){var panels=[].slice.call(document.querySelectorAll('.tab-panel')),tabs=[].slice.call(document.querySelectorAll('nav.tabs a'));
+(function(){var D=document,R=D.documentElement,panels=[].slice.call(D.querySelectorAll('.tab-panel')),
+tabs=[].slice.call(D.querySelectorAll('nav.tabs a')),bar=D.querySelector('.tabbar');
 if(!panels.length)return;
-function show(hash){var id=(hash||'').replace(/^#/,''),el=null;try{el=id&&document.getElementById(decodeURIComponent(id))}catch(e){}
+function narrow(){return !!(window.matchMedia&&window.matchMedia('(max-width:820px)').matches)}
+function sizes(){R.style.setProperty('--bar',(bar?bar.offsetHeight:0)+'px');
+var n=D.querySelector('.tab-panel.active .sysnav');R.style.setProperty('--sb',(narrow()&&n?n.offsetHeight+8:0)+'px')}
+function closeAll(){[].forEach.call(D.querySelectorAll('.sysnav.open'),function(n){n.classList.remove('open');
+var b=n.querySelector('.sb-cur');if(b)b.setAttribute('aria-expanded','false')})}
+function list(g){return [].slice.call(g.querySelectorAll('.sys-panes>section.system'))}
+function go(g,d){var ss=list(g),i=ss.indexOf(g._cur)+d;if(g._cur&&i>=0&&i<ss.length)location.hash='sys-'+ss[i].getAttribute('data-system')}
+function show(hash){var id=(hash||'').replace(/^#/,''),el=null;try{el=id&&D.getElementById(decodeURIComponent(id))}catch(e){}
 var p=el&&el.closest?el.closest('.tab-panel'):null;if(!p)p=panels[0];var name=p.getAttribute('data-tab');
 panels.forEach(function(x){x.classList.toggle('active',x===p)});
-tabs.forEach(function(a){a.setAttribute('aria-selected',a.getAttribute('data-tab')===name?'true':'false')});
+tabs.forEach(function(a){var y=a.getAttribute('data-tab')===name;a.setAttribute('aria-selected',y?'true':'false');
+if(y&&a.parentNode){var nv=a.parentNode;if(a.offsetLeft<nv.scrollLeft||a.offsetLeft+a.offsetWidth>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=a.offsetLeft-16}});
 var sys=el&&el.closest?el.closest('section.system'):null,grp=null;
-[].forEach.call(p.querySelectorAll('.systabs'),function(g){var ss=[].slice.call(g.querySelectorAll('.sys-panes>section.system'));if(!ss.length)return;
+[].forEach.call(p.querySelectorAll('.systabs'),function(g){var ss=list(g);if(!ss.length)return;
 var cur=(sys&&g.contains(sys))?sys:(g._cur||ss[0]);if(sys&&g.contains(sys))grp=g;g._cur=cur;
-ss.forEach(function(s){s.classList.toggle('active',s===cur)});
-[].forEach.call(g.querySelectorAll('.sys-link'),function(a){a.setAttribute('aria-selected',a.getAttribute('data-sys')===cur.getAttribute('data-system')?'true':'false')})});
+ss.forEach(function(s){s.classList.toggle('active',s===cur)});var sid=cur.getAttribute('data-system'),on=null;
+[].forEach.call(g.querySelectorAll('.sys-link'),function(a){var y=a.getAttribute('data-sys')===sid;a.setAttribute('aria-selected',y?'true':'false');if(y)on=a});
+var lab=g.querySelector('.sb-lab');if(lab&&on)lab.innerHTML=on.querySelector('.short').outerHTML+' '+on.querySelector('.nm').innerHTML;
+var i=ss.indexOf(cur),pv=g.querySelector('.sb-prev'),nx=g.querySelector('.sb-next');if(pv)pv.disabled=i<=0;if(nx)nx.disabled=i>=ss.length-1});
+closeAll();sizes();
 var top=p.querySelector('section'),deep=el&&el!==top&&el.id!==name;setTimeout(function(){
-if(grp){var narrow=window.matchMedia&&window.matchMedia('(max-width:820px)').matches,t=narrow?sys:grp,y=t.getBoundingClientRect().top;
-if(narrow||y<0||y>window.innerHeight*.5)t.scrollIntoView()}else if(deep){el.scrollIntoView()}else{window.scrollTo(0,0)}},0)}
+if(grp){var lim=(bar?bar.offsetHeight:0)+(narrow()?grp.querySelector('.sysnav').offsetHeight:0),y=sys.getBoundingClientRect().top;
+if(y<lim||y>window.innerHeight*.6)sys.scrollIntoView()}else if(deep){el.scrollIntoView()}else{window.scrollTo(0,0)}},0)}
+D.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('.sb-prev,.sb-next,.sb-cur'):null;
+if(t){var g=t.closest('.systabs'),n=t.closest('.sysnav');if(t.classList.contains('sb-cur')){var o=!n.classList.contains('open');closeAll();
+if(o){n.classList.add('open');t.setAttribute('aria-expanded','true')}}else{go(g,t.classList.contains('sb-prev')?-1:1)}return}
+if(!e.target.closest||!e.target.closest('.sysnav')||e.target.closest('.sys-link'))closeAll()});
+D.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();return}
+if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.closest&&t.closest('.diag-wrap,.chart-scroll,.tbl-wrap')))return;
+var g=D.querySelector('.tab-panel.active .systabs');if(!g)return;e.preventDefault();go(g,e.key==='ArrowLeft'?-1:1)});
+window.addEventListener('resize',sizes);
 window.addEventListener('hashchange',function(){show(location.hash)});show(location.hash)})();
 (function(){var t=document.getElementById('summary');if(!t)return;var hs=t.tHead.rows[0].cells;
 function key(r,i){var c=r.cells[i];return c?c.getAttribute('data-sort'):''}
@@ -777,8 +826,9 @@ dashed orange ring and a ★.</p>
 <p class="fine">"No training" = a fixed rule or plain signal processing. "[verify]" on a block = the training
 language of that part is not confirmed in our documents yet. Diagrams scroll sideways on small screens.</p>
 """
-    legend_html = ('<p class="fine">Block colours = the language each part was trained on (details in the Introduction tab).</p>'
-                   + render_legend(content.LANGS))
+    legend_html = ('<details class="legend-box"><summary>Colour key for the diagrams</summary>'
+                   '<p class="fine">Block colours = the language each part was trained on (details in the Introduction tab).</p>'
+                   + render_legend(content.LANGS) + "</details>")
     body = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Khmer Anonymization Systems</title>
@@ -789,10 +839,10 @@ language of that part is not confirmed in our documents yet. Diagrams scroll sid
 <header class="hero"><div class="hero-top"><h1>Khmer speaker anonymization: every system we tested</h1>
 <button class="theme" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">🌙 Dark</button></div>
 <p class="muted">Capstone Group 11 (CADT). {len(rows) - len(ref)} systems with results ({n_a} Track A, {n_b} Track B)
-plus the original audio as reference. For the team and the advisor; not a public page.</p>
-<nav class="tabs" role="tablist" aria-label="Page sections"><a role="tab" href="#intro" data-tab="intro">Introduction</a>
+plus the original audio as reference. For the team and the advisor; not a public page.</p></header>
+<div class="tabbar"><nav class="tabs" role="tablist" aria-label="Page sections"><a role="tab" href="#intro" data-tab="intro">Introduction</a>
 <a role="tab" href="#overview" data-tab="overview">Overview</a><a role="tab" href="#track-a" data-tab="track-a">Track A systems</a>
-<a role="tab" href="#track-b" data-tab="track-b">Track B systems</a><a role="tab" href="#todo" data-tab="todo">Not tested yet</a></nav></header>
+<a role="tab" href="#track-b" data-tab="track-b">Track B systems</a><a role="tab" href="#todo" data-tab="todo">Not tested yet</a></nav></div>
 <main>
 <div class="tab-panel" data-tab="intro" role="tabpanel">
 {intro(results)}
