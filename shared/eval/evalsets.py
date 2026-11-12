@@ -18,6 +18,8 @@ cache entries), which counts as gender-dependent through its base id.
 from __future__ import annotations
 
 import csv
+import datetime as dt
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -58,6 +60,16 @@ def metrics_path(sysdir: Path, eval_set: str) -> Path:
 
 
 def freeze_time(eval_set: str) -> float:
+    """When the set was frozen. From MANIFEST.json's `date` (written by build_v2.py --freeze on the Mac, Asia/Phnom_Penh
+    time, UTC+7) when it exists: git does not keep file times, so the mtime of utts.csv is only the checkout time in a
+    fresh clone or worktree (2026-11-12: a new Mac worktree made the 2026-10-19 v2 re-run look older than the freeze).
+    Falls back to the mtime of utts.csv (test fixtures, sets without a manifest)."""
+    man = set_dir(eval_set) / "MANIFEST.json"
+    if man.exists():
+        date = json.loads(man.read_text()).get("date")
+        if date:
+            t = dt.datetime.fromisoformat(date)
+            return (t if t.tzinfo else t.replace(tzinfo=dt.timezone(dt.timedelta(hours=7)))).timestamp()
     return (set_dir(eval_set) / "utts.csv").stat().st_mtime
 
 

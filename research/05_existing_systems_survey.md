@@ -7,7 +7,7 @@
 
 ## R. RQ1 results chapter (thesis draft, 2026-10-08)
 
-*Status: thesis-ready draft for the systems evaluated so far. Rows marked **[pending]** are filled in when lock slots ⑦–⑩ finish (A11, A7, A10, A8) and when the user's Colab run returns A12. Sections 0–7 below are the working notes and the evidence behind every number here (system cards, run logs, paired tests). All numbers are on the **eval_v2** headline protocol unless marked v1.*
+*Status: thesis-ready draft for the systems evaluated so far. Rows marked **[pending]** are filled in when lock slots ⑦–⑩ finish (A11, A7, A10, A8) A12 was evaluated on 2026-11-12 (§4.7). Sections 0–7 below are the working notes and the evidence behind every number here (system cards, run logs, paired tests). All numbers are on the **eval_v2** headline protocol unless marked v1.*
 
 ### R.1 Research question and expectations
 
@@ -67,7 +67,7 @@ Track A rule: official code, official weights, documented default settings; we c
 | A7 | OpenVoice v2 (MyShell) | zero-shot VC (tone colour) | source spectrogram (language-agnostic claim) | random LibriSpeech speaker | **[pending]** slot ⑧ |
 | A10 | VPC B5 ASR-BN + VQ (EN/FR) | disentangle | English ASR bottleneck, 48 VQ codes | one-hot training voice per utterance | **[pending]** slot ⑨ |
 | A8 | CosyVoice-300M VC (ZH) | zero-shot VC (flow) | supervised speech tokens (zh/en/ja/yue/ko) | random LibriSpeech speaker | **[pending]** slot ⑩ |
-| A12 | StreamVoiceAnon (SG) | NAC LM | codec tokens (multilingual Emilia) | 4 random VCTK references | **[pending]** user's Colab run (H8) |
+| A12 | StreamVoiceAnon (SG) | NAC LM | codec tokens (multilingual Emilia) | 4 random VCTK references | ✅ evaluated 2026-11-12 (Modal L4 + Kali, §4.7) |
 | A6 v1 | Seed-VC v1 (ZH author) | zero-shot VC (diffusion) | Whisper-small (multilingual) | random LibriSpeech speaker | slot ⑫, P2, first to cut |
 | A5 | multilingual SSL-SAS | disentangle | mHuBERT-147 (incl. Khmer) | pseudo-speaker | ❌ not runnable as released (training code only, §2.5) |
 | A9 | Vietnamese / Thai systems | — | — | — | ❌ none released (§3) |
@@ -98,7 +98,7 @@ Track A rule: official code, official weights, documented default settings; we c
 | A7 OpenVoice v2 | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | 0.27–0.51 CPU (smoke) |
 | A10 VPC B5 | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | 0.23 CPU (smoke) |
 | A8 CosyVoice-300M VC | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | 6.9 CPU (smoke) |
-| A12 StreamVoiceAnon | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | [pending] | CUDA only |
+| A12 StreamVoiceAnon | 45.6 [41.9, 50.3] | 46.0 [43.3, 48.1] | 43.3 [40.0, 46.3] | 45.2 | +44.8 / +22.1 | **2.61** | 0.46 | 1.75 CUDA (L4) |
 
 Source: `shared/eval/reports/leaderboard.md` (generated from `results/<id>/metrics.json`; eval_v1 values in `metrics_eval_v1.json` and the appendix table in §4.0). ΔCER per corpus is against the original CER on the same corpus (iAny 6.9, SLR42 9.1).
 
@@ -513,6 +513,9 @@ eval_v1 appendix: 50.3 / 45.2, same CER (`metrics_eval_v1.json`). Seed-VC v2anon
 ### 4.7 a_zh_streamvoiceanon (A12)
 - Code: `systems/a_zh_streamvoiceanon/` + `colab_streamvoiceanon.ipynb` (2026-10-03). Released code @ `2017051` and weights @ `3684dff`; paper settings α = 0.9, delay 2, 4 random references cropped to 3 s ([arXiv 2601.13948](https://arxiv.org/abs/2601.13948) §3.3).
 - References: the paper's VCTK-only strategy *vctk-4rnd* (its headline *cross-ds-4rnd* needs VoxCeleb1 and ESD, which require registration). The paper's Table 1 has no numbers for vctk-4rnd, so our result is not directly comparable to its WER 4.71 / EER lazy 47.72 / semi 18.98. Fixed pool: 700 evenly spaced rows of the speaker-sorted VCTK dataset, fetched one by one; those ≥ 3 s after silence trimming are kept: **359 references from 107 of VCTK's 110 speakers (61 F)** (`build_refs.py`).
+- **Results (2026-11-12, eval_v2 test):** EER ignorant 45.58 [41.86, 50.26], lazy 45.97 [43.26, 48.14], **semi-informed 43.29 [40.00, 46.28]**; **CER 45.15** (iAny 51.67, SLR42 31.22; original 7.58); UTMOS 2.61 (original 2.40, the highest of all systems); ρF0 0.456. eval_v1: semi-informed 43.49. RTF 1.75 on an NVIDIA L4.
+- **Reading.** A12 is as private as the best kNN-VC systems, even against the attacker trained on its own output (43.3 % vs. the paper's 18.98 % on LibriSpeech with cross-ds-4rnd references: a different language, reference set and attacker, so not comparable [hypothesis: the English-trained attacker transfers worse to Khmer, §R.7]), and it sounds the most natural. But it loses Khmer content: CER rises 6× (ΔCER +44.8 on iAny, +22.1 on SLR42). Its content tokenizer is distilled from an ASR model and its LM was trained on Emilia (mostly zh + en [verify]), so Khmer phones are likely mapped onto foreign units [hypothesis]. Under the flagship rule it is eligible (semi ≥ 30) but its CER is far above B6's 23.51.
+- **How it was run:** the released inference needs CUDA, Colab's free GPU was refused (2026-11-11), so `modal_a12.py` ran it on 2 Modal L4 GPUs (eval sets + the attacker set in parallel; smoke test RTF 1.78 → estimate $6.44, ≈ 4 h of GPU; approved by the LEAD), then `kali_a12_score.sh` scored it on Kali's CPU. The VCTK reference pool was rebuilt with `build_refs.py` (lost with the Mac's data/; same 359 refs from 107 speakers, 61 F, as on 2026-10-03). Image packages beyond the Mac requirements: `transformers==4.46.3` (release pin), `huggingface_hub<1.0`, `tqdm`, `packaging` (Colab preinstalls them).
 - CUDA only (hard-coded cuda autocast, bf16 KV caches), so it runs on Colab/Kaggle: `python3 systems/a_common/pack_colab.py a_zh_streamvoiceanon` → upload → notebook → results zip → local `shared.eval`. Bundle packed and checked (132 MB, `data/a_agent/colab/a_zh_streamvoiceanon_bundle.zip`; unzipped in isolation it reaches the CUDA check, all paths resolve). Waiting for the user to run the notebook.
 
 ### 4.8 A5 multilingual SSL-SAS: not runnable as released

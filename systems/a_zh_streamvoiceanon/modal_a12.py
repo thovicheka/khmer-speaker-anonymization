@@ -194,21 +194,19 @@ def _read(path: str) -> bytes:
 
 
 def fetch_outputs():
-    """Volume → the repo's results/<id>/ and data/attacker/anon/<id>/ (skips files already here)."""
+    """Volume → the repo's results/<id>/ and data/attacker/anon/<id>/ with `modal volume get` (parallel; reading the
+    files one by one through the Python API took ~3 s per file on 2026-11-12, `volume get` ~60 s for all 1,405).
+    Files already here are kept (cp -n)."""
+    import shutil
+    import tempfile
+    modal_cli = shutil.which("modal") or str(Path(os.sys.executable).with_name("modal"))
     pairs = [(f"out/results/{SID}", REPO / "results" / SID), (f"attacker/anon/{SID}", REPO / "data/attacker/anon" / SID)]
     for remote, local in pairs:
-        n = 0
-        for e in vol.iterdir(remote, recursive=True):
-            if e.type != modal.volume.FileEntryType.FILE:
-                continue
-            rel = Path(e.path).relative_to(remote)
-            dst = local / rel
-            if dst.exists() and dst.suffix == ".wav":
-                continue
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(_read(e.path))
-            n += 1
-        print(f"{remote} → {local}: {n} files written")
+        with tempfile.TemporaryDirectory(dir=REPO / "data") as tmp:
+            subprocess.run([modal_cli, "volume", "get", VOL_NAME, remote, tmp], check=True)
+            local.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["cp", "-rn", f"{tmp}/{SID}/.", str(local)], check=True)
+        print(f"{remote} → {local}: {sum(1 for _ in local.rglob('*.wav'))} wav files here")
 
 
 def estimate() -> dict:
