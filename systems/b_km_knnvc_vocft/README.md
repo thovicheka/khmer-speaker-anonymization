@@ -2,7 +2,8 @@
 
 Track B. Owner: AGENT-B. **Baseline: B1 `b_km_knnvc_kmpool`.** Everything is identical except the vocoder: the same 17 Khmer DDD pool voices, k = 4, WavLM-Large layer 6, the same random target per utterance (seeded with `sha256(utt_id)`), and the same output level. So `shared.eval.compare b_km_knnvc_kmpool b_km_knnvc_vocft` isolates the vocoder.
 
-Status 2026-10-03: code, notebook and tests done in a cloud session (synthetic data only). **Training needs a CUDA GPU (Colab/Kaggle, run by the user). No B6 number exists yet.**
+Status 2026-11-12: **trained** (Colab T4, 2026-10-08, best step 5,000 of 8,000) and **evaluated** (Kali CPU, `kali_b6_eval.sh`): EER ignorant 44.65, lazy 48.05, semi 43.67, CER 23.51, UTMOS 2.27, ρF0 0.569. Paired vs. B1 (C6): no evidence of a difference. Details: `research/06` §4.6.
+(Status 2026-10-03: code, notebook and tests done in a cloud session, synthetic data only.)
 
 ## Why it might help
 kNN-VC's prematched HiFi-GAN was trained only on English (LibriSpeech train-clean-100 prematched features, 2.5 M updates; [README](https://github.com/bshall/knn-vc/blob/c616845c4e309e24d5927f15adbdf277a3d65358/README.md)). In B1, every Khmer frame is rebuilt from Khmer target frames and then vocoded by this English-trained vocoder, and CER is still 24.4 % (original 7.6 %). [hypothesis] Part of the remaining content loss is the vocoder rendering Khmer-specific sounds (`research/03` P2) badly, because it never saw them. Fine-tuning it on Khmer prematched features of the very voices it must render could cut CER. The effect on privacy could go either way: a more faithful target voice could raise or lower EER, so it is measured.

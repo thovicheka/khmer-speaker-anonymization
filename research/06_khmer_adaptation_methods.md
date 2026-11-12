@@ -14,7 +14,7 @@
 | B3 | Private kNN-VC with **Khmer** phone + duration predictors from kfa alignments | P3 prosody/rhythm leakage, P2 English phone set | A4 `a_en_private_knnvc` | ✅ C3 **better**: CER 113.6 → 49.1 at equal privacy (all three attackers)†; ablation: predictors −50.6, targets −13.9 CER |
 | B4 | SSL-SAS with a Khmer pseudo-speaker pool (the mHuBERT-147 content half was cut) | P2, P7 | A3 `a_en_sslsas` | ✅ negative: no CER evidence, **not** privacy non-inferior (lazy 12.8 → 7.4†, semi-informed 9.8 → 6.3†); pseudo-voices averaged from only 2–3 Khmer voices are re-linked; language cannot be separated from pool size here |
 | B5 | McAdams α range chosen on Khmer dev speakers | P2 | A1 `a_en_mcadams` | ✅ negative: the pre-registered rule returned A1's own range (no grid point kept A1's dev privacy); B5 = A1, all Δ = 0 |
-| B6 | kNN-VC vocoder fine-tuned on Khmer prematched features | P2 | B1 | [pending] (user's Colab GPU run, TASKS H8) |
+| B6 | kNN-VC vocoder fine-tuned on Khmer prematched features | P2 | B1 | evaluated 2026-11-12: no evidence of a change vs. B1 (C6, §4.6) |
 | B7 | (evaluation) semi-informed attacker | RQ2 | – | moved to AGENT-E (E1, `research/08`); results used here |
 
 ## 2. How the systems are evaluated (summary of `research/08`)
@@ -327,7 +327,20 @@ The single test run is therefore A1's system: all 832 eval outputs are byte-iden
 - **Checkpoint choice:** the lowest validation mel-L1 (upstream's validation metric) among step 0 (the released vocoder) and every 1,000 steps. If step 0 is best, B6 is not run, and the finding is "no gain".
 - **Report:** test split once with the full harness, plus the paired compare vs. B1 (primary ΔCER; also ΔEER ignorant/lazy, UTMOS, ρF0).
 
-**Results:** pending (user's GPU run, then the Mac). No B6 number exists. Pipeline check, 2026-10-08: the shipped bundle runs end to end on the Mac CPU with the real released weights: prematch → 3 fine-tune updates → `best_g.pt` → `anonymize.py` on an eval clip (`systems/b_km_knnvc_vocft/README.md`, review notes). No result was taken from it.
+**Training (Colab T4, 2026-10-08; `checkpoints/b_km_knnvc_vocft/ck/finetune_report.json` on R2):** 1,792 train / 95 validation clips (4.77 h + 0.26 h) of the 17 pool voices. Stopped after **8,000 of the 20,000 planned updates** (allowed by the protocol; recorded as `steps_done`). Validation mel-L1 0.591 at step 0 (released vocoder) → **0.509 at step 5,000 (best, used)** → 0.513 at step 8,000. Step 0 is not best, so by the rule above B6 was evaluated.
+
+**Results (eval_v2, test split, 43 speakers; run 2026-11-12 on a Kali Linux CPU, i5-13420H, `systems/b_km_knnvc_vocft/kali_b6_eval.sh`; RTF 0.58).** Outputs made on CPU like B1's; same target voice per clip as B1 (seeded by the clip id), so the paired compare isolates the vocoder.
+
+| System | EER ignorant | EER lazy | EER semi | CER | UTMOS (orig 2.40) | ρF0 |
+|---|---|---|---|---|---|---|
+| B1 `b_km_knnvc_kmpool` | 43.98 [git] | 46.74 | 43.49 (Mac, 2026-10) | 24.42 | 2.39 | 0.614 |
+| B6 `b_km_knnvc_vocft` | 44.65 [41.63, 48.61] | 48.05 [44.88, 50.79] | 43.67 [41.29, 46.21] | 23.51 | 2.27 | 0.569 |
+
+**Paired compare B1 → B6 (C6, Δ = B6 − B1, 2,000 speaker resamples):** ΔCER −0.91 [−3.84, +1.85] (p = 0.54), ΔEER ignorant +0.69 [−0.84, +2.29], ΔEER lazy +1.31 [−0.65, +3.02]. **Verdict: no evidence** (`research/08` §5.2). ΔEER semi is not paired: B1's semi-informed embeddings were lost with the Mac (2026-11-05), so the two `eer_semi` values (43.49 vs 43.67) come from separate attacker runs; they differ by 0.2 points, well inside B6's CI.
+
+**Reproducibility check.** On the same machine, B1's Mac outputs (R2 `runs/b_km_knnvc_kmpool/eval_audio`) were re-scored: EER ignorant 43.98 → 43.96, lazy, CER, ρF0 and UTMOS identical. A first Colab CPU run of Parts A–B (2026-11-11, lost before upload) gave the same B6 numbers to two decimals.
+
+**Reading.** Fine-tuning the vocoder on 4.8 h of the pool voices lowered its own validation loss by 14 % but did not measurably change content, privacy or quality on the test speakers. Every Δ points slightly in B6's favour except pitch (ρF0 −0.05) and UTMOS (−0.12), which point the other way. The part of B1's CER loss that P2 attributed to the English-trained vocoder is therefore small or not reachable with this much data [hypothesis]. B1 stays the flagship (simpler, nothing to train).
 
 ## 5. Semi-informed attacker (E1, RQ2)
 **Why.** The ignorant and lazy-informed attackers use a speaker encoder that never heard anonymized speech. VPC 2024 evaluates privacy with a **semi-informed** attacker that knows the system and retrains its encoder on anonymized speech of other speakers (LibriSpeech-360, [eval plan](https://arxiv.org/pdf/2404.02677)). Systems that look private against the pretrained attacker can lose much of that against this one, and B1's same-gender finding (§B1, finding 2) can only be judged against it.
@@ -361,7 +374,7 @@ The single test run is therefore A1's system: all 832 eval outputs are byte-iden
 | ↳ Khmer vs. English small pool (sizes not matched)† | `b_en_sslsas` → B4 (S4) | −1.46 [−5.11, +2.34] | **+2.71 [+0.87, +4.37]** | **+2.33 [+0.70, +3.59]** | descriptive |
 | ↳ multilingual vocoder† | B4 → multilingual (S5) | +0.15 [−1.97, +2.98] | −0.23 [−1.84, +1.33] | −0.67 [−1.54, +0.41] | descriptive |
 | Khmer-tuned McAdams range | A1 → B5 (C5) | 0.00 | 0.00 | – | no change: the rule selected A1's range (B5 = A1) |
-| Khmer fine-tuned vocoder | B1 → B6 (C6) | [pending] | [pending] | [pending] | [pending] |
+| Khmer fine-tuned vocoder | B1 → B6 (C6) | −0.91 [−3.84, +1.85] | +1.31 [−0.65, +3.02] | not paired (43.49 → 43.67, separate runs) | no evidence |
 | (privacy ceiling) ASR→TTS cascade | B1 → B2 (C7) | +6.83 [+0.17, +12.22] | +3.25 [−1.16, +7.24] | n/a | no evidence (privacy primary, lazy) |
 
 **Answer to RQ3 so far.**
@@ -371,7 +384,8 @@ The single test run is therefore A1's system: all 832 eval outputs are byte-iden
 4. **No evidence that same-gender target selection helps privacy on this data:** three of six eval_v1 Δs point the other way with CIs excluding 0, and none points towards a gain. The clean answer awaits the `_v2` re-runs.
 5. **Tuning McAdams's α range on Khmer dev speakers finds no better range on the pre-registered grid (B5):** privacy depends on both the centre and the width of the range, and the ranges that save CER (higher or narrower) fall below A1's dev privacy.
 6. **The cascade (B2) is no privacy ceiling in practice on Khmer**: near chance against the pretrained attackers, like B1, but 6.8 CER points worse, and its loss comes from the Khmer TTS.
-7. **Open before the final version:** B6 (user's Colab run, H8) and the `_v2` re-runs of all † systems (slot ⑪). Every Track B system that can be attacked now has its semi-informed EER (E1 complete, 2026-10-08 17:36). The experiment freeze is 2026-10-22.
+7. **Fine-tuning kNN-VC's vocoder on the Khmer pool voices (B6) changes nothing measurable** (C6: all Δs inside ±4 points with CIs over 0). B1 stays the flagship.
+8. **Open before the final version:** the `_v2` re-runs of all † systems (slot ⑪). Every Track B system that can be attacked now has its semi-informed EER (E1 complete, 2026-10-08 17:36). The experiment freeze is 2026-10-22.
 
 ## 7. Limitations
 - kfa alignments are CTC-based: word-final consonants often get 1–2 frames. Durations are therefore approximate, especially for codas.

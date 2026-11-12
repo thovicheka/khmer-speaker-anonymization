@@ -296,9 +296,48 @@
    "question": "B6: Khmer fine-tuned vocoder vs. released vocoder (both Khmer pool)",
    "primary": "cer",
    "seen_before_registration": false,
-   "result": null,
+   "result": {
+    "a": "b_km_knnvc_kmpool",
+    "b": "b_km_knnvc_vocft",
+    "split": "test",
+    "eval_set": "eval_v2",
+    "n_speakers": 43,
+    "n_boot": 2000,
+    "delta_eer_ignorant": {
+     "observed": 0.69,
+     "ci95": [
+      -0.84,
+      2.29
+     ],
+     "share_le_0": 0.184,
+     "share_lt_0": 0.1565
+    },
+    "delta_eer_lazy": {
+     "observed": 1.31,
+     "ci95": [
+      -0.65,
+      3.02
+     ],
+     "share_le_0": 0.097,
+     "share_lt_0": 0.0865
+    },
+    "delta_cer": {
+     "observed": -0.91,
+     "ci95": [
+      -3.84,
+      1.85
+     ],
+     "share_le_0": 0.7295,
+     "share_lt_0": 0.7275
+    }
+   },
    "error": null,
-   "status": "pending"
+   "status": "done",
+   "primary_metric": "delta_cer",
+   "p_two_sided": 0.5429999999999999,
+   "holm_reject": false,
+   "holm_m": 7,
+   "verdict": "no evidence"
   },
   {
    "id": "C7",

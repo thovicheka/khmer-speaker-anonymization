@@ -11,3 +11,4 @@ scipy==1.18.1
 soundfile==0.14.0
 torch==2.5.1
 torchaudio==2.5.1
+librosa==1.0.0  # imported by upstream hifigan/meldataset.py (training + tests); Colab has it preinstalled. Tested on Kali 2026-11-12
