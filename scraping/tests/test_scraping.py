@@ -619,7 +619,7 @@ env | grep -c '^RCLONE_CONFIG_KSAR2_SECRET_ACCESS_KEY=topsecret$' >> {log}
     assert "dashboard_token" not in out
     assert "topsecret" not in "".join(l for l in out.splitlines() if l.startswith("ARGS"))   # never on the command line
     assert "\n1\n" in out                                 # ...but handed over through the environment
-    assert "copy " in out and "/khmer-speaker-anonymization/datasets/scraped_v1" in out
+    assert "copy " in out and f"/khmer-speaker-anonymization/datasets/{backup_r2.config.DATASET}" in out   # folder = data dir name
     assert " sync " not in out and " delete " not in out
     assert "db/scraped.sqlite" in out                     # DB snapshot copied too
     # removal on request: nothing happens without --yes; with --yes only that speaker's files

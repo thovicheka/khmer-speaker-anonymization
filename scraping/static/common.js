@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page || "";
   const head = document.createElement("header");
   head.className = "top";
-  head.innerHTML = `<a class="brand" href="${BASE}">Khmer scraping</a>
+  head.innerHTML = `<a class="brand" href="${BASE}">${window.SITE_NAME || "Khmer scraping"}</a>
     <div class="live"><span class="dot" id="dot"></span><span id="activity" class="mute">loading…</span></div>
     <span class="pill" id="loop">…</span>`;
   head.appendChild(themeButton());

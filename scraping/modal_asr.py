@@ -36,7 +36,7 @@ R2_SECRET = os.environ.get("KSA_MODAL_R2", "r2")
 CPU, MEMORY_MB = 2.0, 8 * 1024
 GPU_PRICE = {"T4": 0.000164, "L4": 0.000222, "A10G": 0.000306}
 PER_SECOND = GPU_PRICE.get(GPU, 0.000306) + CPU * 0.0000131 + MEMORY_MB / 1024 * 0.00000222
-PREFIX = "khmer-speaker-anonymization/datasets/scraped_v1/asr"
+PREFIX = os.environ.get("KSA_ASR_PREFIX", "khmer-speaker-anonymization/datasets/scraped_v1/asr")   # chosen_v1: .../chosen_v1/asr
 ASR_MODEL = "seanghay/Qwen3-ASR-0.6B-Khmer"   # = shared.eval.models.ASR_MODEL
 BATCH = 32
 PACK_TIMEOUT = 45 * 60      # one pack (~2,000 pieces, ~4 h of speech) should take minutes; a hung one stops here
@@ -47,6 +47,7 @@ image = (
                     "soundfile==0.14.0", "numpy<2.4", "boto3==1.43.112")
     .env({"HF_HOME": "/cache/hf", "TOKENIZERS_PARALLELISM": "false"})
 )
+image = image.env({"KSA_ASR_PREFIX": PREFIX})   # the same folder inside the GPU containers
 app = modal.App("ksa-scraped-asr")
 hf_cache = modal.Volume.from_name("ksa-hf-cache", create_if_missing=True)
 

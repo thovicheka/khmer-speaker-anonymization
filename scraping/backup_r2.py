@@ -34,7 +34,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from scraping import config, db  # noqa: E402
 
-PREFIX = "khmer-speaker-anonymization/datasets/scraped_v1"
+PREFIX = f"khmer-speaker-anonymization/datasets/{config.DATASET}"   # one R2 folder per data folder, never mixed
 REMOTE = "ksar2"                       # rclone remote defined only through RCLONE_CONFIG_KSAR2_* variables
 KEYS = ("R2_ENDPOINT_URL", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET")
 SNAPSHOT = "db/scraped.sqlite"

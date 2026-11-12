@@ -60,6 +60,8 @@ EMB_DIR = DATA_DIR / "emb"          # <video_key>.npy, one ECAPA row per segment
 CLIPS_DIR = DATA_DIR / "clips"      # written by export_manifest: <speaker_id>/<clip_id>.wav
 REVIEW_DIR = DATA_DIR / "review"    # listening pages for teammates
 DB_PATH = DATA_DIR / "scraped.sqlite"
+DATASET = DATA_DIR.name              # R2 folder name: datasets/<DATASET>/ (scraped_v1, chosen_v1, ...)
+SITE_NAME = os.environ.get("SCRAPE_SITE_NAME", "")   # dashboard name; empty = the default "Khmer scraping"
 
 TARGET_HOURS = float(os.environ.get("SCRAPE_TARGET_HOURS", "2.0"))
 MIN_HOURS = float(os.environ.get("SCRAPE_MIN_HOURS", "1.0"))
@@ -74,7 +76,7 @@ MEN = int(os.environ.get("SCRAPE_MEN", "50"))
 
 # videos outside this length are skipped at discovery (Shorts are too short to cluster; 3 h+ streams are mostly chat)
 MIN_VIDEO_S = 120
-MAX_VIDEO_S = 3 * 3600
+MAX_VIDEO_S = int(float(os.environ.get("SCRAPE_MAX_VIDEO_H", "3")) * 3600)   # chosen_v1 allows long live streams
 # segments: Silero VAD regions cut to this range (a typical corpus utterance)
 SEG_MIN_S = 2.0
 SEG_MAX_S = 15.0

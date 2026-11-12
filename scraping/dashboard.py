@@ -19,6 +19,7 @@ now; set SCRAPE_EDIT_PASSWORD to require a second password for edits (team leade
 from __future__ import annotations
 
 import hmac
+import json
 import ipaddress
 import os
 import re
@@ -82,7 +83,7 @@ def authed(request: Request) -> None:
         raise HTTPException(401, "log in first")
 
 
-app = FastAPI(title="KSA scraping dashboard", docs_url=None, redoc_url=None)
+app = FastAPI(title=f"KSA {config.SITE_NAME or 'scraping'} dashboard", docs_url=None, redoc_url=None)
 
 LOGIN = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Scraping dashboard</title><style>body{font-family:system-ui;max-width:380px;margin:15vh auto;padding:0 16px}
@@ -111,11 +112,21 @@ def login_page(request: Request) -> HTMLResponse:
     return HTMLResponse(LOGIN.replace("{base}", base).replace("{next}", path.lstrip("/")), status_code=401)
 
 
+def _html(file: str):
+    """A static page; with SCRAPE_SITE_NAME set (e.g. a second data folder), its name replaces "Scraping"."""
+    if not config.SITE_NAME:
+        return FileResponse(STATIC / file, headers={"Cache-Control": "no-cache"})
+    name = config.SITE_NAME.replace("<", "").replace("&", "")
+    text = (STATIC / file).read_text(encoding="utf-8").replace("<title>Scraping", f"<title>{name}")
+    text = text.replace("</head>", f"<script>window.SITE_NAME = {json.dumps(name)};</script></head>", 1)
+    return HTMLResponse(text, headers={"Cache-Control": "no-cache"})
+
+
 def _page(path: str, file: str):
     def page(request: Request):
         if path not in PUBLIC_PAGES and not logged_in(request):
             return login_page(request)
-        return FileResponse(STATIC / file, headers={"Cache-Control": "no-cache"})
+        return _html(file)
     return page
 
 
@@ -468,7 +479,7 @@ def _used(con, speaker_id: str) -> dict[str, float]:
 def speaker_page(request: Request, speaker_id: str):
     if not logged_in(request):
         return login_page(request)
-    return FileResponse(STATIC / "speaker.html", headers={"Cache-Control": "no-cache"})
+    return _html("speaker.html")
 
 
 @app.get("/api/speakers/{speaker_id}/detail", dependencies=[Depends(authed)])
