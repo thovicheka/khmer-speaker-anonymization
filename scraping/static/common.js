@@ -81,7 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
   head.appendChild(themeButton());
   const nav = document.createElement("nav");
   nav.className = "menu"; nav.setAttribute("aria-label", "Pages");
-  const draw = () => nav.innerHTML = PAGES.map(([p, label]) => {
+  const HIDE = window.SITE_MODE === "chosen" ? ["channels", "results", "history", "architecture", "timing"] : [];
+  const draw = () => nav.innerHTML = PAGES.filter(([p]) => !HIDE.includes(p)).map(([p, label]) => {
     const locked = !ME.logged_in && !(ME.public_pages || []).includes(p);
     return `<a href="${BASE}${p}"${p === page ? ' class="on" aria-current="page"' : ""}${locked ? ' title="plays real voices: asks for the password once"' : ""}>${label}${locked ? " 🔒" : ""}</a>`;
   }).join("");

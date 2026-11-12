@@ -62,6 +62,7 @@ REVIEW_DIR = DATA_DIR / "review"    # listening pages for teammates
 DB_PATH = DATA_DIR / "scraped.sqlite"
 DATASET = DATA_DIR.name              # R2 folder name: datasets/<DATASET>/ (scraped_v1, chosen_v1, ...)
 SITE_NAME = os.environ.get("SCRAPE_SITE_NAME", "")   # dashboard name; empty = the default "Khmer scraping"
+SITE_MODE = os.environ.get("SCRAPE_SITE_MODE", "")   # "chosen": a team-picked list (no search, no 50/50 history pages)
 
 TARGET_HOURS = float(os.environ.get("SCRAPE_TARGET_HOURS", "2.0"))
 MIN_HOURS = float(os.environ.get("SCRAPE_MIN_HOURS", "1.0"))

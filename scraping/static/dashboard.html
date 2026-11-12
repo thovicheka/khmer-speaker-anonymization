@@ -25,7 +25,7 @@ a.cardlink{color:inherit;text-decoration:none;display:block}
 <body data-page="">
 <main>
   <div class="pagehead"><h1>Overview</h1><span class="mute" id="updated"></span>
-    <p class="mute">Are we on track for the goal? Details are on the other pages in the menu.</p></div>
+    <p class="mute" id="intro">Are we on track for the goal? Details are on the other pages in the menu.</p></div>
   <section class="cards" id="cards"></section>
   <section class="pipe" id="pipe" aria-label="Pipeline steps"></section>
   <section class="card chart"><h2>Progress over time</h2>
@@ -36,6 +36,11 @@ a.cardlink{color:inherit;text-decoration:none;display:block}
 </main>
 <script>
 let goal = null;
+const CHOSEN = window.SITE_MODE === "chosen";
+if (CHOSEN) document.addEventListener("DOMContentLoaded", () => {
+  $("#intro").textContent = "30 channels picked by the team (15 women, 15 men). No automatic search and no replacements: " +
+    "this page shows how far each picked channel has got. Done = at least the target hours of that person's voice kept.";
+});
 
 function card(cls, label, value, sub, frac, href) {
   const inner = `<div class="mute">${label}</div><div class="big">${value}</div>
@@ -53,13 +58,15 @@ async function summary() {
          pct(s.used_hours, (goal.f + goal.m) * goal.hours_each)) +
     card("", "Clips transcribed", `${s.transcribed.toLocaleString()}`, `of ${s.accepted_clips.toLocaleString()} kept clips`, pct(s.transcribed, s.accepted_clips)) +
     card("", "Videos", `${((v.downloaded || 0) + (v.segmented || 0)).toLocaleString()}`, `${v.new || 0} queued · ${v.error || 0} failed · ${v.skipped || 0} skipped`) +
+    (CHOSEN ? card("", "Videos", `${(v.downloaded || 0) + (v.segmented || 0)} ready`,
+         `${v.segmented || 0} processed · ${v.new || 0} waiting · ${(v.error || 0) + (v.skipped || 0)} failed or skipped`, null, "speakers") :
     card("", "Channels decided", `${((c.accepted || 0) + (c.added || 0) + (c.rejected || 0) + (c.too_small || 0))}`,
-         `${(c.accepted || 0) + (c.added || 0)} good · ${(c.new || 0) + (c.sized || 0)} to check · ${s.dropped} speakers dropped`, null, "channels");
+         `${(c.accepted || 0) + (c.added || 0)} good · ${(c.new || 0) + (c.sized || 0)} to check · ${s.dropped} speakers dropped`, null, "channels"));
   $("#updated").textContent = s.stop_requested ? "stop requested: the loop finishes the current step"
                                                : "updated " + new Date().toLocaleTimeString();
 }
 
-const LABEL = {find_sources: "1 Find speakers", discover: "2 List videos", download: "3 Download", segment: "4 Cut speech",
+const LABEL = {find_sources: CHOSEN ? "1 Team's list" : "1 Find speakers", discover: "2 List videos", download: "3 Download", segment: "4 Cut speech",
   link: "5 Find the voice", transcribe: "6 Transcribe", review: "7 Listen (team)", export_manifest: "8 Export"};
 async function pipe() {
   const [f, sys] = await Promise.all([api("api/funnel"), api("api/system")]);

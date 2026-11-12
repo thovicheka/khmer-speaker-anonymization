@@ -114,16 +114,24 @@ def login_page(request: Request) -> HTMLResponse:
 
 def _html(file: str):
     """A static page; with SCRAPE_SITE_NAME set (e.g. a second data folder), its name replaces "Scraping"."""
-    if not config.SITE_NAME:
+    if not config.SITE_NAME and not config.SITE_MODE:
         return FileResponse(STATIC / file, headers={"Cache-Control": "no-cache"})
-    name = config.SITE_NAME.replace("<", "").replace("&", "")
+    name = (config.SITE_NAME or "Scraping").replace("<", "").replace("&", "")
     text = (STATIC / file).read_text(encoding="utf-8").replace("<title>Scraping", f"<title>{name}")
-    text = text.replace("</head>", f"<script>window.SITE_NAME = {json.dumps(name)};</script></head>", 1)
+    js = f"window.SITE_NAME = {json.dumps(name)}; window.SITE_MODE = {json.dumps(config.SITE_MODE)};"
+    text = text.replace("</head>", f"<script>{js}</script></head>", 1)
     return HTMLResponse(text, headers={"Cache-Control": "no-cache"})
+
+
+# pages about the automatic search and its history (history-data.js): meaningless for a team-picked list
+CHOSEN_HIDDEN = {"/channels", "/results", "/history", "/architecture", "/timing"}
 
 
 def _page(path: str, file: str):
     def page(request: Request):
+        if config.SITE_MODE == "chosen" and path in CHOSEN_HIDDEN:
+            return Response("Not part of Chosen-Channels (the team picked the channels; there is no search history).",
+                            status_code=404, media_type="text/plain")
         if path not in PUBLIC_PAGES and not logged_in(request):
             return login_page(request)
         return _html(file)
@@ -194,6 +202,7 @@ def summary():
         last = con.execute("SELECT at, message FROM events WHERE step='auto' ORDER BY id DESC LIMIT 1").fetchone()
         latest = con.execute("SELECT at FROM events ORDER BY id DESC LIMIT 1").fetchone()
         return {
+            "mode": config.SITE_MODE,
             "goal": {"f": config.WOMEN, "m": config.MEN, "hours_each": config.TARGET_HOURS, "min_hours": config.MIN_HOURS,
                      "kept_max": config.KEPT_MAX_HOURS, "raw_max": config.RAW_MAX_HOURS},
             "speakers": {g: sum(1 for s in active if s["gender"] == g) for g in "fm"},
