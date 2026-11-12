@@ -9,9 +9,12 @@ Last checked: 2026-11-12. "Tailnet only" = opens only on devices logged in to ou
 |---|---|---|---|---|---|
 | **Voice recording site** | https://vicheese.tailf7f350.ts.net | Public (Tailscale Funnel) | Volunteers give consent and record Khmer speech for our own dataset | `collection/` | system service, port 8765 |
 | **Scraping dashboard** | https://vicheese.tailf7f350.ts.net:8443 (public: number pages only, the rest needs the token) · http://100.115.39.121:8766 (tailnet) | Public + tailnet | Progress of the YouTube scraping, speaker checks ("1 · Check speakers", "2 · Evaluate clips"), logs, R2 backup | `scraping/dashboard.py` | tmux `ksa-scrape` |
+| **Khmer Speech Notes (7-day crash course)** | https://vicheese.tailf7f350.ts.net:10000 | Public (Tailscale Funnel) | The team's 7-day speech-processing course: one page per day (audio features, classifier, ASR + CER, speaker verification, SSL encoders, vocoders + voice conversion, anonymization benchmark) | `/srv/storage/khmer-notes-site/` (exported from `/srv/storage/khmer-speech-projects/`) | user service `khmer-notes` (port 8000) |
 | **Systems website** | http://100.115.39.121:8767 | Tailnet only | Every anonymization system: results, how it works, diagrams; flagship marked | `website/systems_site/` | tmux `ksa-site` (worktree `/srv/storage/ksa-wt-w9`) |
 
-Restart commands: `scraping/README.md` (dashboard: `tmux respawn-window -k -t ksa-scrape:dashboard`), `collection/README.md`, and for the systems site `python3 website/systems_site/build.py` in its worktree after a merge.
+The three public sites share one address and differ by port: 443 = recording site, 8443 = dashboard, 10000 = course notes (Tailscale Funnel allows only these three ports). Check with `tailscale funnel status`. The notes site lost its link when the recording site took port 443; it was moved to port 10000 on 2026-11-12.
+
+Restart commands: course notes `systemctl --user restart khmer-notes`, `scraping/README.md` (dashboard: `tmux respawn-window -k -t ksa-scrape:dashboard`), `collection/README.md`, and for the systems site `python3 website/systems_site/build.py` in its worktree after a merge.
 
 ## 2. Websites you start yourself when needed (not running now)
 
@@ -44,10 +47,17 @@ Restart commands: `scraping/README.md` (dashboard: `tmux respawn-window -k -t ks
 | List of chosen channels (scraping) | https://claude.ai/artifact/GA3GXsUcwCCDCvu1trrV4m |
 | Khmer Voice Anonymization — My 3-Week Learning Roadmap | https://claude.ai/artifact/Jh712URqVC7kMhhEngfTuS |
 
-## 5. Notion
+## 5. Course material on GitHub
+
+| Repository | Status |
+|---|---|
+| `thovicheka/khmer-speech-crash-course` (private, 2026-10-19) | Exists. 11-lesson crash course (notebooks + `site/` web pages + `tools/serve_nosudo.sh`); its `site/` is **not served anywhere** at the moment |
+| `thovicheka/khmer-speech-projects` | **Gone** ("repository not found", checked 2026-11-12). The 7-day course's only copy is the Kali folder `/srv/storage/khmer-speech-projects/` (2 commits + uncommitted changes) and the exported site above |
+
+## 6. Notion
 
 | Page | Address | Status |
 |---|---|---|
-| Speech Processing Crash Course | https://app.notion.com/p/3ff2a6f7c4d681698e53e1af6e8f3c5e | **Missing since ≤ 2026-11-12**: not reachable through the Notion connection (in Trash, deleted, or in another workspace) |
+| Speech Processing Crash Course (Notion keyword notes, not the 7-day site) | https://app.notion.com/p/3ff2a6f7c4d681698e53e1af6e8f3c5e | **Missing since ≤ 2026-11-12**: not reachable through the Notion connection (in Trash, deleted, or in another workspace) |
 | ↳ General Keywords | https://app.notion.com/p/3ff2a6f7c4d68185ac8be22a3f90b379 | missing with its parent |
 | ↳ Detail (Track B systems one by one) | https://app.notion.com/p/40e2a6f7c4d6819dafa0d723ded7554a | missing with its parent |

@@ -1468,3 +1468,8 @@ FALLBACK_MIN=100000 nohup caffeinate -i systems/b_common/after_lock_of.sh "B4 ru
 - The 2026-11-10 LEAD entry (Hetzner check, B6 backup to R2, systems site) was only an uncommitted edit in the Kali main checkout, which blocked `git pull` there. Added above in date order.
 - New `WEBSITES.md`: every project website and link (Kali sites, on-demand sites, GitHub/W&B/Modal/Prefect/Colab, claude.ai pages, Notion), listed in `CLAUDE.md`.
 - **Notion "Speech Processing Crash Course"** (with "General Keywords" and "Detail", made 2026-11-04) is no longer reachable through the Notion connection (fetch 404, restore "not found", not in search). Ask the user to check Notion's Trash / workspace; the "Detail" page can be rebuilt from the 2026-11-04 session transcript if it is gone.
+
+## 2026-11-12 (late) — LEAD: 7-day course site back online (`task/docs-websites-2`)
+- The "Khmer Speech Notes" site (7-day course, `/srv/storage/khmer-notes-site`, user service `khmer-notes` on 127.0.0.1:8000, set up 2026-11-01 with `tailscale funnel 8000` on port 443) was still running but unreachable: the recording site later took Funnel port 443. The team leader ran `sudo tailscale funnel --bg --https=10000 http://127.0.0.1:8000`; checked from outside: https://vicheese.tailf7f350.ts.net:10000 → 200 "Khmer Speech Notes"; ports 443 and 8443 unchanged (200).
+- Found: GitHub repo `thovicheka/khmer-speech-projects` (the 7-day course's remote) no longer exists; the only copy is `/srv/storage/khmer-speech-projects/` on Kali (+ the exported site). `thovicheka/khmer-speech-crash-course` (11 lessons, private) exists; its `site/` is not served. WEBSITES.md updated.
+- Suggested: push the 7-day course to a new private GitHub repo so it is not only on Kali.
