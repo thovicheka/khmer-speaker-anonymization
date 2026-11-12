@@ -1,0 +1,53 @@
+# Websites and links of this project
+
+Every website, dashboard and online page made for the Khmer Speaker Anonymization project, in one place.
+Last checked: 2026-11-12. "Tailnet only" = opens only on devices logged in to our Tailscale network.
+
+## 1. Websites running on the Kali box (always on)
+
+| Website | Address | Who can open it | What it is | Code | Runs in |
+|---|---|---|---|---|---|
+| **Voice recording site** | https://vicheese.tailf7f350.ts.net | Public (Tailscale Funnel) | Volunteers give consent and record Khmer speech for our own dataset | `collection/` | system service, port 8765 |
+| **Scraping dashboard** | https://vicheese.tailf7f350.ts.net:8443 (public: number pages only, the rest needs the token) · http://100.115.39.121:8766 (tailnet) | Public + tailnet | Progress of the YouTube scraping, speaker checks ("1 · Check speakers", "2 · Evaluate clips"), logs, R2 backup | `scraping/dashboard.py` | tmux `ksa-scrape` |
+| **Systems website** | http://100.115.39.121:8767 | Tailnet only | Every anonymization system: results, how it works, diagrams; flagship marked | `website/systems_site/` | tmux `ksa-site` (worktree `/srv/storage/ksa-wt-w9`) |
+
+Restart commands: `scraping/README.md` (dashboard: `tmux respawn-window -k -t ksa-scrape:dashboard`), `collection/README.md`, and for the systems site `python3 website/systems_site/build.py` in its worktree after a merge.
+
+## 2. Websites you start yourself when needed (not running now)
+
+| Website | Address when running | What it is | Code |
+|---|---|---|---|
+| Research website / live lab | http://127.0.0.1:7860 on the machine that runs it (Hetzner: http://lab:7860, tailnet) | Try-it page: record or upload Khmer speech and hear each system | `website/` (`website/README.md`) |
+| Demo service (flagship) | http://127.0.0.1:8000 | Privacy-first API + one web page serving the flagship system (still B1; switching to B6 is open) | `production_ready/` |
+
+## 3. Online tools and dashboards
+
+| What | Address | Used for |
+|---|---|---|
+| GitHub repository | https://github.com/thovicheka/khmer-speaker-anonymization | Code, results, pull requests |
+| Weights & Biases | https://wandb.ai/vicheese-cloud-ai-lab/khmer-speaker-anonymization | Run results and demo clips for the team and the advisor |
+| Modal (GPU jobs) | https://modal.com/apps/thovicheka38/main | A12 StreamVoiceAnon run, GPU transcription of the scraped data |
+| Prefect (job queue on the Hetzner server) | http://lab:4200 | Approval gate for paid evaluation jobs (tailnet only) |
+| Google Colab: B6 evaluation | https://colab.research.google.com/drive/1Gt0ObpEt-_xMu6Z4JXaiOV1Au_qvWzVd | The B6 evaluation notebook (replaced by the Kali run, 2026-11-12) |
+
+## 4. Pages on claude.ai (published by Claude for this project)
+
+| Page | Address |
+|---|---|
+| Khmer Voice Anonymization: Problem Statement and Research Plan | https://claude.ai/artifact/MrBepvqFfNHdktDsMGJDVU |
+| Khmer Voice Anonymization | https://claude.ai/artifact/JddSGXEavUhDxPEU6qkwaN |
+| Khmer Voice Privacy & Speaker Anonymization: Research Documents | https://claude.ai/artifact/RUf4bs8TRNavbwoSmaHUoB |
+| Khmer Voice Privacy Website: Guide to Systems and Tabs | https://claude.ai/artifact/Keh2LvoJrd531f1Ao5CxKW |
+| Capstone Proposal: Khmer Voice Privacy and Speaker Anonymization | https://claude.ai/artifact/72FAozymqJ3zt3JZetQVnJ |
+| Khmer Speaker Anonymization: Capstone Proposal | https://claude.ai/artifact/3n1Fg38hCD1Qn9AMGJa94z |
+| Day 3 notes: ASR, CTC and CER | https://claude.ai/artifact/3r8qXBx7PNtEqCoxE8LAwp |
+| List of chosen channels (scraping) | https://claude.ai/artifact/GA3GXsUcwCCDCvu1trrV4m |
+| Khmer Voice Anonymization — My 3-Week Learning Roadmap | https://claude.ai/artifact/Jh712URqVC7kMhhEngfTuS |
+
+## 5. Notion
+
+| Page | Address | Status |
+|---|---|---|
+| Speech Processing Crash Course | https://app.notion.com/p/3ff2a6f7c4d681698e53e1af6e8f3c5e | **Missing since ≤ 2026-11-12**: not reachable through the Notion connection (in Trash, deleted, or in another workspace) |
+| ↳ General Keywords | https://app.notion.com/p/3ff2a6f7c4d68185ac8be22a3f90b379 | missing with its parent |
+| ↳ Detail (Track B systems one by one) | https://app.notion.com/p/40e2a6f7c4d6819dafa0d723ded7554a | missing with its parent |
