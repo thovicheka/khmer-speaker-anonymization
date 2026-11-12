@@ -25,6 +25,7 @@ Year-3 bachelor's capstone (Group 11, six students, team leader Tho Vicheka): **
 | `TEAM.md` | Beginner-friendly guide to the 4 Claude agent roles (the human team of six maps onto the proposal's six work parts) |
 | `PROGRESS.md` | Dated log of what's done, decisions, open questions. **Append to it every session** |
 | `agents/` | Claude memory files, agent launch scripts, the cloud-manager prompt, the parent repo's original CLAUDE.md |
+| `WEBSITES.md` | Every website, dashboard and online page of the project, with addresses and who can open them |
 | `MANIFEST.md` | Provenance: what was copied from the parent repo, what was left out and why |
 
 ## Key facts (as of 2026-10-15)
