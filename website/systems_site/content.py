@@ -35,6 +35,7 @@ FAMILIES = {
     "ssl": "Disentangle + pseudo-speaker (SSL features)",
     "asrbn": "Disentangle (English ASR bottleneck)",
     "zeroshot": "Zero-shot voice conversion",
+    "codec": "Neural-codec language model",
     "cascade": "ASR → TTS cascade",
     "reference": "Reference (no anonymization)",
 }
@@ -168,6 +169,19 @@ COSYVOICE = {
     "edges": [("in", "tok"), ("tok", "flow"), ("flow", "voc"), ("voc", "out"), ("tgt", "spk"), ("spk", "flow")],
 }
 
+STREAMVOICEANON = {
+    "blocks": [
+        IN,
+        {"id": "tok", "col": 1, "row": 0, "label": "Content tokenizer", "sub": "distilled from\nan ASR model", "lang": "multi", "tag": "No Khmer training data [verify]"},
+        {"id": "lm", "col": 2, "row": 0, "label": "Codec language\nmodel", "sub": "re-speaks the tokens,\ncontinuing the prompt", "lang": "multi"},
+        {"id": "voc", "col": 3, "row": 0, "label": "Firefly-GAN\ncodec decoder", "sub": "44.1 kHz audio", "lang": "multi"},
+        _out(4),
+        {"id": "tgt", "col": 1, "row": -1, "label": "Prompt: 4 strangers", "sub": "random VCTK speakers,\n3 s each", "lang": "en"},
+        {"id": "spk", "col": 2, "row": -1, "label": "Speaker embeddings\n+ noise", "sub": "blurred:\n0.9 x emb + 0.1 x noise", "lang": "unknown"},
+    ],
+    "edges": [("in", "tok"), ("tok", "lm"), ("lm", "voc"), ("voc", "out"), ("tgt", "spk"), ("spk", "lm")],
+}
+
 ASR_TTS = {
     "blocks": [
         IN,
@@ -191,6 +205,7 @@ ORIGINAL = {
 DIAGRAMS = {
     "knnvc": KNNVC, "salt": SALT, "private_knnvc": PRIVATE_KNNVC, "sslsas": SSLSAS, "mcadams": MCADAMS,
     "vpc_b5": VPC_B5, "seedvc_v2": SEEDVC_V2, "openvoice": OPENVOICE, "cosyvoice": COSYVOICE,
+    "streamvoiceanon": STREAMVOICEANON,
     "asr_tts": ASR_TTS, "original": ORIGINAL,
 }
 
@@ -339,6 +354,22 @@ SYSTEMS = {
                  "[verify] No written analysis of the full run is in research/05 yet (§R.3 still lists A10 as pending).",
         "sources": ["systems/a_en_vpc_b5/README.md", "research/05 §2.11"],
     },
+    "a_zh_streamvoiceanon": {
+        "short": "A12",
+        "name": "StreamVoiceAnon (codec language model, random English voices)",
+        "family": "codec",
+        "compare": "Track A only (no Khmer counterpart).",
+        "diagram": {"base": "streamvoiceanon"},
+        "how": "A 2026 anonymizer from Singapore. The recording is turned into 'what was said' tokens; a language model "
+               "then re-speaks those tokens while continuing a short prompt made of 4 random English strangers' voices, "
+               "and the voice fingerprint is blurred with random noise. A codec decoder turns the result into sound.",
+        "khmer": "Very private on Khmer, even against the attacker trained on its own output (semi-informed EER "
+                 "{eer_semi} %), and the most natural-sounding system (UTMOS {utmos}, original {original.utmos}). But it "
+                 "loses Khmer words: CER {cer} % vs {original.cer} % for the original, so it cannot be the flagship. Its "
+                 "tokenizer and language model were not trained on Khmer [hypothesis for the loss]. Run on Modal GPUs "
+                 "(CUDA only), scored on Kali (research/05 §4.7).",
+        "sources": ["systems/a_zh_streamvoiceanon/README.md", "research/05 §4.7"],
+    },
     "a_zh_cosyvoice": {
         "short": "A8",
         "name": "CosyVoice-300M voice conversion (random English voice)",
@@ -357,7 +388,7 @@ SYSTEMS = {
     # ---------------------------------------------------------------- Track B
     "b_km_knnvc_kmpool": {
         "short": "B1",
-        "name": "kNN-VC with a Khmer target pool (flagship)",
+        "name": "kNN-VC with a Khmer target pool (flagship until 2026-11-12)",
         "family": "frame",
         "compare": "Baseline A2 `a_en_knnvc` (pre-registered comparison C1).",
         "diagram": {"base": "knnvc", "replace": {"pool": {"sub": KM_POOL_SUB, "lang": "km"}},
@@ -366,7 +397,9 @@ SYSTEMS = {
                "each) instead of 40 English ones. Every 20 ms of speech is rebuilt from the 4 most similar 20 ms pieces "
                "of a random Khmer stranger's voice. Everything else (WavLM, k = 4, vocoder, random target per "
                "recording) is unchanged.",
-        "khmer": "The current flagship: the lowest CER ({cer} %) among systems with semi-informed EER ≥ 30 % (research/06 §6). "
+        "khmer": "Flagship from 2026-10-08 until B6 was evaluated: CER {cer} % at semi-informed EER above 30 %. B6 (B1 with a "
+                 "Khmer fine-tuned vocoder) now has a slightly lower CER and is the flagship by the rule; the two are not "
+                 "significantly different (research/06 §4.6). "
                  "Compared with A2, CER is −3.1 [−6.3, −0.1] points (not significant after correction) and semi-informed "
                  "EER +5.5 [+1.3, +9.1] (unadjusted). Whether pool size or language causes the gain is open.",
         "sources": ["systems/b_km_knnvc_kmpool/README.md", "research/06 §4.1, §6"],
@@ -382,9 +415,25 @@ SYSTEMS = {
         "how": "B1 with one change: a woman's speech is always rebuilt from another Khmer woman's voice, and a man's "
                "from another man's. Part of a 2 × 2 design (pool language × selection rule) that separates the effect "
                "of the pool language from the effect of the selection rule.",
-        "khmer": "Same content as B1, but less private: lazy −12.79 and semi-informed −12.09 EER points vs. B1 "
-                 "(S2, descriptive; research/06 §3). Provisional until the re-run with corrected gender labels.",
+        "khmer": "First run, made with the old gender labels (SLR42 speakers counted as men): same content as B1, but "
+                 "less private (lazy −12.79, semi-informed −12.09 EER points vs. B1; S2, research/06 §3). The re-run "
+                 "with the corrected labels is listed as B1-sg v2.",
         "sources": ["systems/b_km_knnvc_kmpool/README.md", "research/06 §3, §4.1"],
+    },
+    "b_km_knnvc_kmpool_samegender_v2": {
+        "short": "B1-sg v2",
+        "name": "kNN-VC, Khmer pool, same-gender target (corrected gender labels)",
+        "family": "frame",
+        "compare": "B1 `b_km_knnvc_kmpool` (selection rule) and its own first run B1-sg.",
+        "diagram": {"base": "knnvc",
+                    "replace": {"pool": {"sub": "17 Khmer DDD voices;\nsame-gender target", "lang": "km"}},
+                    "changed": ["pool"], "changed_note": "Changed vs. B1: the target is always the same gender."},
+        "how": "B1-sg again, with the SLR42 speakers correctly labelled as women, so every woman really gets a "
+               "woman's voice. Outputs made on Modal (2026-10-19), scored on the Mac (2026-11-12).",
+        "khmer": "More private than the first run (semi-informed EER {eer_semi} % vs 31.40 %), so the wrong labels "
+                 "explained part of its drop, but still less private than B1's random targets (43.49 %) at about the "
+                 "same CER ({cer} %). Same-gender selection does not help with this pool (research/06 §4.1).",
+        "sources": ["systems/b_common/mac_sg_v2.sh", "research/06 §4.1"],
     },
     "b_en_knnvc_samegender": {
         "short": "B1-ctrl",
@@ -520,7 +569,7 @@ SYSTEMS = {
     # ---------------------------------------------------------------- pending (section appears once metrics exist)
     "b_km_knnvc_vocft": {
         "short": "B6",
-        "name": "kNN-VC with a Khmer fine-tuned vocoder",
+        "name": "kNN-VC with a Khmer fine-tuned vocoder (flagship)",
         "family": "frame",
         "compare": "Baseline B1 `b_km_knnvc_kmpool` (pre-registered comparison C6).",
         "diagram": {"base": "knnvc",
@@ -531,7 +580,10 @@ SYSTEMS = {
         "how": "B1 with one change: kNN-VC's English-trained vocoder is fine-tuned on Khmer features of the same 17 "
                "DDD pool voices it plays at run time. Everything else (pool, k = 4, target per recording) is B1's, so "
                "the comparison with B1 isolates the vocoder.",
-        "khmer": "Not evaluated yet. [verify] Fill this in from research/06 §4.6 once the evaluation has run.",
+        "khmer": "The current flagship: the lowest CER ({cer} %) among systems with semi-informed EER ≥ 30 % (rule fixed "
+                 "2026-10-08, applied by the team leader on 2026-11-12). Against B1 on the same 43 speakers: CER −0.91 "
+                 "[−3.84, +1.85], lazy EER +1.31 [−0.65, +3.02]; neither is significant, so B6 and B1 are statistically tied. "
+                 "Pitch is kept slightly less well (ρF0 0.569 vs 0.614). Fine-tuning used 4.8 h of the 17 pool voices.",
         "sources": ["systems/b_km_knnvc_vocft/README.md", "research/06 §4.6"],
     },
 }
@@ -545,11 +597,6 @@ NOT_TESTED = [
      "why": "Fine-tuned on a Colab T4 GPU (8,000 of 20,000 planned steps; the best validation step was 5,000, not "
             "step 0, so by the pre-registered rule it goes to evaluation). The evaluation run has not happened yet.",
      "source": "PROGRESS.md 2026-11-05 (evening); research/06 §4.6"},
-    {"id": "a_zh_streamvoiceanon", "short": "A12", "name": "StreamVoiceAnon (codec language model, ICASSP 2026)",
-     "status": "Ready, needs a GPU run",
-     "why": "Code, notebook and data bundle are ready, but the released code only runs on a CUDA GPU, so it waits "
-            "for a Colab/Kaggle run.",
-     "source": "research/05 §4.7; TASKS.md A12"},
     {"id": "a_zh_seedvc", "short": "A6 v1", "name": "Seed-VC v1 (Whisper-small content + reference voice)",
      "status": "Cut (lowest priority)",
      "why": "Lowest priority and first to cut (LEAD, 2026-10-07). Its sibling Seed-VC v2 already lost most Khmer "

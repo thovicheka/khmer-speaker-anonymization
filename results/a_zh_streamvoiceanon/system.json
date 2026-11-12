@@ -1,0 +1,43 @@
+{
+  "id": "a_zh_streamvoiceanon",
+  "name": "StreamVoiceAnon (codec language model, random English reference voices)",
+  "track": "A",
+  "origin_language": "zh",
+  "family": "codec-lm",
+  "how_it_works": "Speech is turned into 'what was said' tokens. A language model then re-speaks those tokens while continuing a short prompt made of 4 random strangers' voices, and the voice fingerprint is blurred with random noise, so the output belongs to nobody.",
+  "khmer_adaptation": "none",
+  "source": {
+    "paper": "https://arxiv.org/abs/2601.13948",
+    "code": "https://github.com/Plachtaa/StreamVoiceAnon",
+    "weights": "https://huggingface.co/Plachta/StreamVoiceAnon"
+  },
+  "license": "Apache-2.0 (code), MIT (HF weights card); VCTK reference voices CC-BY-4.0",
+  "params": {
+    "alpha": 0.9,
+    "delay_frames": 2,
+    "references": "vctk-4rnd: 4 random VCTK speakers per utterance, 3 s random crop each (paper's VCTK-only variant of cross-ds-4rnd)",
+    "ref_pool": "359 silence-trimmed VCTK utts >= 3 s from 107 speakers (61 F), 700 evenly spaced rows; systems/a_zh_streamvoiceanon/build_refs.py",
+    "inference": "offline InferenceWrapper.infer (whole utterance), released sampling defaults",
+    "code_commit": "201705182c045298225071481e7cd59d537e935e",
+    "weights_revision": "3684dff8e8706b306e6d1f0217a1f79968bbb966"
+  },
+  "device_tested": "NVIDIA L4 (CUDA)",
+  "rtf": 1.747,
+  "live_demo": false,
+  "entrypoint": "systems/a_zh_streamvoiceanon/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "Released model with the paper's alpha/delay/reference settings. CUDA-only inference, run on Colab/Kaggle. Origin: NTU Singapore / A*STAR / PolyU; trained on Emilia (multilingual, mostly zh + en [verify]). Per-utterance references are in run_log.json.",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "eval_splits": [
+    "dev",
+    "test"
+  ],
+  "n_outputs": {
+    "audio": 20,
+    "eval_audio": 832
+  },
+  "date_run": "2026-11-12"
+}

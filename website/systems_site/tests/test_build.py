@@ -166,8 +166,7 @@ class RealResults(unittest.TestCase):
     def test_not_tested_list_lists_only_systems_without_metrics(self):
         todo = self.page.split('<section id="todo">', 1)[1].split("</section>", 1)[0]
         ids = re.findall(r'<li data-system="([a-z0-9_]+)"', todo)
-        self.assertIn("b_km_knnvc_vocft", ids)
-        self.assertIn("a_zh_streamvoiceanon", ids)
+        self.assertNotIn("b_km_knnvc_vocft", ids)        # evaluated 2026-11-12: listed with the systems, not here
         for sid in ids:
             self.assertFalse((RESULTS / sid / "metrics.json").exists(), sid)
 

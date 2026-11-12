@@ -1,0 +1,115 @@
+{
+  "system": "b_km_knnvc_kmpool_samegender_v2",
+  "entrypoint": "systems/b_km_knnvc_kmpool/anonymize.py:anonymize",
+  "params": {
+    "pool": "km",
+    "selection": "same_gender"
+  },
+  "date": "2026-11-12T20:34:22",
+  "machine": "macOS-26.6-arm64-arm-64bit",
+  "sets": {
+    "demo_v2": {
+      "n": 20,
+      "done": 20,
+      "skipped_existing": 0,
+      "failed": 0,
+      "failures": [],
+      "audio_seconds": 66.9,
+      "processing_seconds": 9.9,
+      "rtf": 0.1486,
+      "per_utt": {
+        "slr42_7548_3412151647": {
+          "target": "f-adt3-0001",
+          "target_gender": "female"
+        },
+        "slr42_7548_0402083719": {
+          "target": "f-adt1-0005",
+          "target_gender": "female"
+        },
+        "slr42_3154_4104924772": {
+          "target": "f-adt1-0003",
+          "target_gender": "female"
+        },
+        "slr42_3154_0657701350": {
+          "target": "f-adt1-0004",
+          "target_gender": "female"
+        },
+        "slr42_6438_0808051780": {
+          "target": "f-adt1-0002",
+          "target_gender": "female"
+        },
+        "slr42_6438_4294471887": {
+          "target": "f-adt3-0001",
+          "target_gender": "female"
+        },
+        "iany_ab586c1d_52008df7": {
+          "target": "f-adt3-0001",
+          "target_gender": "female"
+        },
+        "iany_ab586c1d_c1396ba8": {
+          "target": "f-adt1-0005",
+          "target_gender": "female"
+        },
+        "iany_b643351e_2d6423e4": {
+          "target": "f-adt1-0003",
+          "target_gender": "female"
+        },
+        "iany_b643351e_3f003edd": {
+          "target": "f-adt3-0001",
+          "target_gender": "female"
+        },
+        "iany_32bb69d3_2c02ab33": {
+          "target": "f-adt1-0004",
+          "target_gender": "female"
+        },
+        "iany_32bb69d3_df7ee2c9": {
+          "target": "f-adt3-0001",
+          "target_gender": "female"
+        },
+        "iany_7c7ad67c_31719ef4": {
+          "target": "f-adt1-0004",
+          "target_gender": "female"
+        },
+        "iany_7c7ad67c_d933c231": {
+          "target": "f-adt2-0002",
+          "target_gender": "female"
+        },
+        "iany_f925f041_569e84d2": {
+          "target": "f-adt4-0001",
+          "target_gender": "female"
+        },
+        "iany_f925f041_a7527a1d": {
+          "target": "f-adt1-0004",
+          "target_gender": "female"
+        },
+        "iany_ad89c739_3dee3a99": {
+          "target": "m-adt2-0001",
+          "target_gender": "male"
+        },
+        "iany_ad89c739_5e3f67dd": {
+          "target": "m-adt2-0001",
+          "target_gender": "male"
+        },
+        "iany_ea2f2c04_8406c570": {
+          "target": "m-adt1-0004",
+          "target_gender": "male"
+        },
+        "iany_ea2f2c04_8ff0fe03": {
+          "target": "m-adt1-0003",
+          "target_gender": "male"
+        }
+      }
+    },
+    "eval_v2": {
+      "n": 832,
+      "done": 0,
+      "skipped_existing": 832,
+      "failed": 0,
+      "failures": [],
+      "audio_seconds": 0.0,
+      "processing_seconds": 0.0,
+      "rtf": null,
+      "per_utt": {}
+    }
+  }
+}
