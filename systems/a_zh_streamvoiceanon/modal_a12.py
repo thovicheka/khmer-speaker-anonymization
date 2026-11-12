@@ -58,7 +58,7 @@ image = (
     .apt_install("git")
     # A12's requirements.txt pins + what the release imports that Colab preinstalls (transformers at the release's
     # pin, tqdm, packaging). torch 2.5.1 from PyPI is the CUDA 12.4 build.
-    .uv_pip_install("torch==2.5.1", "torchaudio==2.5.1", "einops==0.8.0", "einx==0.4.3", "huggingface_hub==2.1.1",
+    .uv_pip_install("torch==2.5.1", "torchaudio==2.5.1", "einops==0.8.0", "einx==0.4.3", "huggingface_hub>=0.28.1,<1.0",
                     "hydra-core==1.3.2", "librosa==1.0.0", "matplotlib==3.11.2", "munch==4.0.0", "numpy==2.5.3",
                     "omegaconf==2.3.1", "PyYAML==6.0.3", "scipy==1.18.1", "soundfile==0.14.0",
                     "vector-quantize-pytorch==1.14.24", "transformers==4.46.3", "tqdm", "packaging")
