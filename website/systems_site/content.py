@@ -357,7 +357,7 @@ SYSTEMS = {
     # ---------------------------------------------------------------- Track B
     "b_km_knnvc_kmpool": {
         "short": "B1",
-        "name": "kNN-VC with a Khmer target pool (flagship)",
+        "name": "kNN-VC with a Khmer target pool (flagship until 2026-11-12)",
         "family": "frame",
         "compare": "Baseline A2 `a_en_knnvc` (pre-registered comparison C1).",
         "diagram": {"base": "knnvc", "replace": {"pool": {"sub": KM_POOL_SUB, "lang": "km"}},
@@ -366,7 +366,9 @@ SYSTEMS = {
                "each) instead of 40 English ones. Every 20 ms of speech is rebuilt from the 4 most similar 20 ms pieces "
                "of a random Khmer stranger's voice. Everything else (WavLM, k = 4, vocoder, random target per "
                "recording) is unchanged.",
-        "khmer": "The current flagship: the lowest CER ({cer} %) among systems with semi-informed EER ≥ 30 % (research/06 §6). "
+        "khmer": "Flagship from 2026-10-08 until B6 was evaluated: CER {cer} % at semi-informed EER above 30 %. B6 (B1 with a "
+                 "Khmer fine-tuned vocoder) now has a slightly lower CER and is the flagship by the rule; the two are not "
+                 "significantly different (research/06 §4.6). "
                  "Compared with A2, CER is −3.1 [−6.3, −0.1] points (not significant after correction) and semi-informed "
                  "EER +5.5 [+1.3, +9.1] (unadjusted). Whether pool size or language causes the gain is open.",
         "sources": ["systems/b_km_knnvc_kmpool/README.md", "research/06 §4.1, §6"],
@@ -520,7 +522,7 @@ SYSTEMS = {
     # ---------------------------------------------------------------- pending (section appears once metrics exist)
     "b_km_knnvc_vocft": {
         "short": "B6",
-        "name": "kNN-VC with a Khmer fine-tuned vocoder",
+        "name": "kNN-VC with a Khmer fine-tuned vocoder (flagship)",
         "family": "frame",
         "compare": "Baseline B1 `b_km_knnvc_kmpool` (pre-registered comparison C6).",
         "diagram": {"base": "knnvc",
@@ -531,7 +533,10 @@ SYSTEMS = {
         "how": "B1 with one change: kNN-VC's English-trained vocoder is fine-tuned on Khmer features of the same 17 "
                "DDD pool voices it plays at run time. Everything else (pool, k = 4, target per recording) is B1's, so "
                "the comparison with B1 isolates the vocoder.",
-        "khmer": "Not evaluated yet. [verify] Fill this in from research/06 §4.6 once the evaluation has run.",
+        "khmer": "The current flagship: the lowest CER ({cer} %) among systems with semi-informed EER ≥ 30 % (rule fixed "
+                 "2026-10-08, applied by the team leader on 2026-11-12). Against B1 on the same 43 speakers: CER −0.91 "
+                 "[−3.84, +1.85], lazy EER +1.31 [−0.65, +3.02]; neither is significant, so B6 and B1 are statistically tied. "
+                 "Pitch is kept slightly less well (ρF0 0.569 vs 0.614). Fine-tuning used 4.8 h of the 17 pool voices.",
         "sources": ["systems/b_km_knnvc_vocft/README.md", "research/06 §4.6"],
     },
 }

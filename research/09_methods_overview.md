@@ -157,7 +157,7 @@ The plan is frozen only once the listening page reads gender from `eval_v2`, and
 | Track B (RQ3) | B1, B2, B3, B4, B5 evaluated (B5 selected A1's range); B6 waits for a Colab run; v2 re-runs of the gender-dependent systems queued (slot ⑪) | `research/06` §H, §B8 |
 | Semi-informed attacker (RQ2) | scored for `original` and 10 systems (B4 `b_km_sslsas_kmpool` 6.28 [4.82, 7.21], 12:34: below 30, so not flagship-eligible); its two variants and B3's ablation still running (E1 slot ⑤, last part, since 11:43) | `research/08` §7.1 |
 | Pre-registered comparisons | C3 "better" (Khmer predictors, ΔCER −64.5); C1, C2, C4, C7 "no evidence"; C5, C6 [pending] | `research/08` §7.2 |
-| Flagship + demo service | B1; service built and tested with B1; browser and robustness checks [pending] | `production_ready/README.md` |
+| Flagship + demo service | B6 since 2026-11-12 (by the rule; tied with B1, C6); the service was built and tested with B1, switching it to B6 is [pending]; browser and robustness checks [pending] | `production_ready/README.md` |
 | Listening test | designed; raters not yet recruited [pending] | `research/08` §9 |
 
 **Experiment freeze: 2026-10-22.** After that date only re-scoring, write-up and fixes. If the schedule slips, items are cut in this order: Seed-VC v1, A8, the mHuBERT half of B4, then the A-side v2 re-runs (TASKS §6, lead 2026-10-07 22:30).

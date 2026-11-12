@@ -12,7 +12,7 @@ This repository is the self-contained research unit for the **cloud AI/ML lab**:
 | RQ3 | Which Khmer-specific adaptations (Khmer target pools, same-gender targets, fine-tuned vocoders, ASR→TTS) help? (Track B) | `research/06_khmer_adaptation_methods.md` |
 
 ## Results so far (test split, `eval_v2`, 43 speakers; 2026-10-08)
-Full, auto-generated table: `shared/eval/reports/leaderboard.md` (`python -m shared.eval.leaderboard`). EER in % on same-gender trials with 95 % speaker-bootstrap CIs; higher EER = more private (50 = chance). CER in % (original audio 7.58); lower = content kept. **Flagship: B1 `b_km_knnvc_kmpool`** (highest semi-informed EER among attacked systems, lowest CER among the private ones).
+Full, auto-generated table: `shared/eval/reports/leaderboard.md` (`python -m shared.eval.leaderboard`). EER in % on same-gender trials with 95 % speaker-bootstrap CIs; higher EER = more private (50 = chance). CER in % (original audio 7.58); lower = content kept. **Flagship: B6 `b_km_knnvc_vocft`** (lowest CER among systems with semi-informed EER ≥ 30 %: 23.51 at 43.67; LEAD 2026-11-12). It is B1 `b_km_knnvc_kmpool` with a Khmer fine-tuned vocoder and not significantly different from B1 (C6).
 
 | System | Track | EER ignorant | EER lazy | EER semi | CER | UTMOS | ρF0 | RTF |
 |---|---|---|---|---|---|---|---|---|
