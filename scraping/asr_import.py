@@ -67,7 +67,19 @@ def read_out(run: str) -> tuple[dict[str, str], dict[str, dict]]:
 def gpu_tag(stats: dict[str, dict]) -> str:
     gpus = {s.get("gpu", "") for s in stats.values()}
     name = next(iter(gpus)) if len(gpus) == 1 else "gpu"
+    if "CPU" in name:                      # packs transcribed on a CPU (scraping/cpu_asr.py), e.g. "Apple M3 Pro CPU"
+        return f"{ASR_MODEL}@cpu-{name.replace(' CPU', '').replace(' ', '')}"
     return f"{ASR_MODEL}@modal-{name.replace('NVIDIA ', '').replace(' ', '')}"
+
+
+def pack_of(run: str) -> dict[str, str]:
+    """clip_id -> pack name, so each transcript is tagged with the machine that made it."""
+    out = run_dir(run) / "out"
+    res = {}
+    for p in sorted(out.glob("pack_*.csv")) if out.is_dir() else []:
+        with p.open(encoding="utf-8") as f:
+            res.update({r["clip_id"]: p.stem for r in csv.DictReader(f)})
+    return res
 
 
 def run_import(run: str, compare_only: bool, download: bool = True) -> dict:
@@ -91,8 +103,10 @@ def run_import(run: str, compare_only: bool, download: bool = True) -> dict:
         if asr:
             result["speed_x_real_time"] = round(audio / asr, 1)
         if not compare_only:
+            packs = pack_of(run)
+            tags = {k: gpu_tag({k: v}) for k, v in stats.items()}     # per pack: GPU and CPU packs can be mixed
             n = con.executemany("UPDATE segments SET transcript_asr=?, asr_model=? WHERE clip_id=? AND transcript_asr IS NULL",
-                                [(t, tag, c) for c, t in texts.items() if c not in have]).rowcount
+                                [(t, tags.get(packs.get(c), tag), c) for c, t in texts.items() if c not in have]).rowcount
             result["filled"] = n
             all_packs = {r["pack"] for r in clips}
             if all_packs <= set(stats):
