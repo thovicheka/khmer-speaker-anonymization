@@ -11,7 +11,7 @@ many hours it has. No target number of speakers.
        background music: median P(music) > MUS_DROP -> out; > MUS_BED -> clips capped at Tier B ("music bed")
        sound quality: median DNSMOS overall >= DNS_MED
        gender: median F0 consistent with the label (male <= 165 Hz < female); a clear mismatch -> out
-       same person under two IDs: centre cosine >= DUP_COS on the second voice model -> the smaller one is out
+       same person under two IDs: ECAPA (scraping DB) >= DUP_ECAPA AND second model >= DUP_WAVLM -> the smaller one is out
   2. Clip tiers (every clip of a kept speaker; stage-2 fast checks + the pipeline's ECAPA match + stage-1 judges
      where the clip was in the sample):
        Tier A "clean"  : strict thresholds (TIER_A); Tier B "usable": lenient (TIER_B); else reject + reasons
@@ -51,7 +51,10 @@ PUR_MED, PUR_LOW, PUR_BAD = 0.65, 0.30, 0.08
 MUS_DROP, MUS_BED = 0.50, 0.20     # median P(music): above DROP -> speaker out; above BED -> its clips at most Tier B
 DNS_MED = 2.40
 F0_SPLIT, F0_MARGIN = 165.0, 25.0
-DUP_COS = 0.80                     # centred centre-to-centre cosine (different speakers seen up to 0.59)
+# same person under two IDs only when BOTH voice models agree (2026-11-13: one model alone at 0.80 flagged 180 pairs
+# among 100 speakers; ECAPA alone reached 0.76 for a man and a woman). ECAPA centres come from the scraping DB.
+DUP_ECAPA, DUP_WAVLM = 0.78, 0.90
+HUB_ECAPA, HUB_N = 0.72, 3          # similar to >= HUB_N other speakers: noted for a listen, not dropped
 # ---- clip tiers: (min, max) per score; None = no bound
 TIER_A = {"sim": (0.70, None), "clip_frac": (None, 0.001), "rms_dbfs": (-35, -12), "snr_p90_p10": (20, None),
           "voiced_frac": (0.35, None), "khmer_frac": (0.95, None), "chars_per_s": (5, 22), "max_repeat": (None, 3),
@@ -158,17 +161,33 @@ def main():
                 reasons.append("gender_mismatch")
         m["reasons"] = reasons
         spk_rows.append(m)
-    # same person under two IDs (second voice model), among speakers otherwise kept
+    # same person under two IDs: both voice models must agree (ECAPA centres from the scraping DB, read-only)
+    ecapa = {}
+    for sid, blob in con.execute("SELECT speaker_id, centroid FROM speakers WHERE centroid IS NOT NULL"):
+        v = np.frombuffer(blob, dtype=np.float32)
+        if len(v) == 192:
+            ecapa[sid] = v / (np.linalg.norm(v) + 1e-9)
+    near = Counter()
+    ids = [m["speaker_id"] for m in spk_rows if m["speaker_id"] in ecapa]
+    for i, x in enumerate(ids):
+        for y in ids[i + 1:]:
+            if float(ecapa[x] @ ecapa[y]) >= HUB_ECAPA:
+                near[x] += 1; near[y] += 1
+    for m in spk_rows:
+        m["similar_to_many"] = near[m["speaker_id"]] >= HUB_N
     ok = [m for m in spk_rows if not m["reasons"]]
     dups = []
     for i, x in enumerate(ok):
         for y in ok[i + 1:]:
-            c = float(centre[x["speaker_id"]] @ centre[y["speaker_id"]])
-            if c >= DUP_COS:
+            a_, b_ = x["speaker_id"], y["speaker_id"]
+            if a_ not in ecapa or b_ not in ecapa or a_ not in centre or b_ not in centre:
+                continue
+            ce, c = float(ecapa[a_] @ ecapa[b_]), float(centre[a_] @ centre[b_])
+            if ce >= DUP_ECAPA and c >= DUP_WAVLM:
                 small = x if x["hours_in"] < y["hours_in"] else y
                 big = y if small is x else x
                 small["reasons"].append(f"duplicate_of_{big['speaker_id']}")
-                dups.append((x["speaker_id"], y["speaker_id"], round(c, 3)))
+                dups.append((a_, b_, round(ce, 3), round(c, 3)))
     for m in spk_rows:
         m["decision"] = "keep" if not m["reasons"] else "drop"
         if m["decision"] == "keep":
@@ -260,10 +279,10 @@ def main():
         w = csv.DictWriter(f, fieldnames=out_m, extrasaction="ignore")
         w.writeheader(); w.writerows(manifest)
     with open(ROOT / "rejects.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["clip_id", "speaker_id", "fails_tier_b", "src"], extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=["clip_id", "speaker_id", "duration_s", "transcript_asr", "fails_tier_b", "src"], extrasaction="ignore")
         w.writeheader(); w.writerows(rejects)
     sp_fields = ["speaker_id", "gender", "decision", "reasons", "human", "split", "hours_in", "clips_in", "hours_A",
-                 "hours_B", "music_bed", "n_sample", "lid_med", "lid_bad", "lid_top", "pur_med", "pur_bad", "mus_med", "mus_bad",
+                 "hours_B", "music_bed", "similar_to_many", "n_sample", "lid_med", "lid_bad", "lid_top", "pur_med", "pur_bad", "mus_med", "mus_bad",
                  "dns_med", "f0_med", "channels"]
     with open(ROOT / "speakers.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=sp_fields, extrasaction="ignore")
@@ -280,8 +299,13 @@ def main():
     tp = sum(1 for _, h, d, _ in hum if h == "rejected" and d == "drop")
     tn = sum(1 for _, h, d, _ in hum if h == "confirmed" and d == "keep")
 
-    n_link = 0
+    n_link = n_removed = 0
     if not a.dry_run:
+        wanted = {ROOT / r["path"] for r in manifest}
+        for old in (ROOT / "clips").rglob("*.wav") if (ROOT / "clips").exists() else []:
+            if old not in wanted:          # a hard link from an earlier build; the copy in source/ keeps the audio
+                old.unlink()
+                n_removed += 1
         for r in manifest:
             dst = ROOT / r["path"]
             if dst.exists():
@@ -309,9 +333,10 @@ def main():
                         "rows": hum},
         "thresholds": {"speaker": {"LID_MED": LID_MED, "LID_BAD": LID_BAD, "PUR_MED": PUR_MED, "PUR_LOW": PUR_LOW,
                                    "PUR_BAD": PUR_BAD, "MUS_DROP": MUS_DROP, "MUS_BED": MUS_BED, "DNS_MED": DNS_MED,
-                                   "F0_SPLIT": F0_SPLIT, "F0_MARGIN": F0_MARGIN, "DUP_COS": DUP_COS},
+                                   "F0_SPLIT": F0_SPLIT, "F0_MARGIN": F0_MARGIN, "DUP_ECAPA": DUP_ECAPA,
+                                   "DUP_WAVLM": DUP_WAVLM, "HUB_ECAPA": HUB_ECAPA, "HUB_N": HUB_N},
                        "tier_a": TIER_A, "tier_b": TIER_B},
-        "hard_links_made": n_link, "seconds": round(time.time() - t0, 1)}
+        "hard_links_made": n_link, "stale_links_removed": n_removed, "seconds": round(time.time() - t0, 1)}
     (ROOT / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in summary.items() if k not in ("thresholds",)}, indent=1, ensure_ascii=False)[:6000])
 

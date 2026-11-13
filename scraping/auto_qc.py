@@ -172,9 +172,12 @@ def sample_rows(spk: str, rows: list[dict], n: int) -> list[dict]:
 
 # ------------------------------------------------------------------ per speaker
 def run_speaker(spk: str, rows: list[dict], threads: int, limit: int | None, sample: int | None = None,
-                fast: bool = False) -> str:
+                fast: bool = False, out: Path | None = None) -> str:
+    # `out` is passed explicitly: worker processes are spawned fresh and do not see main()'s change of OUT
+    # (bug 2026-11-13: stage 2 wrote nothing because its workers looked in qc/ and skipped every speaker)
     import soundfile as sf
-    out_csv, out_npy = OUT / f"{spk}.csv", OUT / f"{spk}.npy"
+    out = Path(out) if out else OUT
+    out_csv, out_npy = out / f"{spk}.csv", out / f"{spk}.npy"
     if out_csv.exists():
         return f"{spk}: exists, skipped"
     rows = sample_rows(spk, rows, sample) if sample else rows
@@ -259,12 +262,12 @@ def main():
           flush=True)
     if a.workers == 1:
         for s in spks:
-            print(run_speaker(s, by[s], threads, a.limit, a.sample, a.fast), flush=True)
+            print(run_speaker(s, by[s], threads, a.limit, a.sample, a.fast, OUT), flush=True)
         return
     from concurrent.futures import ProcessPoolExecutor, as_completed
     import multiprocessing as mp
     with ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as ex:
-        futs = {ex.submit(run_speaker, s, by[s], threads, a.limit, a.sample, a.fast): s for s in spks}
+        futs = {ex.submit(run_speaker, s, by[s], threads, a.limit, a.sample, a.fast, OUT): s for s in spks}
         for fu in as_completed(futs):
             try:
                 print(time.strftime("[%F %T] ") + fu.result(), flush=True)
