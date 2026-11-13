@@ -22,6 +22,12 @@ from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 
 DATASETS = dict(x.split("=", 1) for x in os.environ.get(
     "KSA_DATASETS", "scraped_auto_v1=/srv/storage/ksa-data/scraped_auto_v1").split(",") if "=" in x)
+# logs that show how far a dataset that is still being built has got ("name=log1;log2,...")
+LOGS = {k: v.split(";") for k, v in (x.split("=", 1) for x in os.environ.get("KSA_DATASET_LOGS", "").split(",") if "=" in x)}
+STEP_NAMES = {"import_external": "Import the Mac's downloads", "discover": "List videos", "download": "Download",
+              "segment": "Cut speech + voice prints", "link": "Find the chosen voice", "synthetic": "AI-voice check",
+              "asr_pack": "Pack pieces for the GPU", "modal_asr.py": "GPU transcription (Modal)",
+              "asr_import": "Save the transcripts", "export_manifest": "Export clips", "backup_r2": "Backup to R2"}
 app = FastAPI(title="KSA datasets", docs_url=None, redoc_url=None)
 
 
@@ -58,6 +64,35 @@ def load(ds: str) -> dict:
 @app.get("/api/datasets")
 def datasets():
     return [{"id": k, "ready": (Path(v) / "summary.json").exists()} for k, v in DATASETS.items()]
+
+
+@app.get("/api/{ds}/status")
+def status(ds: str):
+    """For a dataset still being built: the pipeline steps seen in its logs (done / running) and the last lines."""
+    import re
+    steps, tail = [], []
+    for log in LOGS.get(ds, []):
+        p = Path(log)
+        if not p.exists():
+            continue
+        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+        tail = (tail + [ln for ln in lines if ln.strip()])[-14:]
+        for ln in lines:
+            m = re.match(r"\[([\d\- :]+)\] == .*?(?:-m scraping\.(\w+)|scraping/(modal_asr\.py))", ln)
+            if m:
+                key = m.group(2) or m.group(3)
+                if steps and steps[-1]["state"] == "running":
+                    steps[-1]["state"] = "stopped"          # interrupted and started again later
+                steps.append({"step": STEP_NAMES.get(key, key), "started": m.group(1), "state": "running"})
+            m = re.match(r"\[[\d\- :]+\]\s+exit (\d+)", ln)
+            if m and steps:
+                steps[-1]["state"] = "done" if m.group(1) == "0" else f"exit {m.group(1)}"
+            m = re.match(r"\[([\d\- :]+)\] (\d)/5 (.*)", ln)
+            if m:
+                if steps and steps[-1]["state"] == "running" and steps[-1]["step"].startswith("Quality"):
+                    steps[-1]["state"] = "done"
+                steps.append({"step": "Quality check " + m.group(2) + "/5: " + m.group(3), "started": m.group(1), "state": "running"})
+    return {"ready": (Path(DATASETS.get(ds, "/nonexistent")) / "summary.json").exists(), "steps": steps, "tail": tail}
 
 
 @app.get("/api/{ds}/summary")
@@ -131,10 +166,18 @@ try{const t=localStorage.getItem("ksa-ds-theme");if(t)document.documentElement.d
 $("#theme").onclick=()=>{const r=document.documentElement,n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("ksa-ds-theme",n)}catch(e){}};
 document.querySelectorAll(".tabs .tb").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;draw()});
 async function init(){const list=await api("api/datasets");
-  $("#ds").innerHTML=list.map(d=>`<button data-id="${d.id}" ${d.ready?"":"disabled title='not built yet'"}>${esc(d.id)}${d.ready?"":" (building)"}</button>`).join("");
-  $("#ds").querySelectorAll("button").forEach(b=>b.onclick=()=>open(b.dataset.id));
+  $("#ds").innerHTML=list.map(d=>`<button data-id="${d.id}" data-ready="${d.ready}">${esc(d.id)}${d.ready?"":" (building)"}</button>`).join("");
+  $("#ds").querySelectorAll("button").forEach(b=>b.onclick=()=>b.dataset.ready==="true"?open(b.dataset.id):building(b.dataset.id));
   const first=(location.hash.slice(1)||"").split("/")[0]; open(list.find(d=>d.id===first&&d.ready)?first:(list.find(d=>d.ready)||{}).id)}
-async function open(id){if(!id)return;DS=id;$("#ds").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+let TIMER=null;
+async function building(id){DS=id;clearInterval(TIMER);$("#ds").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+  document.querySelector(".tabs").style.display="none";
+  const show=async()=>{const s=await api(`api/${id}/status`);if(s.ready){clearInterval(TIMER);location.reload();return}
+    $("#cards").innerHTML=`<div class="c"><div class="v">building</div><div class="l">${esc(id)}: the page refreshes every 30 s and opens the dataset when it is ready</div></div>`;
+    $("#view").innerHTML=`<h3>Steps</h3>`+(s.steps.length?`<table><tbody>${s.steps.map(x=>`<tr><td>${x.state==="done"?"✅":x.state==="running"?"⏳":"⚠️"}</td><td>${esc(x.step)}</td><td class="mute">${esc(x.started)}</td><td class="mute">${esc(x.state)}</td></tr>`).join("")}</tbody></table>`:"<p class=mute>no step started yet</p>")+
+      `<h3>Latest log lines</h3><pre class="mute" style="white-space:pre-wrap;font-size:.8rem">${esc(s.tail.join("\n"))}</pre>`;};
+  await show();TIMER=setInterval(show,30000);}
+async function open(id){if(!id)return;clearInterval(TIMER);document.querySelector(".tabs").style.display="";DS=id;$("#ds").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
   const s=await api(`api/${id}/summary`);SPK=await api(`api/${id}/speakers`);
   const sh=s.split_hours||{},g=(k)=>Object.values(sh).reduce((a,v)=>a+(v[k]||0),0);
   const card=(v,l)=>`<div class="c"><div class="v">${v}</div><div class="l">${l}</div></div>`;
