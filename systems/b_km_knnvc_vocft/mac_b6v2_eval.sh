@@ -57,7 +57,7 @@ for f in metrics.json metrics_eval_v1.json system.json run_log.json; do [ -f "re
 cp -r "results/$SID/audio" "$out/results/$SID/"
 cp -r "results/$SID/eval_cache" "$out/results/$SID/" 2>/dev/null   # lets Kali run the paired compare without re-scoring
 [ -f "data/attacker/anon/$SID/run_log.json" ] && cp "data/attacker/anon/$SID/run_log.json" "$out/attacker_run_log.json"
-git rev-parse HEAD > "$out/code_commit.txt"
+(cat COMMIT 2>/dev/null || git rev-parse HEAD) > "$out/code_commit.txt"
 (cd "$out" && rm -f ../b6v2_results.zip && "$EVAL_PY" -m zipfile -c ../b6v2_results.zip .)
 rclone copy "$REPO/data/b6v2_results.zip" "$R2/runs/$SID/mac/"
 rclone copy "results/$SID/eval_audio" "$R2/runs/$SID/eval_audio"
