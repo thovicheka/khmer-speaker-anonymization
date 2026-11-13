@@ -279,7 +279,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=out_m, extrasaction="ignore")
         w.writeheader(); w.writerows(manifest)
     with open(ROOT / "rejects.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=["clip_id", "speaker_id", "fails_tier_b", "src"], extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=["clip_id", "speaker_id", "duration_s", "transcript_asr", "fails_tier_b", "src"], extrasaction="ignore")
         w.writeheader(); w.writerows(rejects)
     sp_fields = ["speaker_id", "gender", "decision", "reasons", "human", "split", "hours_in", "clips_in", "hours_A",
                  "hours_B", "music_bed", "similar_to_many", "n_sample", "lid_med", "lid_bad", "lid_top", "pur_med", "pur_bad", "mus_med", "mus_bad",
