@@ -1,6 +1,6 @@
 # cloud/ — this project inside the cloud-ai-lab
 
-**Step-by-step (GitHub, server, data copy): `cloud/SETUP_GUIDE.md`.** Lab docs: `~/projects/lab-runtime/docs/` on the server (repo `thovicheka/cloud-ai-lab`).
+**Step-by-step (GitHub, server, data copy): `cloud/SETUP_GUIDE.md`. How every kind of data is stored (formats, folders, Kali / R2 / git / W&B): `cloud/DATA_STORAGE.md`.** Lab docs: `~/projects/lab-runtime/docs/` on the server (repo `thovicheka/cloud-ai-lab`).
 
 The lab (built 2026-10-12 to 2026-10-17) is an always-on Hetzner server `lab` reached only through Tailscale, with Cloudflare R2 for big files, Modal for GPUs, Weights & Biases for tracking, a self-hosted Prefect server for the job queue and a Telegram bot for notifications. This project is the lab's second project (after `natalia`) and follows the same rules as `~/projects/lab-runtime/CLAUDE.md`.
 
