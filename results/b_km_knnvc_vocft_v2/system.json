@@ -1,0 +1,54 @@
+{
+  "id": "b_km_knnvc_vocft_v2",
+  "name": "kNN-VC (Khmer pool + vocoder fine-tuned on 20.5 h of Khmer, 66 voices) [B6 v2, exploratory]",
+  "track": "B",
+  "origin_language": "km",
+  "family": "voice-conversion",
+  "how_it_works": "Same as kNN-VC with the Khmer pool, but the last step, the neural vocoder that turns speech features back into sound, was trained further on 20.5 hours of Khmer: the 17 pool voices (as B6) plus 49 speakers of the automatically checked YouTube dataset.",
+  "khmer_adaptation": "Prematched HiFi-GAN vocoder fine-tuned on Khmer prematched WavLM-Large layer-6 features of the 17 DDD target-pool speakers (as B6, 4.77 h) + Tier A clips of 49 train-split speakers of scraped_auto_v1 (15.75 h; never evaluation speakers). Pool, k = 4 and target choice are identical to b_km_knnvc_kmpool.",
+  "baseline": "b_km_knnvc_vocft (B6: same everything, vocoder fine-tuned on the 17 pool voices only); B1 b_km_knnvc_kmpool",
+  "source": {
+    "paper": "https://arxiv.org/abs/2305.18975",
+    "code": "https://github.com/bshall/knn-vc",
+    "weights": "https://github.com/bshall/knn-vc/releases/tag/v0.1"
+  },
+  "license": "MIT (kNN-VC code + released weights), CC-BY-SA-4.0 (DDD speech); public YouTube speech used for fine-tuning only (research use; see scraping/AUTO_DATASET_CARD.md)",
+  "params": {
+    "topk": 4,
+    "wavlm_layer": 6,
+    "vocoder": "prematched HiFi-GAN fine-tuned on Khmer: 19000 updates, checkpoint chosen at step 12000 by validation mel-L1 (0.5911782484305532 at step 0 → 0.521732087825474)",
+    "code_commit": "c616845c4e309e24d5927f15adbdf277a3d65358",
+    "target_pool": "Digital-Divide-Data/khmer-speech-dataset (CC-BY-SA-4.0): 17 speakers (7 F / 10 M), ~8 min each, systems/b_km_knnvc_kmpool/build_pool.py",
+    "target_selection": "random speaker per utterance (any gender), seeded with sha256(utt_id), as B1",
+    "vocoder_init_discriminators": "released (upstream steps 2500000, epoch 1313)",
+    "vocoder_data": {
+      "train_clips": 9924,
+      "val_clips": 95,
+      "train_hours": 20.514,
+      "val_hours": 0.258,
+      "speakers": 66
+    },
+    "run_params": {
+      "checkpoint": "data/b_agent/vocft_v2/best_g.pt"
+    }
+  },
+  "device_tested": "Apple M3 Pro (CPU, low priority)",
+  "rtf": 0.1144,
+  "live_demo": true,
+  "live_demo_basis": "warm CPU time for a 5 s clip ≈ 5 × RTF = 0.6 s",
+  "entrypoint": "systems/b_km_knnvc_vocft/anonymize.py:anonymize",
+  "status": "done",
+  "notes": "",
+  "input_sets": [
+    "shared/sets/demo_v1.csv",
+    "shared/sets/eval_v1/utts.csv"
+  ],
+  "n_outputs": {
+    "demo_v1": 20,
+    "eval_v1": 832
+  },
+  "date_run": "2026-11-13",
+  "vocoder_sha256": "5af91419ac5eeb91416e214b7232f9eede483a285156c4c8683d9d91633c5a1a",
+  "vocoder_training_device": "NVIDIA L4",
+  "vocoder_report": "data/b_agent/vocft_v2/finetune_report.json"
+}
