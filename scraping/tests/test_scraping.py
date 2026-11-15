@@ -258,6 +258,11 @@ def test_evaluate_page_edits(mods, monkeypatch):
     c.cookies.set(dashboard.COOKIE, "t0k")
     assert c.get("/evaluate").status_code == 200
     assert [s["speaker_id"] for s in c.get("/api/eval/speakers").json()] == ["S0001"]      # pipeline drops hidden
+    assert [s["speaker_id"] for s in c.get("/api/speakers").json()] == ["S0001"]           # Speakers page: kept only
+    assert [s["speaker_id"] for s in c.get("/api/speakers?dropped=1").json()] == ["S0002"]  # Dump page: drops only
+    assert c.get("/dump").status_code == 200
+    sm0 = c.get("/api/summary").json()
+    assert (sm0["chosen"], sm0["dropped_by_pipeline"], sm0["rejected_by_team"]) == (1, 1, 0)
     sm = c.get("/api/eval/speaker/S0001/samples?n=3").json()
     assert {x["why"] for x in sm["clips"]} >= {"least similar"} and len(sm["clips"]) >= 3
     assert c.post("/api/eval/speaker/S0001", json={"action": "confirm", "by": " "}).status_code == 400   # no name
