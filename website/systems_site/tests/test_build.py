@@ -68,9 +68,31 @@ class RealResults(unittest.TestCase):
 
     def test_every_leaderboard_system_with_metrics_has_a_section(self):
         self.assertGreater(len(self.lb), 10)
-        with_metrics = {s for s, st in self.lb.items() if st != "no metrics"}
+        hidden = set(build.load_content().HIDDEN)
+        with_metrics = {s for s, st in self.lb.items() if st != "no metrics"} - hidden
         self.assertEqual(with_metrics, set(self.secs), "sections must match the leaderboard rows that have metrics")
         self.assertNotIn("a_sanity_libri", self.secs)
+
+    def test_hidden_systems_appear_nowhere(self):
+        for sid in build.load_content().HIDDEN:
+            self.assertNotIn(sid, self.page, f"{sid} is hidden but appears on the page")
+
+    def test_every_section_says_what_data_it_uses(self):
+        for sid, sec in self.secs.items():
+            self.assertIn(f'data-data="{sid}"', sec, f"{sid}: no data box (add it to DATA in content.py)")
+            self.assertIn("What we trained or chose", sec, sid)
+
+    def test_track_b_types_tab_lists_every_track_b_system_once(self):
+        c = build.load_content()
+        self.assertEqual(len(c.TRACK_B_TYPES), 5)
+        tab = re.search(r'<section id="track-b-types">.*?</section>\s*</div>', self.page, re.S).group(0)
+        listed = re.findall(r'data-type-sys="([^"]+)"', tab)
+        track_b = {s for s, sec in self.secs.items() if "track-b" in sec[:2000] and s.startswith("b_")}
+        self.assertEqual(sorted(listed), sorted(set(listed)), "a system is listed under two types")
+        self.assertEqual(set(listed), track_b, "every Track B system with results must be in exactly one type")
+        for sid in listed:                       # each row links to the system's own section
+            self.assertIn(f'href="#sys-{sid}"', tab)
+            self.assertIn(f'id="sys-{sid}"', self.page)
 
     def test_every_section_has_a_diagram_and_text(self):
         for sid, sec in self.secs.items():

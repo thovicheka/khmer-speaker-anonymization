@@ -613,3 +613,118 @@ NOT_TESTED = [
             "VLSP 2025 winner released no checkpoints).",
      "source": "research/05 §3; TASKS.md A9"},
 ]
+
+
+# --------------------------------------------------------------------------------------------------
+# Systems kept off this page on purpose. They have results but are not presented yet.
+# --------------------------------------------------------------------------------------------------
+HIDDEN = {
+    "b_km_knnvc_vocft_v2": "B6 v2: vocoder fine-tuned partly on our own scraped YouTube data (49 of 66 speakers). "
+                           "Not presented yet (team leader, 2026-11-16).",
+}
+
+# --------------------------------------------------------------------------------------------------
+# What data each system was trained on. "ours" = what WE trained or chose (Track A: nothing, run as released).
+# "parts" = (part, what that part was trained on / what data it uses). Sources: research/05 (Track A),
+# research/06 (Track B), the diagrams above, systems/<id>/README.md. Not confirmed in our documents = [verify].
+# --------------------------------------------------------------------------------------------------
+_WAVLM_L = ("WavLM-Large (content features)", "English: Libri-Light, GigaSpeech, VoxPopuli EN (WavLM paper, arXiv 2110.13900)")
+_KNNVC_VOC = ("HiFi-GAN vocoder", "English: LibriSpeech train-clean-100 (kNN-VC release)")
+_LS40 = ("Target voices", "English: 40 LibriSpeech test-clean speakers")
+_DDD17 = ("Target voices", "Khmer: 17 DDD speakers, about 8 min each")
+_PKNN_PRED_EN = ("Phone + duration predictors", "English: LibriSpeech train-clean-100 (phones) and LJSpeech (durations), "
+                 "the authors' release")
+_PKNN_VOC = ("HiFi-GAN vocoder", "the authors' release [verify]")
+_SSL_ENC = ("HuBERT-base soft units (content)", "English: LibriSpeech [verify exact set]")
+_SSL_VOC = ("HiFi-GAN vocoder", "English: LibriTTS train-clean-100")
+_SSL_ECAPA = ("ECAPA speaker vector", "NII's released model [verify]")
+_SSL_POOL = ("Pseudo-speaker pool", "English: 1,160 LibriTTS voices")
+_NO_TRAIN_A = "Nothing. Run as released, with the authors' weights."
+_NO_TRAIN = "Nothing trained."
+
+DATA = {
+    "original": {"ours": "Not a system: the recordings as they are.", "parts": []},
+    "a_en_mcadams": {"ours": _NO_TRAIN_A, "parts": [("Whole system", "No training data: a fixed signal-processing rule")]},
+    "a_en_knnvc": {"ours": _NO_TRAIN_A, "parts": [_WAVLM_L, _KNNVC_VOC, _LS40]},
+    "a_zh_salt": {"ours": _NO_TRAIN_A, "parts": [("WavLM-Base (content features)", "English: LibriSpeech 960 h (WavLM paper)"),
+                                                ("HiFi-GAN vocoder", "SALT's release [verify]"),
+                                                ("Target voices", "English: 20 LibriSpeech speakers, mixed")]},
+    "a_en_private_knnvc": {"ours": _NO_TRAIN_A, "parts": [_WAVLM_L, _PKNN_PRED_EN, _PKNN_VOC,
+                                                          ("Target voices", "English: 4 LibriTTS speakers")]},
+    "a_en_sslsas": {"ours": _NO_TRAIN_A, "parts": [_SSL_ENC, _SSL_VOC, _SSL_ECAPA, _SSL_POOL]},
+    "a_zh_seedvc_v2anon": {"ours": _NO_TRAIN_A, "parts": [
+        ("HuBERT-large content encoder", "English: Libri-Light 60k h (hubert-large-ll60k)"),
+        ("Autoregressive model, diffusion transformer, BigVGAN vocoder", "not stated in our documents [verify]")]},
+    "a_en_openvoice": {"ours": _NO_TRAIN_A, "parts": [("Tone-colour converter", "not stated in our documents [verify]"),
+                                                      ("Target voices", "English: random LibriSpeech speakers")]},
+    "a_en_vpc_b5": {"ours": _NO_TRAIN_A, "parts": [("ASR bottleneck (wav2vec2 + TDNN-F)", "English: LibriSpeech"),
+                                                   ("Vocoder + target voices", "English: 247 training speakers [verify exact set]")]},
+    "a_zh_streamvoiceanon": {"ours": _NO_TRAIN_A, "parts": [
+        ("Codec language model + tokenizer", "Emilia: multilingual, mostly Chinese + English [verify]; no Khmer"),
+        ("Prompt voices", "English: 4 random VCTK speakers")]},
+    "a_zh_cosyvoice": {"ours": _NO_TRAIN_A, "parts": [
+        ("Speech tokenizer", "Chinese, English, Japanese, Cantonese, Korean; no Khmer"),
+        ("Flow decoder + vocoder", "multilingual [verify]"),
+        ("Prompt voices", "English: random LibriSpeech speakers")]},
+    # ---- Track B
+    "b_km_knnvc_kmpool": {"ours": "Nothing trained. We chose the target voices: 17 Khmer DDD speakers.",
+                          "parts": [_WAVLM_L, _KNNVC_VOC, _DDD17]},
+    "b_km_knnvc_kmpool_samegender": {"ours": "Nothing trained. Same 17 DDD voices, picked by gender (gender labels as in eval_v1).",
+                                     "parts": [_WAVLM_L, _KNNVC_VOC, _DDD17]},
+    "b_km_knnvc_kmpool_samegender_v2": {"ours": "Nothing trained. Same 17 DDD voices, picked by the corrected gender labels (eval_v2).",
+                                        "parts": [_WAVLM_L, _KNNVC_VOC, _DDD17]},
+    "b_en_knnvc_samegender": {"ours": "Nothing trained. English control: same-gender pick from A2's English voices.",
+                              "parts": [_WAVLM_L, _KNNVC_VOC, _LS40]},
+    "b_km_asr_tts": {"ours": "Nothing trained. We chose two released Khmer models.",
+                     "parts": [("Qwen3-ASR-0.6B-Khmer (speech → text)", "Khmer: trained on DDD by its authors"),
+                               ("MMS-TTS-khm (text → speech)", "Khmer: Meta's MMS project data [verify]")]},
+    "b_km_private_knnvc": {"ours": "We trained the phone + duration predictors: Khmer DDD, 17 speakers, 1,811 clips, "
+                                   "4.89 h, phone labels from the Khmer forced aligner kfa.",
+                           "parts": [_WAVLM_L, ("Phone + duration predictors", "Khmer: DDD 4.89 h (trained by us)"),
+                                     _PKNN_VOC, _DDD17]},
+    "b_km_private_knnvc_enpred": {"ours": "Nothing trained. Ablation: the released English predictors with B3's Khmer voices.",
+                                  "parts": [_WAVLM_L, _PKNN_PRED_EN, _PKNN_VOC, _DDD17]},
+    "b_km_sslsas_kmpool": {"ours": "Nothing trained. We chose the pseudo-speaker pool: 17 Khmer DDD voices.",
+                           "parts": [_SSL_ENC, _SSL_VOC, _SSL_ECAPA, ("Pseudo-speaker pool", "Khmer: 17 DDD voices")]},
+    "b_km_sslsas_multilan_kmpool": {"ours": "Nothing trained. B4 plus NII's released multilingual vocoder.",
+                                    "parts": [_SSL_ENC, ("HiFi-GAN vocoder", "Multilingual LibriSpeech: 8 European languages, no Khmer"),
+                                              _SSL_ECAPA, ("Pseudo-speaker pool", "Khmer: 17 DDD voices")]},
+    "b_en_sslsas": {"ours": "Nothing trained. English control: a small pool of A2's 40 English voices.",
+                    "parts": [_SSL_ENC, _SSL_VOC, _SSL_ECAPA, ("Pseudo-speaker pool", "English: 40 LibriSpeech voices")]},
+    "b_km_mcadams_tuned": {"ours": "Nothing trained. We chose the α range on 21 Khmer dev speakers (16 iAny + 5 SLR42, eval_v1 dev).",
+                           "parts": [("Whole system", "No training data: a fixed signal-processing rule")]},
+    "b_km_knnvc_vocft": {"ours": "We fine-tuned the vocoder: Khmer DDD, the 17 pool voices, 1,792 train + 95 validation "
+                                 "clips (4.77 h + 0.26 h), starting from the English release.",
+                         "parts": [_WAVLM_L, ("HiFi-GAN vocoder", "English release, then fine-tuned by us on Khmer DDD 4.8 h"),
+                                   _DDD17]},
+}
+
+# --------------------------------------------------------------------------------------------------
+# The five types of Khmer change in Track B (team leader, 2026-11-16). Every Track B system belongs to one type;
+# controls and ablations are listed with the type they help explain. Order = page order.
+# --------------------------------------------------------------------------------------------------
+TRACK_B_TYPES = [
+    {"id": "swap-voices", "title": "Swap English voices for Khmer voices",
+     "what": "Keep the model exactly as it is. Only the voices it borrows from (the target or pseudo-speaker pool) "
+             "are Khmer speakers instead of English ones.",
+     "training": "No training. We only choose different data.",
+     "systems": ["b_km_knnvc_kmpool", "b_km_sslsas_kmpool", "b_km_sslsas_multilan_kmpool"],
+     "controls": ["b_en_sslsas"]},
+    {"id": "gender", "title": "Pick target voices by gender",
+     "what": "A woman's speech gets a woman's target voice and a man's gets a man's, instead of a random voice.",
+     "training": "No training. A selection rule.",
+     "systems": ["b_km_knnvc_kmpool_samegender", "b_km_knnvc_kmpool_samegender_v2"],
+     "controls": ["b_en_knnvc_samegender"]},
+    {"id": "finetune", "title": "Fine-tune a part on Khmer",
+     "what": "Keep a released part but train it a little more on Khmer speech, starting from its English weights.",
+     "training": "Yes, a little: we fine-tuned on about 5 h of Khmer.",
+     "systems": ["b_km_knnvc_vocft"], "controls": []},
+    {"id": "replace", "title": "Replace a part with a Khmer-trained one",
+     "what": "Take out a part that only knows English and put in one trained on Khmer, by us or by others.",
+     "training": "B3: we trained new predictors (about 5 h of Khmer). B2: Khmer models others trained.",
+     "systems": ["b_km_private_knnvc", "b_km_asr_tts"], "controls": ["b_km_private_knnvc_enpred"]},
+    {"id": "tune", "title": "Tune the settings on Khmer data",
+     "what": "No part changes. A setting (a number) is chosen by trying values on Khmer development speakers.",
+     "training": "No training. We only pick a setting, on dev speakers, never on test.",
+     "systems": ["b_km_mcadams_tuned"], "controls": []},
+]
