@@ -15,6 +15,7 @@ Year-3 bachelor's capstone (Group 11, six students, team leader Tho Vicheka): **
 | `research/05_existing_systems_survey.md` | **RQ1 / Track A** results chapter: foreign systems on Khmer |
 | `research/06_khmer_adaptation_methods.md` | **RQ3 / Track B** results chapter: Khmer adaptations |
 | `research/07_data_chapter.md`, `research/08_evaluation.md`, `research/09_methods_overview.md` | Thesis chapters: data, evaluation (**RQ2**, master results table), methods overview |
+| `research/10_literature_review.md`, `literature/` | **Chapter 2 literature review** (draft), reading list `papers.json`, literature notes, `references.bib`; progress on the Thesis Desk site (`literature/README.md`) |
 | `research/README.md` | Index + mapping to the parent repo's numbering (06–14) |
 | `systems/`, `shared/`, `results/`, `website/`, `production_ready/` | Plug-in contract from `TASKS.md` §1: every system is `systems/<id>/anonymize.py`, evaluated by `shared/eval/run.py` into `results/<id>/metrics.json`, shown by `website/` |
 | `shared/README.md` | How to run and evaluate a system (3 commands), metric definitions, known limitations |

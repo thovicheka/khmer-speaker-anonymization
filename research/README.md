@@ -13,6 +13,7 @@ Only documents about this project are here, numbered 01–09 in reading order. T
 | `07_data_chapter.md` | 12 | Thesis data chapter | thesis (AGENT-D) |
 | `08_evaluation.md` | 13 | RQ2: evaluation protocol, attackers, statistics, master results table, pre-registered comparisons | thesis (AGENT-E) |
 | `09_methods_overview.md` | 14 | Methods overview tying data → systems → evaluation → demo | thesis (AGENT-D) |
+| `10_literature_review.md` | — | Chapter 2 literature review (working draft, from `literature/notes/`) | thesis (LEAD) |
 
 Not included: the parent repo's `research/01–05` (speech-AI landscape review, feasibility scoring, the earlier deepfake-detection plan, per-language topic catalog, difficulty ranking). They pre-date the confirmed topic and are superseded; references to them in these files now read `Speech-Model-Base-Research/research/0X_…`.
 

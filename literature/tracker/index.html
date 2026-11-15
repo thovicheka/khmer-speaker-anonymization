@@ -1,0 +1,493 @@
+<title>Khmer Thesis Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a reading-room desk. Sticky tab bar, one working column (max 1080px), index-card rows for papers. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --sunk: #e9edf3;
+  --fg: #172231;
+  --muted: #5b6878;
+  --line: #d5dce6;
+  --accent: #2f5d8a;
+  --accent-soft: #dde8f3;
+  --saffron: #b97800;
+  --saffron-soft: #fbefd5;
+  --good: #23784a;
+  --good-soft: #dcf1e4;
+  --bad: #a3392c;
+  --display: "Literata", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --surface: #18202a; --sunk: #0d1217; --fg: #e3e9f1; --muted: #93a1b2; --line: #2b3644;
+  --accent: #8fb6dd; --accent-soft: #1f3247; --saffron: #e6b54f; --saffron-soft: #3a2d10;
+  --good: #6fcf97; --good-soft: #163626; --bad: #f08a7c; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #18202a; --sunk: #0d1217; --fg: #e3e9f1; --muted: #93a1b2; --line: #2b3644;
+  --accent: #8fb6dd; --accent-soft: #1f3247; --saffron: #e6b54f; --saffron-soft: #3a2d10;
+  --good: #6fcf97; --good-soft: #163626; --bad: #f08a7c; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { padding-block: 20px 0; display: grid; gap: 4px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 650 clamp(24px, 4vw, 32px)/1.15 var(--display); margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 12px; max-width: 65ch; }
+nav.tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav.tabs a { flex: none; padding: 12px 14px 10px; color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 3px solid transparent; }
+nav.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); }
+nav.tabs a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main .wrap { padding-block: 24px 64px; display: grid; gap: 28px; }
+h2 { font: 650 22px/1.2 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 600 15px/1.3 var(--body); margin: 0; letter-spacing: .02em; text-transform: uppercase; color: var(--muted); }
+section.block { display: grid; gap: 14px; min-width: 0; }
+.banner { padding: 10px 14px; border: 1px solid var(--line); background: var(--sunk); border-radius: 6px; color: var(--muted); }
+.banner.warn { border-color: var(--saffron); background: var(--saffron-soft); color: var(--fg); }
+
+/* Overview */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 2px; }
+.stat b { font: 650 28px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 14px; }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 4px 12px; align-items: center; }
+.bar-row .lbl { min-width: 0; font-size: 15px; }
+.bar-row .num { text-align: right; font: 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { grid-column: 1 / -1; height: 8px; background: var(--sunk); border-radius: 4px; overflow: hidden; display: flex; }
+.track i { display: block; height: 100%; }
+.track .r { background: var(--good); } .track .g { background: var(--saffron); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+ul.plain li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; min-width: 0; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 14px; }
+
+/* Chips and controls */
+.chip { display: inline-block; font: 500 12px/1 var(--mono); padding: 4px 7px; border-radius: 4px; background: var(--sunk); color: var(--muted); white-space: nowrap; }
+.chip.p1 { background: var(--accent); color: var(--surface); }
+.chip.p2 { background: var(--accent-soft); color: var(--accent); }
+.chip.st-reading { background: var(--saffron-soft); color: var(--saffron); }
+.chip.st-read, .chip.st-noted { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--saffron-soft); color: var(--saffron); }
+button, select, input, textarea { font: inherit; color: var(--fg); }
+select, input, textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 7px 9px; min-width: 0; }
+textarea { width: 100%; min-height: 110px; resize: vertical; line-height: 1.5; }
+button { cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); border-radius: 5px; padding: 7px 14px; font-weight: 600; }
+button.ghost { background: transparent; color: var(--accent); }
+button.small { padding: 4px 9px; font-size: 14px; }
+button.danger { border-color: var(--bad); color: var(--bad); background: transparent; }
+button:disabled { opacity: .5; cursor: default; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters input[type=search] { flex: 1 1 220px; }
+.count { font: 13px var(--mono); color: var(--muted); }
+
+/* Papers as index cards */
+.cards { display: grid; gap: 10px; }
+details.paper { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-width: 0; }
+details.paper[open] { border-color: var(--accent); }
+details.paper > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
+details.paper > summary::-webkit-details-marker { display: none; }
+.ptitle { font: 500 17px/1.35 var(--display); overflow-wrap: anywhere; }
+.pmeta { grid-column: 2 / 4; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.pmeta .key { font: 12px var(--mono); }
+.pbody { border-top: 1px dashed var(--line); padding: 14px; display: grid; gap: 14px; }
+.pbody .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pbody p { margin: 0; max-width: 72ch; }
+.label { font: 500 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+.pbody a { color: var(--accent); overflow-wrap: anywhere; }
+code { font: 13px var(--mono); background: var(--sunk); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+.saved { font-size: 13px; color: var(--good); }
+
+/* Tasks: three lanes */
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.lane { background: var(--sunk); border-radius: 6px; padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.lane h3 { display: flex; justify-content: space-between; }
+.task { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 10px 12px; display: grid; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.task.done .ttext { color: var(--muted); text-decoration: line-through; }
+.task .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+form.add { display: flex; flex-wrap: wrap; gap: 8px; }
+form.add input[name=text], form.add input[name=title] { flex: 1 1 260px; }
+form.stack { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+form.stack .row { display: flex; flex-wrap: wrap; gap: 8px; }
+form.stack .row > * { flex: 1 1 200px; }
+
+/* Notes */
+.note { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 6px; min-width: 0; }
+.note .body { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 72ch; }
+.note .head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.note b { font: 600 17px/1.3 var(--display); }
+
+/* Review outline */
+ol.outline { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: sec; }
+ol.outline li { counter-increment: sec; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+ol.outline .sh { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: baseline; }
+ol.outline .sh::before { content: "2." counter(sec); font: 500 14px var(--mono); color: var(--muted); }
+ol.outline .st { font: 600 18px/1.3 var(--display); }
+.words { font: 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); font-style: italic; }
+@media (max-width: 560px) {
+  details.paper > summary { grid-template-columns: auto minmax(0, 1fr); }
+  details.paper > summary .chip.status { grid-column: 2; justify-self: start; }
+  .pmeta { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) { details.paper, button, nav.tabs a { transition: border-color .15s, background .15s, color .15s; } }
+</style>
+
+<header class="top"><div class="wrap">
+  <span class="eyebrow">Capstone Group 11 · Literature review desk</span>
+  <h1>Khmer Speaker Anonymization: Thesis Desk</h1>
+  <p class="sub">What to read, what you have read, your notes, and how far each section of the literature review has come.</p>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap">
+  <a href="#overview" data-view="overview">Overview</a>
+  <a href="#reading" data-view="reading">Reading list</a>
+  <a href="#tasks" data-view="tasks">Tasks</a>
+  <a href="#notes" data-view="notes">Notes</a>
+  <a href="#review" data-view="review">Literature review</a>
+</div></nav>
+
+<main><div class="wrap" id="app">
+  <div class="banner" id="status">Loading your reading list, tasks and notes…</div>
+
+  <div id="view-overview" data-v hidden>
+    <section class="block">
+      <div class="stats" id="stats"></div>
+    </section>
+    <section class="block">
+      <h2>Reading progress by review section</h2>
+      <div class="legend"><span style="--c: var(--good)">read or noted</span><span style="--c: var(--saffron)">reading now</span></div>
+      <div class="bars" id="bars"></div>
+    </section>
+    <div class="cols2">
+      <section class="block"><h2>Next tasks</h2><ul class="plain" id="nextTasks"></ul></section>
+      <section class="block"><h2>Read next (priority 1)</h2><ul class="plain" id="nextPapers"></ul></section>
+    </div>
+  </div>
+
+  <div id="view-reading" data-v hidden>
+    <section class="block">
+      <h2>Reading list</h2>
+      <p class="meta" style="margin:0">P1 = read before writing · P2 = should read · P3 = skim or cite only. “Cited” = already cited in our research chapters. Open a card to change its status and write your own notes.</p>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search title, author, key…" aria-label="Search papers">
+        <select id="fTheme" aria-label="Filter by section"><option value="">All sections</option></select>
+        <select id="fStatus" aria-label="Filter by status"><option value="">Any status</option><option value="to-read">To read</option><option value="reading">Reading</option><option value="read">Read</option><option value="noted">Notes written</option></select>
+        <select id="fPrio" aria-label="Filter by priority"><option value="">Any priority</option><option value="1">P1</option><option value="2">P2</option><option value="3">P3</option></select>
+        <span class="count" id="pcount"></span>
+      </div>
+      <div class="cards" id="papers"></div>
+    </section>
+  </div>
+
+  <div id="view-tasks" data-v hidden>
+    <section class="block">
+      <h2>Tasks</h2>
+      <form class="add" id="taskForm">
+        <input name="text" id="taskText" placeholder="New task, e.g. Read Baas 2023 and fill the note" aria-label="Task" required maxlength="300">
+        <input name="group" id="taskGroup" placeholder="Group (optional)" aria-label="Group" maxlength="60">
+        <input name="due" id="taskDue" type="date" aria-label="Due date">
+        <button type="submit">Add task</button>
+      </form>
+      <div class="lanes" id="lanes"></div>
+    </section>
+  </div>
+
+  <div id="view-notes" data-v hidden>
+    <section class="block">
+      <h2>Notes</h2>
+      <form class="stack" id="noteForm">
+        <div class="row">
+          <input name="title" id="noteTitle" placeholder="Note title" aria-label="Note title" required maxlength="160">
+          <select name="paper" id="notePaper" aria-label="Linked paper"><option value="">Not linked to a paper</option></select>
+        </div>
+        <textarea name="body" id="noteBody" placeholder="What did you learn? Ideas for the review, questions for the advisor…" aria-label="Note text" required></textarea>
+        <div><button type="submit">Save note</button></div>
+      </form>
+      <div class="cards" id="notes"></div>
+    </section>
+  </div>
+
+  <div id="view-review" data-v hidden>
+    <section class="block">
+      <h2>Literature review (Chapter 2)</h2>
+      <p class="meta" style="margin:0">The draft lives in the repository at <code>research/10_literature_review.md</code>. Each section below gathers the papers of one theme and ends with the gap our Khmer study fills.</p>
+      <ol class="outline" id="outline"></ol>
+    </section>
+  </div>
+</div></main>
+
+<script>
+(function () {
+  const STATUS = { "to-read": "To read", reading: "Reading", read: "Read", noted: "Notes written" };
+  const SEC_STATUS = { outline: "Outline", drafting: "Drafting", drafted: "Drafted", revised: "Revised" };
+  const LANES = [["todo", "To do"], ["doing", "Doing"], ["done", "Done"]];
+  const state = { papers: [], sections: [], tasks: [], notes: [], loaded: { papers: false, sections: false, tasks: false, notes: false } };
+  let db = null, readOnly = false;
+  const openCards = new Set();
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, ...kids) => {
+    const n = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v; else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids) if (k != null) n.append(k);
+    return n;
+  };
+  const str = (v) => (v == null ? "" : String(v));
+  const safeUrl = (u) => /^https?:\/\//i.test(str(u)) ? str(u) : null;
+  const today = () => new Date().toISOString().slice(0, 10);
+  const sectionTitle = (id) => (state.sections.find((s) => s.id === id) || {}).title || id;
+
+  function setBanner(text, warn) {
+    const b = $("status");
+    if (!text) { b.hidden = true; return; }
+    b.hidden = false; b.textContent = text; b.className = "banner" + (warn ? " warn" : "");
+  }
+  async function write(fn) {
+    if (readOnly || !db) return false;
+    try { await fn(); return true; }
+    catch (e) {
+      if (e && e.code === "invalid_argument") { readOnly = true; setBanner("You can read this desk but not change it. Ask the owner for Contributor access.", true); render(); }
+      else if (e && e.code === "unavailable") { setBanner("The save did not reach the server. Try again in a moment.", true); }
+      else if (e && e.code === "quota_exceeded") { setBanner("The desk is full. Delete old notes or tasks, then try again.", true); }
+      else setBanner("Could not save: " + ((e && e.message) || "unknown error"), true);
+      return false;
+    }
+  }
+
+  /* ---------- Views ---------- */
+  const VIEWS = ["overview", "reading", "tasks", "notes", "review"];
+  function showView() {
+    const h = location.hash.replace("#", "");
+    const v = VIEWS.includes(h) ? h : "overview";
+    document.querySelectorAll("[data-v]").forEach((n) => { n.hidden = n.id !== "view-" + v; });
+    document.querySelectorAll("nav.tabs a").forEach((a) => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  }
+  window.addEventListener("hashchange", showView);
+
+  function render() {
+    renderOverview(); renderPapers(); renderTasks(); renderNotes(); renderOutline();
+    document.querySelectorAll("form button[type=submit]").forEach((b) => { b.disabled = readOnly || !db; });
+  }
+
+  function renderOverview() {
+    const P = state.papers, done = (p) => p.status === "read" || p.status === "noted";
+    const p1 = P.filter((p) => p.priority === 1);
+    const words = state.sections.reduce((a, s) => a + (Number(s.words) || 0), 0);
+    const target = state.sections.reduce((a, s) => a + (Number(s.target) || 0), 0);
+    const tDone = state.tasks.filter((t) => t.status === "done").length;
+    const tiles = [
+      [P.filter(done).length + " / " + P.length, "papers read"],
+      [p1.filter(done).length + " / " + p1.length, "priority-1 papers read"],
+      [String(P.filter((p) => p.status === "noted").length + state.notes.length), "notes written"],
+      [tDone + " / " + state.tasks.length, "tasks done"],
+      [words.toLocaleString() + (target ? " / " + target.toLocaleString() : ""), "review words drafted"],
+    ];
+    $("stats").replaceChildren(...tiles.map(([b, s]) => el("div", { class: "stat" }, el("b", { text: b }), el("span", { text: s }))));
+
+    const secs = state.sections.length ? state.sections : [...new Set(P.map((p) => p.theme))].map((id) => ({ id, title: id }));
+    $("bars").replaceChildren(...(secs.length ? secs.map((s) => {
+      const ps = P.filter((p) => p.theme === s.id), n = ps.length || 1;
+      const r = ps.filter(done).length, g = ps.filter((p) => p.status === "reading").length;
+      return el("div", { class: "bar-row" },
+        el("span", { class: "lbl", text: s.title }),
+        el("span", { class: "num", text: r + " / " + ps.length }),
+        el("div", { class: "track", role: "img", "aria-label": r + " of " + ps.length + " read, " + g + " reading" },
+          el("i", { class: "r", style: "width:" + (100 * r / n) + "%" }), el("i", { class: "g", style: "width:" + (100 * g / n) + "%" })));
+    }) : [el("p", { class: "empty", text: "No papers yet." })]));
+
+    const nt = state.tasks.filter((t) => t.status !== "done").sort((a, b) => (a.status === "doing" ? -1 : 0) - (b.status === "doing" ? -1 : 0) || str(a.due || "9").localeCompare(str(b.due || "9"))).slice(0, 6);
+    $("nextTasks").replaceChildren(...(nt.length ? nt.map((t) => el("li", null, el("div", { text: str(t.text) }),
+      el("div", { class: "meta", text: [t.status === "doing" ? "Doing" : "To do", t.group, t.due ? "due " + t.due : ""].filter(Boolean).join(" · ") }))) : [el("li", { class: "empty", text: "No open tasks." })]));
+
+    const np = p1.filter((p) => !done(p)).sort((a, b) => (a.status === "reading" ? -1 : 0) - (b.status === "reading" ? -1 : 0)).slice(0, 6);
+    $("nextPapers").replaceChildren(...(np.length ? np.map((p) => el("li", null,
+      el("a", { href: "#reading", onclick: () => { openCards.add(p.id); setTimeout(renderPapers); }, text: str(p.title) }),
+      el("div", { class: "meta", text: str(p.authors) + " " + str(p.year) + " · " + (STATUS[p.status] || "To read") }))) : [el("li", { class: "empty", text: "All priority-1 papers are read." })]));
+  }
+
+  function fillThemeSelects() {
+    const sel = $("fTheme"), cur = sel.value;
+    sel.replaceChildren(el("option", { value: "", text: "All sections" }), ...state.sections.map((s) => el("option", { value: s.id, text: s.title })));
+    sel.value = cur;
+    const np = $("notePaper"), cur2 = np.value;
+    np.replaceChildren(el("option", { value: "", text: "Not linked to a paper" }), ...[...state.papers].sort((a, b) => str(a.id).localeCompare(str(b.id))).map((p) => el("option", { value: p.id, text: p.id })));
+    np.value = cur2;
+  }
+
+  function renderPapers() {
+    const q = $("q").value.trim().toLowerCase(), th = $("fTheme").value, st = $("fStatus").value, pr = $("fPrio").value;
+    const order = Object.fromEntries(state.sections.map((s) => [s.id, s.order || 0]));
+    const list = state.papers.filter((p) =>
+      (!th || p.theme === th) && (!st || (p.status || "to-read") === st) && (!pr || String(p.priority) === pr) &&
+      (!q || [p.title, p.authors, p.id, p.venue].some((x) => str(x).toLowerCase().includes(q))))
+      .sort((a, b) => (order[a.theme] || 9) - (order[b.theme] || 9) || (a.priority || 3) - (b.priority || 3) || (b.year || 0) - (a.year || 0));
+    $("pcount").textContent = list.length + " of " + state.papers.length;
+    const box = $("papers");
+    if (!state.loaded.papers) { box.replaceChildren(el("p", { class: "empty", text: "Loading papers…" })); return; }
+    if (!list.length) { box.replaceChildren(el("p", { class: "empty", text: state.papers.length ? "No paper matches these filters." : "The reading list is empty. Claude fills it from literature/papers.json in the repository." })); return; }
+    box.replaceChildren(...list.map(paperCard));
+  }
+
+  function paperCard(p) {
+    const status = p.status || "to-read";
+    const d = el("details", { class: "paper", open: openCards.has(p.id) });
+    d.addEventListener("toggle", () => { d.open ? openCards.add(p.id) : openCards.delete(p.id); });
+    const metaBits = [el("span", { class: "key", text: p.id }), el("span", { text: [p.authors, p.year, p.venue].filter(Boolean).join(" · ") }), el("span", { class: "chip", text: sectionTitle(p.theme) })];
+    if (p.cited) metaBits.push(el("span", { class: "chip", text: "cited" }));
+    if (p.verified === false) metaBits.push(el("span", { class: "chip warn", text: "check details" }));
+    d.append(el("summary", null,
+      el("span", { class: "chip p" + (p.priority || 3), text: "P" + (p.priority || 3) }),
+      el("span", { class: "ptitle", text: str(p.title) }),
+      el("span", { class: "chip status st-" + status, text: STATUS[status] || status }),
+      el("div", { class: "pmeta" }, ...metaBits)));
+
+    const statusSel = el("select", { "aria-label": "Status of " + p.id, disabled: readOnly || !db },
+      ...Object.entries(STATUS).map(([v, t]) => el("option", { value: v, text: t, selected: v === status })));
+    statusSel.addEventListener("change", () => write(() => db.doc("papers/" + p.id).update({ status: statusSel.value, updatedAt: new Date().toISOString() })));
+    const url = safeUrl(p.url);
+    const ta = el("textarea", { "aria-label": "My notes on " + p.id, placeholder: "Your own notes on this paper: main idea, numbers worth citing (with page), how it relates to our Khmer systems…", disabled: readOnly || !db });
+    ta.value = str(p.myNotes);
+    const savedMsg = el("span", { class: "saved" });
+    const saveBtn = el("button", { class: "small", type: "button", disabled: readOnly || !db, text: "Save my notes", onclick: async () => {
+      saveBtn.disabled = true;
+      const ok = await write(() => db.doc("papers/" + p.id).update({ myNotes: ta.value, updatedAt: new Date().toISOString() }));
+      saveBtn.disabled = false; savedMsg.textContent = ok ? "Saved" : "";
+    } });
+    const body = el("div", { class: "pbody" },
+      el("div", { class: "row" }, el("label", null, el("span", { class: "label", text: "Status" }), statusSel),
+        url ? el("a", { href: url, target: "_blank", rel: "noopener", text: "Open the paper ↗" }) : null),
+      el("div", null, el("span", { class: "label", text: "Why read it" }), el("p", { text: str(p.why) || "—" })),
+      p.takeaway ? el("div", null, el("span", { class: "label", text: "One-line takeaway" }), el("p", { text: str(p.takeaway) })) : null,
+      p.notePath ? el("div", null, el("span", { class: "label", text: "Full literature note (repository)" }), el("code", { text: str(p.notePath) })) : null,
+      el("div", null, el("span", { class: "label", text: "My notes" }), ta, el("div", { class: "row", style: "margin-top:8px" }, saveBtn, savedMsg)));
+    d.append(body);
+    return d;
+  }
+
+  function renderTasks() {
+    const lanes = $("lanes");
+    if (!state.loaded.tasks) { lanes.replaceChildren(el("p", { class: "empty", text: "Loading tasks…" })); return; }
+    lanes.replaceChildren(...LANES.map(([key, name]) => {
+      const ts = state.tasks.filter((t) => (t.status || "todo") === key)
+        .sort((a, b) => key === "done" ? str(b.doneAt).localeCompare(str(a.doneAt)) : (str(a.due || "9999").localeCompare(str(b.due || "9999")) || str(a.createdAt).localeCompare(str(b.createdAt))));
+      return el("div", { class: "lane" }, el("h3", null, el("span", { text: name }), el("span", { class: "count", text: String(ts.length) })),
+        ...(ts.length ? ts.map(taskCard) : [el("p", { class: "empty", text: key === "done" ? "Nothing finished yet." : "Empty." })]));
+    }));
+  }
+  function taskCard(t) {
+    const s = t.status || "todo";
+    const move = (to) => write(() => db.doc("tasks/" + t.id).update({ status: to, doneAt: to === "done" ? new Date().toISOString() : null }));
+    const acts = [];
+    if (s !== "todo") acts.push(el("button", { class: "small ghost", type: "button", text: s === "done" ? "Reopen" : "Back to To do", onclick: () => move("todo"), disabled: readOnly || !db }));
+    if (s === "todo") acts.push(el("button", { class: "small ghost", type: "button", text: "Start", onclick: () => move("doing"), disabled: readOnly || !db }));
+    if (s !== "done") acts.push(el("button", { class: "small", type: "button", text: "Done", onclick: () => move("done"), disabled: readOnly || !db }));
+    const del = el("button", { class: "small danger", type: "button", text: "Delete", disabled: readOnly || !db, onclick: () => {
+      if (del.dataset.armed) write(() => db.doc("tasks/" + t.id).delete());
+      else { del.dataset.armed = "1"; del.textContent = "Tap again to delete"; setTimeout(() => { delete del.dataset.armed; del.textContent = "Delete"; }, 3000); }
+    } });
+    acts.push(del);
+    return el("div", { class: "task" + (s === "done" ? " done" : "") },
+      el("div", { class: "ttext", text: str(t.text) }),
+      el("div", { class: "meta", text: [t.group, t.due ? "due " + t.due : "", s === "done" && t.doneAt ? "done " + str(t.doneAt).slice(0, 10) : ""].filter(Boolean).join(" · ") }),
+      el("div", { class: "acts" }, ...acts));
+  }
+  $("taskForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = $("taskText").value.trim(); if (!text) return;
+    const ok = await write(() => db.collection("tasks").add({ text, group: $("taskGroup").value.trim(), due: $("taskDue").value || "", status: "todo", createdAt: new Date().toISOString(), doneAt: null }));
+    if (ok) { $("taskText").value = ""; $("taskDue").value = ""; }
+  });
+
+  function renderNotes() {
+    const box = $("notes");
+    if (!state.loaded.notes) { box.replaceChildren(el("p", { class: "empty", text: "Loading notes…" })); return; }
+    const ns = [...state.notes].sort((a, b) => str(b.createdAt).localeCompare(str(a.createdAt)));
+    box.replaceChildren(...(ns.length ? ns.map((n) => {
+      const del = el("button", { class: "small danger", type: "button", text: "Delete", disabled: readOnly || !db, onclick: () => {
+        if (del.dataset.armed) write(() => db.doc("notes/" + n.id).delete());
+        else { del.dataset.armed = "1"; del.textContent = "Tap again to delete"; setTimeout(() => { delete del.dataset.armed; del.textContent = "Delete"; }, 3000); }
+      } });
+      return el("div", { class: "note" },
+        el("div", { class: "head" }, el("b", { text: str(n.title) }), del),
+        el("div", { class: "meta", text: [str(n.createdAt).slice(0, 10), n.paper ? "on " + n.paper : "", n.author ? "by " + n.author : ""].filter(Boolean).join(" · ") }),
+        el("div", { class: "body", text: str(n.body) }));
+    }) : [el("p", { class: "empty", text: "No notes yet. Write the first one above: an idea for the review, a question for the advisor, or what a paper taught you." })]));
+  }
+  $("noteForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const title = $("noteTitle").value.trim(), body = $("noteBody").value.trim(); if (!title || !body) return;
+    const ok = await write(() => db.collection("notes").add({ title, body, paper: $("notePaper").value, createdAt: new Date().toISOString() }));
+    if (ok) { $("noteTitle").value = ""; $("noteBody").value = ""; $("notePaper").value = ""; }
+  });
+
+  function renderOutline() {
+    const box = $("outline");
+    if (!state.loaded.sections) { box.replaceChildren(el("li", { class: "empty", text: "Loading outline…" })); return; }
+    const secs = [...state.sections].sort((a, b) => (a.order || 0) - (b.order || 0));
+    box.replaceChildren(...(secs.length ? secs.map((s) => {
+      const ps = state.papers.filter((p) => p.theme === s.id);
+      const sel = el("select", { "aria-label": "Status of section " + s.title, disabled: readOnly || !db },
+        ...Object.entries(SEC_STATUS).map(([v, t]) => el("option", { value: v, text: t, selected: v === (s.status || "outline") })));
+      sel.addEventListener("change", () => write(() => db.doc("sections/" + s.id).update({ status: sel.value })));
+      return el("li", null,
+        el("div", { class: "sh" }, el("span", { class: "st", text: str(s.title) }), sel),
+        el("p", { style: "margin:0;max-width:72ch", text: str(s.goal) }),
+        s.summary ? el("p", { class: "meta", style: "margin:0;max-width:72ch", text: "Draft argument: " + str(s.summary) }) : null,
+        el("div", { class: "words", text: (Number(s.words) || 0).toLocaleString() + (s.target ? " / " + Number(s.target).toLocaleString() : "") + " words · " + ps.length + " papers · " + ps.filter((p) => p.status === "read" || p.status === "noted").length + " read" }));
+    }) : [el("li", { class: "empty", text: "No sections yet." })]));
+  }
+
+  ["q", "fTheme", "fStatus", "fPrio"].forEach((id) => $(id).addEventListener("input", renderPapers));
+
+  /* ---------- Data ---------- */
+  function subscribe(name) {
+    db.collection(name).onSnapshot((snap) => {
+      state[name] = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+      const first = !state.loaded[name];
+      state.loaded[name] = true;
+      if (!snap.metadata.fromCache) fresh[name] = true;
+      if (name === "sections" || name === "papers") fillThemeSelects();
+      if (Object.values(fresh).every(Boolean)) { clearTimeout(timer); if (!readOnly) setBanner(""); }
+      if (first || !document.activeElement || !document.activeElement.matches("textarea,input")) render();
+      else { renderOverview(); renderTasks(); renderNotes(); renderOutline(); }
+    }, (e) => {
+      clearTimeout(timer);
+      state.loaded[name] = true;
+      setBanner(e && e.code === "revoked" ? "Access to this desk changed. Reload to continue." : "Could not load " + name + " (" + ((e && e.code) || "error") + ").", true);
+      render();
+    });
+  }
+  const fresh = { papers: false, sections: false, tasks: false, notes: false };
+  let timer = null;
+
+  showView(); render();
+  (async () => {
+    try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db) {
+      Object.keys(state.loaded).forEach((k) => { state.loaded[k] = true; });
+      setBanner("This desk needs you to be signed in to claude.ai to load and save your data.", true);
+      render(); return;
+    }
+    try {
+      const user = await window.claude.use("user");
+      if (user && typeof user.can === "function") { const c = await user.can("data.write"); if (c === false) readOnly = true; }
+    } catch (e) { /* keep inputs; a refused write decides */ }
+    timer = setTimeout(() => setBanner("The server has not answered yet. What you see may be out of date.", true), 10000);
+    ["papers", "sections", "tasks", "notes"].forEach(subscribe);
+    if (readOnly) setBanner("You can read this desk but not change it.", false);
+    render();
+  })();
+})();
+</script>

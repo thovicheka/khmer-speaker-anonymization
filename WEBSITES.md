@@ -48,6 +48,7 @@ Restart commands: course notes `systemctl --user restart khmer-notes`, `scraping
 | Day 3 notes: ASR, CTC and CER | https://claude.ai/artifact/3r8qXBx7PNtEqCoxE8LAwp |
 | List of chosen channels (scraping) | https://claude.ai/artifact/GA3GXsUcwCCDCvu1trrV4m |
 | Khmer Voice Anonymization — My 3-Week Learning Roadmap | https://claude.ai/artifact/Jh712URqVC7kMhhEngfTuS |
+| **Khmer Thesis Desk** (reading list, notes, tasks, literature-review progress; saves what you change; source `literature/tracker/`) | https://claude.ai/artifact/2eoaoKEACKQWtmPJeHDA8M |
 
 ## 5. Course material on GitHub
 
