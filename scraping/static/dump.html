@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scraping: dump</title>
+<link rel="stylesheet" href="static/common.css">
+<script src="static/common.js"></script>
+<style>
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--line) 40%,transparent)}
+input[type=search]{flex:1 1 180px;min-width:0}
+td.id{white-space:nowrap}
+@media (max-width:700px){.hide-sm{display:none}}
+</style>
+</head>
+<body data-page="dump">
+<main>
+  <div class="pagehead"><h1>Dump</h1><span class="mute" id="count"></span>
+    <p class="mute">Channels the pipeline tried and then dropped by itself, before any teammate listened. A speaker lands here when,
+      after about 3 h of their videos were downloaded, under 1 h of speech was in one same voice (many hosts, guests, compilations),
+      or when the voice matched a text-to-speech (AI) voice. They are not in the dataset and not on the Speakers or Evaluate pages.
+      Speakers a <i>teammate</i> rejected stay on the Speakers page, marked "rejected".</p></div>
+  <section class="card">
+    <div class="controls" style="margin-bottom:10px">
+      <label class="mute">gender <select id="g"><option value="">all</option><option value="f">women</option><option value="m">men</option></select></label>
+      <label class="mute">reason <select id="r"><option value="">all</option><option value="short">too little of one voice</option>
+        <option value="ai">AI voice</option></select></label>
+      <input type="search" id="q" placeholder="Find an ID or channel (e.g. S0012)">
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>ID</th><th></th><th>Channel</th><th>Why dropped</th><th>Speech kept</th><th class="hide-sm">Raw listened</th><th class="hide-sm">Videos</th><th class="hide-sm">Dropped</th></tr></thead>
+      <tbody id="spk"><tr><td colspan=8 class="mute">loading…</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+let rows = [];
+const f = {g: "", r: "", q: ""};
+const reason = r => (r.note || "").startsWith("AI voice") ? "ai" : "short";
+const why = r => reason(r) === "ai" ? "AI voice: " + (r.note || "").replace(/^AI voice:\s*/, "")
+                                     : `too little of one voice (needs 1 h)`;
+
+function readHash() { const h = new URLSearchParams(location.hash.slice(1)); for (const k in f) f[k] = h.get(k) || "";
+  $("#g").value = f.g; $("#r").value = f.r; $("#q").value = f.q; }
+function writeHash() { const h = new URLSearchParams(Object.entries(f).filter(([, v]) => v)); history.replaceState(null, "", h.toString() ? "#" + h : location.pathname); }
+
+function draw() {
+  const q = f.q.toLowerCase();
+  const shown = rows.filter(r => (!f.g || r.gender === f.g) && (!f.r || reason(r) === f.r) &&
+    (!q || r.speaker_id.toLowerCase().includes(q) || (r.channel || "").toLowerCase().includes(q)));
+  const nf = rows.filter(r => r.gender === "f").length;
+  $("#count").textContent = (shown.length === rows.length ? `${rows.length} dropped` : `${shown.length} of ${rows.length} dropped`) +
+    ` · ${nf} women, ${rows.length - nf} men`;
+  $("#spk").innerHTML = shown.map(r => `<tr class="row" data-id="${esc(r.speaker_id)}">
+    <td class="id"><a href="speaker/${encodeURIComponent(r.speaker_id)}"><b>${esc(r.speaker_id)}</b></a></td><td class="g ${r.gender}">${r.gender === "f" ? "F" : "M"}</td>
+    <td>${r.source_url ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.channel || "channel")}</a>` : esc(r.channel || "–")}</td>
+    <td title="${esc(r.note || "")}">${esc(why(r))}</td>
+    <td>${r.accepted_h.toFixed(2)} h</td>
+    <td class="hide-sm">${r.raw_h.toFixed(1)} h</td>
+    <td class="hide-sm">${r.videos_done}</td>
+    <td class="hide-sm mute">${r.dropped_at ? esc(r.dropped_at.slice(0, 10)) : "–"}</td></tr>`).join("") ||
+    `<tr><td colspan=8 class="mute">${rows.length ? "No speaker matches these filters." : "The pipeline has not dropped anyone."}</td></tr>`;
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = e => {
+    if (!e.target.closest("a")) location.href = `speaker/${encodeURIComponent(tr.dataset.id)}`;
+  });
+}
+
+async function load() {
+  try { rows = await api("api/speakers?dropped=1"); draw(); }
+  catch (e) { $("#spk").innerHTML = `<tr><td colspan=8 class="bad">${esc(e.message)}</td></tr>`; }
+}
+
+for (const k of ["g", "r"]) $("#" + k).onchange = e => { f[k] = e.target.value; writeHash(); draw(); };
+$("#q").oninput = e => { f.q = e.target.value.trim(); writeHash(); draw(); };
+readHash(); load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

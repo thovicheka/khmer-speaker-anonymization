@@ -54,7 +54,7 @@ async function summary() {
     card("", "Clips transcribed", `${s.transcribed.toLocaleString()}`, `of ${s.accepted_clips.toLocaleString()} kept clips`, pct(s.transcribed, s.accepted_clips)) +
     card("", "Videos", `${((v.downloaded || 0) + (v.segmented || 0)).toLocaleString()}`, `${v.new || 0} queued · ${v.error || 0} failed · ${v.skipped || 0} skipped`) +
     card("", "Channels decided", `${((c.accepted || 0) + (c.added || 0) + (c.rejected || 0) + (c.too_small || 0))}`,
-         `${(c.accepted || 0) + (c.added || 0)} good · ${(c.new || 0) + (c.sized || 0)} to check · ${s.dropped} speakers dropped`, null, "channels");
+         `${(c.accepted || 0) + (c.added || 0)} good · ${(c.new || 0) + (c.sized || 0)} to check · ${s.chosen} speakers kept · ${s.dropped_by_pipeline} dropped by the pipeline (Dump) · ${s.rejected_by_team} rejected by the team`, null, "channels");
   $("#updated").textContent = s.stop_requested ? "stop requested: the loop finishes the current step"
                                                : "updated " + new Date().toLocaleTimeString();
 }
