@@ -363,7 +363,8 @@ def render_scatter(rows: list) -> str:
 # ------------------------------------------------------------------------------------------------ page parts
 def build_rows(results: dict, content) -> list:
     order = list(content.SYSTEMS)
-    ids = sorted(results, key=lambda s: (order.index(s) if s in order else len(order), s))
+    hidden = getattr(content, "HIDDEN", {})
+    ids = sorted((s for s in results if s not in hidden), key=lambda s: (order.index(s) if s in order else len(order), s))
     rows = []
     for sid in ids:
         res = results[sid]
@@ -456,6 +457,7 @@ def system_section(row, content, results, with_audio: bool, out_dir: Path, resul
                      '<code>website/systems_site/content.py</code>.</p>')
     how = c.get("how") or res["system"].get("how_it_works") or DASH
     parts.append(f'<h4>How it works</h4><p>{rich(fill(how, sid, results))}</p>')
+    parts.append(data_box(sid, content))
     if c.get("khmer"):
         parts.append(f'<h4>What happened on Khmer</h4><p>{rich(fill(c["khmer"], sid, results))}</p>')
     if with_audio and clip and clip in res["audio"]:
@@ -473,6 +475,65 @@ def system_section(row, content, results, with_audio: bool, out_dir: Path, resul
                      f'{step(next_row, "next", False)}</nav>')
     parts.append('<p class="top"><a href="#overview">↑ back to the overview</a></p></section>')
     return "".join(parts)
+
+
+def data_box(sid: str, content) -> str:
+    """What data the system was trained on: what we trained or chose, then each part's training data."""
+    d = getattr(content, "DATA", {}).get(sid)
+    if not d:
+        return ('<h4>What data it uses</h4><p class="muted">Not written yet: add an entry for this system in '
+                '<code>DATA</code> in <code>website/systems_site/content.py</code>.</p>')
+    rows = "".join(f'<tr><td>{rich(a)}</td><td>{rich(b)}</td></tr>' for a, b in d["parts"])
+    table = (f'<div class="tbl-wrap"><table class="datatab"><thead><tr><th>Part</th><th>Trained on / uses</th></tr></thead>'
+             f'<tbody>{rows}</tbody></table></div>') if rows else ""
+    return (f'<h4>What data it uses</h4><div class="databox" data-data="{sid}"><p><strong>What we trained or chose:</strong> '
+            f'{rich(d["ours"])}</p>{table}</div>')
+
+
+def track_b_types(rows, content) -> str:
+    """The Track B tab sorted by the KIND of Khmer change: one card per type, its systems, data and two headline numbers."""
+    types = getattr(content, "TRACK_B_TYPES", [])
+    by_id = {r["id"]: r for r in rows}
+    data = getattr(content, "DATA", {})
+
+    def line(sid, role):
+        r = by_id.get(sid)
+        if r is None:            # no results yet, or hidden on purpose
+            return ""
+        c = r["c"] or {}
+        flag = ' <span class="mk-flag" title="Current flagship">★</span>' if sid == FLAGSHIP else ""
+        role_html = f'<br><span class="role">{role}</span>' if role else ""
+        return (f'<tr data-type-sys="{sid}"><td class="nowrap"><a href="#sys-{sid}"><span class="short">{html.escape(r["short"])}</span></a>{flag}'
+                f'{role_html}</td>'
+                f'<td>{html.escape(r["name"])}<br><span class="fine">{rich(c.get("compare") or DASH)}</span></td>'
+                f'<td>{rich((data.get(sid) or {}).get("ours") or DASH)}</td>'
+                f'<td class="num" data-k="CER % ↓">{fmt(metric(r["res"], "cer"), "cer")}</td>'
+                f'<td class="num" data-k="EER semi % ↑">{fmt(metric(r["res"], "eer_semi"), "eer_semi")}</td></tr>')
+
+    cards = []
+    for i, t in enumerate(types, 1):
+        body = "".join(line(s, "") for s in t["systems"]) + "".join(line(s, "control") for s in t["controls"])
+        n = sum(s in by_id for s in t["systems"])
+        cards.append(
+            f'<section class="btype" id="type-{t["id"]}"><h3><span class="tnum">{i}</span> {html.escape(t["title"])} '
+            f'<span class="muted">({n} system{"s" if n != 1 else ""})</span></h3>'
+            f'<p>{rich(t["what"])}</p><p class="fine"><strong>Training:</strong> {rich(t["training"])}</p>'
+            f'<div class="tbl-wrap"><table class="typetab"><thead><tr><th>System</th><th>Name · compared with</th>'
+            f'<th>Data we trained or chose</th><th class="num">CER % ↓</th><th class="num">EER semi % ↑</th></tr></thead>'
+            f'<tbody>{body}</tbody></table></div></section>')
+    ref = by_id.get(REFERENCE)
+    ref_txt = (f' On the original recordings CER is {fmt(metric(ref["res"], "cer"), "cer")} % and semi-informed EER '
+               f'{fmt(metric(ref["res"], "eer_semi"), "eer_semi")} %.') if ref else ""
+    return (f'<section id="track-b-types"><h2>Track B by type of change</h2>'
+            f'<p>Every Track B system is an existing system with <strong>one</strong> Khmer change. "One change" can mean '
+            f'quite different things, so here they are sorted into five types. Read the type first, then its systems. '
+            f'Click a system ID to open its full page (diagram, how it works, all numbers).</p>'
+            f'<p class="fine"><strong>Control</strong> = an experiment built only to explain another result (for example the '
+            f'same change with English voices), not a candidate system. <strong>Track A</strong> is the "before": the '
+            f'foreign systems run as released on Khmer, with nothing trained by us. Lower CER = more Khmer words kept; '
+            f'higher EER = harder for the attacker (50 % = guessing).{ref_txt} Every training set listed here is open '
+            f'data (DDD, LibriSpeech, LibriTTS, SLR42, iAny); none of these systems uses our own scraped recordings.</p>'
+            + "".join(cards) + '</section>')
 
 
 def system_tabs(rows, group: str, label: str, render) -> str:
@@ -596,6 +657,16 @@ ul.legend li{display:flex;align-items:center;gap:6px}
 .card{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;background:var(--bg)}
 .card .k{font-size:.8rem;color:var(--ink2)}.card .v{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
 .card .ci{font-size:.78rem;color:var(--ink2);font-variant-numeric:tabular-nums}.card .hint{font-size:.74rem;color:var(--ink2)}
+.btype{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--panel)}
+.btype h3{margin:.1em 0 .4em}.btype .tnum{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;
+background:var(--accent);color:var(--panel);font-size:.85em;margin-right:4px}
+.typetab td,.datatab td{vertical-align:top}.typetab .nowrap{white-space:nowrap}.typetab .role{font-size:.75rem;color:var(--ink2)}
+.typetab td.num,.typetab th.num{text-align:right;white-space:nowrap}
+@media (max-width:700px){.typetab thead{display:none}.typetab,.typetab tbody,.typetab tr,.typetab td{display:block;width:auto}
+.typetab tr{border-bottom:1px solid var(--line);padding:8px 10px}.typetab td{border:0;padding:2px 0}
+.typetab td.num{display:inline-block;text-align:left;margin-right:14px}
+.typetab td.num::before{content:attr(data-k) ' ';color:var(--ink2);font-size:.8rem}}
+.databox{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}.databox p{margin:.3em 0 .6em}
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
 caption{text-align:left;padding:8px 10px;color:var(--ink2);font-size:.85rem}
@@ -879,7 +950,7 @@ language of that part is not confirmed in our documents yet. Diagrams scroll sid
 plus the original audio as reference. For the team and the advisor; not a public page.</p></header>
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="Page sections"><a role="tab" href="#intro" data-tab="intro">Introduction</a>
 <a role="tab" href="#overview" data-tab="overview">Overview</a><a role="tab" href="#track-a" data-tab="track-a">Track A systems</a>
-<a role="tab" href="#track-b" data-tab="track-b">Track B systems</a><a role="tab" href="#todo" data-tab="todo">Not tested yet</a></nav></div>
+<a role="tab" href="#track-b" data-tab="track-b">Track B systems</a><a role="tab" href="#track-b-types" data-tab="track-b-types">Track B types</a><a role="tab" href="#todo" data-tab="todo">Not tested yet</a></nav></div>
 <main>
 <div class="tab-panel" data-tab="intro" role="tabpanel">
 {intro(results)}
@@ -908,6 +979,9 @@ Hover or tap a dot for its numbers; on a phone the chart scrolls sideways.</p>
 "An existing system plus <strong>one</strong> Khmer-specific change, compared with the Track A system without that "
 "change (research/06 §1). Some rows are controls or ablations: experiments that only exist to explain another result.")}
 {tabbed(track_b, "track-b", "Track B systems")}</section>
+</div>
+<div class="tab-panel" data-tab="track-b-types" role="tabpanel">
+{track_b_types(rows, content)}
 </div>
 <div class="tab-panel" data-tab="todo" role="tabpanel">
 {('<section id="other" class="track">' + track_head("Other", "Systems that are neither Track A nor Track B.") + tabbed(other, "other", "Other systems") + "</section>") if other else ""}
