@@ -100,7 +100,7 @@ PUBLIC_PAGES = {"/", "/results", "/history", "/architecture", "/timing"}
 PAGES = {"/": "dashboard.html", "/speakers": "speakers.html", "/channels": "channels.html",
          "/system": "system.html", "/logs": "logs.html",
          "/results": "results.html", "/history": "history.html", "/architecture": "architecture.html",
-         "/timing": "timing.html", "/evaluate": "evaluate.html"}
+         "/timing": "timing.html", "/evaluate": "evaluate.html", "/dump": "dump.html"}
 ASSETS = {"common.css": "text/css", "common.js": "text/javascript",          # shared look + header; no data inside
           "history.css": "text/css", "history-data.js": "text/javascript"}  # facts for Results/History/Architecture/Timing
 
@@ -175,8 +175,9 @@ def login(token_: str = Form(alias="token"), next_: str = Form("", alias="next")
 @app.get("/api/summary")   # public: numbers only
 def summary():
     with db.connect() as con:
-        spk = con.execute("SELECT speaker_id, gender, verified FROM speakers").fetchall()
+        spk = con.execute("SELECT speaker_id, gender, verified, verified_by FROM speakers").fetchall()
         active = [s for s in spk if s["verified"] != 0]
+        auto = sum(1 for s in spk if s["verified"] == 0 and s["verified_by"] == "auto")
         states = {s["speaker_id"]: db.speaker_state(db.progress(con, s["speaker_id"])) for s in active}
         done = {g: sum(1 for s in active if s["gender"] == g and states[s["speaker_id"]] in ("complete", "enough"))
                 for g in "fm"}
@@ -187,6 +188,7 @@ def summary():
                      "kept_max": config.KEPT_MAX_HOURS, "raw_max": config.RAW_MAX_HOURS},
             "speakers": {g: sum(1 for s in active if s["gender"] == g) for g in "fm"},
             "complete": done, "dropped": sum(1 for s in spk if s["verified"] == 0),
+            "chosen": len(spk) - auto, "dropped_by_pipeline": auto, "rejected_by_team": sum(1 for s in spk if s["verified"] == 0) - auto,
             "accepted_hours": round(sum(db.accepted_hours(con, s["speaker_id"]) for s in active), 2),
             "used_hours": round(sum(db.used_hours(db.accepted_hours(con, s["speaker_id"])) for s in active), 2),
             "transcribed": con.execute("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NOT NULL"
@@ -351,7 +353,8 @@ def funnel():
             "transcribe": {"done": one("SELECT COUNT(*) FROM segments WHERE status='accepted' AND transcript_asr IS NOT NULL"),
                            "human": one("SELECT COUNT(*) FROM segments WHERE transcript_human IS NOT NULL")},
             "review": {"verified": one("SELECT COUNT(*) FROM speakers WHERE verified=1 AND verified_by<>'auto'"),
-                       "dropped": one("SELECT COUNT(*) FROM speakers WHERE verified=0")},
+                       "rejected by team": one(f"SELECT COUNT(*) FROM speakers WHERE verified=0 AND NOT ({AUTO_DROPPED})"),
+                       "dropped by pipeline": one(f"SELECT COUNT(*) FROM speakers WHERE {AUTO_DROPPED}")},
             "export_manifest": {"exported clips": _count_csv(config.DATA_DIR / "clips.csv")},
         }
 
@@ -364,11 +367,19 @@ def _count_csv(p: Path) -> int:
         return 0
 
 
+# A speaker the pipeline itself dropped (too little of one voice, or an AI voice). They never reached the team:
+# the Speakers and Evaluate pages leave them out, the Dump page lists only them. A teammate's rejection is different
+# (verified_by = a person's name): that speaker stays on the normal pages, marked rejected.
+AUTO_DROPPED = "COALESCE(verified, 1)=0 AND verified_by='auto'"
+
+
 @app.get("/api/speakers", dependencies=[Depends(authed)])
-def speakers():
+def speakers(dropped: bool = False):
+    """The speakers the pipeline kept (default), or with ?dropped=1 only the ones it dropped (Dump page)."""
     out = []
+    where = AUTO_DROPPED if dropped else f"NOT ({AUTO_DROPPED})"
     with db.connect() as con:
-        for s in con.execute("SELECT * FROM speakers ORDER BY speaker_id").fetchall():
+        for s in con.execute(f"SELECT * FROM speakers WHERE {where} ORDER BY speaker_id").fetchall():
             p = db.progress(con, s["speaker_id"])
             src = con.execute("SELECT url, notes FROM sources WHERE speaker_id=? ORDER BY source_id LIMIT 1",
                               (s["speaker_id"],)).fetchone()
@@ -384,6 +395,7 @@ def speakers():
                         "raw_h": round(p["raw_h"], 2),
                         "budget_h": round(p["budget_h"], 1), "videos_done": p["segmented"],
                         "videos_waiting": p["unsegmented"], "videos_left": p["new"],
+                        "dropped_at": s["verified_at"] if dropped else None,
                         "last": dict(last) if last else None})
     return out
 

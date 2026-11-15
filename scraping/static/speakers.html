@@ -16,13 +16,14 @@ td.id{white-space:nowrap}
 <body data-page="speakers">
 <main>
   <div class="pagehead"><h1>Speakers</h1><span class="mute" id="count"></span>
-    <p class="mute">Who we have, how far each person is, and where their voice comes from. Click a speaker to open all of their clips.</p></div>
+    <p class="mute">The speakers the pipeline kept, how far each person is, and where their voice comes from. Click a speaker to open all of their clips.
+      Speakers the pipeline dropped by itself are not here: they are on the <a href="dump">Dump</a> page.</p></div>
   <section class="card">
     <div class="controls" style="margin-bottom:10px">
       <label class="mute">gender <select id="g"><option value="">all</option><option value="f">women</option><option value="m">men</option></select></label>
       <label class="mute">state <select id="s"><option value="">all</option><option value="complete">complete</option>
         <option value="enough">enough</option><option value="collecting">collecting</option><option value="short">short</option>
-        <option value="rejected">dropped / rejected</option></select></label>
+        <option value="rejected">rejected by the team</option></select></label>
       <input type="search" id="q" placeholder="Find an ID or channel (e.g. S0012)">
     </div>
     <div class="wrap"><table>

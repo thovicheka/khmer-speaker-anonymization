@@ -11,7 +11,7 @@
 
 // The dashboard can live under any path (e.g. behind a proxy), so links are built from where this file was loaded.
 const BASE = document.currentScript.src.replace(/static\/common\.js(\?.*)?$/, "");
-const PAGES = [["", "Overview"], ["speakers", "Speakers"], ["channels", "Channels checked"],
+const PAGES = [["", "Overview"], ["speakers", "Speakers"], ["dump", "Dump"], ["channels", "Channels checked"],
                ["system", "Machine & backup"], ["logs", "Full logs"],
                ["evaluate", "Evaluate"],
                ["results", "Results"], ["history", "History"], ["architecture", "Architecture"], ["timing", "Speed & timing"]];
