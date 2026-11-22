@@ -3,7 +3,7 @@
 The team rulebook for the Khmer Speaker Anonymization capstone (Group 11). Read it once before your first change.
 It takes about 10 minutes. If something here is unclear, ask the team leader: that is a bug in this file.
 
-**In one sentence:** every change starts as an **issue**, is made on its own **branch**, arrives as a **pull request**,
+**In one sentence:** every change starts from an **agreed task**, is made on its own **branch**, arrives as a **pull request**,
 passes the **automatic checks**, is **reviewed**, and only then goes into `main`.
 
 ---
@@ -43,16 +43,16 @@ passes the **automatic checks**, is **reviewed**, and only then goes into `main`
 
 | Step | What you do | Command / where |
 |---|---|---|
-| 1. Pick a task | Take an issue assigned to you on the **Projects board**. No issue yet? Create one first. | GitHub → Issues |
+| 1. Pick a task | Work on a task agreed with the team leader (how tasks are tracked will be decided later) | team meeting / chat |
 | 2. Get the latest code | Always start from an up-to-date `main` | `git switch main` then `git pull` |
-| 3. Make a branch | Name: `task/<issue-number>-<short-name>` | `git switch -c task/42-anonymize-endpoint` |
+| 3. Make a branch | Name: `task/<short-name>` (short, lowercase, words joined by `-`) | `git switch -c task/anonymize-endpoint` |
 | 4. Work and commit | Small commits, each with a clear message (see below) | `git add <files>` then `git commit -m "..."` |
-| 5. Upload | First push of a new branch | `git push -u origin task/42-anonymize-endpoint` |
-| 6. Open a pull request | On GitHub, "Compare & pull request". Write `Closes #42` in the description and fill in the checklist. | GitHub |
+| 5. Upload | First push of a new branch | `git push -u origin task/anonymize-endpoint` |
+| 6. Open a pull request | On GitHub, "Compare & pull request". Say which task it is in the description and fill in the checklist. | GitHub |
 | 7. Checks | The automatic checks run. Red ✗ = open "Details", fix, commit, push again. | GitHub → the PR's "Checks" |
 | 8. Review | The team leader reviews. Answer each comment with a fix (commit + push) or a reply. | GitHub → the PR's "Files changed" |
-| 9. Merge | The team leader merges. The issue closes by itself. | |
-| 10. Clean up | Go back to `main` and delete your local branch | `git switch main`, `git pull`, `git branch -d task/42-anonymize-endpoint` |
+| 9. Merge | The team leader merges. | |
+| 10. Clean up | Go back to `main` and delete your local branch | `git switch main`, `git pull`, `git branch -d task/anonymize-endpoint` |
 
 **Never push to `main` directly.** Every change goes through a pull request, including small ones and documentation.
 
@@ -66,7 +66,7 @@ Short, in the imperative, saying *what* changed:
 If `main` changed while you were working (GitHub says "This branch is out-of-date"):
 ```bash
 git switch main && git pull
-git switch task/42-anonymize-endpoint
+git switch task/anonymize-endpoint
 git merge main
 ```
 If git reports a **conflict**, VS Code shows both versions of the lines. Keep the right one, save, then
@@ -116,7 +116,7 @@ replaced. Nobody gets blamed for reporting it, but waiting makes it worse.
 Smaller PRs get reviewed faster.
 
 **The reviewer checks:**
-- Does it do what the issue asked, and nothing unrelated?
+- Does it do what the task asked, and nothing unrelated?
 - Is it in the right folder? Does it follow the rules above?
 - Do the automatic checks pass?
 - Would a teammate understand it in a month (names, comments where the code is not obvious, README updated)?
@@ -134,6 +134,6 @@ Smaller PRs get reviewed faster.
 | You committed a secret | Tell the team leader immediately (section 4). |
 
 ## 8. Help
-- **Questions about a task:** comment on its issue, so the answer stays with the task.
+- **Questions about a task:** ask the team leader or in the team chat; questions about a pull request go in its comments.
 - **Stuck for more than 30 minutes:** ask in the team chat. Being stuck quietly costs more time than asking.
 - **Links to every site** (Jupyter, data browser, systems website): `WEBSITES.md`.
