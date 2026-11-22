@@ -1536,3 +1536,8 @@ FALLBACK_MIN=100000 nohup caffeinate -i systems/b_common/after_lock_of.sh "B4 ru
 - **Checked:** all pre-commit checks pass on every file. The CI test set (apps/api, shared, scraping, collection, systems_site, b_km_mcadams_tuned) was run in a clean `python:3.12-slim` container with exactly the CI libraries: **174 passed**. Found on the way: `shared/tests` needs CPU PyTorch + speechbrain, and `pyworld 0.3.5` compiles from source on Python 3.12 (needs g++, which GitHub's Ubuntu runners have). Not in CI: `website/tests` (Gradio), `systems/a_common`, `b_km_knnvc_vocft`, `b_km_sslsas` tests (heavier model dependencies).
 - **GitHub limits found:** the repo is private on the free plan, so branch protection is unavailable ("Upgrade to GitHub Pro or make this repository public"); the team leader will apply for the GitHub Student Developer Pack. GitHub Actions minutes on private repos come from the free monthly allowance [verify the current amount].
 - Next: phase 3 (GitHub settings, Projects board, labels, first issues, invite teammates).
+
+## 2026-11-23 — LEAD (Kali): task tracking postponed (`task/remove-task-tracking`)
+- **Asked by the team leader:** remove everything about task division and tracking for now; the tool will be chosen later (maybe not GitHub).
+- Removed the issue forms (`.github/ISSUE_TEMPLATE/`); `CONTRIBUTING.md` and the PR template no longer mention issues or the Projects board (branch names are now `task/<short-name>`). The team leader deletes the "KSA Capstone" project board by hand (the `gh` token on Kali has no `project` scope). None of the planned labels had been created, so no labels were removed.
+- Kept: branches, pull requests, review by the team leader, `CODEOWNERS`, pre-commit checks, GitHub Actions, VS Code settings.

@@ -1,6 +1,7 @@
 ## What and why
-<!-- One or two sentences. Link the issue so it closes when this PR is merged. -->
-Closes #
+<!-- One or two sentences: what changed and why. -->
+
+Task: <!-- which agreed task this is -->
 
 ## How I tested it
 <!-- Commands you ran and what you saw, e.g. "pytest apps/api/tests: 14 passed", "listened to 3 outputs". -->
