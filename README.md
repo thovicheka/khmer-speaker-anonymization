@@ -4,6 +4,8 @@ Year-3 bachelor's capstone of Group 11 (six students; 9 Oct 2026 to 31 Mar 2027;
 
 This repository is the self-contained research unit for the **cloud AI/ML lab**: code, evaluation harness, every system tested so far with its metrics, the thesis-chapter drafts and the agent coordination files. Large artefacts (raw corpora, evaluation audio, caches, model weights, virtualenvs) live in cloud storage: see `cloud/`.
 
+> **New to the team?** Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first: setup, the everyday branch → pull request → review workflow, where things go, and what never goes in git.
+
 ## Research questions
 | RQ | Question | Chapter |
 |---|---|---|

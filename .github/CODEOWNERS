@@ -1,0 +1,4 @@
+# Who is asked to review each area. GitHub requests these reviewers automatically on every PR.
+# For now the team leader reviews everything; add area owners here once they are decided, e.g.
+#   /apps/web/   @teammate-username
+*   @thovicheka

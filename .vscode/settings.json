@@ -1,0 +1,36 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "files.watcherExclude": {
+    "**/data/**": true,
+    "**/.venv/**": true,
+    "**/.venvs/**": true,
+    "**/checkpoints/**": true,
+    "**/results/*/eval_audio/**": true,
+    "**/results/*/eval_cache/**": true,
+    "**/wandb/**": true,
+    "**/node_modules/**": true
+  },
+  "search.exclude": {
+    "**/data": true,
+    "**/.venv": true,
+    "**/.venvs": true,
+    "**/checkpoints": true,
+    "**/results/*/eval_audio": true,
+    "**/results/*/eval_cache": true,
+    "**/results/*/audio": true,
+    "**/wandb": true,
+    "**/node_modules": true
+  },
+  "python.analysis.exclude": [
+    "**/data",
+    "**/.venv",
+    "**/.venvs",
+    "**/checkpoints",
+    "**/results",
+    "**/wandb",
+    "**/node_modules"
+  ]
+}

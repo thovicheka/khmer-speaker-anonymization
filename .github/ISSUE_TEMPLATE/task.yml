@@ -1,0 +1,39 @@
+name: Task
+description: Something to build, write, evaluate or set up
+labels: ["task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should exist or work when this is finished?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How do we check it is finished? (a test passes, a page shows X, a chapter section is reviewed …)
+      placeholder: "- [ ] ...\n- [ ] ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - data (scraping, collection, datasets)
+        - systems / experiments
+        - evaluation
+        - packages/anonymizer
+        - api
+        - web
+        - mobile
+        - thesis / docs
+        - team setup
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, links, files to read first

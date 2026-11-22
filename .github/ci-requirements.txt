@@ -1,0 +1,19 @@
+# Libraries for the automatic tests on GitHub (.github/workflows/checks.yml).
+# PyTorch is installed separately from the CPU-only index first (no GPU on GitHub's machines).
+# Versions follow shared/eval/requirements.txt where the evaluation pins them.
+numpy==2.5.3
+scipy==1.18.1
+soundfile==0.14.0
+pandas==3.0.6
+scikit-learn==1.9.1
+librosa==1.0.0
+speechbrain==1.1.1
+pyworld==0.3.5             # F0 / rhoF0 in shared/eval
+setuptools==79.0.1         # pyworld 0.3.5 imports pkg_resources
+jiwer==4.0.0
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+cryptography>=42
+pytest>=8

@@ -1,0 +1,60 @@
+# Automatic checks on every pull request (and on main after a merge).
+# 1. "rules": the same pre-commit checks as on your computer (big files, keys, notebook outputs), on the changed files.
+# 2. "tests": the fast test suites that need no GPU and no model downloads.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pre-commit
+      - name: Run the checks on the files this change touches
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            FROM="origin/${{ github.base_ref }}"
+          else
+            FROM="${{ github.event.before }}"
+          fi
+          pre-commit run --show-diff-on-failure --from-ref "$FROM" --to-ref HEAD
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/ci-requirements.txt
+      - name: Install libraries (CPU-only PyTorch first)
+        run: |
+          pip install torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r .github/ci-requirements.txt
+      - name: Run the tests
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: |
+          python -m pytest -q -p no:cacheprovider \
+            apps/api/tests \
+            shared/tests \
+            scraping/tests \
+            collection/tests \
+            website/systems_site/tests \
+            systems/b_km_mcadams_tuned/tests
