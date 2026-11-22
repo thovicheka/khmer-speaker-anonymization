@@ -1,0 +1,32 @@
+# Checks that run on your changed files before every `git commit` (setup: `pip install pre-commit && pre-commit install`).
+# The same checks run on every pull request on GitHub.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-added-large-files      # no file over 5 MB: data, audio and models belong on R2
+        args: ["--maxkb=5120"]
+      - id: detect-private-key           # SSH / TLS private keys
+      - id: check-merge-conflict         # leftover <<<<<<< ======= >>>>>>> markers
+      - id: check-yaml
+      - id: check-json
+        exclude: '\.ipynb$'
+
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.7.1
+    hooks:
+      - id: nbstripout                   # removes notebook outputs before they are committed
+
+  - repo: local
+    hooks:
+      - id: no-env-files
+        name: no .env files (keys stay on your computer)
+        language: fail
+        entry: ".env files hold keys and must never be committed; keep them local (they are in .gitignore)"
+        files: '(^|/)\.env(\..*)?$'
+        exclude: '(^|/)\.env\.example$'
+      - id: no-keys-in-code
+        name: no keys or tokens written into files
+        language: pygrep
+        entry: '(?i)(secret|access_key|api_key|token|password)[A-Za-z_]*\s*[=:]\s*["'']?[A-Za-z0-9/+_\-]{24,}'
+        exclude: '(^|/)\.env\.example$|\.pre-commit-config\.yaml$'
