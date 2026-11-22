@@ -40,8 +40,10 @@ Rows marked *provisional* in the full table were produced with the older `eval_v
 | `shared/` | Evaluation harness (`shared/eval/run.py`, attackers, statistics, leaderboard), data-set manifests (`shared/sets/`), set builders (`shared/data_prep/`), tests. Read `shared/README.md` first |
 | `results/<id>/` | `metrics.json` (contract in `TASKS.md` §1.4), `system.json` card, `run_log.json`, 20 demo clips in `audio/`. The 832 evaluation outputs per system and feature caches are in cloud storage |
 | `website/` | Gradio app: listen, compare, rank, try every system (`website/README.md`) |
-| `production_ready/` | FastAPI service + web page serving the flagship system (`production_ready/README.md`) |
-| `demo/` | The first-week local demo script |
+| `experiments/` | One folder per training or fine-tuning run: config, command, result (`experiments/README.md`) |
+| `notebooks/` | Exploration, one folder per person; shared examples in `notebooks/examples/` (incl. the first-week demo) |
+| `packages/anonymizer/` | The **one** model the product uses, behind `anonymize()`; `MODEL_VERSION` names it (`packages/anonymizer/README.md`) |
+| `apps/` | What users see: `apps/api/` (FastAPI service + web page, was `production_ready/`), later `apps/web/`, `apps/mobile/` (`apps/README.md`) |
 | `cloud/` | **Cloud lab**: data manifest, storage layout, W&B logger, how teammates and the advisor get access |
 | `CLAUDE.md`, `TASKS.md`, `PROGRESS.md`, `TEAM.md`, `agents/` | Agent handoff, multi-agent task board, dated progress log, role guide, Claude memory and launch scripts |
 | `MANIFEST.md` | Where every file came from in the parent repo and what was left out |

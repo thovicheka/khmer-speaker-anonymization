@@ -1,6 +1,6 @@
 # 09 — Methods overview: from data to demo
 
-*Thesis chapter draft 1 (AGENT-D, 2026-10-08, at the LEAD's request; status updated 12:25). This chapter ties the pipeline together; the detail lives in the chapters it cites: data `research/07`, existing systems (RQ1) `research/05`, Khmer adaptations (RQ3) `research/06`, evaluation and attackers (RQ2) `research/08`, demo service `production_ready/README.md`. Numbers are only quoted where a file holds them (test split, headline protocol `khm_eval_v2`, harness 1.1, as of 2026-10-08 10:15). **[pending]** = a run that has not finished; **[verify]** = not confirmed; **[hypothesis]** = an untested explanation.*
+*Thesis chapter draft 1 (AGENT-D, 2026-10-08, at the LEAD's request; status updated 12:25). This chapter ties the pipeline together; the detail lives in the chapters it cites: data `research/07`, existing systems (RQ1) `research/05`, Khmer adaptations (RQ3) `research/06`, evaluation and attackers (RQ2) `research/08`, demo service `apps/api/README.md`. Numbers are only quoted where a file holds them (test split, headline protocol `khm_eval_v2`, harness 1.1, as of 2026-10-08 10:15). **[pending]** = a run that has not finished; **[verify]** = not confirmed; **[hypothesis]** = an untested explanation.*
 
 ---
 
@@ -40,7 +40,7 @@
  statistics (§14.6): speaker bootstrap, paired Δ, Holm over 7 registered comparisons
                               │
                               ▼
- flagship rule (§14.7) ──► production_ready/ service (no audio stored) + research website (local lab)
+ flagship rule (§14.7) ──► apps/api/ service (no audio stored) + research website (local lab)
 ```
 
 ## 14.2 Data (summary of `research/07`)
@@ -123,7 +123,7 @@ For the semi-informed attacker, each system anonymizes `attacker_train_v2` with 
 
 **Current outcome:** **B1 `b_km_knnvc_kmpool`** (kNN-VC with the Khmer DDD pool, random targets). Its semi-informed EER is 43.49 % [40.00, 46.31] and its CER 24.42 %, the lowest among the 7 eligible systems scored so far (`research/08` §7.1). Systems without a semi-informed score yet (B6, A7, A8, A10, A12; B4 ×3 and B3's ablation have higher CER than B1, and B5 equals A1's CER of 38.35) can only change this if they reach a lower CER than 24.42 [pending].
 
-**Demo service** (`production_ready/`). A FastAPI service and one web page serve the flagship. The visitor records or uploads Khmer speech and ticks a consent box; the service anonymizes it and returns 16 kHz audio. Privacy by design:
+**Demo service** (`apps/api/`, called `production_ready/` until 2026-11-22). A FastAPI service and one web page serve the flagship. The visitor records or uploads Khmer speech and ticks a consent box; the service anonymizes it and returns 16 kHz audio. Privacy by design:
 - the audio exists only in a per-request temporary folder that is deleted before the response is sent;
 - the output is returned from memory;
 - logs hold only request ID, status, audio length and timings;
@@ -157,7 +157,7 @@ The plan is frozen only once the listening page reads gender from `eval_v2`, and
 | Track B (RQ3) | B1, B2, B3, B4, B5 evaluated (B5 selected A1's range); B6 waits for a Colab run; v2 re-runs of the gender-dependent systems queued (slot ⑪) | `research/06` §H, §B8 |
 | Semi-informed attacker (RQ2) | scored for `original` and 10 systems (B4 `b_km_sslsas_kmpool` 6.28 [4.82, 7.21], 12:34: below 30, so not flagship-eligible); its two variants and B3's ablation still running (E1 slot ⑤, last part, since 11:43) | `research/08` §7.1 |
 | Pre-registered comparisons | C3 "better" (Khmer predictors, ΔCER −64.5); C1, C2, C4, C7 "no evidence"; C5, C6 [pending] | `research/08` §7.2 |
-| Flagship + demo service | B6 since 2026-11-12 (by the rule; tied with B1, C6); the service was built and tested with B1, switching it to B6 is [pending]; browser and robustness checks [pending] | `production_ready/README.md` |
+| Flagship + demo service | B6 since 2026-11-12 (by the rule; tied with B1, C6); the service was built and tested with B1, switching it to B6 is [pending]; browser and robustness checks [pending] | `apps/api/README.md` |
 | Listening test | designed; raters not yet recruited [pending] | `research/08` §9 |
 
 **Experiment freeze: 2026-10-22.** After that date only re-scoring, write-up and fixes. If the schedule slips, items are cut in this order: Seed-VC v1, A8, the mHuBERT half of B4, then the A-side v2 re-runs (TASKS §6, lead 2026-10-07 22:30).

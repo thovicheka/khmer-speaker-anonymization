@@ -1,4 +1,4 @@
-# production_ready/ — Khmer voice anonymization service
+# apps/api/ — Khmer voice anonymization service
 
 Owner: main tab (LEAD). Started 2026-10-08. Separate from the research website (`website/`, AGENT-W):
 a standalone, privacy-first API + one web page that serves ONE flagship anonymization system.
@@ -20,11 +20,11 @@ a standalone, privacy-first API + one web page that serves ONE flagship anonymiz
 ## Run
 ```bash
 # once
-python3 -m venv .venvs/production && .venvs/production/bin/pip install -r production_ready/requirements.txt
+python3 -m venv .venvs/production && .venvs/production/bin/pip install -r apps/api/requirements.txt
 # tests (no models needed)
-.venvs/production/bin/python -m pytest production_ready/tests -q
+.venvs/production/bin/python -m pytest apps/api/tests -q
 # serve locally (repo root); the system's own venv must exist (.venvs/<system>)
-.venvs/production/bin/uvicorn production_ready.service.app:app --host 127.0.0.1 --port 8000
+.venvs/production/bin/uvicorn apps.api.service.app:app --host 127.0.0.1 --port 8000
 # open http://127.0.0.1:8000   (API docs: /docs)
 ```
 While a research run holds `.gpu.lock`, requests get 503 "busy". `PROD_RESPECT_GPU_LOCK=0` overrides it (only for a demo when you know what is running).

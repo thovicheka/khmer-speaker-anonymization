@@ -1,7 +1,7 @@
 """HTTP API + web page for the Khmer voice anonymization service.
 
 Run (repo root):
-    .venvs/production/bin/uvicorn production_ready.service.app:app --host 127.0.0.1 --port 8000
+    .venvs/production/bin/uvicorn apps.api.service.app:app --host 127.0.0.1 --port 8000
 
 Privacy rules: audio lives only in a per-request temp dir that is deleted before the response is sent;
 logs hold request id, status and timings, never audio, file names, transcripts or system output.

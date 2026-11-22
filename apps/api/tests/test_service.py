@@ -1,6 +1,6 @@
 """Service tests with a fake system (no models, no research venvs, no real .gpu.lock).
 
-    .venvs/production/bin/python -m pytest production_ready/tests -q
+    .venvs/production/bin/python -m pytest apps/api/tests -q
 """
 
 import io
@@ -12,13 +12,13 @@ import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]   # apps/api/tests/test_service.py -> repo root
 sys.path.insert(0, str(REPO))
 
-from production_ready.service.app import create_app  # noqa: E402
-from production_ready.service.config import Settings  # noqa: E402
+from apps.api.service.app import create_app  # noqa: E402
+from apps.api.service.config import Settings  # noqa: E402
 
-FAKE = "production_ready/tests/fake_system/anonymize.py:anonymize"
+FAKE = "apps/api/tests/fake_system/anonymize.py:anonymize"
 
 
 def speech_like(seconds=2.0, sr=16000):

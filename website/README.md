@@ -28,7 +28,7 @@ A banner appears whenever mock or synthetic data is shown.
 | Mock (4 demo clips, real similarities, no EER/CER) | `RESULTS_DIR=website/mock_results .venvs/website/bin/python website/app.py` |
 | Synthetic (random numbers, tests the leaderboard + plot) | `.venvs/website/bin/python website/make_mock.py --synthetic` then `RESULTS_DIR=website/build/synthetic_results …/app.py` |
 
-`website/mock_results/` is rebuilt by `make_mock.py` from `demo/outputs/`. Its `*.wav` files are gitignored, so run
+`website/mock_results/` is rebuilt by `make_mock.py` from `notebooks/examples/first_week_demo/outputs/`. Its `*.wav` files are gitignored, so run
 `make_mock.py` after a fresh clone. Synthetic data lives in `website/build/` (gitignored) and must never be published.
 
 ## Tests
@@ -52,14 +52,14 @@ A banner appears whenever mock or synthetic data is shown.
 | `DEPLOY.md` | Hosting options + exact upload steps for the user |
 | `loader.py` | Reads `results/*/system.json`, `metrics.json`, `audio/`. Tolerates missing/broken files and lists them under "Data problems" |
 | `make_mock.py` | Builds `mock_results/` (+ optional synthetic test data) |
-| `tests/` | 29 tests (5 in `test_listening.py`: plan balance, session flow + summary, concurrent appends, no-data CLI, lab-only tab); loader (incl. A11 sanity folder, unfinished runs, stray files, partial `eer_semi`), ranking, plot (labels, line notes), verdicts, cards, source links, live input checks, build guards, lab (fake venv systems: worker reuse, gender, run_params, lock, timeout, crash). The mock test skips only its audio count when `mock_results/*/audio/*.wav` was never built (`make_mock.py` needs `demo/outputs/`, local to the Mac) |
+| `tests/` | 29 tests (5 in `test_listening.py`: plan balance, session flow + summary, concurrent appends, no-data CLI, lab-only tab); loader (incl. A11 sanity folder, unfinished runs, stray files, partial `eer_semi`), ranking, plot (labels, line notes), verdicts, cards, source links, live input checks, build guards, lab (fake venv systems: worker reuse, gender, run_params, lock, timeout, crash). The mock test skips only its audio count when `mock_results/*/audio/*.wav` was never built (`make_mock.py` needs `notebooks/examples/first_week_demo/outputs/`, local to the Mac) |
 
 ## What the website assumes (open points, see `TASKS.md` §6)
 - **EER and CER are in percent** (0–100), as in the VoicePrivacy Challenge.
 - `demo_similarity` is ECAPA cosine per demo clip. If `results/original/metrics.json` has
   `"demo_similarity_against": "enrollment"` and `"demo_stranger_similarity": <float>`, the Listen tab also shows a
   plain-language verdict ("sounds like a stranger / partly recognizable / still recognized"), the same leakage rule
-  as `demo/outputs/index.html`. Without those fields, only the number is shown.
+  as `notebooks/examples/first_week_demo/outputs/index.html`. Without those fields, only the number is shown.
 - Original audio comes from `results/original/audio/`, else from the `path` column of `demo_v1.csv`.
 - A `results/` folder is a system if it has `system.json`, `metrics.json`, `audio/`, `eval_audio/` or `run_log.json`.
   Outputs without `system.json` = **run not finished** (the runners write the card at the end): listed as such, not under

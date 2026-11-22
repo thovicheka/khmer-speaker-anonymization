@@ -11,7 +11,7 @@ results/*/sweep/**/*.wav
 website/mock_results/**/*.wav
 website/build/
 website/systems_site/build/
-demo/outputs/
+notebooks/examples/first_week_demo/outputs/
 
 # environments and tooling
 .venv/
@@ -23,7 +23,7 @@ __pycache__/
 .gpu.lock
 .cpu.lock
 wandb/
-production_ready/tmp/
+apps/api/tmp/
 
 # kept in git on purpose: results/*/audio/*.wav (20 demo clips per system, ~45 MB total)
 

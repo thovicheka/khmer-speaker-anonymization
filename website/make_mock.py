@@ -1,6 +1,6 @@
-"""Build website/mock_results/ from the first local demo (demo/outputs/), in the TASKS.md §1 format.
+"""Build website/mock_results/ from the first local demo (notebooks/examples/first_week_demo/outputs/), in the TASKS.md §1 format.
 
-Only REAL numbers from demo/outputs/results.json go into the mock: the per-clip ECAPA similarities.
+Only REAL numbers from notebooks/examples/first_week_demo/outputs/results.json go into the mock: the per-clip ECAPA similarities.
 Everything the demo did not measure (EER, CER, UTMOS, ρF0, RTF) stays null, as the contract allows.
 Note the demo measured similarity against a separate ENROLLMENT clip of the same speaker, not
 against the same utterance; metrics.json says so in `demo_similarity_against`.
@@ -21,11 +21,11 @@ import shutil
 from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent
-DEMO = WEBSITE.parent / "demo" / "outputs"
+DEMO = WEBSITE.parent / "notebooks" / "examples" / "first_week_demo" / "outputs"
 MOCK = WEBSITE / "mock_results"
 SYNTH = WEBSITE / "build" / "synthetic_results"
 
-MOCK_NOTE = "MOCK built by website/make_mock.py from demo/outputs/ (4 SLR42 clips, 2 speakers). Not an evaluation."
+MOCK_NOTE = "MOCK built by website/make_mock.py from notebooks/examples/first_week_demo/outputs/ (4 SLR42 clips, 2 speakers). Not an evaluation."
 
 CARDS = {
     "original": {
@@ -58,7 +58,7 @@ CARDS = {
             "paper": "https://arxiv.org/abs/2011.01130",
             "code": "https://github.com/Voice-Privacy-Challenge/Voice-Privacy-Challenge-2024",
         },
-        "license": "demo re-implementation in demo/khmer_anonymization_demo.py",
+        "license": "demo re-implementation in notebooks/examples/first_week_demo/khmer_anonymization_demo.py",
         "params": {"alpha": 0.8, "lp_order": 20, "winlen_s": 0.02, "shift_s": 0.01},
         "device_tested": "Apple M3 Pro (CPU)",
         "rtf": None,
@@ -133,7 +133,7 @@ def build_mock():
         w.writerow(["utt_id", "speaker", "gender", "dataset", "text", "path"])
         for r in rows:
             # SLR42 speaker gender is not in the HF mirror's metadata → left empty.
-            w.writerow([r["clip"], r["speaker"], "", "SLR42", r["text"], f"demo/outputs/orig_{r['clip']}.wav"])
+            w.writerow([r["clip"], r["speaker"], "", "SLR42", r["text"], f"notebooks/examples/first_week_demo/outputs/orig_{r['clip']}.wav"])
     print(f"mock written to {MOCK} ({len(CARDS)} systems, {len(rows)} clips)")
 
 

@@ -4,7 +4,7 @@ Every Track A system exposes `anonymize(in_wav, out_wav, **params)` and calls `r
 from its own `run.py`. The runner:
   1. reads the input sets: by default AGENT-B's `shared/sets/demo_v1.csv` (listening) and
      `shared/sets/eval_v1/utts.csv` (EER/CER), TASKS.md §1.5. Falls back to the 4 interim SLR42
-     clips in `demo/outputs/orig_*.wav` only if `shared/sets/` does not exist;
+     clips in `notebooks/examples/first_week_demo/outputs/orig_*.wav` only if `shared/sets/` does not exist;
   2. anonymizes every utterance (16 kHz mono) into the layout of AGENT-B's `shared/batch.py`:
      `results/<system_id>/audio/<utt_id>.wav` for demo sets (website) and
      `results/<system_id>/eval_audio/<utt_id>.wav` for eval sets (read by `shared.eval.run`);
@@ -33,7 +33,7 @@ REPO = Path(__file__).resolve().parents[2]
 SR = 16000
 SETS = REPO / "shared" / "sets"
 DEFAULT_SETS = ["demo_v1", "eval_v1"]
-INTERIM_DIR = REPO / "demo" / "outputs"
+INTERIM_DIR = REPO / "notebooks" / "examples" / "first_week_demo" / "outputs"
 
 if (REPO / "shared" / "io.py").exists():
     sys.path.insert(0, str(REPO))
@@ -121,7 +121,7 @@ def load_items(set_names=None, splits=None):
     for stem in stems:  # e.g. khm_7548_0018883571.wav
         rows.append({"utt_id": Path(stem).stem, "path": str(INTERIM_DIR / f"orig_{stem}"),
                      "speaker": stem.split("_")[1], "gender": "", "dataset": "slr42", "_subdir": "audio"})
-    return rows, ["interim: demo/outputs/orig_* (SLR42, 4 clips)"]
+    return rows, ["interim: notebooks/examples/first_week_demo/outputs/orig_* (SLR42, 4 clips)"]
 
 
 # ---------------------------------------------------------------- batch runner
