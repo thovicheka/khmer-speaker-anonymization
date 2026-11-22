@@ -38,7 +38,7 @@ N_ENROLL, N_TRIAL = 3, 10
 MIN_DUR, MAX_DUR = 2.0, 15.0          # DR-2: >= 2 s; very long clips slow every system down
 DEMO_MIN, DEMO_MAX = 3.0, 8.0
 DEV_FRACTION = 1 / 3
-DEMO_SLR42 = ["7548", "3154"]         # continuity with demo/outputs (research/03)
+DEMO_SLR42 = ["7548", "3154"]         # continuity with the first demo (notebooks/examples/first_week_demo/outputs, research/03)
 N_DEMO_SLR42, N_DEMO_IANY_F, N_DEMO_IANY_M = 3, 5, 2
 
 

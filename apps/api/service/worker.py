@@ -1,7 +1,7 @@
 """Production worker: runs ONE anonymization system inside that system's own venv.
 
 Started by service/engine.py as
-    <system venv>/bin/python production_ready/service/worker.py --root <repo> --entrypoint systems/x/anonymize.py:anonymize
+    <system venv>/bin/python apps/api/service/worker.py --root <repo> --entrypoint systems/x/anonymize.py:anonymize
 The process stays alive between requests, so the system loads its models once.
 
 Protocol: one JSON object per line.

@@ -106,9 +106,9 @@ def test_app_builds_on_mock():
     assert data.is_mock and data.reference is not None
     assert len(data.clips) == 4
     app.build(data)
-    if not any(loader.MOCK_RESULTS.glob("*/audio/*.wav")):   # e.g. a cloud checkout without the Mac's demo/outputs/
+    if not any(loader.MOCK_RESULTS.glob("*/audio/*.wav")):   # e.g. a cloud checkout without the Mac's notebooks/examples/first_week_demo/outputs/
         pytest.skip("mock audio not built: website/mock_results/*/audio/*.wav are gitignored and made by make_mock.py "
-                    "from demo/outputs/ (local-only, not in this checkout); only the audio count is skipped")
+                    "from notebooks/examples/first_week_demo/outputs/ (local-only, not in this checkout); only the audio count is skipped")
     assert all(data.n_outputs(c["utt_id"]) == 2 for c in data.clips)
 
 

@@ -240,7 +240,7 @@ def reference_levels(data: loader.Data):
 
 
 def verdict(sim, clip_id, data: loader.Data) -> str:
-    """Plain-language reading of one similarity score, as in demo/outputs/index.html.
+    """Plain-language reading of one similarity score, as in notebooks/examples/first_week_demo/outputs/index.html.
 
     Only possible when similarity is measured against an enrollment clip and the reference
     gives both the original's score ("same person") and a stranger score ("someone else").

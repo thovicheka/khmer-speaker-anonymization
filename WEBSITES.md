@@ -27,7 +27,7 @@ Restart commands: course notes `systemctl --user restart khmer-notes`, `scraping
 | Website | Address when running | What it is | Code |
 |---|---|---|---|
 | Research website / live lab | http://127.0.0.1:7860 on the machine that runs it (Hetzner: http://lab:7860, tailnet) | Try-it page: record or upload Khmer speech and hear each system | `website/` (`website/README.md`) |
-| Demo service (flagship) | http://127.0.0.1:8000 | Privacy-first API + one web page serving the flagship system (still B1; switching to B6 is open) | `production_ready/` |
+| Demo service (flagship) | http://127.0.0.1:8000 | Privacy-first API + one web page serving the flagship system (still B1; switching to B6 is open) | `apps/api/` (was `production_ready/`) |
 
 ## 3. Online tools and dashboards
 

@@ -11,7 +11,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]   # apps/api/service/config.py -> repo root
 
 
 def _env(name: str, default: str) -> str:
@@ -32,7 +32,7 @@ class Settings:
     cold_timeout: float = 600.0             # first job of a worker (model loading)
     max_waiting: int = 4                    # requests allowed to wait for the worker
     rate_per_min: int = 10                  # per client IP
-    tmp_dir: Path = field(default_factory=lambda: REPO / "production_ready" / "tmp")
+    tmp_dir: Path = field(default_factory=lambda: REPO / "apps" / "api" / "tmp")
     respect_gpu_lock: bool = True
     gpu_lock: Path | None = None            # None = <root>/.gpu.lock
     warmup: bool = False                   # load the models at start-up
@@ -56,7 +56,7 @@ class Settings:
             cold_timeout=float(_env("COLD_TIMEOUT", str(cls.cold_timeout))),
             max_waiting=int(_env("MAX_WAITING", str(cls.max_waiting))),
             rate_per_min=int(_env("RATE_PER_MIN", str(cls.rate_per_min))),
-            tmp_dir=Path(_env("TMP_DIR", str(root / "production_ready" / "tmp"))),
+            tmp_dir=Path(_env("TMP_DIR", str(root / "apps" / "api" / "tmp"))),
             respect_gpu_lock=_env("RESPECT_GPU_LOCK", "1") == "1",
             warmup=_env("WARMUP", "0") == "1",
             worker_log=Path(log) if log else None,

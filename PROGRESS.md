@@ -1520,3 +1520,11 @@ FALLBACK_MIN=100000 nohup caffeinate -i systems/b_common/after_lock_of.sh "B4 ru
 - **Port conflict (my mistake):** after the 2026-11-21 reboot, File Browser took 8768 (was Chosen-Channels) and Jupyter 8769 (was KSA datasets). Both old sites were down; `WEBSITES.md` now says to restart them on new ports.
 - `WEBSITES.md` updated (Jupyter, File Browser, public `/systems`, paths on port 443, reboot note, restart commands).
 - Next (🧑): merge; decide with the advisor about public `/data`; make Jupyter, File Browser and the systems site start after a reboot; 5 personal notebook copies; optional separate R2 bucket with only open data for the public Jupyter.
+
+## 2026-11-22 — LEAD (Kali): team folder layout (`task/restructure-folders`)
+- **Asked by the team leader** (before inviting the 5 teammates): one repo split by folders, research separate from the product. Decided: `production_ready/` becomes `apps/api/`, `website/` stays the research demo, `demo/` goes into `notebooks/examples/`, `TASKS.md`/`TEAM.md` stay for Claude agents (GitHub Issues for the humans). Proposal page: https://claude.ai/artifact/3WhG1M6iC7E6XPeN56LUeB
+- **Moved with history** (`git mv`): `production_ready/` → `apps/api/`, `demo/` → `notebooks/examples/first_week_demo/`. Fixed what depended on the old place: the service finds the repo root by counting folders (`parents[2]` → `parents[3]` in `config.py` and the test), temp folder `apps/api/tmp/`, module path `apps.api.service.app:app`, `.gitignore`, `website/make_mock.py` and `systems/a_common/runner.py` (first-demo outputs path).
+- **New folders with a README each:** `packages/anonymizer/` (the one model the product uses; `MODEL_VERSION` names B6, checkpoint path still to fill in), `experiments/`, `notebooks/`, `apps/README.md`.
+- Current docs updated (`README.md`, `CLAUDE.md`, `WEBSITES.md`, `research/03`, `/07`, `/09`); history files (`TASKS.md`, `MANIFEST.md`, `PROGRESS.md`) left as written.
+- **Checked:** service tests 14 passed before and 14 after the move (temporary venv with `apps/api/requirements.txt`); all changed Python files compile. Not run: the website tests (need Gradio).
+- Next: team-rules PR (`CONTRIBUTING.md`, templates, VS Code settings, notebook stripping, 5 MB limit, GitHub Actions), then GitHub settings and inviting the teammates.

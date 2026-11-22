@@ -125,12 +125,12 @@ The **contribution** sits in three places:
 ## 5. See and hear it: demos and sources
 
 ### 5.1 Local hands-on demo (built for this project, runs on your Mac)
-`demo/khmer_anonymization_demo.py` downloads real Khmer clips (SLR42), anonymizes them with **McAdams** and **kNN-VC**, and attacks them with **ECAPA**. It writes `demo/outputs/index.html` for side-by-side listening.
+`notebooks/examples/first_week_demo/khmer_anonymization_demo.py` (was `demo/`) downloads real Khmer clips (SLR42), anonymizes them with **McAdams** and **kNN-VC**, and attacks them with **ECAPA**. It writes `notebooks/examples/first_week_demo/outputs/index.html` for side-by-side listening.
 
 ```bash
 cd ~/Downloads/Speech-Model-Base-Research
-.venv/bin/python demo/khmer_anonymization_demo.py      # ~3–5 min on M3 Pro (first run downloads ~1.3 GB)
-open demo/outputs/index.html
+.venv/bin/python notebooks/examples/first_week_demo/khmer_anonymization_demo.py      # ~3–5 min on M3 Pro (first run downloads ~1.3 GB)
+open notebooks/examples/first_week_demo/outputs/index.html
 ```
 
 **First results (2026-10-01; 4 trials, ignorant-style attacker, illustration only):**

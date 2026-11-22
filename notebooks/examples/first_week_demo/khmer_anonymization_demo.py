@@ -9,11 +9,11 @@ What it does
        - kNN-VC   : WavLM features + nearest-neighbour matching against speaker T + HiFi-GAN vocoder
   3. Plays the attacker: ECAPA-TDNN speaker embeddings (SpeechBrain, VoxCeleb) + cosine similarity.
        If anonymization works, anonymized(A) should no longer match A's original voice.
-  4. Writes demo/outputs/index.html: listen to originals vs. anonymized versions side by side.
+  4. Writes notebooks/examples/first_week_demo/outputs/index.html: listen to originals vs. anonymized versions side by side.
 
 Run (from repo root):
-  .venv/bin/python demo/khmer_anonymization_demo.py
-Then open demo/outputs/index.html in a browser.
+  .venv/bin/python notebooks/examples/first_week_demo/khmer_anonymization_demo.py
+Then open notebooks/examples/first_week_demo/outputs/index.html in a browser.
 
 Note: 2-3 clips per speaker give an illustration, not an EER. The real evaluation uses
 hundreds of trials (see research/02_requirements_analysis.md).
