@@ -1,0 +1,450 @@
+% Give the contents and figure/table lists a little more room between entries.
+\AddToHook{begindocument/end}{%
+  \setlength{\cftbeforesecskip}{4bp}%
+  \setlength{\cftbeforesubsecskip}{2bp}%
+  \setlength{\cftbeforefigskip}{3bp}%
+  \setlength{\cftbeforetabskip}{3bp}%
+}
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,margin=2.54cm,footskip=33bp]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
+\IfFontExistsTF{Khmer OS Muol Light}{\newfontfamily\khmerheading[Script=Khmer]{Khmer OS Muol Light}}{\newfontfamily\khmerheading[Script=Khmer]{Noto Serif Khmer Bold}}
+\IfFontExistsTF{Khmer OS Siemreap}{\newfontfamily\khmerfont[Script=Khmer]{Khmer OS Siemreap}}{\newfontfamily\khmerfont[Script=Khmer]{Noto Serif Khmer}}
+\usepackage{graphicx,booktabs,amsmath,amssymb,titlesec,tocloft,tikz,fancyhdr,indentfirst,caption}
+\usepackage{setspace,needspace}
+\usepackage[hidelinks]{hyperref}
+\DeclareCaptionFont{cadtcaption}{\fontsize{9bp}{11bp}\selectfont}
+\captionsetup{font={cadtcaption,it},justification=centering,singlelinecheck=false,labelsep=colon}
+\newcommand{\figref}[1]{\textbf{Figure~\ref{#1}}}
+\newcommand{\tabref}[1]{\textbf{Table~\ref{#1}}}
+\definecolor{cadtorange}{HTML}{EE7D31}
+\setlength{\parindent}{1in}\setlength{\parskip}{0pt}
+\AtBeginDocument{\fontsize{12bp}{14.4bp}\selectfont\onehalfspacing}
+\titleformat{\section}{\fontsize{16bp}{20bp}\selectfont\bfseries}{\makebox[36bp][l]{\Roman{section}.}}{0pt}{}
+\titleformat{\subsection}{\fontsize{14bp}{18bp}\selectfont\bfseries}{\makebox[36bp][l]{\thesubsection.}}{0pt}{}
+\titleformat{\subsubsection}{\fontsize{14bp}{18bp}\selectfont\bfseries}{\makebox[36bp][l]{\thesubsubsection.}}{0pt}{}
+\titlespacing{\section}{0pt}{0pt}{7bp}
+\titlespacing{\subsection}{0pt}{12bp}{5bp}
+\titlespacing{\subsubsection}{0pt}{12bp}{5bp}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\fontsize{10bp}{12bp}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\fontsize{10bp}{12bp}\selectfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}\renewcommand{\listfigurename}{LIST OF FIGURES}\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\cfttoctitlefont}{\hfill\fontsize{16bp}{20bp}\selectfont\bfseries}\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\fontsize{16bp}{20bp}\selectfont\bfseries}\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\fontsize{16bp}{20bp}\selectfont\bfseries}\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{28bp}
+\setlength{\cftbeforeloftitleskip}{0pt}\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftbeforesecskip}{0pt}\setcounter{tocdepth}{2}\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecnumwidth}{36bp}\setlength{\cftsubsecindent}{12bp}\setlength{\cftsubsecnumwidth}{36bp}
+\renewcommand{\cftsubsecfont}{\bfseries}\renewcommand{\cftsubsecpagefont}{\bfseries}
+\renewcommand{\cftsecaftersnum}{.}\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\thesection}{\Roman{section}}\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}}
+\newcommand{\todo}[1]{\par\textit{[To complete: #1]}\par}
+\newcommand{\front}[1]{\clearpage\phantomsection\noindent\makebox[\linewidth][c]{\fontsize{16bp}{20bp}\selectfont\bfseries #1}\par\addcontentsline{toc}{section}{#1}\vspace{19bp}}
+\newcommand{\partchapter}[1]{\clearpage\section{#1}}
+\newcommand{\place}[3]{\node[anchor=north west,inner sep=0pt] at ([xshift=#1bp,yshift=-#2bp]current page.north west) {#3};}
+\newcommand{\centerat}[2]{\node[anchor=north,inner sep=0pt,align=center] at ([yshift=-#1bp]current page.north) {#2};}
+\newcommand{\sz}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\pagenumbering{gobble}
+\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay]
+\place{-1.85}{-1.85}{\includegraphics[width=648.57bp,height=850.3bp]{./figures/background.png}}
+\place{61.29}{50.21}{\includegraphics[width=141.5bp,height=66.2bp]{./figures/left-logo.png}}
+\place{270.64}{62.4}{\includegraphics[width=268.8bp,height=41.1bp]{./figures/right-logo.png}}
+\fill[cadtorange] ([yshift=0bp]current page.south west) rectangle ([yshift=23bp]current page.south east);
+\centerat{135}{\color{white}\sz{18}{22} Capstone Project I report on}
+\centerat{170}{\color{white}\sz{30}{34}\bfseries Khmer Speaker Anonymization}
+\centerat{218}{\color{white}\sz{17}{22}\parbox{450bp}{\centering A Feasibility Study of Speaker Anonymization for Khmer}}
+\centerat{340}{\color{white}\sz{18}{22} Submitted By: Group 11}
+\centerat{375}{%
+    \color{cadtorange}\sz{17}{24}\bfseries
+    \begin{tabular}{@{}l@{\hspace{24bp}}l@{}}
+        THO Vicheka  & SOR Channorakpitou \\
+        POR Menghong  & KHENG Sokthearith  \\
+        SAMOLTY Lundy & NUY Bunhou
+    \end{tabular}%
+}
+\centerat{465}{\color{white}\sz{18}{22} Under the advisory of:}
+\centerat{500}{\color{cadtorange}\sz{20}{24}\bfseries Mr. HIM Soklong}
+\centerat{587}{\color{white}\sz{18}{22} Date of Defense: \textcolor{cadtorange}{\textbf{[Confirm date]}}}
+\centerat{634}{\color{white}\sz{18}{24}\itshape\parbox{460bp}{\centering This report is submitted in partial fulfillment of the requirements for the Bachelor of Computer Science degree with a specialization in Software Engineering in}}
+\centerat{715}{\color{cadtorange}\sz{20}{24}\bfseries Department of Computer Science}
+\centerat{749}{\color{white}\sz{22}{26}\bfseries Faculty of Digital Engineering}
+\draw[cadtorange, line width=3bp]
+    ([xshift=75bp,yshift=-786bp]current page.north west)
+    --
+    ([xshift=375bp,yshift=-786bp]current page.north west);
+\place{410}{778}{\color{white}\sz{14}{17} www.cadt.edu.kh}
+\end{tikzpicture}
+\clearpage\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay]
+\place{223}{72}{\includegraphics[width=148.7bp,height=76.6bp]{./figures/logo_faculty.png}}
+\centerat{156}{\khmerheading\sz{16}{35}\begin{tabular}{c}បណ្ឌិត្យសភាបច្ចេកវិទ្យាឌីជីថលកម្ពុជា\\វិទ្យាស្ថានបច្ចេកវិទ្យាឌីជីថល\\មហាវិទ្យាល័យ វិស្វកម្មឌីជីថល\end{tabular}}
+\centerat{277}{\khmerheading\sz{16}{30} ដេប៉ាតឺម៉ង់ វិទ្យាសាស្ត្រកុំព្យូទ័រ}
+\centerat{327}{\khmerheading\sz{18}{32} គម្រោងសញ្ញាបត្របរិញ្ញាបត្រ}
+\place{72}{382}{\khmerheading\sz{12}{25}\begin{tabular}{@{}ll@{}}របស់និស្សិត & ៖ ក្រុមទី ១១\\កាលបរិច្ឆេទការពារ & ៖ \rule{150bp}{.4pt}\\អនុញ្ញាតឱ្យការពារគម្រោង & ៖\end{tabular}}
+\centerat{483}{\khmerheading\sz{14}{25} ប្រធានបណ្ឌិត្យសភាបច្ចេកវិទ្យាឌីជីថលកម្ពុជា \rule{65bp}{.4pt}}
+\centerat{522}{\khmerheading\sz{12}{25} រាជធានីភ្នំពេញ ថ្ងៃទី \rule{25bp}{.4pt} ខែ \rule{45bp}{.4pt} ឆ្នាំ \rule{35bp}{.4pt}}
+\place{72}{588}{\khmerheading\sz{12}{30}\begin{tabular}{@{}ll@{}}ប្រធានបទ & ៖ អនាមិកនីយកម្មសំឡេងក្នុងភាសាខ្មែរ \cr
+គ្រូដឹកនាំគម្រោង & ៖ លោក ហ៊ីម សុខឡុង\quad\rule{90bp}{.4pt}\end{tabular}}
+\centerat{735}{\khmerheading\sz{12}{25} រាជធានីភ្នំពេញ}
+\end{tikzpicture}
+\clearpage\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay]
+\place{223}{72}{\includegraphics[width=148.7bp,height=76.6bp]{./figures/logo_faculty.png}}
+\centerat{157}{\sz{20}{29}\bfseries\begin{tabular}{c}Cambodia Academy of Digital Technology\\Institute of Digital Technology\\Faculty of Digital Engineering\end{tabular}}
+\centerat{269}{\sz{20}{24}\bfseries Department of Computer Science}
+\centerat{297}{\sz{24}{28}\bfseries CAPSTONE PROJECT I REPORT OF}
+\centerat{344}{\sz{16}{20}\bfseries Group 11}
+\centerat{378}{\sz{16}{20}\bfseries Defense Date: [Confirm date]}
+\centerat{405}{\sz{18}{22}\bfseries Capstone Defense Authorization}
+\centerat{459}{\sz{18}{22}\bfseries President: \rule{100bp}{.4pt}}
+\centerat{496}{\sz{16}{20}\bfseries Phnom Penh, \rule{125bp}{.4pt}}
+\place{72}{561}{\sz{16}{30}\bfseries\begin{tabular}{@{}p{160bp}l@{}}Topic & : Khmer Speaker Anonymization\\Advisor & : Mr. HIM Soklong \quad\rule{90bp}{.4pt}\end{tabular}}
+\centerat{731}{\sz{16}{20}\bfseries PHNOM PENH}
+\end{tikzpicture}
+\clearpage\pagenumbering{Roman}
+\front{ACKNOWLEDGMENT}\vspace{5bp}
+First and foremost, we would like to express our sincere gratitude to \textbf{H.E. Dr. SENG Sopheap}, President of the Cambodia Academy of Digital Technology (CADT), and the Royal Government of Cambodia for supporting an academic environment that encourages education, innovation, and research.
+
+We would like to extend our deepest appreciation to \textbf{Mr. HIM Soklong}, our project advisor, for his valuable guidance, constructive feedback, and continuous encouragement throughout our Khmer Speaker Anonymization research project.
+
+Furthermore, we sincerely thank all our team members for their dedication, cooperation, and contributions to this project. We are also grateful to the volunteers who participated in our Khmer speech data collection.
+
+Finally, we express our heartfelt appreciation to our families and friends for their understanding, patience, and encouragement throughout Capstone Project I.
+
+
+\front{\texorpdfstring{\khmerfont មូលន័យសង្ខេប}{Khmer Summary}}
+\todo{Insert verified Khmer summary using \texttt{\string\khmerfont}.}
+\front{ABSTRACT}\vspace{5bp}
+Speaker anonymization seeks to reduce the identifiability of speakers in recorded speech while retaining linguistic information and useful acoustic characteristics. This capstone project investigates the transfer of established VoicePrivacy baseline systems to Khmer, a language for which the suitability of available anonymization methods and evaluation resources requires further study. The proposed experimental framework compares unadapted baselines and, subject to data feasibility, Khmer-adapted components using speaker-verification attacks and speech-recognition-based intelligibility measurements. Preliminary results from the team's November 22, 2026 experiment notebook cover six systems on a 43-speaker test set. The strongest reported semi-informed EER is 43.67\% for a Khmer-adapted kNN-VC variant, compared with 3.02\% for original speech. These results remain provisional until the underlying metric files, confidence intervals, and protocol details are independently checked.
+\clearpage\singlespacing\phantomsection\addcontentsline{toc}{section}{TABLE OF CONTENTS}\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{section}{LIST OF FIGURES}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{section}{LIST OF TABLES}\listoftables
+\front{LIST OF ABBREVIATIONS}
+\begin{center}
+    \begin{tabular}{|p{.18\linewidth}|p{.73\linewidth}|}
+        \hline
+        \textbf{Abbreviation} & \textbf{Explanation} \\
+        \hline
+        ASR   & Automatic Speech Recognition \\
+        ASV   & Automatic Speaker Verification \\
+        CER   & Character Error Rate \\
+        EER   & Equal Error Rate \\
+        MOS   & Mean Opinion Score \\
+        UTMOS & UTokyo-SaruLab Mean Opinion Score predictor \\
+        VC    & Voice Conversion \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\clearpage\onehalfspacing\pagenumbering{arabic}
+\partchapter{INTRODUCTION}
+\subsection{Research Background and Motivation}
+Speech carries linguistic information and speaker-specific acoustic cues. A recording may therefore remain identifying even when names and other explicit identifiers are removed. Speaker anonymization seeks to reduce the link between a recording and the person who produced it, while maintaining the usefulness of the speech signal. The VoicePrivacy initiative formalized this problem as a contest between an anonymization system and an attacker attempting to infer speaker identity \cite{tomashenko_introducing_2020,tomashenko_voiceprivacy_2022}.
+\subsection{Purpose of the Feasibility Study}
+The study addresses the feasibility of reducing speaker identifiability in Khmer speech while retaining its linguistic content and naturalness. The proposal identifies voice services, call-centre archives, oral histories and speech datasets as motivating applications, not as deployed project systems. Capstone I investigates existing methods through a common benchmark; it does not establish that the resulting audio is safe for unrestricted publication.
+\subsection{Institutional Context}
+This Group 11 capstone is conducted at the Cambodia Academy of Digital Technology, Institute of Digital Technology, Faculty of Digital Engineering, Department of Computer Science. The proposal defines a project period from 9 October 2026 to 31 March 2027 under the supervision of HIM Soklong.
+\subsection{Scope and Report Organization}
+This report comprises seven chapters: introduction, presentation of the project, literature review, project analysis and concepts, detail concept, implementation, and conclusion.
+\partchapter{PRESENTATION OF THE PROJECT}
+\subsection{General Presentation of Project}
+The project is a two-phase feasibility study of Khmer speaker anonymization. Capstone I establishes the literature review, dataset and benchmark; Capstone II adapts a selected system, validates it with listeners and delivers a platform. These are planned contributions, not claims of completed work.
+\subsection{Problem Statement}
+Speaker recognition creates a re-identification risk in Khmer voice services, call-centre archives, oral-history collections and speech datasets. Existing English and Chinese anonymization research does not by itself establish performance on Khmer. Khmer text segmentation, non-tonal phonology and limited speaker-labelled resources motivate a language-specific evaluation. The proposal identifies a gap in Khmer anonymization research; an exhaustive novelty claim remains subject to literature verification.
+\subsection{Project Goal and Objectives}
+The goal is to assess feasibility through a new Khmer speech dataset, reproducible benchmark, anonymization system and public demonstration, evaluated against attackers of increasing strength.
+\begin{enumerate}
+\item Build a Khmer multi-speaker dataset and an evaluation benchmark for speaker anonymization.
+\item Adapt a system to Khmer and test whether it improves on the best unadapted one.
+\item Deliver the system to end users as a platform.
+\end{enumerate}
+Objective 1 is the primary focus of Capstone I. Objectives 2 and 3 are principally Capstone II deliverables. Early adaptation experiments are exploratory.
+\subsection{Criteria for Achievement}
+The proposal requires a documented literature review, a newly recorded speaker-labelled dataset with signed consent and open-release permission, speaker-disjoint evaluation roles, and comparable scores under English-trained and Khmer-trained attackers. The adaptation phase requires comparison against the selected unadapted system, confidence intervals and evaluation by consenting native Khmer listeners outside the team. Platform delivery requires a local application, online demonstration and documented public research outputs. These are success criteria rather than completed achievements.
+\subsection{Research Questions}
+\begin{enumerate}
+\item To what extent do selected VoicePrivacy baselines reduce automatic speaker-verification performance on the collected Khmer corpus?
+\item How does each baseline change Khmer speech intelligibility, measured with a fixed automatic speech-recognition system?
+\item What privacy--intelligibility trade-offs distinguish the selected baselines under a common protocol?
+\end{enumerate}
+\subsection{Planning of Project}
+\begin{table}[htbp]\centering\caption{Milestones specified in the project proposal.}\label{table:1}\small
+\begin{tabular}{lp{2.4cm}p{9cm}}\toprule Milestone & Date & Planned deliverable\\\midrule
+M1 & 15 Nov 2026 & Literature review and initial system runs\\
+M2 & 30 Nov 2026 & New dataset and benchmark table and chart\\
+M3 & 20 Dec 2026 & Khmer-trained attacker, rescoring, CP1 report and defence\\
+M4 & 31 Jan 2027 & Frozen Khmer-adapted system and comparison of changes\\
+M5 & 28 Feb 2027 & Native Khmer listening-test results\\
+M6 & 31 Mar 2027 & Public release, local application, online demo and final report\\\bottomrule\end{tabular}\end{table}
+The school submission deadline is 11 December 2026 at 11 PM, earlier than the proposal's M3 date. The revised delivery schedule requires advisor confirmation.
+\subsection{Team Responsibilities}
+The proposal specifies weekly team meetings, advisor check-ins, a shared task board, dated progress logs and an automatically generated results registry. Individual contributions and actual progress remain to be documented.
+\subsection{Documented research chronology}
+The progress log records initial feasibility work on 1 October, shared evaluation setup on 2 October, corrected labels on 7 October, and the operational selection rule on 8 October. Repository creation followed in October. The November work included recording and scraping tools, recovery of the B6 run, corrected-label evaluation and a research flagship decision on 12 November. These dates describe logged activities rather than independently verified individual contributions.
+
+
+\partchapter{LITERATURE REVIEW}
+\subsection{Scope and approach}
+This thematic review examines speaker identity, anonymization architectures, adversarial evaluation, and Khmer speech resources. The project maintains a reading register and method-specific notes. A reproducible systematic search and screening record has not yet been established; the present synthesis is therefore a narrative review rather than a completed systematic review.
+\subsection{Speech privacy and speaker verification}
+Speech contains biometric information beyond its lexical content. Nautsch et al. discuss privacy in speaker and speech characterization, while early mobile-oriented work such as VoiceMask illustrates the distinction between protecting identity and sanitizing spoken content \cite{nautsch_preserving_2019,qian_voicemask_2017}. Application-dependent requirements are discussed by Meyer and Vu \cite{meyer_use_2025}. Our task targets acoustic speaker identity, not the removal of names or other identifying statements from transcripts.
+\subsubsection{Automatic speaker verification}
+Automatic speaker verification (ASV) evaluates a claimed speaker identity, whereas speaker identification selects an identity from a set of candidates. In an embedding-based ASV system, enrollment and test recordings are processed by a speaker encoder, and their representations are compared using a scoring function. A decision threshold determines whether the same-speaker hypothesis is accepted. In anonymization research, ASV provides an empirical measure of residual speaker recognizability under a specified attacker.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[every node/.style={draw,align=center,font=\small,text width=3.8cm,minimum height=.8cm}]
+\node (a) at (0,0) {Enrollment speech};
+\node (b) at (5,0) {Test speech};
+\node (c) at (0,-1.3) {Acoustic features};
+\node (d) at (5,-1.3) {Acoustic features};
+\node (e) at (0,-2.6) {Speaker encoder};
+\node (f) at (5,-2.6) {Speaker encoder};
+\node (g) at (0,-3.9) {Enrollment embedding};
+\node (h) at (5,-3.9) {Test embedding};
+\node (i) at (2.5,-5.3) {Similarity scoring};
+\node (j) at (2.5,-6.6) {Threshold decision};
+\draw[->] (a)--(c);\draw[->] (b)--(d);
+\draw[->] (c)--(e);\draw[->] (d)--(f);
+\draw[->] (e)--(g);\draw[->] (f)--(h);
+\draw[->] (g)--(i);\draw[->] (h)--(i);\draw[->] (i)--(j);
+\end{tikzpicture}
+\caption{Conceptual embedding-based speaker verification pipeline, informed by \cite{snyder_x-vectors_2018,desplanques_ecapa-tdnn_2020}.}
+\label{fig:lr-asv}
+\end{figure}
+
+\subsubsection{Acoustic features and speaker embeddings}
+Speech recordings vary in duration, linguistic content and recording conditions. Conventional acoustic feature extraction analyzes short speech frames to obtain spectral representations. Log-Mel filterbank features summarize energy across Mel-spaced frequency bands; MFCCs apply a discrete cosine transform to logarithmic filterbank energies. These features are not exclusively speaker-specific.
+
+An embedding encoder maps a variable-length feature sequence $\mathbf{X}$ to a fixed-dimensional representation:
+\begin{equation}
+\mathbf{e}=f_\theta(\mathbf{X}),\qquad \mathbf{e}\in\mathbb{R}^{d}.
+\end{equation}
+Here $f_\theta$ denotes the encoder and $d$ the embedding dimension. The representation facilitates comparison across utterances of different durations, but may retain information about content and recording conditions.
+
+\subsubsection{X-vector and ECAPA-TDNN}
+X-vectors summarize variable-length utterances through learned frame representations and statistical pooling. ECAPA-TDNN develops this principle through channel attention and multi-layer feature aggregation \cite{snyder_x-vectors_2018,desplanques_ecapa-tdnn_2020}. SpeechBrain provides reusable speech-processing implementations \cite{ravanelli_speechbrain_2021}. The original x-vector architecture uses supervised speaker classification and temporal statistics pooling, whereas ECAPA-TDNN introduces channel recalibration, multi-layer aggregation and channel-dependent attentive statistics pooling. These architectural differences motivate comparison of recognition capability under the target evaluation conditions rather than assuming that published benchmark performance transfers to Khmer.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Architectural comparison based on \cite{snyder_x-vectors_2018,desplanques_ecapa-tdnn_2020}.}
+\label{tab:lr-encoders}
+\begin{tabular}{p{3cm}p{4cm}p{4cm}}
+\toprule Characteristic & X-vector & ECAPA-TDNN\\
+\midrule
+Architecture & TDNN & Enhanced TDNN\\
+Pooling & Temporal mean and standard deviation & Channel-dependent attentive statistics pooling\\
+Channel attention & Not in original architecture & Channel recalibration\\
+Output & Speaker embedding & Speaker embedding\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Similarity scoring and evaluation metrics}
+For nonzero embeddings $u$ and $v$, cosine similarity is
+\begin{equation}s(u,v)=\frac{u^\top v}{\|u\|_2\|v\|_2}.\end{equation}
+Speaker verification compares target and non-target trials. At threshold $t$, the false acceptance rate is the proportion of non-target scores at least $t$, whereas the false rejection rate is the proportion of target scores below $t$. Writing $N_{\mathrm{FA}}(t)$ and $N_{\mathrm{FR}}(t)$ for the numbers of false acceptances and false rejections, respectively,
+\begin{equation}
+\mathrm{FAR}(t)=\frac{N_{\mathrm{FA}}(t)}{N_{\mathrm{non-target}}},
+\qquad
+\mathrm{FRR}(t)=\frac{N_{\mathrm{FR}}(t)}{N_{\mathrm{target}}}.
+\end{equation}
+EER summarizes the crossing of these rates, with interpolation or approximation where necessary. An EER approaching 50\% can indicate chance-level discrimination under the evaluated scoring protocol. Its meaning depends on the trial population, attacker and score construction; it is not a probability that an individual cannot be identified.
+\subsection{VoicePrivacy and threat models}
+\subsubsection{Initiative and challenge evolution}
+The VoicePrivacy initiative established a shared anonymization task \cite{tomashenko_introducing_2020,tomashenko_voiceprivacy_2020}. The first challenge results compare neural and signal-processing approaches \cite{tomashenko_voiceprivacy_2022}. Subsequent editions develop stronger adversarial assumptions and utility requirements \cite{tomashenko_voiceprivacy_2022-2,panariello_voiceprivacy_2024,tomashenko_voiceprivacy_2024,tomashenko_third_2026}. In particular, the 2024 framework evaluates linguistic and emotional utility alongside speaker privacy. Our Khmer protocol uses CER and supplementary acoustic measures rather than claiming equivalence to the full challenge protocol.
+\subsubsection{Attacker assumptions and privacy limitations}
+Informed attackers can adapt their recognition models to transformed speech, making evaluation against only an original-speech recognizer inadequate \cite{srivastava_evaluating_2020}. Comparative metric research and broader methodological analysis emphasize that privacy depends on the evaluation design \cite{maouche_comparative_2020,champion_anonymizing_2023}. The First VoicePrivacy Attacker Challenge further demonstrates the need to test increasingly capable adversaries \cite{tomashenko_privacy_2026}. Formal differential privacy constitutes a separate research direction; empirical EER in this project does not establish a formal privacy guarantee.
+\subsection{Anonymization architectures}
+\subsubsection{Signal processing and speaker replacement}
+McAdams anonymization modifies the spectral envelope derived from linear predictive coding without training a neural synthesis model \cite{patino_speaker_2021}. Its low training dependency makes it a useful transfer baseline, but residual acoustic cues may remain. X-vector replacement with neural waveform generation instead attempts to reconstruct speech from modified speaker information and content-related features \cite{fang_speaker_2019}. Generative adversarial approaches and orthogonal transformations explore alternative ways to generate or transform speaker representations \cite{meyer_anonymizing_2023,miao_speaker_2023}. These approaches differ in training requirements, conditioning and assumptions about separation of identity from linguistic information.
+\subsubsection{Self-supervised speech features}
+Wav2vec 2.0 learns speech representations through masked contrastive prediction; HuBERT uses prediction of clustered hidden-unit targets; WavLM extends self-supervised learning to a broader range of speech tasks \cite{baevski_wav2vec_2020,hsu_hubert_2021,chen_wavlm_2022}. Multilingual pretraining, exemplified by mHuBERT-147, provides an alternative to representations learned predominantly from a single language \cite{boito_mhubert-147_2024}. Such features may retain phonetic and speaker information simultaneously. Consequently, replacing a representation component does not automatically eliminate identity cues.
+\subsubsection{Nearest-neighbor voice conversion}
+Baas et al. propose kNN-VC, which matches source speech features to features extracted from reference speech and reconstructs the matched sequence using a vocoder \cite{baas_voice_2023}. For source frame $h_i$, reference feature set $R$, and its $k$ nearest elements $N_k(h_i;R)$, the conceptual conversion is
+\begin{equation}\widetilde h_i=\frac{1}{k}\sum_{r\in N_k(h_i;R)}r.\end{equation}
+HiFi-GAN provides efficient neural waveform synthesis \cite{kong_hifi-gan_2020}. In Khmer transfer, reference coverage and vocoder mismatch are distinct possible sources of error. The project compares changing the reference pool with adapting the vocoder; neither mechanism alone guarantees privacy. Private kNN-VC investigates explicitly anonymization-oriented extensions to nearest-neighbor conversion \cite{franzreb_private_2025}.
+\subsubsection{Latent transformations and codec-based methods}
+SALT explores transformation of latent speech representations while retaining distinctions among pseudonymous speakers \cite{lv_salt_2023}. This addresses a different requirement from simply collapsing all voices into one identity. Neural audio codec language models offer another representation and reconstruction strategy \cite{panariello_speaker_2023}. Stream-Voice-Anon investigates streaming anonymization using codec and language-model components \cite{kuzmin_stream-voice-anon_2026}. Its streaming objectives should not be inferred from the batch Khmer experiment, which does not establish real-time latency. The project evaluates these methods using common Khmer inputs rather than directly comparing published scores obtained under different protocols.
+\subsection{Multilingual transfer and Khmer resources}
+\subsubsection{Cross-lingual transfer}
+Language-independent speaker anonymization using self-supervised models and evaluation under unseen conditions investigate the transfer problem directly \cite{miao_language-independent_2022,miao_analyzing_2022}. Multilingual anonymization research examines feasibility across languages and highlights synthesis-related constraints \cite{meyer_probing_2024}. These studies motivate separate assessment of feature extraction, target selection, waveform generation and recognition in Khmer.
+\subsubsection{Multilingual speech resources}
+Large-scale multilingual recognition and speech modeling, including Whisper and MMS, broaden language coverage \cite{radford_robust_2022,pratap_scaling_2023}. Common Voice illustrates community-based multilingual corpus collection \cite{ardila_common_2020}; LibriSpeech is an English audiobook corpus \cite{panayotov_librispeech_2015} and does not substitute for Khmer attacker training.
+\subsubsection{Khmer speech research and datasets}
+Khmer-specific prior work addresses acoustic and language-modeling units, broadcast transcription, multilingual Transformer training, court speech translation and convolutional time-delay models \cite{seng_which_2008,seng_first_2008,soky_multi-lingual_2019,soky_khmer_2021,srun_convolutional_2022}. These recognition-oriented studies motivate careful language-specific evaluation but do not demonstrate speaker anonymity. Sodimana et al. describe multilingual TTS corpus development including Khmer \cite{sodimana_step-by-step_2018}. OpenSLR 42 provides speaker-coded transcribed Khmer audio; iAny provides community-contributed speech. The DDD cultural corpus contains curated Khmer speech-text pairs. Their licenses, speaker grouping and usage restrictions require separate assessment \cite{openslr_high_2018,e-khmer_technology_co_ltd_iany_2026,digital_divide_data_khmer_2026}. In particular, DDD's published conditions prohibit attempts to determine speaker identities; corpus use must respect these conditions.
+\subsection{Utility, uncertainty and critical synthesis}
+\subsubsection{Linguistic utility and acoustic measures}
+Khmer word segmentation introduces a dependency on tokenization conventions. CER measures transcription edits relative to reference length and avoids requiring a lexical word tokenizer \cite{seng_which_2008}.
+\begin{equation}
+\mathrm{CER}=\frac{S+D+I}{N},
+\end{equation}
+where $S$, $D$ and $I$ are substitutions, deletions and insertions, and $N$ is the number of reference units. It nevertheless depends on Unicode normalization and the counting unit. Recognition errors may reflect both the anonymizer and the evaluator. MOS prediction is distinct from human listening; the VoiceMOS-related research on objective prediction illustrates the need to consider domain dependence \cite{baba_t05_2024}. Pitch correlation captures only one aspect of prosody and is not an emotion score. \subsubsection{Evaluation uncertainty}
+Aggregate measures should be accompanied by uncertainty estimates, particularly because utterances from a single speaker are dependent.
+\subsubsection{Comparative synthesis}
+\begin{table}[htbp]\centering\small\caption{Comparison of anonymization research directions.}\label{table:2}\begin{tabular}{p{2.8cm}p{4.2cm}p{5.0cm}}\toprule Method & Main mechanism & Khmer evaluation question\\\midrule McAdams & Spectral-envelope modification & Residual identity and content distortion\\ X-vector synthesis & Speaker-vector substitution & Content representation and synthesis transfer\\ kNN-VC & Reference-frame matching & Phonetic coverage and vocoder mismatch\\ SALT & Latent transformation & Privacy and pseudonym distinctiveness\\ Codec models & Discrete representations and reconstruction & Content fidelity and residual identity\\\bottomrule\end{tabular}\end{table}
+\subsubsection{Research gap and justification}
+The literature motivates a shared Khmer benchmark with controlled speaker partitions, a common recognizer, explicit attacker conditions and separate privacy and utility reporting. This is a corpus-specific feasibility contribution; establishing global novelty would require a systematic search. The remaining chapters describe the project's benchmark and experiments rather than extrapolating published English or Chinese scores to Khmer.
+
+\partchapter{PROJECT ANALYSIS AND CONCEPTS}
+\subsection{Problem Formulation}
+The preliminary experiment compares original Khmer speech with six anonymization systems divided into Track A (foreign or non-Khmer-adapted) and Track B (Khmer-adapted). Privacy, intelligibility, and naturalness are measured separately. The experiment notebook dated November 22, 2026 is the source of the preliminary scores; its underlying JSON metrics and configurations should be archived with the final report.
+\subsection{Research Framework and System Architecture}
+The proposal specifies a shared evaluation pipeline: Khmer speech is partitioned by speaker, processed by each anonymizer and evaluated using common privacy, intelligibility and naturalness metrics. The following describes the proposed framework, not the deployed software architecture.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,text width=3.6cm,minimum height=1cm,font=\small}]
+\node (a) at (0,0) {Khmer speech\\speaker-disjoint sets};
+\node (b) at (5,0) {Existing anonymizers};
+\node (c) at (5,-2) {Shared evaluation\\EER, CER, predicted MOS};
+\node (d) at (0,-2) {Benchmark and\\CP2 selection};
+\draw[->] (a)--(b);\draw[->](b)--(c);\draw[->](c)--(d);
+\end{tikzpicture}\caption{Conceptual evaluation framework derived from the proposal.}\label{figure:1}\end{figure}
+\subsection{Dataset Collection and Preprocessing}
+\subsubsection{Proposed Collection}
+The proposal specifies campus and community recruitment, read Khmer sentences and approximately one minute of spontaneous speech per participant, with about fifteen minutes per participant including consent. Existing open corpora are to be checked for licensing. Speaker codes, gender and age bands are planned metadata. Actual recruitment, scraping, cleaning, recording and release procedures await the team's pipeline documentation.
+\subsubsection{Documented Preliminary Evaluation Data}
+The November 22 notebook identifies the following corpus roles. These are notebook-reported values, not an independent audit of the underlying corpora.
+\begin{table}[htbp]\centering\caption{Corpus roles reported in the experiment notebook.}\label{table:3}\small
+\begin{tabular}{p{3.2cm}p{8.8cm}}\toprule Corpus & Role\\\midrule OpenSLR 42 & 11 test speakers\\ iAny Khmer Voice & 32 test speakers\\ DDD Khmer speech & 17 Khmer target speakers; vocoder training data; excluded from CER evaluation because the ASR model was trained on it\\ LibriSpeech & 231 English speakers for semi-informed attacker training\\\bottomrule\end{tabular}\end{table}
+The evaluation set is named \texttt{eval\_v2}, split \texttt{test}. It contains 43 speakers, each with three enrollment clips and ten trial clips: 559 clips in total, including 430 trial clips. The notebook reports no speaker overlap across roles and references \texttt{LEAKAGE\_AUDIT.md}; that audit is not yet supplied. The newly collected dataset's size, duration, consent status and final partitions remain unverified.
+\subsubsection{Evaluation Set Composition}
+The saved notebook output reports the following distribution. These figures describe the existing evaluation set, not the new dataset promised in the proposal.
+\begin{table}[htbp]\centering\caption{Evaluation set composition reported by the notebook.}\label{table:4}\begin{tabular}{llrrr}\toprule Corpus & Gender & Speakers & Clips & Minutes\\\midrule OpenSLR 42 & Female & 11 & 143 & 8.8\\ iAny & Female & 17 & 221 & 13.6\\ iAny & Male & 15 & 195 & 12.2\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{./figures/test_distribution.png}\caption{Saved evaluation-set distribution figure from the November 22 notebook.}\label{figure:2}\end{figure}
+The notebook identifies CC-BY-SA-4.0 for the three Khmer corpora and CC BY 4.0 for LibriSpeech. These licence statements require confirmation against the original dataset records before release. The DDD corpus is reported as 1,074 hours across 20 speakers, with 17 speakers used for the Khmer target pool. These are notebook-reported corpus statistics.
+\subsubsection{Preprocessing and Data Provenance}
+The project implements three separate processing paths, described below. Complete acquisition snapshots and before-and-after counts are unavailable.
+\subsection{Implemented processing workflows}
+The project distinguishes public benchmark preparation, participant recording and web acquisition. Its frozen benchmark contains 21 development speakers and 43 test speakers, with three enrollment and ten trial utterances per speaker. Development contains 273 clips and test contains 559 clips. The corrected test manifest has 430 target and 9,660 non-target same-gender trials.
+
+The recording service validates submissions, records consent flags and supports withdrawal and review. Audio quality gates include duration 0.8--30 seconds, speech ratio 0.15, SNR 8 dB and maximum clipping fraction 0.002. The web acquisition workflow uses source registration, yt-dlp, SQLite provenance, Silero voice activity detection, ECAPA embeddings and dominant-voice clustering. Segments are 2--15 seconds. Transcription packs and review precede export. Automated quality tiers use speaker similarity, clipping, RMS and SNR. These thresholds are implementation heuristics, not guarantees of accurate speaker attribution. The off-workspace archive manifests and complete rights audit remain unavailable.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[every node/.style={draw,rounded corners,align=center,font=\small,text width=3.7cm,minimum height=1.1cm}]
+\node (a) at (0,0) {Public corpora};\node (b) at (5,0) {Recording and web acquisition};\node (c) at (0,-2) {Eligibility and frozen manifests};\node (d) at (5,-2) {Validation, segmentation, review};\node (e) at (5,-4) {Training and target pools};\node (f) at (0,-4) {Common benchmark};\draw[->](a)--(c);\draw[->](c)--(f);\draw[->](b)--(d);\draw[->](d)--(e);
+\end{tikzpicture}\caption{Documented data lineages; training and evaluation roles remain distinct.}\label{figure:3}\end{figure}
+The benchmark uses public corpora rather than assuming completion of the self-collected dataset. Sixteen OpenSLR speaker labels were corrected; the original and corrected protocols must be kept distinct. Speaker identity across independent collections is not independently established.
+
+\subsection{Ethical Considerations}
+The proposal specifies advisor-reviewed informed consent, research ethics under MISTI Prakas No. 117, licence compliance, coded speaker identities, age bands and gender labels, and a right to withdraw. The planned listening test permits withdrawal and limits personal data collection. The planned offline application processes audio locally; the online demo is intended to delete audio after processing. Anonymized voices must not be used to imitate real individuals. Compliance and actual release permissions require documentation.
+\partchapter{DETAIL CONCEPT}
+\subsection{Anonymization Systems and Evaluation Procedure}
+\subsubsection{Baseline Systems}
+The November 22 notebook evaluates three Track A systems (\texttt{a\_en\_knnvc}, \texttt{a\_zh\_salt}, \texttt{a\_zh\_streamvoiceanon}) and three Track B systems (\texttt{b\_km\_knnvc\_vocft}, \texttt{b\_km\_knnvc\_kmpool}, and \texttt{b\_km\_knnvc\_kmpool\_samegender\_v2}). The exact training data, checkpoints, modifications, and software versions for these system identifiers require confirmation from the team. McAdams and the original VoicePrivacy B1/B2 systems remain relevant prior-work baselines but are not asserted to be among these six measured systems.
+\subsubsection{Notebook-Documented System Configurations}
+The saved system descriptions provide the following preliminary implementation details; the underlying configuration files remain necessary for verification.
+\begin{itemize}
+\item \textbf{Track A kNN-VC:} WavLM features at 20 ms intervals, averaged over four nearest reference vectors from approximately eight minutes of English target speech, followed by a vocoder.
+\item \textbf{Track A SALT:} feature conversion using a weighted mixture of four randomly selected English speakers.
+\item \textbf{Track A StreamVoiceAnon:} speech tokens, a language model, a prompt combining four reference voices and noise applied to the speaker representation.
+\item \textbf{Track B vocoder fine-tuning:} Khmer target pool and additional vocoder training on approximately five hours of speech from the 17 pool speakers.
+\item \textbf{Track B Khmer pool:} nearest-neighbour conversion using the 17 Khmer target speakers.
+\item \textbf{Track B same-gender pool:} Khmer pool conversion constrained by source and target gender.
+\end{itemize}
+These descriptions are attributed to the project notebook, not inferred from the system names. They do not establish that any output is unidentifiable.
+\subsubsection{Khmer Evaluation Procedure}
+The experiment runs each selected system on a common Khmer evaluation set, preserves utterance identifiers, and records metrics per system. Track B is described by the team as Khmer-adapted; the specific adaptation procedures must be documented before attributing gains to a particular training or vocoder change. Some outputs created using old version-1 gender labels were excluded as provisional and must be regenerated before final ranking.
+\subsubsection{Attack Models}
+The notebook reports ignorant, lazy, and semi-informed attacker EERs separately. All use ECAPA-TDNN speaker representations. The ignorant condition uses original enrollment and anonymized trials; the lazy and semi-informed conditions use anonymized enrollment and trials, with retraining for the latter. The notebook reports 192-dimensional embeddings, cosine scoring and 10,090 same-gender trials. The ASR is Qwen3-ASR-0.6B-Khmer; spaces and punctuation are ignored in CER scoring. The semi-informed attacker was trained on English speech from 231 LibriSpeech speakers; this is not equivalent to a Khmer-trained attacker. For the final report, document the precise enrollment/trial transformations, attacker retraining, ASV architecture, scoring pairs, and any overlap checks for each condition. The proposed Khmer-trained attacker remains future work for the December milestone unless independently completed.
+\subsubsection{Evaluation Metrics}
+For speaker verification, EER is computed from target and non-target similarity scores by comparing false-accept and false-reject rates across thresholds. For ASR, character error rate is
+\begin{equation}\mathrm{CER}=\frac{S+D+I}{N},\end{equation}
+where $S$, $D$, and $I$ are character substitutions, deletions, and insertions, and $N$ is the number of reference characters. The precise normalization and Unicode unit must be specified. CER may exceed 100\% when insertions are numerous. Privacy and utility should be reported jointly, including differences from the original speech condition. The notebook additionally reports UTMOS (an English-trained objective naturalness predictor), pitch correlation $\rho_{F_0}$, and live-run EER/CER diagnostics. UTMOS is interpreted only as a relative proxy rather than validated Khmer listening-test quality. The notebook warns that differences of approximately 1--2 EER percentage points may lie within confidence intervals; numerical interval bounds are not available in the current experiments and are therefore not fabricated.
+\subsection{Documented evaluation settings}
+The evaluation uses 16 kHz speech, normalized 192-dimensional ECAPA embeddings, normalized mean enrollment vectors and cosine similarity. E1 fine-tunes the speaker encoder separately for each anonymizer using 231 English speakers and 1,405 clips. E2, the planned Khmer-trained condition, is absent from the main registry. CER uses NFC normalization, removes zero-width characters, punctuation and whitespace, maps Khmer digits to ASCII and aggregates Levenshtein distances over Unicode code points before division. The benchmark excludes DDD because of ASR training overlap. Potential iAny exposure remains uncertain.
+
+Uncertainty is estimated by speaker-cluster bootstrap using seed zero and 95\% percentile bounds, with 1,000 draws for system EER and 2,000 for paired comparisons. Paired differences reuse sampled speakers across systems. The registered family applies Holm correction. These settings describe existing artifacts, not a new experiment. The B6--B1 semi-informed comparison is unpaired because B1 embeddings were lost.
+
+\subsubsection{Reproducibility and Statistical Analysis}
+Record software versions, random seeds, audio settings, speaker partitioning, ASR checkpoints, ASV checkpoints, and computation environment. Report per-speaker distributions alongside aggregate metrics to detect uneven outcomes. Any statistical test should account for dependence between multiple utterances from the same speaker.
+\partchapter{IMPLEMENTATION}
+\subsection{Experimental Environment and Configurations}
+The demonstration notebook imports PyTorch, NumPy, pandas, Matplotlib and project scoring and audio-loading modules. Its live evaluation uses CPU execution with eight PyTorch threads. It loads the SpeechBrain checkpoint \texttt{spkrec-ecapa-voxceleb} and the \texttt{seanghay/Qwen3-ASR-0.6B-Khmer} recognizer. These settings describe the demonstration, not the hardware or training environment used to generate the official results. Exact versions, training hardware and checkpoint revisions remain pending.
+\subsection{Implementation and research tooling}
+The workspace implements a FastAPI anonymization service with health, readiness and information endpoints and a multipart anonymization endpoint returning WAV audio. A worker/engine boundary separates request handling from inference. A Gradio research lab presents results and live adapters. The recording site uses FastAPI, SQLite, browser recording and review endpoints. Dataset dashboards support source and segment review. The evaluation harness maintains versioned metrics and supports cloud orchestration and automated reporting. These are implementation artifacts, not evidence of public production deployment.
+
+Historical environments include Apple M3 Pro CPU/MPS, Kali with an i5-13420H and 15 GB reported RAM, Tesla T4 training and L4 inference. B6 evaluation metadata records Python 3.12.15 and PyTorch 2.8.0. Version pins are run-specific. B6 used 1,792 training and 95 validation clips from 17 speakers (4.767 and 0.258 hours respectively), 8,000 updates and the step-5,000 checkpoint selected by validation mel-L1.
+
+\subsection{Experimental Status and Data Provenance}
+The following results are \emph{preliminary} and were recorded in the experiment notebook dated November 22, 2026. According to the notebook, the figures originate from \texttt{results/*/metrics.json}, copied into \texttt{assets/}, together with live runs. The underlying JSON files, raw score trials, configuration files, and uncertainty intervals require archival verification of the raw trials; registered uncertainty estimates are discussed below. The test set contains 43 speakers. The ``official'' columns and live-run diagnostics are retained as distinct measurements.
+\subsection{Systems and Evaluation Conditions}
+Track A contains systems evaluated without the team's Khmer adaptation, while Track B contains systems described as Khmer-adapted. These labels are taken from the notebook, not inferred from their identifier strings. The evaluation reports EER for ignorant, lazy, and semi-informed attackers, character error rate (CER), UTMOS, and fundamental-frequency correlation $\rho_{F_0}$. Higher EER indicates lower speaker-verification success under the specified attacker; lower CER indicates better automatic transcript preservation. UTMOS is a proxy for perceived quality and has not been validated as a Khmer listener score.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Preliminary official Khmer anonymization scores from the November 22 notebook. EER and CER are percentages; UTMOS and $\rho_{F_0}$ are unitless.}\label{table:5}
+\label{tab:official-results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+System & Track & EER ignorant & EER lazy & EER semi & CER & UTMOS & $\rho_{F_0}$\\
+\midrule
+\texttt{a\_en\_knnvc} & A & 40.62 & 43.65 & 37.96 & 27.55 & 2.52 & 0.67\\
+\texttt{a\_zh\_salt} & A & 36.37 & 40.14 & 32.32 & 30.79 & 2.64 & 0.70\\
+\texttt{a\_zh\_streamvoiceanon} & A & 45.58 & 45.97 & 43.29 & 45.15 & 2.61 & 0.46\\
+\texttt{b\_km\_knnvc\_vocft} & B & 44.65 & 48.05 & 43.67 & 23.51 & 2.27 & 0.57\\
+\texttt{b\_km\_knnvc\_kmpool} & B & 43.98 & 46.74 & 43.49 & 24.42 & 2.39 & 0.61\\
+\texttt{b\_km\_knnvc\_kmpool\_samegender\_v2} & B & 39.30 & 41.16 & 37.44 & 24.81 & 2.34 & 0.64\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Live-run diagnostic scores from the same notebook (percent).}\label{table:6}
+\label{tab:live-results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule System & Live ignorant EER & Live lazy EER & Live CER\\\midrule
+\texttt{a\_en\_knnvc} & 40.62 & 43.65 & 29.08\\
+\texttt{a\_zh\_salt} & 36.37 & 40.14 & 28.71\\
+\texttt{a\_zh\_streamvoiceanon} & 45.58 & 45.97 & 36.37\\
+\texttt{b\_km\_knnvc\_vocft} & 44.65 & 48.05 & 22.42\\
+\texttt{b\_km\_knnvc\_kmpool} & 43.96 & 46.74 & 35.19\\
+\texttt{b\_km\_knnvc\_kmpool\_samegender\_v2} & 39.30 & 41.16 & 31.72\\
+\bottomrule\end{tabular}}
+\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{./figures/attacker_results.png}\caption{Notebook-reported attacker scores and plotted 95\% confidence intervals. Selected registered numerical comparison intervals are reported below.}\label{figure:4}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{./figures/privacy_utility.png}\caption{Saved notebook privacy--utility comparison, including its provisional-system markers and 30\% selection threshold. This threshold is the notebook criterion, not the proposal ranking rule.}\label{figure:5}\end{figure}
+\subsection{Privacy and Speech-Content Preservation}
+For original, non-anonymized speech, the notebook reports a semi-informed EER of 3.02\% and CER of 7.58\%. All six reported anonymized conditions increase semi-informed EER relative to this reference, but all also increase CER. These results suggest a measurable privacy--intelligibility trade-off under the tested models, not guaranteed anonymity against arbitrary attacks.
+
+The highest semi-informed EER among Track A systems is 43.29\% for \texttt{a\_zh\_streamvoiceanon}, accompanied by CER of 45.15\%. The Track A \texttt{a\_en\_knnvc} system has a lower CER of 27.55\% but also lower semi-informed EER of 37.96\%. Therefore, the notebook's description of \texttt{a\_en\_knnvc} as the ``best foreign system'' must be interpreted as a selected trade-off, \emph{not} the system with the maximum Track A privacy EER. The workspace progress log records the selection rule, dated 8 October 2026: among fully evaluated systems with semi-informed EER of at least 30\%, rank by lowest CER. This differs from the proposal, which ranks by privacy against the strongest attacker. Both criteria must be distinguished; the final CP2 selection requires advisor confirmation.
+
+In Track B, \texttt{b\_km\_knnvc\_vocft} has the highest semi-informed EER (43.67\%) and lowest official CER (23.51\%) among the three Track B systems. Relative to \texttt{a\_en\_knnvc}, it improves semi-informed EER by 5.71 percentage points and lowers CER by 4.04 points. Relative to the \emph{highest-EER} Track A system, \texttt{a\_zh\_streamvoiceanon}, the semi-informed EER difference is only +0.38 points, while CER is lower by 21.64 points. Without numerical confidence intervals, neither EER difference should be presented as statistically significant.
+\subsection{Official Versus Live-Run Diagnostics}
+The live-run EER columns closely match the official ignorant and lazy EER columns, except for a 0.02-point difference for \texttt{b\_km\_knnvc\_kmpool} in ignorant EER. Live CER differs more substantially from official CER for several systems: for example, \texttt{b\_km\_knnvc\_kmpool} reports 24.42\% official CER versus 35.19\% live CER. The notebook explains that live CER uses a configurable subset (30 clips by default), whereas official CER uses all 430 trial sentences. This explains why the scores need not match; the official column is used for comparisons. The actual run configuration remains to be confirmed.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{./figures/cer_comparison.png}\caption{Saved notebook comparison of live-sample and official full-set CER.}\label{figure:6}\end{figure}
+\subsection{Registered system selection and uncertainty}
+The October 8 operational rule minimizes CER among fully evaluated systems with semi-informed EER at least 30\%. The November 12 evening progress record selects B6 as the research flagship under that rule. This is distinct from the proposal's intended strongest-attacker ranking; approval of the change and a final freeze are not documented. The project B1 denotes the Khmer target-pool kNN-VC system, not the VoicePrivacy B1 baseline.
+
+For B6 minus project B1, the registered paired CER difference is $-0.91$ percentage points (95\% interval $[-3.84,1.85]$, $p=0.54$); the paired lazy EER difference is $+1.31$ points (interval $[-0.65,3.02]$). Both intervals include zero. B6 semi-informed EER is 43.67\%, compared with 43.49\% for B1, but the semi comparison is unpaired. These observations support the operational choice without establishing statistical superiority. The exploratory B6 v2 reports 43.26\% semi EER and 26.18\% CER. VoicePrivacy B5 has 46.79\% semi EER and 102.72\% CER in the registry, illustrating the difference between privacy-only ranking and constrained selection.
+
+\subsection{Limitations and Threats to Validity}
+\begin{enumerate}
+\item \textbf{Language mismatch in attacker training.} The semi-informed attacker was trained on English speech from 231 LibriSpeech speakers. Its performance may not reflect that of a stronger Khmer-trained attacker, which is a planned later evaluation.
+\item \textbf{Small evaluation cohort.} The test set contains 43 speakers. The notebook cautions that 1--2 percentage-point EER differences can fall within confidence intervals, but does not establish superiority between close-performing systems. Speaker-level resampling and uncertainty reporting are required.
+\item \textbf{Naturalness proxy.} UTMOS was trained for English and is used only for relative comparison to original speech. No native Khmer human listening-test outcomes are available in the current experiments.
+\item \textbf{Unmeasured emotion preservation.} The team has not measured emotion retention because it reports no available Khmer emotion recognizer. This is a limitation of the present evaluation, not evidence that emotion is preserved or lost.
+\item \textbf{Provisional gender labels.} Systems generated with old version-1 gender labels were excluded from ranking pending regeneration. The final analysis must record exactly which systems were excluded and why.
+\item \textbf{Metric provenance.} Official and live CER sometimes disagree. Full scripts, input lists, transcript normalization, and raw score files are needed to reconcile these values.
+\end{enumerate}
+\partchapter{CONCLUSION}
+\subsection{Preliminary Findings}
+The preliminary November 22, 2026 notebook reports six anonymization systems on a 43-speaker Khmer evaluation set. Relative to original speech (3.02\% semi-informed EER; 7.58\% CER), all six reported anonymization systems raise semi-informed EER while increasing CER. The Khmer-adapted \texttt{b\_km\_knnvc\_vocft} system yields 43.67\% semi-informed EER and 23.51\% official CER. The results support further study of Khmer adaptation, but do not yet establish statistically significant superiority, generalization to stronger Khmer-trained attackers, or naturalness perceived by native Khmer listeners.
+\subsection{Progress Against Capstone I Deliverables}
+The available notebook documents preliminary benchmark results and a common evaluation set. It does not establish completion of the new dataset, public literature-review release, Khmer-trained attacker, final system selection or oral defence. The final status of M1--M3 must therefore be confirmed using the team's records. The reported preliminary adaptation variants do not establish completion of Objective 2, and no completed platform delivery is established by the current implementation.
+\subsection{Future Work}
+Before final submission, the team will verify the metric JSON files and raw trial scores, reconcile official/live CER discrepancies, report confidence intervals, document dataset splits and adaptation procedures, and evaluate a Khmer-trained attacker. The proposed Capstone II phase includes Khmer target voices, vocoder fine-tuning and timing adjustment with a Khmer forced aligner, subject to benchmark selection and advisor review. Native Khmer listeners outside the team will assess naturalness and transcribe speech. Planned delivery includes an offline local application and API, a free Hugging Face Spaces demo, and public code, dataset, test kit and scoring scripts. These are planned deliverables, not completed outputs.
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{REFERENCES}
+\renewcommand{\refname}{\makebox[\linewidth][c]{REFERENCES}}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\clearpage\phantomsection\noindent\makebox[\linewidth][c]{\fontsize{16bp}{20bp}\selectfont\bfseries APPENDICES}\par\addcontentsline{toc}{section}{APPENDICES}
+\todo{Add approved dataset statistics, configurations, supplementary results and reproducibility documentation.}
+\end{document}

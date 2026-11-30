@@ -1,0 +1,20 @@
+# build output: everyone builds their own copy, nobody commits it
+out/
+thesis.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# editor settings are personal
+.idea/
+.vscode/
+.DS_Store
